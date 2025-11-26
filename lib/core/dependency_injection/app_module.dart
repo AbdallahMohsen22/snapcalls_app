@@ -1,0 +1,34 @@
+import 'package:snapcalls_app/core/service/api_client.dart';
+import 'package:snapcalls_app/core/service/dio_factory.dart';
+import 'package:snapcalls_app/core/service/location_service.dart';
+import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
+import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
+import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+@module
+abstract class AppModule {
+  /// Cubits -> useCases -> Repos -> Services
+
+  /// <!------ Location Service ------->
+  @lazySingleton
+  LocationService getLocationService() => LocationService();
+
+  @lazySingleton
+  LocationCubit getLocationCubit() => LocationCubit();
+
+  /// <!------ Language Cubit ------->
+  LanguageCubit getLanguageCubit() => LanguageCubit();
+
+  /// <!------ API CLIENT ------->
+  @preResolve
+  Future<Dio> get dio async => DioFactory.initializeDio();
+
+  @lazySingleton
+  ApiClient getApiClient(Dio dio) => ApiClient(dio);
+
+  /// <!------ EXTERNAL ------->
+  @preResolve
+  Future<SharedPreferences> get prefs async => SharedPreferences.getInstance();
+}

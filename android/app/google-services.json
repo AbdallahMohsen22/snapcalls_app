@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "311682468762",
+    "project_id": "snapcalls-78270",
+    "storage_bucket": "snapcalls-78270.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:311682468762:android:4a8e69315ce681a8910823",
+        "android_client_info": {
+          "package_name": "com.coddive.snapcalls"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlnIXjpoqCS9NN3a_sn5int2bYgcOlKoc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

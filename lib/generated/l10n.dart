@@ -1,0 +1,5126 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import 'intl/messages_all.dart';
+
+// **************************************************************************
+// Generator: Flutter Intl IDE plugin
+// Made by Localizely
+// **************************************************************************
+
+// ignore_for_file: non_constant_identifier_names, lines_longer_than_80_chars
+// ignore_for_file: join_return_with_assignment, prefer_final_in_for_each
+// ignore_for_file: avoid_redundant_argument_values, avoid_escaping_inner_quotes
+
+class S {
+  S();
+
+  static S? _current;
+
+  static S get current {
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
+    return _current!;
+  }
+
+  static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
+
+  static Future<S> load(Locale locale) {
+    final name = (locale.countryCode?.isEmpty ?? false)
+        ? locale.languageCode
+        : locale.toString();
+    final localeName = Intl.canonicalizedLocale(name);
+    return initializeMessages(localeName).then((_) {
+      Intl.defaultLocale = localeName;
+      final instance = S();
+      S._current = instance;
+
+      return instance;
+    });
+  }
+
+  static S of(BuildContext context) {
+    final instance = S.maybeOf(context);
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
+    return instance!;
+  }
+
+  static S? maybeOf(BuildContext context) {
+    return Localizations.of<S>(context, S);
+  }
+
+  /// `success`
+  String get ErrorHandler_success {
+    return Intl.message(
+      'success',
+      name: 'ErrorHandler_success',
+      desc: 'Message shown when an operation is successful.',
+      args: [],
+    );
+  }
+
+  /// `bad request. try again later`
+  String get ErrorHandler_badRequestError {
+    return Intl.message(
+      'bad request. try again later',
+      name: 'ErrorHandler_badRequestError',
+      desc: 'Error message for a bad request from the user.',
+      args: [],
+    );
+  }
+
+  /// `success with not content`
+  String get ErrorHandler_noContent {
+    return Intl.message(
+      'success with not content',
+      name: 'ErrorHandler_noContent',
+      desc: 'Message for successful request with no content.',
+      args: [],
+    );
+  }
+
+  /// `Choose an option to continue`
+  String get ErrorHandler_multipleChoices {
+    return Intl.message(
+      'Choose an option to continue',
+      name: 'ErrorHandler_multipleChoices',
+      desc: 'Message shown when multiple choices are available.',
+      args: [],
+    );
+  }
+
+  /// `This URL is no longer available`
+  String get ErrorHandler_movedPermanently {
+    return Intl.message(
+      'This URL is no longer available',
+      name: 'ErrorHandler_movedPermanently',
+      desc: 'Message for permanently moved resources.',
+      args: [],
+    );
+  }
+
+  /// `forbidden request. try again later`
+  String get ErrorHandler_forbiddenError {
+    return Intl.message(
+      'forbidden request. try again later',
+      name: 'ErrorHandler_forbiddenError',
+      desc: 'Error message for forbidden requests.',
+      args: [],
+    );
+  }
+
+  /// `user unauthorized, try again later`
+  String get ErrorHandler_unauthorizedError {
+    return Intl.message(
+      'user unauthorized, try again later',
+      name: 'ErrorHandler_unauthorizedError',
+      desc: 'Error message for unauthorized access.',
+      args: [],
+    );
+  }
+
+  /// `Payment Required`
+  String get ErrorHandler_paymentRequired {
+    return Intl.message(
+      'Payment Required',
+      name: 'ErrorHandler_paymentRequired',
+      desc: 'Message shown when payment is required for access.',
+      args: [],
+    );
+  }
+
+  /// `unprocessable data, check it and try again`
+  String get ErrorHandler_unprocessableContentError {
+    return Intl.message(
+      'unprocessable data, check it and try again',
+      name: 'ErrorHandler_unprocessableContentError',
+      desc: 'Error message for unprocessable content or invalid data.',
+      args: [],
+    );
+  }
+
+  /// `Invalid data, please try again`
+  String get ErrorHandler_badGateway {
+    return Intl.message(
+      'Invalid data, please try again',
+      name: 'ErrorHandler_badGateway',
+      desc: 'Error message for invalid gateway data.',
+      args: [],
+    );
+  }
+
+  /// `Server is under maintenance`
+  String get ErrorHandler_serviceUnavailable {
+    return Intl.message(
+      'Server is under maintenance',
+      name: 'ErrorHandler_serviceUnavailable',
+      desc: 'Message for when the server is unavailable due to maintenance.',
+      args: [],
+    );
+  }
+
+  /// `url not found, try again later`
+  String get ErrorHandler_notFoundError {
+    return Intl.message(
+      'url not found, try again later',
+      name: 'ErrorHandler_notFoundError',
+      desc: 'Message for when the requested URL is not found.',
+      args: [],
+    );
+  }
+
+  /// `conflict found, try again later`
+  String get ErrorHandler_conflictError {
+    return Intl.message(
+      'conflict found, try again later',
+      name: 'ErrorHandler_conflictError',
+      desc: 'Message shown when there is a conflict in the request.',
+      args: [],
+    );
+  }
+
+  /// `some thing went wrong, try again later`
+  String get ErrorHandler_internalServerError {
+    return Intl.message(
+      'some thing went wrong, try again later',
+      name: 'ErrorHandler_internalServerError',
+      desc: 'Error message for internal server errors.',
+      args: [],
+    );
+  }
+
+  /// `some thing went wrong, try again later`
+  String get ErrorHandler_unknownError {
+    return Intl.message(
+      'some thing went wrong, try again later',
+      name: 'ErrorHandler_unknownError',
+      desc: 'Message for any unknown errors that occur.',
+      args: [],
+    );
+  }
+
+  /// `time out, try again late`
+  String get ErrorHandler_timeoutError {
+    return Intl.message(
+      'time out, try again late',
+      name: 'ErrorHandler_timeoutError',
+      desc: 'Message shown when a request times out.',
+      args: [],
+    );
+  }
+
+  /// `some thing went wrong, try again later`
+  String get ErrorHandler_defaultError {
+    return Intl.message(
+      'some thing went wrong, try again later',
+      name: 'ErrorHandler_defaultError',
+      desc: 'Generic error message for fallback scenarios.',
+      args: [],
+    );
+  }
+
+  /// `cache error, try again later`
+  String get ErrorHandler_cacheError {
+    return Intl.message(
+      'cache error, try again later',
+      name: 'ErrorHandler_cacheError',
+      desc: 'Error message for issues with the cache.',
+      args: [],
+    );
+  }
+
+  /// `Please check your internet connection`
+  String get ErrorHandler_noInternetError {
+    return Intl.message(
+      'Please check your internet connection',
+      name: 'ErrorHandler_noInternetError',
+      desc: 'Message shown when there is no internet connection.',
+      args: [],
+    );
+  }
+
+  /// `Unsupported, please try Again later`
+  String get ErrorHandler_methodNotAllowedError {
+    return Intl.message(
+      'Unsupported, please try Again later',
+      name: 'ErrorHandler_methodNotAllowedError',
+      desc: 'Message for unsupported or forbidden HTTP methods.',
+      args: [],
+    );
+  }
+
+  /// `Permanent redirect, method and body will not change`
+  String get ErrorHandler_permanentRedirect {
+    return Intl.message(
+      'Permanent redirect, method and body will not change',
+      name: 'ErrorHandler_permanentRedirect',
+      desc: 'Message for when the resource has been permanently redirected.',
+      args: [],
+    );
+  }
+
+  /// `Too many requests. Please try again later.`
+  String get ErrorHandler_tooManyRequests {
+    return Intl.message(
+      'Too many requests. Please try again later.',
+      name: 'ErrorHandler_tooManyRequests',
+      desc: 'Message shown when the server has received too many requests.',
+      args: [],
+    );
+  }
+
+  /// `Access to this resource is denied due to legal reasons.`
+  String get ErrorHandler_unavailableForLegalReasons {
+    return Intl.message(
+      'Access to this resource is denied due to legal reasons.',
+      name: 'ErrorHandler_unavailableForLegalReasons',
+      desc:
+          'Message shown when access to a resource is blocked for legal reasons.',
+      args: [],
+    );
+  }
+
+  /// `Unknown error occurred`
+  String get ErrorHandler_unknownErrorOccurred {
+    return Intl.message(
+      'Unknown error occurred',
+      name: 'ErrorHandler_unknownErrorOccurred',
+      desc: 'Generic message for any unknown errors.',
+      args: [],
+    );
+  }
+
+  /// `Connection to server failed`
+  String get ErrorHandler_connectionError {
+    return Intl.message(
+      'Connection to server failed',
+      name: 'ErrorHandler_connectionError',
+      desc: 'Message shown when the connection to the server fails.',
+      args: [],
+    );
+  }
+
+  /// `Request to the server was cancelled`
+  String get ErrorHandler_requestError {
+    return Intl.message(
+      'Request to the server was cancelled',
+      name: 'ErrorHandler_requestError',
+      desc: 'Message for when the request is cancelled before completion.',
+      args: [],
+    );
+  }
+
+  /// `Connection timeout with the server`
+  String get ErrorHandler_connectionTimeout {
+    return Intl.message(
+      'Connection timeout with the server',
+      name: 'ErrorHandler_connectionTimeout',
+      desc: 'Error message for when the connection times out.',
+      args: [],
+    );
+  }
+
+  /// `Connection to the server failed due to internet connection`
+  String get ErrorHandler_connectionToServerFailed {
+    return Intl.message(
+      'Connection to the server failed due to internet connection',
+      name: 'ErrorHandler_connectionToServerFailed',
+      desc: 'Message when the server connection fails due to network issues.',
+      args: [],
+    );
+  }
+
+  /// `Receive timeout in connection with the server`
+  String get ErrorHandler_receiveTimeout {
+    return Intl.message(
+      'Receive timeout in connection with the server',
+      name: 'ErrorHandler_receiveTimeout',
+      desc: 'Message for when a receive timeout occurs in a server connection.',
+      args: [],
+    );
+  }
+
+  /// `Send timeout in connection with the server`
+  String get ErrorHandler_sendTimeout {
+    return Intl.message(
+      'Send timeout in connection with the server',
+      name: 'ErrorHandler_sendTimeout',
+      desc: 'Message for when a send timeout occurs in a server connection.',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get ErrorHandler_somethingWentWrong {
+    return Intl.message(
+      'Something went wrong',
+      name: 'ErrorHandler_somethingWentWrong',
+      desc: 'Generic error message for any unspecified issues.',
+      args: [],
+    );
+  }
+
+  /// `Error Occurred!`
+  String get ErrorWidgets_errorOccurred {
+    return Intl.message(
+      'Error Occurred!',
+      name: 'ErrorWidgets_errorOccurred',
+      desc: 'Message displayed when an error occurs.',
+      args: [],
+    );
+  }
+
+  /// `Error Summary`
+  String get ErrorWidgets_errorSummary {
+    return Intl.message(
+      'Error Summary',
+      name: 'ErrorWidgets_errorSummary',
+      desc: 'Label for a section summarizing an error.',
+      args: [],
+    );
+  }
+
+  /// `Error Context`
+  String get ErrorWidgets_errorContext {
+    return Intl.message(
+      'Error Context',
+      name: 'ErrorWidgets_errorContext',
+      desc: 'Label for a section describing the error\'s context.',
+      args: [],
+    );
+  }
+
+  /// `Exception`
+  String get ErrorWidgets_exception {
+    return Intl.message(
+      'Exception',
+      name: 'ErrorWidgets_exception',
+      desc: 'Label for an exception that caused the error.',
+      args: [],
+    );
+  }
+
+  /// `Error Code`
+  String get ErrorWidgets_errorCode {
+    return Intl.message(
+      'Error Code',
+      name: 'ErrorWidgets_errorCode',
+      desc: 'Label for displaying the error code.',
+      args: [],
+    );
+  }
+
+  /// `No Internet Connection`
+  String get NoInternetWidget_noInternetConnection {
+    return Intl.message(
+      'No Internet Connection',
+      name: 'NoInternetWidget_noInternetConnection',
+      desc: 'Message shown when there is no internet connection.',
+      args: [],
+    );
+  }
+
+  /// `Something wrong with your connection, Please try again after a moment`
+  String get NoInternetWidget_checkInternetConnection {
+    return Intl.message(
+      'Something wrong with your connection, Please try again after a moment',
+      name: 'NoInternetWidget_checkInternetConnection',
+      desc: 'Message instructing the user to check their internet connection.',
+      args: [],
+    );
+  }
+
+  /// `Error: {errCode}, {err}`
+  String GeneralMessages_error(Object errCode, Object err) {
+    return Intl.message(
+      'Error: $errCode, $err',
+      name: 'GeneralMessages_error',
+      desc:
+          'General error message displaying error code and error description.',
+      args: [errCode, err],
+    );
+  }
+
+  /// `No image available`
+  String get GeneralMessages_noImageAvailable {
+    return Intl.message(
+      'No image available',
+      name: 'GeneralMessages_noImageAvailable',
+      desc: 'Message shown when an image is unavailable.',
+      args: [],
+    );
+  }
+
+  /// `Error {errCode}`
+  String GeneralMessages_stateError(Object errCode) {
+    return Intl.message(
+      'Error $errCode',
+      name: 'GeneralMessages_stateError',
+      desc:
+          'General error message displaying error code on cubit state errors.',
+      args: [errCode],
+    );
+  }
+
+  /// `Error: {errCode}`
+  String general_error(int errCode) {
+    return Intl.message(
+      'Error: $errCode',
+      name: 'general_error',
+      desc: '',
+      args: [errCode],
+    );
+  }
+
+  /// `Error`
+  String get error {
+    return Intl.message(
+      'Error',
+      name: 'error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get success {
+    return Intl.message(
+      'Success',
+      name: 'success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Carak`
+  String get carak {
+    return Intl.message(
+      'Carak',
+      name: 'carak',
+      desc: 'Application name',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get errorHandler_success {
+    return Intl.message(
+      'Success',
+      name: 'errorHandler_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bad request. Try again later.`
+  String get errorHandler_badRequest {
+    return Intl.message(
+      'Bad request. Try again later.',
+      name: 'errorHandler_badRequest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success with no content.`
+  String get errorHandler_noContent {
+    return Intl.message(
+      'Success with no content.',
+      name: 'errorHandler_noContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose an option to continue.`
+  String get errorHandler_multipleChoices {
+    return Intl.message(
+      'Choose an option to continue.',
+      name: 'errorHandler_multipleChoices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This URL is no longer available.`
+  String get errorHandler_movedPermanently {
+    return Intl.message(
+      'This URL is no longer available.',
+      name: 'errorHandler_movedPermanently',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forbidden request. Try again later.`
+  String get errorHandler_forbidden {
+    return Intl.message(
+      'Forbidden request. Try again later.',
+      name: 'errorHandler_forbidden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User unauthorized. Try again later.`
+  String get errorHandler_unauthorized {
+    return Intl.message(
+      'User unauthorized. Try again later.',
+      name: 'errorHandler_unauthorized',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment required.`
+  String get errorHandler_paymentRequired {
+    return Intl.message(
+      'Payment required.',
+      name: 'errorHandler_paymentRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unprocessable data. Check and try again.`
+  String get errorHandler_unprocessableContent {
+    return Intl.message(
+      'Unprocessable data. Check and try again.',
+      name: 'errorHandler_unprocessableContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid data. Please try again.`
+  String get errorHandler_badGateway {
+    return Intl.message(
+      'Invalid data. Please try again.',
+      name: 'errorHandler_badGateway',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server is under maintenance.`
+  String get errorHandler_serviceUnavailable {
+    return Intl.message(
+      'Server is under maintenance.',
+      name: 'errorHandler_serviceUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `URL not found. Try again later.`
+  String get errorHandler_notFound {
+    return Intl.message(
+      'URL not found. Try again later.',
+      name: 'errorHandler_notFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Conflict found. Try again later.`
+  String get errorHandler_conflict {
+    return Intl.message(
+      'Conflict found. Try again later.',
+      name: 'errorHandler_conflict',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong. Please try again later.`
+  String get errorHandler_internalServerError {
+    return Intl.message(
+      'Something went wrong. Please try again later.',
+      name: 'errorHandler_internalServerError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong. Please try again later.`
+  String get errorHandler_genericError {
+    return Intl.message(
+      'Something went wrong. Please try again later.',
+      name: 'errorHandler_genericError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request timed out. Try again later.`
+  String get errorHandler_timeout {
+    return Intl.message(
+      'Request timed out. Try again later.',
+      name: 'errorHandler_timeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cache error. Try again later.`
+  String get errorHandler_cacheError {
+    return Intl.message(
+      'Cache error. Try again later.',
+      name: 'errorHandler_cacheError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please check your internet connection.`
+  String get errorHandler_noInternet {
+    return Intl.message(
+      'Please check your internet connection.',
+      name: 'errorHandler_noInternet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unsupported. Please try again later.`
+  String get errorHandler_methodNotAllowed {
+    return Intl.message(
+      'Unsupported. Please try again later.',
+      name: 'errorHandler_methodNotAllowed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Permanent redirect. Method and body will not change.`
+  String get errorHandler_permanentRedirect {
+    return Intl.message(
+      'Permanent redirect. Method and body will not change.',
+      name: 'errorHandler_permanentRedirect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Too many requests. Please try again later.`
+  String get errorHandler_tooManyRequests {
+    return Intl.message(
+      'Too many requests. Please try again later.',
+      name: 'errorHandler_tooManyRequests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Access denied due to legal reasons.`
+  String get errorHandler_unavailableForLegalReasons {
+    return Intl.message(
+      'Access denied due to legal reasons.',
+      name: 'errorHandler_unavailableForLegalReasons',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An unknown error occurred.`
+  String get errorHandler_unknownError {
+    return Intl.message(
+      'An unknown error occurred.',
+      name: 'errorHandler_unknownError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connection to the server failed.`
+  String get errorHandler_connectionError {
+    return Intl.message(
+      'Connection to the server failed.',
+      name: 'errorHandler_connectionError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request to the server was cancelled.`
+  String get errorHandler_requestCancelled {
+    return Intl.message(
+      'Request to the server was cancelled.',
+      name: 'errorHandler_requestCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connection timeout with the server.`
+  String get errorHandler_connectionTimeout {
+    return Intl.message(
+      'Connection timeout with the server.',
+      name: 'errorHandler_connectionTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receive timeout in connection with the server.`
+  String get errorHandler_receiveTimeout {
+    return Intl.message(
+      'Receive timeout in connection with the server.',
+      name: 'errorHandler_receiveTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send timeout in connection with the server.`
+  String get errorHandler_sendTimeout {
+    return Intl.message(
+      'Send timeout in connection with the server.',
+      name: 'errorHandler_sendTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong.`
+  String get errorHandler_somethingWentWrong {
+    return Intl.message(
+      'Something went wrong.',
+      name: 'errorHandler_somethingWentWrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An error occurred!`
+  String get errorWidgets_errorOccurred {
+    return Intl.message(
+      'An error occurred!',
+      name: 'errorWidgets_errorOccurred',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error Summary`
+  String get errorWidgets_errorSummary {
+    return Intl.message(
+      'Error Summary',
+      name: 'errorWidgets_errorSummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error Context`
+  String get errorWidgets_errorContext {
+    return Intl.message(
+      'Error Context',
+      name: 'errorWidgets_errorContext',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exception`
+  String get errorWidgets_exception {
+    return Intl.message(
+      'Exception',
+      name: 'errorWidgets_exception',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error Code`
+  String get errorWidgets_errorCode {
+    return Intl.message(
+      'Error Code',
+      name: 'errorWidgets_errorCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OK`
+  String get common_ok {
+    return Intl.message(
+      'OK',
+      name: 'common_ok',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get common_cancel {
+    return Intl.message(
+      'Cancel',
+      name: 'common_cancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes`
+  String get common_yes {
+    return Intl.message(
+      'Yes',
+      name: 'common_yes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No`
+  String get common_no {
+    return Intl.message(
+      'No',
+      name: 'common_no',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Success`
+  String get common_success {
+    return Intl.message(
+      'Success',
+      name: 'common_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error`
+  String get common_error {
+    return Intl.message(
+      'Error',
+      name: 'common_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get common_next {
+    return Intl.message(
+      'Next',
+      name: 'common_next',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm`
+  String get common_confirm {
+    return Intl.message(
+      'Confirm',
+      name: 'common_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong. Please restart the app.`
+  String get common_somethingWentWrong {
+    return Intl.message(
+      'Something went wrong. Please restart the app.',
+      name: 'common_somethingWentWrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ready to explore?`
+  String get readyToExplore {
+    return Intl.message(
+      'Ready to explore?',
+      name: 'readyToExplore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Registration by phone number`
+  String get registrationByPhoneNumber {
+    return Intl.message(
+      'Registration by phone number',
+      name: 'registrationByPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login`
+  String get login {
+    return Intl.message(
+      'Login',
+      name: 'login',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone Number`
+  String get phoneNumber {
+    return Intl.message(
+      'Phone Number',
+      name: 'phoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password`
+  String get password {
+    return Intl.message(
+      'Password',
+      name: 'password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Don't have an account,`
+  String get dontHaveAnAccount {
+    return Intl.message(
+      'Don\'t have an account,',
+      name: 'dontHaveAnAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remember Me`
+  String get rememberMe {
+    return Intl.message(
+      'Remember Me',
+      name: 'rememberMe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot password?`
+  String get forgotPasswordQuestion {
+    return Intl.message(
+      'Forgot password?',
+      name: 'forgotPasswordQuestion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot password`
+  String get forgotPasswordWord {
+    return Intl.message(
+      'Forgot password',
+      name: 'forgotPasswordWord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your phone number`
+  String get pleaseEnterYourPhoneNumber {
+    return Intl.message(
+      'Please enter your phone number',
+      name: 'pleaseEnterYourPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid phone number`
+  String get pleaseEnterAValidPhoneNumber {
+    return Intl.message(
+      'Please enter a valid phone number',
+      name: 'pleaseEnterAValidPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your password`
+  String get pleaseEnterYourPassword {
+    return Intl.message(
+      'Please enter your password',
+      name: 'pleaseEnterYourPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 8 characters`
+  String get passwordMustBeAtLeast8Characters {
+    return Intl.message(
+      'Password must be at least 8 characters',
+      name: 'passwordMustBeAtLeast8Characters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Register`
+  String get register {
+    return Intl.message(
+      'Register',
+      name: 'register',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First Name`
+  String get firstName {
+    return Intl.message(
+      'First Name',
+      name: 'firstName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Last Name`
+  String get lastName {
+    return Intl.message(
+      'Last Name',
+      name: 'lastName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email`
+  String get email {
+    return Intl.message(
+      'Email',
+      name: 'email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By creating an account, you agree to our Terms of Use and Privacy Policy`
+  String get checkPrivacy {
+    return Intl.message(
+      'By creating an account, you agree to our Terms of Use and Privacy Policy',
+      name: 'checkPrivacy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Our Privacy and Condition`
+  String get privacyAndCondition {
+    return Intl.message(
+      'Our Privacy and Condition',
+      name: 'privacyAndCondition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password Confirmation`
+  String get passwordConfirmation {
+    return Intl.message(
+      'Password Confirmation',
+      name: 'passwordConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already have an account,`
+  String get alreadyHaveAnAccount {
+    return Intl.message(
+      'Already have an account,',
+      name: 'alreadyHaveAnAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone number already registered`
+  String get phoneNumberAlreadyRegistered {
+    return Intl.message(
+      'Phone number already registered',
+      name: 'phoneNumberAlreadyRegistered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your first name`
+  String get pleaseEnterYourFirstName {
+    return Intl.message(
+      'Please enter your first name',
+      name: 'pleaseEnterYourFirstName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your last name`
+  String get pleaseEnterYourLastName {
+    return Intl.message(
+      'Please enter your last name',
+      name: 'pleaseEnterYourLastName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your email`
+  String get pleaseEnterYourEmail {
+    return Intl.message(
+      'Please enter your email',
+      name: 'pleaseEnterYourEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid email`
+  String get pleaseEnterAValidEmail {
+    return Intl.message(
+      'Please enter a valid email',
+      name: 'pleaseEnterAValidEmail',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please confirm your password`
+  String get pleaseConfirmYourPassword {
+    return Intl.message(
+      'Please confirm your password',
+      name: 'pleaseConfirmYourPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords do not match`
+  String get passwordsDoNotMatch {
+    return Intl.message(
+      'Passwords do not match',
+      name: 'passwordsDoNotMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the code`
+  String get enterTheCode {
+    return Intl.message(
+      'Enter the code',
+      name: 'enterTheCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the 4 numbers that were sent to your phone number <a>{phoneNumber}</a>`
+  String enterThe4NumbersThatWereSentToYourPhone(Object phoneNumber) {
+    return Intl.message(
+      'Enter the 4 numbers that were sent to your phone number <a>$phoneNumber</a>',
+      name: 'enterThe4NumbersThatWereSentToYourPhone',
+      desc: '',
+      args: [phoneNumber],
+    );
+  }
+
+  /// `Enter confirmation code`
+  String get enterConfirmationCode {
+    return Intl.message(
+      'Enter confirmation code',
+      name: 'enterConfirmationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Didn't receive the verification code? <a>Resend the verification code</a>`
+  String get didntReceiveTheVerificationCoderesendTheVerificationCode {
+    return Intl.message(
+      'Didn\'t receive the verification code? <a>Resend the verification code</a>',
+      name: 'didntReceiveTheVerificationCoderesendTheVerificationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter the activation code`
+  String get pleaseEnterTheActivationCode {
+    return Intl.message(
+      'Please enter the activation code',
+      name: 'pleaseEnterTheActivationCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot Password`
+  String get forgot {
+    return Intl.message(
+      'Forgot Password',
+      name: 'forgot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get continueBtn {
+    return Intl.message(
+      'Continue',
+      name: 'continueBtn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Password`
+  String get changePassword {
+    return Intl.message(
+      'Change Password',
+      name: 'changePassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Password`
+  String get newPassword {
+    return Intl.message(
+      'New Password',
+      name: 'newPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter new password`
+  String get enterNewPassword {
+    return Intl.message(
+      'Enter new password',
+      name: 'enterNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Password Confirmation`
+  String get newPasswordConfirmation {
+    return Intl.message(
+      'New Password Confirmation',
+      name: 'newPasswordConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your new password`
+  String get pleaseEnterYourNewPassword {
+    return Intl.message(
+      'Please enter your new password',
+      name: 'pleaseEnterYourNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend OTP`
+  String get resendOtp {
+    return Intl.message(
+      'Resend OTP',
+      name: 'resendOtp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter OTP Code`
+  String get enterOtpCode {
+    return Intl.message(
+      'Enter OTP Code',
+      name: 'enterOtpCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OTP is sent to <a>{phoneNumber}</a>`
+  String otpIsSendTo(Object phoneNumber) {
+    return Intl.message(
+      'OTP is sent to <a>$phoneNumber</a>',
+      name: 'otpIsSendTo',
+      desc: '',
+      args: [phoneNumber],
+    );
+  }
+
+  /// `Please confirm your new password`
+  String get pleaseConfirmYourNewPassword {
+    return Intl.message(
+      'Please confirm your new password',
+      name: 'pleaseConfirmYourNewPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords does not match`
+  String get passwordsDoesNotMatch {
+    return Intl.message(
+      'Passwords does not match',
+      name: 'passwordsDoesNotMatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello\n<a>{userName}</a>`
+  String hello(Object userName) {
+    return Intl.message(
+      'Hello\n<a>$userName</a>',
+      name: 'hello',
+      desc: '',
+      args: [userName],
+    );
+  }
+
+  /// `Find a Home, Apartment`
+  String get findAHomeApartment {
+    return Intl.message(
+      'Find a Home, Apartment',
+      name: 'findAHomeApartment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add an ad`
+  String get addAnAd {
+    return Intl.message(
+      'Add an ad',
+      name: 'addAnAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{price} <a>/Month</a>`
+  String pricePerMonth(Object price) {
+    return Intl.message(
+      '$price <a>/Month</a>',
+      name: 'pricePerMonth',
+      desc: '',
+      args: [price],
+    );
+  }
+
+  /// `Sell`
+  String get sell {
+    return Intl.message(
+      'Sell',
+      name: 'sell',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rent`
+  String get rent {
+    return Intl.message(
+      'Rent',
+      name: 'rent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Per Month`
+  String get perMonth {
+    return Intl.message(
+      'Per Month',
+      name: 'perMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location and Utilities`
+  String get locationAndUtilities {
+    return Intl.message(
+      'Location and Utilities',
+      name: 'locationAndUtilities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Evaluations`
+  String get evaluations {
+    return Intl.message(
+      'Evaluations',
+      name: 'evaluations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View all`
+  String get viewAll {
+    return Intl.message(
+      'View all',
+      name: 'viewAll',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{ratingCount} Rating`
+  String rating(Object ratingCount) {
+    return Intl.message(
+      '$ratingCount Rating',
+      name: 'rating',
+      desc: '',
+      args: [ratingCount],
+    );
+  }
+
+  /// `{location} away from your location`
+  String awayFromYourLocation(Object location) {
+    return Intl.message(
+      '$location away from your location',
+      name: 'awayFromYourLocation',
+      desc: '',
+      args: [location],
+    );
+  }
+
+  /// `Call Now`
+  String get callNow {
+    return Intl.message(
+      'Call Now',
+      name: 'callNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to close the app?`
+  String get areYouSureYouWantToCloseTheApp {
+    return Intl.message(
+      'Are you sure you want to close the app?',
+      name: 'areYouSureYouWantToCloseTheApp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Yes`
+  String get yes {
+    return Intl.message(
+      'Yes',
+      name: 'yes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No`
+  String get no {
+    return Intl.message(
+      'No',
+      name: 'no',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Favorites`
+  String get bookmarks {
+    return Intl.message(
+      'Favorites',
+      name: 'bookmarks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Settings`
+  String get settings {
+    return Intl.message(
+      'Settings',
+      name: 'settings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Language`
+  String get language {
+    return Intl.message(
+      'Language',
+      name: 'language',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete Account`
+  String get deleteAccount {
+    return Intl.message(
+      'Delete Account',
+      name: 'deleteAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to delete your account?`
+  String get areYouSureYouWantToDeleteYourAccount {
+    return Intl.message(
+      'Are you sure you want to delete your account?',
+      name: 'areYouSureYouWantToDeleteYourAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Logout`
+  String get logout {
+    return Intl.message(
+      'Logout',
+      name: 'logout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My Ads`
+  String get myAds {
+    return Intl.message(
+      'My Ads',
+      name: 'myAds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm`
+  String get confirm {
+    return Intl.message(
+      'Confirm',
+      name: 'confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get next {
+    return Intl.message(
+      'Next',
+      name: 'next',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your property has been successfully added`
+  String get yourPropertyHasBeenSuccessfullyAdded {
+    return Intl.message(
+      'Your property has been successfully added',
+      name: 'yourPropertyHasBeenSuccessfullyAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Finish`
+  String get finish {
+    return Intl.message(
+      'Finish',
+      name: 'finish',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add more`
+  String get addMore {
+    return Intl.message(
+      'Add more',
+      name: 'addMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello, Fill in the details of your <a>property</a>`
+  String get helloFillInTheDetailsOfYourProperty {
+    return Intl.message(
+      'Hello, Fill in the details of your <a>property</a>',
+      name: 'helloFillInTheDetailsOfYourProperty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property Description`
+  String get propertyDescription {
+    return Intl.message(
+      'Property Description',
+      name: 'propertyDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property Type`
+  String get propertyType {
+    return Intl.message(
+      'Property Type',
+      name: 'propertyType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where is the <a>location</a>?`
+  String get whereIsTheLocation {
+    return Intl.message(
+      'Where is the <a>location</a>?',
+      name: 'whereIsTheLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add <a>photos</a> of your property`
+  String get addPhotosOfYourProperty {
+    return Intl.message(
+      'Add <a>photos</a> of your property',
+      name: 'addPhotosOfYourProperty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Almost done. Continue filling out the information`
+  String get almostDoneContinueFillingOutTheInformation {
+    return Intl.message(
+      'Almost done. Continue filling out the information',
+      name: 'almostDoneContinueFillingOutTheInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rental price`
+  String get rentalPrice {
+    return Intl.message(
+      'Rental price',
+      name: 'rentalPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property Details`
+  String get propertyDetails {
+    return Intl.message(
+      'Property Details',
+      name: 'propertyDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Environment/Facilities`
+  String get environmentFacilities {
+    return Intl.message(
+      'Environment/Facilities',
+      name: 'environmentFacilities',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal Account`
+  String get personalAccount {
+    return Intl.message(
+      'Personal Account',
+      name: 'personalAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Legal Divisions`
+  String get legalDivisions {
+    return Intl.message(
+      'Legal Divisions',
+      name: 'legalDivisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search`
+  String get search {
+    return Intl.message(
+      'Search',
+      name: 'search',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for...`
+  String get searchFor {
+    return Intl.message(
+      'Search for...',
+      name: 'searchFor',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Brief`
+  String get brief {
+    return Intl.message(
+      'Brief',
+      name: 'brief',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ratings`
+  String get ratings {
+    return Intl.message(
+      'Ratings',
+      name: 'ratings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Social Media Links`
+  String get socialMediaLinks {
+    return Intl.message(
+      'Social Media Links',
+      name: 'socialMediaLinks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Facebook`
+  String get facebook {
+    return Intl.message(
+      'Facebook',
+      name: 'facebook',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Twitter`
+  String get twitter {
+    return Intl.message(
+      'Twitter',
+      name: 'twitter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `YouTube`
+  String get youtube {
+    return Intl.message(
+      'YouTube',
+      name: 'youtube',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Instagram`
+  String get instagram {
+    return Intl.message(
+      'Instagram',
+      name: 'instagram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Snapchat`
+  String get snapchat {
+    return Intl.message(
+      'Snapchat',
+      name: 'snapchat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `TikTok`
+  String get tiktok {
+    return Intl.message(
+      'TikTok',
+      name: 'tiktok',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pinterest`
+  String get pinterest {
+    return Intl.message(
+      'Pinterest',
+      name: 'pinterest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About Us`
+  String get aboutUs {
+    return Intl.message(
+      'About Us',
+      name: 'aboutUs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real state offices`
+  String get realStateOffices {
+    return Intl.message(
+      'Real state offices',
+      name: 'realStateOffices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Best Construction Companies`
+  String get bestConstructionCompanies {
+    return Intl.message(
+      'Best Construction Companies',
+      name: 'bestConstructionCompanies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real Estates`
+  String get realEstates {
+    return Intl.message(
+      'Real Estates',
+      name: 'realEstates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Update Ad`
+  String get updateAd {
+    return Intl.message(
+      'Update Ad',
+      name: 'updateAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Status`
+  String get changeStatus {
+    return Intl.message(
+      'Change Status',
+      name: 'changeStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete Ad`
+  String get deleteAd {
+    return Intl.message(
+      'Delete Ad',
+      name: 'deleteAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your review`
+  String get addYourReview {
+    return Intl.message(
+      'Add your review',
+      name: 'addYourReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit Review`
+  String get submitReview {
+    return Intl.message(
+      'Submit Review',
+      name: 'submitReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Electricity`
+  String get electricity {
+    return Intl.message(
+      'Electricity',
+      name: 'electricity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Water Supply`
+  String get waterSupply {
+    return Intl.message(
+      'Water Supply',
+      name: 'waterSupply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gas Supply`
+  String get gasSupply {
+    return Intl.message(
+      'Gas Supply',
+      name: 'gasSupply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sewage System`
+  String get sewageSystem {
+    return Intl.message(
+      'Sewage System',
+      name: 'sewageSystem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Internet/Wi-Fi`
+  String get internetWiFi {
+    return Intl.message(
+      'Internet/Wi-Fi',
+      name: 'internetWiFi',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cable TV`
+  String get cableTV {
+    return Intl.message(
+      'Cable TV',
+      name: 'cableTV',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Solar Power`
+  String get solarPower {
+    return Intl.message(
+      'Solar Power',
+      name: 'solarPower',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trash Collection`
+  String get trashCollection {
+    return Intl.message(
+      'Trash Collection',
+      name: 'trashCollection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recycling Services`
+  String get recyclingServices {
+    return Intl.message(
+      'Recycling Services',
+      name: 'recyclingServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Heating`
+  String get heating {
+    return Intl.message(
+      'Heating',
+      name: 'heating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Air Conditioning`
+  String get airConditioning {
+    return Intl.message(
+      'Air Conditioning',
+      name: 'airConditioning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Smart Home Features`
+  String get smartHomeFeatures {
+    return Intl.message(
+      'Smart Home Features',
+      name: 'smartHomeFeatures',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fully Furnished`
+  String get fullyFurnished {
+    return Intl.message(
+      'Fully Furnished',
+      name: 'fullyFurnished',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Modern Kitchen`
+  String get modernKitchen {
+    return Intl.message(
+      'Modern Kitchen',
+      name: 'modernKitchen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Walk-in Closet`
+  String get walkInCloset {
+    return Intl.message(
+      'Walk-in Closet',
+      name: 'walkInCloset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Laundry Room`
+  String get laundryRoom {
+    return Intl.message(
+      'Laundry Room',
+      name: 'laundryRoom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home Office`
+  String get homeOffice {
+    return Intl.message(
+      'Home Office',
+      name: 'homeOffice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fireplace`
+  String get fireplace {
+    return Intl.message(
+      'Fireplace',
+      name: 'fireplace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Elevator`
+  String get elevator {
+    return Intl.message(
+      'Elevator',
+      name: 'elevator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gym/Fitness Center`
+  String get gymFitnessCenter {
+    return Intl.message(
+      'Gym/Fitness Center',
+      name: 'gymFitnessCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sauna/Steam Room`
+  String get saunaSteamRoom {
+    return Intl.message(
+      'Sauna/Steam Room',
+      name: 'saunaSteamRoom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Indoor Pool`
+  String get indoorPool {
+    return Intl.message(
+      'Indoor Pool',
+      name: 'indoorPool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home Theater`
+  String get homeTheater {
+    return Intl.message(
+      'Home Theater',
+      name: 'homeTheater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Security System`
+  String get securitySystem {
+    return Intl.message(
+      'Security System',
+      name: 'securitySystem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pet-Friendly Features`
+  String get petFriendlyFeatures {
+    return Intl.message(
+      'Pet-Friendly Features',
+      name: 'petFriendlyFeatures',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balcony/Terrace`
+  String get balconyTerrace {
+    return Intl.message(
+      'Balcony/Terrace',
+      name: 'balconyTerrace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Garden/Yard`
+  String get gardenYard {
+    return Intl.message(
+      'Garden/Yard',
+      name: 'gardenYard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Swimming Pool`
+  String get swimmingPool {
+    return Intl.message(
+      'Swimming Pool',
+      name: 'swimmingPool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parking (Garage, Driveway, Covered Parking)`
+  String get parking {
+    return Intl.message(
+      'Parking (Garage, Driveway, Covered Parking)',
+      name: 'parking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Playground`
+  String get playground {
+    return Intl.message(
+      'Playground',
+      name: 'playground',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `BBQ Area`
+  String get bbqArea {
+    return Intl.message(
+      'BBQ Area',
+      name: 'bbqArea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Outdoor Seating`
+  String get outdoorSeating {
+    return Intl.message(
+      'Outdoor Seating',
+      name: 'outdoorSeating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Private Beach Access`
+  String get privateBeachAccess {
+    return Intl.message(
+      'Private Beach Access',
+      name: 'privateBeachAccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rooftop Deck`
+  String get rooftopDeck {
+    return Intl.message(
+      'Rooftop Deck',
+      name: 'rooftopDeck',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fenced Yard`
+  String get fencedYard {
+    return Intl.message(
+      'Fenced Yard',
+      name: 'fencedYard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `24/7 Security`
+  String get security24_7 {
+    return Intl.message(
+      '24/7 Security',
+      name: 'security24_7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Gated Community`
+  String get gatedCommunity {
+    return Intl.message(
+      'Gated Community',
+      name: 'gatedCommunity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clubhouse`
+  String get clubhouse {
+    return Intl.message(
+      'Clubhouse',
+      name: 'clubhouse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shared Gym`
+  String get sharedGym {
+    return Intl.message(
+      'Shared Gym',
+      name: 'sharedGym',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Shared Pool`
+  String get sharedPool {
+    return Intl.message(
+      'Shared Pool',
+      name: 'sharedPool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tennis/Basketball Court`
+  String get tennisBasketballCourt {
+    return Intl.message(
+      'Tennis/Basketball Court',
+      name: 'tennisBasketballCourt',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Walking/Jogging Trails`
+  String get walkingJoggingTrails {
+    return Intl.message(
+      'Walking/Jogging Trails',
+      name: 'walkingJoggingTrails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dog Park`
+  String get dogPark {
+    return Intl.message(
+      'Dog Park',
+      name: 'dogPark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Concierge Service`
+  String get conciergeService {
+    return Intl.message(
+      'Concierge Service',
+      name: 'conciergeService',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Community Garden`
+  String get communityGarden {
+    return Intl.message(
+      'Community Garden',
+      name: 'communityGarden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Event Spaces`
+  String get eventSpaces {
+    return Intl.message(
+      'Event Spaces',
+      name: 'eventSpaces',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bike Storage`
+  String get bikeStorage {
+    return Intl.message(
+      'Bike Storage',
+      name: 'bikeStorage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Car Charging Stations (EV Charging)`
+  String get carChargingStations {
+    return Intl.message(
+      'Car Charging Stations (EV Charging)',
+      name: 'carChargingStations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `High-Speed Internet`
+  String get highSpeedInternet {
+    return Intl.message(
+      'High-Speed Internet',
+      name: 'highSpeedInternet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Conference Rooms`
+  String get conferenceRooms {
+    return Intl.message(
+      'Conference Rooms',
+      name: 'conferenceRooms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reception Area`
+  String get receptionArea {
+    return Intl.message(
+      'Reception Area',
+      name: 'receptionArea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cafeteria`
+  String get cafeteria {
+    return Intl.message(
+      'Cafeteria',
+      name: 'cafeteria',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parking Lot`
+  String get parkingLot {
+    return Intl.message(
+      'Parking Lot',
+      name: 'parkingLot',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Security Services`
+  String get securityServices {
+    return Intl.message(
+      'Security Services',
+      name: 'securityServices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restrooms`
+  String get restrooms {
+    return Intl.message(
+      'Restrooms',
+      name: 'restrooms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Storage Space`
+  String get storageSpace {
+    return Intl.message(
+      'Storage Space',
+      name: 'storageSpace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wheelchair Accessibility`
+  String get wheelchairAccessibility {
+    return Intl.message(
+      'Wheelchair Accessibility',
+      name: 'wheelchairAccessibility',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Energy-Efficient Appliances`
+  String get energyEfficientAppliances {
+    return Intl.message(
+      'Energy-Efficient Appliances',
+      name: 'energyEfficientAppliances',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Water-Efficient Fixtures`
+  String get waterEfficientFixtures {
+    return Intl.message(
+      'Water-Efficient Fixtures',
+      name: 'waterEfficientFixtures',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Green Building Certification (LEED, ENERGY STAR)`
+  String get greenBuildingCertification {
+    return Intl.message(
+      'Green Building Certification (LEED, ENERGY STAR)',
+      name: 'greenBuildingCertification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Proximity to Public Transport`
+  String get proximityToPublicTransport {
+    return Intl.message(
+      'Proximity to Public Transport',
+      name: 'proximityToPublicTransport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Proximity to Schools`
+  String get proximityToSchools {
+    return Intl.message(
+      'Proximity to Schools',
+      name: 'proximityToSchools',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Proximity to Shopping Centers`
+  String get proximityToShoppingCenters {
+    return Intl.message(
+      'Proximity to Shopping Centers',
+      name: 'proximityToShoppingCenters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Proximity to Hospitals`
+  String get proximityToHospitals {
+    return Intl.message(
+      'Proximity to Hospitals',
+      name: 'proximityToHospitals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Proximity to Parks`
+  String get proximityToParks {
+    return Intl.message(
+      'Proximity to Parks',
+      name: 'proximityToParks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Noise Reduction Features`
+  String get noiseReductionFeatures {
+    return Intl.message(
+      'Noise Reduction Features',
+      name: 'noiseReductionFeatures',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No Reviews`
+  String get noReviews {
+    return Intl.message(
+      'No Reviews',
+      name: 'noReviews',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Be the first to review this property`
+  String get beTheFirstToReviewThisProperty {
+    return Intl.message(
+      'Be the first to review this property',
+      name: 'beTheFirstToReviewThisProperty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Categories`
+  String get categories {
+    return Intl.message(
+      'Categories',
+      name: 'categories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Construction Companies`
+  String get constructionCompanies {
+    return Intl.message(
+      'Construction Companies',
+      name: 'constructionCompanies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real Estate Offices`
+  String get realEstateOffices {
+    return Intl.message(
+      'Real Estate Offices',
+      name: 'realEstateOffices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pin is incorrect`
+  String get pinIsIncorrect {
+    return Intl.message(
+      'Pin is incorrect',
+      name: 'pinIsIncorrect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip`
+  String get skip {
+    return Intl.message(
+      'Skip',
+      name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bedroom`
+  String get bedroom {
+    return Intl.message(
+      'Bedroom',
+      name: 'bedroom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bathroom`
+  String get bathroom {
+    return Intl.message(
+      'Bathroom',
+      name: 'bathroom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Kitchen`
+  String get kitchen {
+    return Intl.message(
+      'Kitchen',
+      name: 'kitchen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Living Room`
+  String get livingRoom {
+    return Intl.message(
+      'Living Room',
+      name: 'livingRoom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Balcony`
+  String get balcony {
+    return Intl.message(
+      'Balcony',
+      name: 'balcony',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ignore`
+  String get ignore {
+    return Intl.message(
+      'Ignore',
+      name: 'ignore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Do not show again`
+  String get doNotShowAgain {
+    return Intl.message(
+      'Do not show again',
+      name: 'doNotShowAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We have collected the maintenance centers for you \nand you are in your place`
+  String get weHaveCollectedTheMaintenanceCentersForYou {
+    return Intl.message(
+      'We have collected the maintenance centers for you \nand you are in your place',
+      name: 'weHaveCollectedTheMaintenanceCentersForYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you wasting your time looking for spare parts? \nAt Carak, we have collected the best and most affordable ones for youًً`
+  String get areYouWastingYourTimeLookingForSpareParts {
+    return Intl.message(
+      'Are you wasting your time looking for spare parts? \nAt Carak, we have collected the best and most affordable ones for youًً',
+      name: 'areYouWastingYourTimeLookingForSpareParts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your car broke down? Don't worry, we will take you there`
+  String get yourCarBrokeDown {
+    return Intl.message(
+      'Your car broke down? Don\'t worry, we will take you there',
+      name: 'yourCarBrokeDown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Don't let the cost stop you... with Cark, we've fixed it for you`
+  String get doNotLetTheCostStopYou {
+    return Intl.message(
+      'Don\'t let the cost stop you... with Cark, we\'ve fixed it for you',
+      name: 'doNotLetTheCostStopYou',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome To Carak`
+  String get welcomeToCarak {
+    return Intl.message(
+      'Welcome To Carak',
+      name: 'welcomeToCarak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact us`
+  String get contactUs {
+    return Intl.message(
+      'Contact us',
+      name: 'contactUs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Others`
+  String get others {
+    return Intl.message(
+      'Others',
+      name: 'others',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get address {
+    return Intl.message(
+      'Address',
+      name: 'address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Whatsapp`
+  String get whatsapp {
+    return Intl.message(
+      'Whatsapp',
+      name: 'whatsapp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search now`
+  String get searchNow {
+    return Intl.message(
+      'Search now',
+      name: 'searchNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select the type of ad you want to add`
+  String get selectTheTypeOfAdYouWantToAdd {
+    return Intl.message(
+      'Select the type of ad you want to add',
+      name: 'selectTheTypeOfAdYouWantToAdd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Normal Ad`
+  String get normalAd {
+    return Intl.message(
+      'Normal Ad',
+      name: 'normalAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Featured Ad`
+  String get featuredAd {
+    return Intl.message(
+      'Featured Ad',
+      name: 'featuredAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real Estate Company name`
+  String get officeName {
+    return Intl.message(
+      'Real Estate Company name',
+      name: 'officeName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real Estate Company address`
+  String get officeAddress {
+    return Intl.message(
+      'Real Estate Company address',
+      name: 'officeAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User`
+  String get registerAsUser {
+    return Intl.message(
+      'User',
+      name: 'registerAsUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Real Estate Company`
+  String get registerAsOffice {
+    return Intl.message(
+      'Real Estate Company',
+      name: 'registerAsOffice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call now on Whatsapp`
+  String get callNowOnWhatsapp {
+    return Intl.message(
+      'Call now on Whatsapp',
+      name: 'callNowOnWhatsapp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price`
+  String get price {
+    return Intl.message(
+      'Price',
+      name: 'price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No units found`
+  String get noUnitsFound {
+    return Intl.message(
+      'No units found',
+      name: 'noUnitsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0 {just now} =1 {1 second ago} other {{count} seconds ago}}`
+  String timeAgo(num count) {
+    return Intl.plural(
+      count,
+      zero: 'just now',
+      one: '1 second ago',
+      other: '$count seconds ago',
+      name: 'timeAgo',
+      desc: 'Time ago messages with pluralization',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1 {1 minute ago} other {{count} minutes ago}}`
+  String timeAgoMinute(num count) {
+    return Intl.plural(
+      count,
+      one: '1 minute ago',
+      other: '$count minutes ago',
+      name: 'timeAgoMinute',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1 {1 hour ago} other {{count} hours ago}}`
+  String timeAgoHour(num count) {
+    return Intl.plural(
+      count,
+      one: '1 hour ago',
+      other: '$count hours ago',
+      name: 'timeAgoHour',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1 {1 day ago} other {{count} days ago}}`
+  String timeAgoDay(num count) {
+    return Intl.plural(
+      count,
+      one: '1 day ago',
+      other: '$count days ago',
+      name: 'timeAgoDay',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Your password changing request was sent to the admins, they will contact you soon`
+  String get changePassRequestSuccess {
+    return Intl.message(
+      'Your password changing request was sent to the admins, they will contact you soon',
+      name: 'changePassRequestSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property description must be added`
+  String get propertyDescriptionMustBeAdded {
+    return Intl.message(
+      'Property description must be added',
+      name: 'propertyDescriptionMustBeAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price must be added`
+  String get priceMustBeAdded {
+    return Intl.message(
+      'Price must be added',
+      name: 'priceMustBeAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Selected Location`
+  String get selectedLocation {
+    return Intl.message(
+      'Selected Location',
+      name: 'selectedLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location permission is denied.`
+  String get locationPermissionIsDenied {
+    return Intl.message(
+      'Location permission is denied.',
+      name: 'locationPermissionIsDenied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location service is disabled.`
+  String get locationServiceIsDisabled {
+    return Intl.message(
+      'Location service is disabled.',
+      name: 'locationServiceIsDisabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property Images`
+  String get propertyImages {
+    return Intl.message(
+      'Property Images',
+      name: 'propertyImages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property Images Must Be Added`
+  String get propertyImagesMustBeAdded {
+    return Intl.message(
+      'Property Images Must Be Added',
+      name: 'propertyImagesMustBeAdded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call`
+  String get call {
+    return Intl.message(
+      'Call',
+      name: 'call',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Engineering Offices`
+  String get engineeringOffices {
+    return Intl.message(
+      'Engineering Offices',
+      name: 'engineeringOffices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue as a guest`
+  String get continueAsAGuest {
+    return Intl.message(
+      'Continue as a guest',
+      name: 'continueAsAGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select area`
+  String get selectArea {
+    return Intl.message(
+      'Select area',
+      name: 'selectArea',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create Ad Form (Individuals)`
+  String get createAdFormIndividuals {
+    return Intl.message(
+      'Create Ad Form (Individuals)',
+      name: 'createAdFormIndividuals',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of addition`
+  String get termsOfAddition {
+    return Intl.message(
+      'Terms of addition',
+      name: 'termsOfAddition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Why do you want to delete this ad?`
+  String get whyDoYouWantToDeleteThisAd {
+    return Intl.message(
+      'Why do you want to delete this ad?',
+      name: 'whyDoYouWantToDeleteThisAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sold`
+  String get sold {
+    return Intl.message(
+      'Sold',
+      name: 'sold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Changed my mind`
+  String get changedMyMind {
+    return Intl.message(
+      'Changed my mind',
+      name: 'changedMyMind',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Include property-related images only (optional field)`
+  String get includePropertyImagesOnly {
+    return Intl.message(
+      'Include property-related images only (optional field)',
+      name: 'includePropertyImagesOnly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the price in the correct format (optional field)`
+  String get enterPriceCorrectly {
+    return Intl.message(
+      'Enter the price in the correct format (optional field)',
+      name: 'enterPriceCorrectly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the area, purpose, type, and details`
+  String get enterBasicDetails {
+    return Intl.message(
+      'Enter the area, purpose, type, and details',
+      name: 'enterBasicDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select the area, purpose, type, and category accurately`
+  String get selectDetailsAccurately {
+    return Intl.message(
+      'Select the area, purpose, type, and category accurately',
+      name: 'selectDetailsAccurately',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mention details such as the area/size`
+  String get mentionAreaSize {
+    return Intl.message(
+      'Mention details such as the area/size',
+      name: 'mentionAreaSize',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please write in simple and clear Arabic language`
+  String get writeInSimpleArabic {
+    return Intl.message(
+      'Please write in simple and clear Arabic language',
+      name: 'writeInSimpleArabic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scroll for more`
+  String get scrollForMore {
+    return Intl.message(
+      'Scroll for more',
+      name: 'scrollForMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `IQD`
+  String get iqd {
+    return Intl.message(
+      'IQD',
+      name: 'iqd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `check out this ad https://akark.coddiv.com/product/{productId}`
+  String shareLink(Object productId) {
+    return Intl.message(
+      'check out this ad https://akark.coddiv.com/product/$productId',
+      name: 'shareLink',
+      desc: '',
+      args: [productId],
+    );
+  }
+
+  /// `Check out this ad`
+  String get checkOutThisAd {
+    return Intl.message(
+      'Check out this ad',
+      name: 'checkOutThisAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saled`
+  String get saled {
+    return Intl.message(
+      'Saled',
+      name: 'saled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Image(s)`
+  String get addImages {
+    return Intl.message(
+      'Add Image(s)',
+      name: 'addImages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Whatsapp Chat`
+  String get whatsappChat {
+    return Intl.message(
+      'Whatsapp Chat',
+      name: 'whatsappChat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Month`
+  String get month {
+    return Intl.message(
+      'Month',
+      name: 'month',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Featured`
+  String get featured {
+    return Intl.message(
+      'Featured',
+      name: 'featured',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello, I'm interested in your property *{description}* listed at *{price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/{id}`
+  String whatsappMessage(Object description, Object price, Object id) {
+    return Intl.message(
+      'Hello, I\'m interested in your property *$description* listed at *$price IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/$id',
+      name: 'whatsappMessage',
+      desc: '',
+      args: [description, price, id],
+    );
+  }
+
+  /// `Pending`
+  String get pending {
+    return Intl.message(
+      'Pending',
+      name: 'pending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved`
+  String get approved {
+    return Intl.message(
+      'Approved',
+      name: 'approved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rejected`
+  String get rejected {
+    return Intl.message(
+      'Rejected',
+      name: 'rejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get notifications {
+    return Intl.message(
+      'Notifications',
+      name: 'notifications',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have no notifications yet`
+  String get youHaveNoNotificationsYet {
+    return Intl.message(
+      'You have no notifications yet',
+      name: 'youHaveNoNotificationsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Region`
+  String get region {
+    return Intl.message(
+      'Region',
+      name: 'region',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get home {
+    return Intl.message(
+      'Home',
+      name: 'home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile`
+  String get profile {
+    return Intl.message(
+      'Profile',
+      name: 'profile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chats`
+  String get chats {
+    return Intl.message(
+      'Chats',
+      name: 'chats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Public Auctions`
+  String get publicAuctions {
+    return Intl.message(
+      'Public Auctions',
+      name: 'publicAuctions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New Ads`
+  String get newAds {
+    return Intl.message(
+      'New Ads',
+      name: 'newAds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Display Ad`
+  String get displayAd {
+    return Intl.message(
+      'Display Ad',
+      name: 'displayAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More`
+  String get more {
+    return Intl.message(
+      'More',
+      name: 'more',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Join`
+  String get join {
+    return Intl.message(
+      'Join',
+      name: 'join',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get share {
+    return Intl.message(
+      'Share',
+      name: 'share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Packages`
+  String get packages {
+    return Intl.message(
+      'Packages',
+      name: 'packages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Blog`
+  String get blog {
+    return Intl.message(
+      'Blog',
+      name: 'blog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create Ad`
+  String get createAd {
+    return Intl.message(
+      'Create Ad',
+      name: 'createAd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Ad Type`
+  String get selectAdType {
+    return Intl.message(
+      'Select Ad Type',
+      name: 'selectAdType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy`
+  String get buy {
+    return Intl.message(
+      'Buy',
+      name: 'buy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auction`
+  String get auction {
+    return Intl.message(
+      'Auction',
+      name: 'auction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Trade`
+  String get trade {
+    return Intl.message(
+      'Trade',
+      name: 'trade',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ad Title`
+  String get adTitle {
+    return Intl.message(
+      'Ad Title',
+      name: 'adTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ad Description`
+  String get adDescription {
+    return Intl.message(
+      'Ad Description',
+      name: 'adDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Status`
+  String get status {
+    return Intl.message(
+      'Status',
+      name: 'status',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get New {
+    return Intl.message(
+      'New',
+      name: 'New',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Used`
+  String get used {
+    return Intl.message(
+      'Used',
+      name: 'used',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ad`
+  String get ad {
+    return Intl.message(
+      'ad',
+      name: 'ad',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Type`
+  String get selectType {
+    return Intl.message(
+      'Select Type',
+      name: 'selectType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `cancel`
+  String get cancel {
+    return Intl.message(
+      'cancel',
+      name: 'cancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create new account`
+  String get createNewAccount {
+    return Intl.message(
+      'Create new account',
+      name: 'createNewAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `compare between items`
+  String get compareBetweenItems {
+    return Intl.message(
+      'compare between items',
+      name: 'compareBetweenItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter OTP`
+  String get pleaseEnterOtp {
+    return Intl.message(
+      'Please enter OTP',
+      name: 'pleaseEnterOtp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OTP must be 6 digits`
+  String get otpMustBe6Digits {
+    return Intl.message(
+      'OTP must be 6 digits',
+      name: 'otpMustBe6Digits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `seconds`
+  String get seconds {
+    return Intl.message(
+      'seconds',
+      name: 'seconds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OTP resent successfully`
+  String get otpResentSuccessfully {
+    return Intl.message(
+      'OTP resent successfully',
+      name: 'otpResentSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to Carak`
+  String get welcome {
+    return Intl.message(
+      'Welcome to Carak',
+      name: 'welcome',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create New Account`
+  String get create_account {
+    return Intl.message(
+      'Create New Account',
+      name: 'create_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I don't have an account, create one`
+  String get no_account {
+    return Intl.message(
+      'I don\'t have an account, create one',
+      name: 'no_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email or Mobile Number`
+  String get email_or_phone {
+    return Intl.message(
+      'Email or Mobile Number',
+      name: 'email_or_phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forgot Password?`
+  String get forgot_password {
+    return Intl.message(
+      'Forgot Password?',
+      name: 'forgot_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remember Me`
+  String get remember_me {
+    return Intl.message(
+      'Remember Me',
+      name: 'remember_me',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset Password`
+  String get reset_password {
+    return Intl.message(
+      'Reset Password',
+      name: 'reset_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter New Password`
+  String get new_password {
+    return Intl.message(
+      'Enter New Password',
+      name: 'new_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm New Password`
+  String get confirm_password {
+    return Intl.message(
+      'Confirm New Password',
+      name: 'confirm_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter OTP Code`
+  String get otp_enter {
+    return Intl.message(
+      'Enter OTP Code',
+      name: 'otp_enter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend?`
+  String get resend {
+    return Intl.message(
+      'Resend?',
+      name: 'resend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Services`
+  String get services {
+    return Intl.message(
+      'Services',
+      name: 'services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Details`
+  String get service_details {
+    return Intl.message(
+      'Service Details',
+      name: 'service_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Price`
+  String get service_price {
+    return Intl.message(
+      'Service Price',
+      name: 'service_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Features`
+  String get service_features {
+    return Intl.message(
+      'Service Features',
+      name: 'service_features',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Details`
+  String get payment_details {
+    return Intl.message(
+      'Payment Details',
+      name: 'payment_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Secure Payment`
+  String get secure_payment {
+    return Intl.message(
+      'Secure Payment',
+      name: 'secure_payment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank Card Number`
+  String get bank_card_number {
+    return Intl.message(
+      'Bank Card Number',
+      name: 'bank_card_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CVV Code`
+  String get cvv_code {
+    return Intl.message(
+      'CVV Code',
+      name: 'cvv_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expiry Date`
+  String get expiry_date {
+    return Intl.message(
+      'Expiry Date',
+      name: 'expiry_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Coupon Code`
+  String get coupon_code {
+    return Intl.message(
+      'Add Coupon Code',
+      name: 'coupon_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule Order`
+  String get schedule_order {
+    return Intl.message(
+      'Schedule Order',
+      name: 'schedule_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I agree to the Terms & Conditions`
+  String get agree_terms {
+    return Intl.message(
+      'I agree to the Terms & Conditions',
+      name: 'agree_terms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 1 - Complete Booking`
+  String get step1 {
+    return Intl.message(
+      'Step 1 - Complete Booking',
+      name: 'step1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 2 - Select Location`
+  String get step2 {
+    return Intl.message(
+      'Step 2 - Select Location',
+      name: 'step2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step 3 - Review Information`
+  String get step3 {
+    return Intl.message(
+      'Step 3 - Review Information',
+      name: 'step3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Cost`
+  String get total_cost {
+    return Intl.message(
+      'Total Cost',
+      name: 'total_cost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subtotal`
+  String get sub_total {
+    return Intl.message(
+      'Subtotal',
+      name: 'sub_total',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Fee`
+  String get service_fee {
+    return Intl.message(
+      'Service Fee',
+      name: 'service_fee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Grand Total (VAT included)`
+  String get grand_total {
+    return Intl.message(
+      'Grand Total (VAT included)',
+      name: 'grand_total',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How was your experience with us?`
+  String get feedback {
+    return Intl.message(
+      'How was your experience with us?',
+      name: 'feedback',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excellent`
+  String get excellent {
+    return Intl.message(
+      'Excellent',
+      name: 'excellent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Very Good`
+  String get very_good {
+    return Intl.message(
+      'Very Good',
+      name: 'very_good',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good`
+  String get good {
+    return Intl.message(
+      'Good',
+      name: 'good',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bad`
+  String get bad {
+    return Intl.message(
+      'Bad',
+      name: 'bad',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comment`
+  String get comment {
+    return Intl.message(
+      'Comment',
+      name: 'comment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thank you for your time`
+  String get thank_you {
+    return Intl.message(
+      'Thank you for your time',
+      name: 'thank_you',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About the App`
+  String get about_app {
+    return Intl.message(
+      'About the App',
+      name: 'about_app',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy Policy`
+  String get privacy_policy {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'privacy_policy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technical Support`
+  String get support {
+    return Intl.message(
+      'Technical Support',
+      name: 'support',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send`
+  String get send {
+    return Intl.message(
+      'Send',
+      name: 'send',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back`
+  String get back {
+    return Intl.message(
+      'Back',
+      name: 'back',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to exit?`
+  String get are_you_sure_exit {
+    return Intl.message(
+      'Are you sure you want to exit?',
+      name: 'are_you_sure_exit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Requests`
+  String get requests {
+    return Intl.message(
+      'Requests',
+      name: 'requests',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `request`
+  String get request {
+    return Intl.message(
+      'request',
+      name: 'request',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request Details`
+  String get request_details {
+    return Intl.message(
+      'Request Details',
+      name: 'request_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store`
+  String get store {
+    return Intl.message(
+      'Store',
+      name: 'store',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading`
+  String get loading {
+    return Intl.message(
+      'Loading',
+      name: 'loading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown`
+  String get un_known {
+    return Intl.message(
+      'Unknown',
+      name: 'un_known',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Maintenance`
+  String get maintenance_services {
+    return Intl.message(
+      'Maintenance',
+      name: 'maintenance_services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Emergency services`
+  String get emergency_services {
+    return Intl.message(
+      'Emergency services',
+      name: 'emergency_services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tires and wheels`
+  String get tires_and_wheels {
+    return Intl.message(
+      'Tires and wheels',
+      name: 'tires_and_wheels',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spare Parts`
+  String get spare_parts {
+    return Intl.message(
+      'Spare Parts',
+      name: 'spare_parts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tires & Wheels`
+  String get tires_wheels {
+    return Intl.message(
+      'Tires & Wheels',
+      name: 'tires_wheels',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technician Services`
+  String get technician_services {
+    return Intl.message(
+      'Technician Services',
+      name: 'technician_services',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On-Site Service`
+  String get on_site_service {
+    return Intl.message(
+      'On-Site Service',
+      name: 'on_site_service',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get all {
+    return Intl.message(
+      'All',
+      name: 'all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Order`
+  String get confirm_order {
+    return Intl.message(
+      'Confirm Order',
+      name: 'confirm_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Advantages`
+  String get service_advantages {
+    return Intl.message(
+      'Service Advantages',
+      name: 'service_advantages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `With Cark, you no longer need to worry about tires! We offer high-quality tire replacement, wheel alignment, and wheel alignment services, delivered quickly and efficiently, whether at the center or at your location. You can choose from the best brands, and our technical teams guarantee safe installation and optimal performance for your vehicle, so you can drive with peace of mind.`
+  String get service_description {
+    return Intl.message(
+      'With Cark, you no longer need to worry about tires! We offer high-quality tire replacement, wheel alignment, and wheel alignment services, delivered quickly and efficiently, whether at the center or at your location. You can choose from the best brands, and our technical teams guarantee safe installation and optimal performance for your vehicle, so you can drive with peace of mind.',
+      name: 'service_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `First Step`
+  String get first_step {
+    return Intl.message(
+      'First Step',
+      name: 'first_step',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Complete Booking`
+  String get complete_booking {
+    return Intl.message(
+      'Complete Booking',
+      name: 'complete_booking',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request Schedule`
+  String get requestSchedule {
+    return Intl.message(
+      'Request Schedule',
+      name: 'requestSchedule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I agree on`
+  String get i_agree_on {
+    return Intl.message(
+      'I agree on',
+      name: 'i_agree_on',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms and Conditions`
+  String get terms_and_conditions {
+    return Intl.message(
+      'Terms and Conditions',
+      name: 'terms_and_conditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank Details`
+  String get bank_details {
+    return Intl.message(
+      'Bank Details',
+      name: 'bank_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Card Number`
+  String get card_number {
+    return Intl.message(
+      'Card Number',
+      name: 'card_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `CVV`
+  String get cvv {
+    return Intl.message(
+      'CVV',
+      name: 'cvv',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Coupon Code`
+  String get add_coupon_code {
+    return Intl.message(
+      'Add Coupon Code',
+      name: 'add_coupon_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Method`
+  String get payment_method {
+    return Intl.message(
+      'Payment Method',
+      name: 'payment_method',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount reserved via Xescrow`
+  String get amount_reserved {
+    return Intl.message(
+      'Amount reserved via Xescrow',
+      name: 'amount_reserved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Meeting takes place between both parties to deliver the product`
+  String get meeting_delivery {
+    return Intl.message(
+      'Meeting takes place between both parties to deliver the product',
+      name: 'meeting_delivery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A fee of SAR 3.67 will be deducted from your card to verify it. The amount will be refunded immediately.`
+  String get A_fee_of_SAR_will_be_deducted_from_your_card {
+    return Intl.message(
+      'A fee of SAR 3.67 will be deducted from your card to verify it. The amount will be refunded immediately.',
+      name: 'A_fee_of_SAR_will_be_deducted_from_your_card',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Date`
+  String get start_date {
+    return Intl.message(
+      'Start Date',
+      name: 'start_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End Date`
+  String get end_date {
+    return Intl.message(
+      'End Date',
+      name: 'end_date',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Time`
+  String get start_time {
+    return Intl.message(
+      'Start Time',
+      name: 'start_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End Time`
+  String get end_time {
+    return Intl.message(
+      'End Time',
+      name: 'end_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Second Step`
+  String get second_step {
+    return Intl.message(
+      'Second Step',
+      name: 'second_step',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Third Step`
+  String get third_step {
+    return Intl.message(
+      'Third Step',
+      name: 'third_step',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to select location`
+  String get failed_to_select_location {
+    return Intl.message(
+      'Failed to select location',
+      name: 'failed_to_select_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search`
+  String get search_location {
+    return Intl.message(
+      'Search',
+      name: 'search_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select Location`
+  String get select_location {
+    return Intl.message(
+      'Select Location',
+      name: 'select_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Data Review`
+  String get data_review {
+    return Intl.message(
+      'Data Review',
+      name: 'data_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller Phone`
+  String get seller_phone {
+    return Intl.message(
+      'Seller Phone',
+      name: 'seller_phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer Information`
+  String get buyer_information {
+    return Intl.message(
+      'Buyer Information',
+      name: 'buyer_information',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full Name`
+  String get full_name {
+    return Intl.message(
+      'Full Name',
+      name: 'full_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Service Cost`
+  String get total_service_cost {
+    return Intl.message(
+      'Total Service Cost',
+      name: 'total_service_cost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `STC Pay`
+  String get stc_pay {
+    return Intl.message(
+      'STC Pay',
+      name: 'stc_pay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Service Cost (with VAT)`
+  String get total_service_cost_with_vat {
+    return Intl.message(
+      'Total Service Cost (with VAT)',
+      name: 'total_service_cost_with_vat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Review`
+  String get service_review {
+    return Intl.message(
+      'Service Review',
+      name: 'service_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buyer information`
+  String get buyerInformation {
+    return Intl.message(
+      'Buyer information',
+      name: 'buyerInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total Cost`
+  String get totalCost {
+    return Intl.message(
+      'Total Cost',
+      name: 'totalCost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Grand Total`
+  String get grandTotal {
+    return Intl.message(
+      'Grand Total',
+      name: 'grandTotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sub Total`
+  String get subtotal {
+    return Intl.message(
+      'Sub Total',
+      name: 'subtotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Service Fee`
+  String get serviceFee {
+    return Intl.message(
+      'Service Fee',
+      name: 'serviceFee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total (VAT)`
+  String get totalVat {
+    return Intl.message(
+      'Total (VAT)',
+      name: 'totalVat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How was your experience with us?`
+  String get how_was_your_experience_with_us {
+    return Intl.message(
+      'How was your experience with us?',
+      name: 'how_was_your_experience_with_us',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Submit`
+  String get submit {
+    return Intl.message(
+      'Submit',
+      name: 'submit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thank you for your time`
+  String get thanks_for_time {
+    return Intl.message(
+      'Thank you for your time',
+      name: 'thanks_for_time',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Come back`
+  String get come_back {
+    return Intl.message(
+      'Come back',
+      name: 'come_back',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal Details`
+  String get personal_details {
+    return Intl.message(
+      'Personal Details',
+      name: 'personal_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Personal Information`
+  String get personal_info {
+    return Intl.message(
+      'Personal Information',
+      name: 'personal_info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account Settings`
+  String get account_settings {
+    return Intl.message(
+      'Account Settings',
+      name: 'account_settings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auctions`
+  String get auctions {
+    return Intl.message(
+      'Auctions',
+      name: 'auctions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Technical Support`
+  String get technical_support {
+    return Intl.message(
+      'Technical Support',
+      name: 'technical_support',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Use`
+  String get terms_of_use {
+    return Intl.message(
+      'Terms of Use',
+      name: 'terms_of_use',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Alerts`
+  String get alerts {
+    return Intl.message(
+      'Alerts',
+      name: 'alerts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Updates`
+  String get updates {
+    return Intl.message(
+      'Updates',
+      name: 'updates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Language`
+  String get change_language {
+    return Intl.message(
+      'Change Language',
+      name: 'change_language',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name`
+  String get name {
+    return Intl.message(
+      'Name',
+      name: 'name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone`
+  String get phone {
+    return Intl.message(
+      'Phone',
+      name: 'phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave your message`
+  String get leave_your_message {
+    return Intl.message(
+      'Leave your message',
+      name: 'leave_your_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service cubits, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.`
+  String get about_app_description {
+    return Intl.message(
+      '"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service cubits, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.',
+      name: 'about_app_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy.`
+  String get privacy_policy_description {
+    return Intl.message(
+      'At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy.',
+      name: 'privacy_policy_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders`
+  String get orders {
+    return Intl.message(
+      'Orders',
+      name: 'orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order Details`
+  String get order_details {
+    return Intl.message(
+      'Order Details',
+      name: 'order_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Previous Orders`
+  String get previous_orders {
+    return Intl.message(
+      'Previous Orders',
+      name: 'previous_orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current Orders`
+  String get current_orders {
+    return Intl.message(
+      'Current Orders',
+      name: 'current_orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `order_code`
+  String get order_code {
+    return Intl.message(
+      'order_code',
+      name: 'order_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Track Order`
+  String get track_order {
+    return Intl.message(
+      'Track Order',
+      name: 'track_order',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quantity`
+  String get quantity {
+    return Intl.message(
+      'Quantity',
+      name: 'quantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Total`
+  String get total {
+    return Intl.message(
+      'Total',
+      name: 'total',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The order delivery has been accepted`
+  String get order_accepted {
+    return Intl.message(
+      'The order delivery has been accepted',
+      name: 'order_accepted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The order is being prepared`
+  String get order_pending {
+    return Intl.message(
+      'The order is being prepared',
+      name: 'order_pending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your order is ready for delivery`
+  String get order_ready {
+    return Intl.message(
+      'Your order is ready for delivery',
+      name: 'order_ready',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The order has been delivered`
+  String get order_delivered {
+    return Intl.message(
+      'The order has been delivered',
+      name: 'order_delivered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your name`
+  String get pleaseEnterYourName {
+    return Intl.message(
+      'Please enter your name',
+      name: 'pleaseEnterYourName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid password`
+  String get pleaseEnterAValidPassword {
+    return Intl.message(
+      'Please enter a valid password',
+      name: 'pleaseEnterAValidPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your confirm password`
+  String get pleaseEnterYourConfirmPassword {
+    return Intl.message(
+      'Please enter your confirm password',
+      name: 'pleaseEnterYourConfirmPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Warning`
+  String get warning {
+    return Intl.message(
+      'Warning',
+      name: 'warning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please accept the terms and conditions`
+  String get pleaseAcceptTheTermsAndConditions {
+    return Intl.message(
+      'Please accept the terms and conditions',
+      name: 'pleaseAcceptTheTermsAndConditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Code Resend Successfully`
+  String get codeResend {
+    return Intl.message(
+      'Code Resend Successfully',
+      name: 'codeResend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Code Resend Error`
+  String get codeResendError {
+    return Intl.message(
+      'Code Resend Error',
+      name: 'codeResendError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Old Password`
+  String get oldPassword {
+    return Intl.message(
+      'Old Password',
+      name: 'oldPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm Password`
+  String get confirmPassword {
+    return Intl.message(
+      'Confirm Password',
+      name: 'confirmPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your old password`
+  String get pleaseEnterYourOldPassword {
+    return Intl.message(
+      'Please enter your old password',
+      name: 'pleaseEnterYourOldPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords match`
+  String get passwordsMatch {
+    return Intl.message(
+      'Passwords match',
+      name: 'passwordsMatch',
+      desc: '',
+      args: [],
+    );
+  }
+}
+
+class AppLocalizationDelegate extends LocalizationsDelegate<S> {
+  const AppLocalizationDelegate();
+
+  List<Locale> get supportedLocales {
+    return const <Locale>[
+      Locale.fromSubtags(languageCode: 'en'),
+      Locale.fromSubtags(languageCode: 'ar'),
+    ];
+  }
+
+  @override
+  bool isSupported(Locale locale) => _isSupported(locale);
+  @override
+  Future<S> load(Locale locale) => S.load(locale);
+  @override
+  bool shouldReload(AppLocalizationDelegate old) => false;
+
+  bool _isSupported(Locale locale) {
+    for (var supportedLocale in supportedLocales) {
+      if (supportedLocale.languageCode == locale.languageCode) {
+        return true;
+      }
+    }
+    return false;
+  }
+}
