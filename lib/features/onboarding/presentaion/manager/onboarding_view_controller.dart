@@ -29,19 +29,7 @@ abstract class OnboardingViewController extends State<OnboardingView> {
   final _onBoardingData = [
     {
       "img": AppImages.images.onboarding1.path,
-      "title": S.current.weHaveCollectedTheMaintenanceCentersForYou,
-    },
-    {
-      "img": AppImages.images.onboarding2.path,
-      "title": S.current.areYouWastingYourTimeLookingForSpareParts,
-    },
-    {
-      "img": AppImages.images.onboarding3.path,
-      "title": S.current.yourCarBrokeDown,
-    },
-    {
-      "img": AppImages.images.onboarding4.path,
-      "title": S.current.doNotLetTheCostStopYou,
+      "title": S.current.startYourJourney,
     },
   ];
 

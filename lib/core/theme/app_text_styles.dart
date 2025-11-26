@@ -140,8 +140,8 @@ class CustomTextStyle {
   );
 
   static TextStyle onBoardingTitleTextStyle = TextStyle(
-    fontSize: Dimensions.f16,
-    fontWeight: Dimensions.w400Regular,
+    fontSize: Dimensions.f18,
+    fontWeight: Dimensions.w700Bold,
     fontFamily: UiConstants.alexandriaFontFamily,
     color: AppColors.black,
   );
@@ -164,9 +164,10 @@ class CustomTextStyle {
     fontFamily: UiConstants.mainFontFamily,
     color: AppColors.primaryColor,
   );
-  static TextStyle kPinTextStyle = TextStyle(
-    fontSize: Dimensions.f20,
-    fontWeight: Dimensions.w500Medium,
+  static TextStyle k400RegularF14 = TextStyle(
+    fontSize: Dimensions.f14,
+    fontWeight: Dimensions.w400Regular,
     fontFamily: UiConstants.mainFontFamily,
+    color: AppColors.black,
   );
 }

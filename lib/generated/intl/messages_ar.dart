@@ -184,9 +184,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureYouWantToDeleteYourAccount":
             MessageLookupByLibrary.simpleMessage(
                 "هل أنت متأكد أنك تريد حذف حسابك؟"),
-        "areYouWastingYourTimeLookingForSpareParts":
-            MessageLookupByLibrary.simpleMessage(
-                "وقتك ضاع وانت تدور علي قطع ؟ في كارك جمعنا لك\n الافضل والاقل سعراًً"),
         "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
             "هل انت متأكد انك تريد الخروج؟"),
         "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
@@ -207,6 +204,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "bedroom": MessageLookupByLibrary.simpleMessage("غرفة نوم"),
         "bestConstructionCompanies":
             MessageLookupByLibrary.simpleMessage("أفضل شركات البناء"),
+        "betterCallManagement": MessageLookupByLibrary.simpleMessage(
+            "ادارة افضل للمكالمات، انتاجية افضل"),
         "bikeStorage": MessageLookupByLibrary.simpleMessage("موقف دراجات"),
         "blog": MessageLookupByLibrary.simpleMessage("المدونة"),
         "bookmarks": MessageLookupByLibrary.simpleMessage("المفضلة"),
@@ -223,7 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "cancel": MessageLookupByLibrary.simpleMessage("الغاء"),
         "carChargingStations": MessageLookupByLibrary.simpleMessage(
             "محطات شحن السيارات الكهربائية"),
-        "carak": MessageLookupByLibrary.simpleMessage("كارك"),
+        "carak": MessageLookupByLibrary.simpleMessage("SnapCalls"),
         "card_number":
             MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
         "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
@@ -734,6 +733,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "solarPower": MessageLookupByLibrary.simpleMessage("الطاقة الشمسية"),
         "sold": MessageLookupByLibrary.simpleMessage("مباع"),
         "spare_parts": MessageLookupByLibrary.simpleMessage("قطع الغيار"),
+        "start": MessageLookupByLibrary.simpleMessage("ابدأ"),
+        "startYourJourney": MessageLookupByLibrary.simpleMessage(
+            "ابدأ رحلتك للتواصل بلا حدود – انضم \nالآن وكن أقرب لمن يهمك"),
         "start_date": MessageLookupByLibrary.simpleMessage("بدايه التاريخ"),
         "start_time": MessageLookupByLibrary.simpleMessage("بدايه الوقت"),
         "status": MessageLookupByLibrary.simpleMessage("الحالة"),
@@ -801,9 +803,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "waterEfficientFixtures":
             MessageLookupByLibrary.simpleMessage("تركيبات موفرة للمياه"),
         "waterSupply": MessageLookupByLibrary.simpleMessage("إمدادات المياه"),
-        "weHaveCollectedTheMaintenanceCentersForYou":
-            MessageLookupByLibrary.simpleMessage(
-                "جمعنا لك مراكز الصيانه وانت في مكانك"),
         "welcome": MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
         "welcomeToCarak":
             MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),

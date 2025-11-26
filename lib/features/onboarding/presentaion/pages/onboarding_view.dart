@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/router/routes.dart';
+import 'package:snapcalls_app/features/auth/login/ui/widgets/already_have_account.dart';
 import 'package:snapcalls_app/gen/assets.gen.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -88,84 +90,84 @@ class _OnboardingViewState extends OnboardingViewController {
             ),
           ),
 
-          ///SmoothPageIndicator
+          /// SubTitle
           Positioned(
-            bottom: 200,
-            child: SmoothPageIndicator(
-              controller: _indicatorController, // PageController
-              count: _onBoardingData.length,
-              effect: ScrollingDotsEffect(
-                dotWidth: 13.w, // set dot size
-                dotHeight: 13.h, // set dot size
-                activeDotScale: 1, // prevents active dot from growing
-                activeDotColor: AppColors.primaryColor,
+            bottom: 150,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.r30),
+              child: Container(
+                // height: context.queryHeight *0.35,
+                padding: EdgeInsetsDirectional.symmetric(
+                  horizontal: Dimensions.p16.w,
+                  vertical: Dimensions.p25.h,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    StyledText(
+                      textAlign: TextAlign.center,
+                      text: S.of(context).betterCallManagement,
+                      style: CustomTextStyle.k400RegularF14,
+                      tags: {
+                        "a": StyledTextTag(
+                          style: CustomTextStyle.kTextStyleF25.copyWith(
+                            color: context.customColors.onSecondary,
+                          ),
+                        ),
+                      },
+                    ),
+                    hGap10,
+                  ],
+                ),
               ),
             ),
           ),
 
-          /// Continue & Back buttons
+          /// Start button
           Positioned(
-            bottom: 15,
-            left: 10,
-            right: 0,
+            bottom: 90,
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  continueButton(
-                    context,
-                    () {
-                      if (currentIndex < _onBoardingData.length - 1) {
-                        setState(() {
-                          currentIndex += 1;
-                          _indicatorController.animateToPage(
-                            currentIndex,
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.linear,
-                          );
-                        });
-                      } else {
-                        CacheHelper.setData(
-                          CacheConstants.haveSeenOnBoarding,
-                          true,
-                        );
-                        context.pushNamed(authPageRoute);
-                      }
-                    },
-                    () {
-                      CacheHelper.setData(
-                        CacheConstants.haveSeenOnBoarding,
-                        true,
-                      );
-                      context.pushNamed(authPageRoute);
-                    },
+              child: SizedBox(
+                width: 260.w,
+                height: 52.h,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(Dimensions.r30),
+                    ),
                   ),
-
-                  backButton(
-                    context,
-                    () {
-                      if (currentIndex > 0) {
-                        setState(() {
-                          currentIndex -= 1;
-                          _indicatorController.animateToPage(
-                            currentIndex,
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.linear,
-                          );
-                        });
-                      } else {
-                        //context.pushNamed(authPageRoute);
-                      }
-                    },
-                    () {
-                      //context.pushNamed(authPageRoute);
-                    },
+                  onPressed: () {
+                    Navigator.of(context).pushReplacementNamed(
+                      loginPageRoute,
+                      arguments: {"source": "onboarding"},
+                    );
+                  },
+                  child: Text(
+                    S.of(context).start,
+                    style: CustomTextStyle.k400RegularF14.copyWith(
+                      color: AppColors.onPrimary,
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
           ),
+
+
+          Positioned(
+            bottom: 40,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: SizedBox(
+                width: 260.w,
+                height: 52.h,
+                child: const AlreadyHaveAccount(),
+              ),
+            ),
+          ),
+
         ],
       ),
     );

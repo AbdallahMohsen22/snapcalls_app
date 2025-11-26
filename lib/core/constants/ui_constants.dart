@@ -4,8 +4,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 class UiConstants {
   UiConstants._();
   
-  static String appName = "كارك";
-  static const mainFontFamily = FontFamily.cairo;
+  static String appName = "SnapCalls";
+  static const mainFontFamily = FontFamily.alexandria;
   static const alexandriaFontFamily = FontFamily.alexandria;
   static const subFontFamily = "";
   static const unknownStringValue = "UNKNOWN STRING VALUE";

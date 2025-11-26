@@ -90,7 +90,7 @@ class AppColors {
 
   static const Color dotColor = Color(0xFFB0B0B0);
 
-  static const Color primaryColor = Color(0xFFE3AD4A);
+  static const Color primaryColor = Color(0xFF1572AC);
 
   /// Color: #EBEBF5
   static const Color onPrimaryVariant = Color(0xFFEBEBF5);

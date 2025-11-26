@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -19,10 +18,8 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(
-      _current != null,
-      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
-    );
+    assert(_current != null,
+        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
     return _current!;
   }
 
@@ -44,10 +41,8 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(
-      instance != null,
-      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
-    );
+    assert(instance != null,
+        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
     return instance!;
   }
 
@@ -2788,21 +2783,21 @@ class S {
     );
   }
 
-  /// `We have collected the maintenance centers for you \nand you are in your place`
-  String get weHaveCollectedTheMaintenanceCentersForYou {
+  /// `Start your journey to connect without \nlimits – join now and get closer to those who matter most.`
+  String get startYourJourney {
     return Intl.message(
-      'We have collected the maintenance centers for you \nand you are in your place',
-      name: 'weHaveCollectedTheMaintenanceCentersForYou',
+      'Start your journey to connect without \nlimits – join now and get closer to those who matter most.',
+      name: 'startYourJourney',
       desc: '',
       args: [],
     );
   }
 
-  /// `Are you wasting your time looking for spare parts? \nAt Carak, we have collected the best and most affordable ones for youًً`
-  String get areYouWastingYourTimeLookingForSpareParts {
+  /// `Better call management, better productivity`
+  String get betterCallManagement {
     return Intl.message(
-      'Are you wasting your time looking for spare parts? \nAt Carak, we have collected the best and most affordable ones for youًً',
-      name: 'areYouWastingYourTimeLookingForSpareParts',
+      'Better call management, better productivity',
+      name: 'betterCallManagement',
       desc: '',
       args: [],
     );
@@ -2813,6 +2808,16 @@ class S {
     return Intl.message(
       'Your car broke down? Don\'t worry, we will take you there',
       name: 'yourCarBrokeDown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start`
+  String get start {
+    return Intl.message(
+      'Start',
+      name: 'start',
       desc: '',
       args: [],
     );
@@ -4847,10 +4852,10 @@ class S {
     );
   }
 
-  /// `"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service cubits, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.`
+  /// `"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service providers, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.`
   String get about_app_description {
     return Intl.message(
-      '"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service cubits, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.',
+      '"Taskora Provider" is a comprehensive app that connects you with a wide range of professional home and technical service providers, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.',
       name: 'about_app_description',
       desc: '',
       args: [],

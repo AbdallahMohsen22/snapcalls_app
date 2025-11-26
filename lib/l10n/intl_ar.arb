@@ -182,7 +182,7 @@
   },
   "error": "خطأ",
   "success": "نجاح",
-  "carak": "كارك",
+  "carak": "SnapCalls",
   "@carak": {
     "description": "اسم التطبيق"
   },
@@ -429,8 +429,9 @@
   "balcony": "شرفة",
   "ignore": "تجاهل",
   "doNotShowAgain": "عدم اظهارها مرة اخرى",
-  "weHaveCollectedTheMaintenanceCentersForYou": "جمعنا لك مراكز الصيانه وانت في مكانك",
-  "areYouWastingYourTimeLookingForSpareParts": "وقتك ضاع وانت تدور علي قطع ؟ في كارك جمعنا لك\n الافضل والاقل سعراًً",
+  "startYourJourney": "ابدأ رحلتك للتواصل بلا حدود – انضم \nالآن وكن أقرب لمن يهمك",
+  "betterCallManagement": "ادارة افضل للمكالمات، انتاجية افضل",
+  "start": "ابدأ",
   "yourCarBrokeDown": "سيارتك تعطلت ؟ لاتشيل همها كارك يوصلك",
   "doNotLetTheCostStopYou": "لاتخلي التكلفة توقفك .. مع كارك قسطناهالك",
   "welcomeToCarak": "مرحبًا بك في كارك",

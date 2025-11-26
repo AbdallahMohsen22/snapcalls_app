@@ -8,20 +8,47 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
+import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
+    as _i971;
+import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
+import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
+    as _i101;
+import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
+    as _i968;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
-    _i526.GetItHelper(
+  }) async {
+    final gh = _i526.GetItHelper(
       this,
       environment,
       environmentFilter,
     );
+    final appModule = _$AppModule();
+    await gh.factoryAsync<_i361.Dio>(
+      () => appModule.dio,
+      preResolve: true,
+    );
+    await gh.factoryAsync<_i460.SharedPreferences>(
+      () => appModule.prefs,
+      preResolve: true,
+    );
+    gh.factory<_i101.LanguageCubit>(() => appModule.getLanguageCubit());
+    gh.lazySingleton<_i132.LocationService>(
+        () => appModule.getLocationService());
+    gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
+    gh.lazySingleton<_i796.ApiClient>(
+        () => appModule.getApiClient(gh<_i361.Dio>()));
     return this;
   }
 }
+
+class _$AppModule extends _i971.AppModule {}
