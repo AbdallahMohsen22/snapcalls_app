@@ -4,6 +4,7 @@ import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
 import 'package:snapcalls_app/features/auth/login/ui/widgets/already_have_account.dart';
 import 'package:snapcalls_app/gen/assets.gen.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
@@ -129,27 +130,18 @@ class _OnboardingViewState extends OnboardingViewController {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),
               child: SizedBox(
-                width: 260.w,
+                width: 200.w,
                 height: 52.h,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.r30),
-                    ),
-                  ),
+                child: CustomBtn(
+                    label: S.of(context).start,
+                  textStyle:  CustomTextStyle.k400RegularF14.copyWith(
+                    color: AppColors.onPrimary,),
                   onPressed: () {
                     Navigator.of(context).pushReplacementNamed(
                       loginPageRoute,
                       arguments: {"source": "onboarding"},
                     );
                   },
-                  child: Text(
-                    S.of(context).start,
-                    style: CustomTextStyle.k400RegularF14.copyWith(
-                      color: AppColors.onPrimary,
-                    ),
-                  ),
                 ),
               ),
             ),

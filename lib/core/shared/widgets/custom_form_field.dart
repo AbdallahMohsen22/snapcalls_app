@@ -78,6 +78,9 @@ class _CustomFormFieldState extends State<CustomFormField> {
                 : FloatingLabelBehavior.auto,
             helperText: widget.helperText,
             hintText: widget.hint,
+            hintStyle: CustomTextStyle.k500MediumF12.copyWith(
+              color: AppColors.hintColor
+            ),
             errorText: snapShot.hasError ? snapShot.error.toString() : null,
           ),
         );

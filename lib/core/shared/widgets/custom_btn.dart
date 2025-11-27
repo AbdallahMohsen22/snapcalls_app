@@ -38,7 +38,7 @@ class CustomBtn extends StatelessWidget {
       style: btnStyle ?? ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(30.r),
           side: const BorderSide(
             color: Colors.transparent,
             width: 1,

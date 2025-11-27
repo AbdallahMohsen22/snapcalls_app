@@ -95,6 +95,9 @@ class AppColors {
   /// Color: #EBEBF5
   static const Color onPrimaryVariant = Color(0xFFEBEBF5);
 
+
+  static const Color hintColor = Color(0xFFE6E6E6);
+
   /// Color: #EBEBF5
   static const Color onPrimarySubtitle = Color(0xFF000000);
 
