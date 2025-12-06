@@ -1,4 +1,4 @@
-part of '../pages/onboarding_view.dart';
+part of '../views/onboarding_view.dart';
 
 abstract class OnboardingViewController extends State<OnboardingView> {
 

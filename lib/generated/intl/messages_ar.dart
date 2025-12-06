@@ -26,8 +26,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(location) => "${location} بعيد عن موقعك";
 
-  static String m3(phoneNumber) =>
-      "أدخل الأرقام الأربعة التي تم إرسالها إلى رقم هاتفك <a>${phoneNumber}</a>";
+  static String m3(phoneNumber) => "تم ارسال رمز OTP الي <a>${phoneNumber}</a>";
 
   static String m4(errCode) => "خطأ: ${errCode}";
 

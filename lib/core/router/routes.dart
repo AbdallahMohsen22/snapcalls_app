@@ -5,6 +5,7 @@ const String bottomNavBarPageRoute = '/bottomNavBar';
 /// Auth Routes
 const String authPageRoute = '/auth';
 const String loginPageRoute = '/login';
+const String otpPageRoute = '/otpPageRoute';
 const String registerPageRoute = '/register';
 const String officeRegisterPageRoute = '/officeRegister';
 const String verifyAccountPageRoute = '/verifyAccount';

@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/features/auth/login/ui/views/login_view.dart';
+import 'package:snapcalls_app/features/auth/login/presentation/views/login_view.dart';
+import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/otp_verification.dart';
 import 'package:snapcalls_app/features/booking/ui/views/first_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/second_step_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/third_step_booking_view.dart';
@@ -8,11 +11,8 @@ import 'package:snapcalls_app/features/main/settings/presentation/views/about_ap
 import 'package:snapcalls_app/features/main/settings/presentation/views/privacy_policy_view.dart';
 import 'package:snapcalls_app/features/main/settings/presentation/views/technical_support_view.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
-import 'package:snapcalls_app/features/onboarding/presentaion/pages/onboarding_view.dart';
+import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:snapcalls_app/features/order_details/ui/views/order_details_view.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -40,6 +40,13 @@ class AppRouters {
       case loginPageRoute:
         return _buildRoute(
           const LoginView(),
+          isIOS,
+          settings,
+        );
+
+        case otpPageRoute:
+        return _buildRoute(
+          const OtpVerification(),
           isIOS,
           settings,
         );

@@ -299,7 +299,7 @@
   "pleaseConfirmYourPassword": "Please confirm your password",
   "passwordsDoNotMatch": "Passwords do not match",
   "enterTheCode": "Enter the code",
-  "enterThe4NumbersThatWereSentToYourPhone": "Enter the 4 numbers that were sent to your phone number <a>{phoneNumber}</a>",
+  "enterThe4NumbersThatWereSentToYourPhone": "OTP is sent to <a>{phoneNumber}</a>",
   "enterConfirmationCode": "Enter confirmation code",
   "didntReceiveTheVerificationCoderesendTheVerificationCode": "Didn't receive the verification code? <a>Resend the verification code</a>",
   "pleaseEnterTheActivationCode": "Please enter the activation code",

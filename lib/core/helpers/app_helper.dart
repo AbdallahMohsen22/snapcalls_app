@@ -1,13 +1,12 @@
 import 'dart:collection';
 
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/extensions/date_extensions.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
-import 'package:snapcalls_app/features/auth/login/ui/views/login_view.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
-import 'package:snapcalls_app/features/onboarding/presentaion/pages/onboarding_view.dart';
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 
 bool isEnglish() {
   if (Intl.getCurrentLocale() == 'en') {

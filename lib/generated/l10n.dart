@@ -1223,10 +1223,10 @@ class S {
     );
   }
 
-  /// `Enter the 4 numbers that were sent to your phone number <a>{phoneNumber}</a>`
+  /// `OTP is sent to <a>{phoneNumber}</a>`
   String enterThe4NumbersThatWereSentToYourPhone(Object phoneNumber) {
     return Intl.message(
-      'Enter the 4 numbers that were sent to your phone number <a>$phoneNumber</a>',
+      'OTP is sent to <a>$phoneNumber</a>',
       name: 'enterThe4NumbersThatWereSentToYourPhone',
       desc: '',
       args: [phoneNumber],

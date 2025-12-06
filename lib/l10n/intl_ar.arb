@@ -258,7 +258,7 @@
   "pleaseConfirmYourPassword": "يرجى تأكيد كلمة المرور",
   "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
   "enterTheCode": "أدخل الرمز",
-  "enterThe4NumbersThatWereSentToYourPhone": "أدخل الأرقام الأربعة التي تم إرسالها إلى رقم هاتفك <a>{phoneNumber}</a>",
+  "enterThe4NumbersThatWereSentToYourPhone": "تم ارسال رمز OTP الي <a>{phoneNumber}</a>",
   "enterConfirmationCode": "أدخل رمز التأكيد",
   "didntReceiveTheVerificationCoderesendTheVerificationCode": "لم تستلم رمز التحقق؟ <a>أعد إرسال رمز التحقق</a>",
   "pleaseEnterTheActivationCode": "يرجى إدخال رمز التفعيل",

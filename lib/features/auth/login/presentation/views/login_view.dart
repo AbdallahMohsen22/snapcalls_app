@@ -1,11 +1,9 @@
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
-import 'package:snapcalls_app/features/auth/login/ui/widgets/donot_have_acc_widget.dart';
-import 'package:snapcalls_app/gen/assets.gen.dart';
-import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:snapcalls_app/core/shared/widgets/gaps.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
+import 'package:snapcalls_app/features/auth/login/presentation/widgets/donot_have_acc_widget.dart';
+import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/styled_text.dart';
 
 class LoginView extends StatelessWidget {
@@ -13,9 +11,9 @@ class LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final args =
-        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-    final source = args?["source"] as String? ?? "normal";
+    // final args =
+    //     ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    //final source = args?["source"] as String? ?? "normal";
 
     return Scaffold(
       body: SafeArea(
@@ -69,10 +67,7 @@ class LoginView extends StatelessWidget {
                 textStyle:  CustomTextStyle.k500MediumF20.copyWith(
                   color: AppColors.onPrimary,),
                 onPressed: () {
-                  Navigator.of(context).pushReplacementNamed(
-                    loginPageRoute,
-                    arguments: {"source": "onboarding"},
-                  );
+                  context.pushNamed(otpPageRoute);
                 },
               ),
               hGap20,

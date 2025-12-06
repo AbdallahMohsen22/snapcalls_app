@@ -1,17 +1,13 @@
 import 'dart:ui';
 
-import 'package:snapcalls_app/core/constants/cache_constants.dart';
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/helpers/cache_helper.dart';
-import 'package:snapcalls_app/core/router/routes.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
-import 'package:snapcalls_app/features/auth/login/ui/widgets/already_have_account.dart';
-import 'package:snapcalls_app/gen/assets.gen.dart';
-import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
+import 'package:snapcalls_app/features/auth/login/presentation/widgets/already_have_account.dart';
+import 'package:snapcalls_app/gen/assets.gen.dart';
+import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/styled_text.dart';
 
 part '../manager/onboarding_view_controller.dart';
