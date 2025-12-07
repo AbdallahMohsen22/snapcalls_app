@@ -1,8 +1,9 @@
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/features/main/home/ui/views/home_view.dart';
-import 'package:snapcalls_app/features/main/orders/ui/views/orders_view.dart';
-import 'package:snapcalls_app/features/main/settings/presentation/views/settings_view.dart';
-import 'package:snapcalls_app/features/main/store/ui/views/store_view.dart';
+import 'package:snapcalls_app/features/home/ui/views/home_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
+import 'package:snapcalls_app/features/groups/ui/views/groups_view.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/settings_view.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -53,33 +54,40 @@ class _NavBarState extends State<NavBar> {
             index: _selectedIndex,
             children: const [
               HomeView(),
-              OrdersView(),
-              StoreView(),
+              CallsView(),
+              ScheduledView(),
+              GroupsView(),
               SettingsView(),
             ],
           ),
         ),
         bottomNavigationBar: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
           items: [
             BottomNavigationBarItem(
               icon: SvgPicture.asset(Assets.svgsInactiveHome),
               activeIcon: SvgPicture.asset(Assets.svgsActiveHome),
-              label: tr.home,
+              label: "الرئيسية", // Home
+            ),
+             BottomNavigationBarItem(
+              icon: SvgPicture.asset(Assets.svgsInactiveCall),
+              activeIcon: SvgPicture.asset(Assets.svgsActiveCall),
+              label: "المكالمات", // Calls
+            ),
+             BottomNavigationBarItem(
+               icon: SvgPicture.asset(Assets.svgsInactiveScheduled),
+              activeIcon: SvgPicture.asset(Assets.svgsActiveScheduled),
+              label: "الجدولة", // Scheduled
+            ),
+             BottomNavigationBarItem(
+              icon: SvgPicture.asset(Assets.svgsGroups),
+              activeIcon: SvgPicture.asset(Assets.svgsGroups,color: AppColors.primaryColor,),
+              label: "المجموعات", // Groups
             ),
             BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveRequests),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveRequests),
-              label: tr.requests,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveStore),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveStore),
-              label: tr.store,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveSettings),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveSettings),
-              label: tr.settings,
+              icon: SvgPicture.asset(Assets.svgsSettings),
+              activeIcon: SvgPicture.asset(Assets.svgsSettings,color: AppColors.primaryColor,),
+              label: "الاعدادات", // Settings
             ),
           ],
           currentIndex: _selectedIndex,

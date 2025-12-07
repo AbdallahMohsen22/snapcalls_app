@@ -81,6 +81,13 @@ class Assets {
   static const String svgsForwardButton = 'assets/svgs/forward_button.svg';
   static const String svgsInactiveHeart = 'assets/svgs/inactive_heart.svg';
   static const String svgsInactiveHome = 'assets/svgs/inactive_home.svg';
+  static const String svgsInactiveCall = 'assets/svgs/inactive_call.svg';
+  static const String svgsActiveCall = 'assets/svgs/active_call.svg';
+  static const String svgsInactiveScheduled = 'assets/svgs/inactive_scheduled.svg';
+  static const String svgsActiveScheduled = 'assets/svgs/active_scheduled.svg';
+  static const String svgsGroups = 'assets/svgs/groups.svg';
+  static const String svgsSettings = 'assets/svgs/settings.svg';
+  static const String svgsLeftShape = 'assets/svgs/left_shape.svg';
   static const String svgsInactiveRequests =
       'assets/svgs/inactive_requests.svg';
   static const String svgsInactiveSettings =
@@ -94,6 +101,10 @@ class Assets {
   static const String svgsRefresh = 'assets/svgs/refresh.svg';
   static const String svgsRiyal = 'assets/svgs/riyal.svg';
   static const String svgsSearch = 'assets/svgs/search.svg';
+  static const String svgsVideoCall = 'assets/svgs/video_call.svg';
+  static const String svgsVoiceCall = 'assets/svgs/voice_call.svg';
   static const String svgsTime = 'assets/svgs/time.svg';
   static const String svgsWallet = 'assets/svgs/wallet.svg';
+  static const String svgsFlagKsa = 'assets/svgs/flag_ksa.svg';
+  static const String svgsEmptyImage2 = 'assets/svgs/empty_image_2.svg';
 }

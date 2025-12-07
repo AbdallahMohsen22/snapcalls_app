@@ -170,6 +170,12 @@ class CustomTextStyle {
     fontFamily: UiConstants.mainFontFamily,
     color: AppColors.black,
   );
+  static TextStyle k400RegularF12 = TextStyle(
+    fontSize: Dimensions.f12,
+    fontWeight: Dimensions.w400Regular,
+    fontFamily: UiConstants.mainFontFamily,
+    color: AppColors.greyColor,
+  );
   static TextStyle k500MediumF12 = TextStyle(
     fontSize: Dimensions.f12,
     fontWeight: Dimensions.w500Medium,

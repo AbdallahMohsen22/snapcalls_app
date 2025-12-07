@@ -1,3 +1,4 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,9 +6,9 @@ import 'package:flutter/services.dart';
 class CustomFormField extends StatefulWidget {
 
   const CustomFormField({
-    required this.stream,
-    required this.onChanged,
     super.key,
+    this.stream,
+    this.onChanged,
     this.isPassword = false,
     this.keyboardType,
     this.nextAction,
@@ -15,17 +16,21 @@ class CustomFormField extends StatefulWidget {
     this.maxLines = 1,
     this.initValue,
     this.preIcon,
-    this.postIcon,
+    this.postIcon, // Keep for backward compatibility
+    this.suffixIcon, // New alias
     this.label,
     this.hint,
+    this.hintText, // New alias
     this.helperText,
     this.floatingLabel = false,
     this.formatters,
     this.contentPadding,
     this.controller,
+    this.fillColor,
+    this.borderColor,
   });
   final Stream? stream;
-  final Function(String) onChanged;
+  final Function(String)? onChanged;
   final bool isPassword;
   final TextInputType? keyboardType;
   final TextInputAction? nextAction;
@@ -34,15 +39,17 @@ class CustomFormField extends StatefulWidget {
   final String? initValue;
   final Widget? preIcon;
   final Widget? postIcon;
+  final Widget? suffixIcon;
   final String? label;
   final String? hint;
+  final String? hintText;
   final String? helperText;
   final bool floatingLabel;
   final List<TextInputFormatter>? formatters;
   final EdgeInsetsGeometry? contentPadding;
   final TextEditingController? controller;
-
-
+  final Color? fillColor;
+  final Color? borderColor;
 
   @override
   State<CustomFormField> createState() => _CustomFormFieldState();
@@ -68,20 +75,34 @@ class _CustomFormFieldState extends State<CustomFormField> {
           style: CustomTextStyle.kFormFieldTextStyle,
           decoration: InputDecoration(
             alignLabelWithHint: true,
-            contentPadding: widget.contentPadding,
+            contentPadding: widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             prefixIcon: widget.preIcon,
-            suffixIcon: widget.postIcon,
+            suffixIcon: widget.suffixIcon ?? widget.postIcon,
             counter: const Offstage(),
             labelText: widget.label,
             floatingLabelBehavior: widget.floatingLabel
                 ? FloatingLabelBehavior.always
                 : FloatingLabelBehavior.auto,
             helperText: widget.helperText,
-            hintText: widget.hint,
+            hintText: widget.hintText ?? widget.hint,
             hintStyle: CustomTextStyle.k500MediumF12.copyWith(
               color: AppColors.hintColor
             ),
             errorText: snapShot.hasError ? snapShot.error.toString() : null,
+            filled: widget.fillColor != null,
+            fillColor: widget.fillColor,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: BorderSide(color: widget.borderColor ?? Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: BorderSide(color: widget.borderColor ?? Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12.r),
+              borderSide: BorderSide(color: AppColors.primaryColor),
+            ),
           ),
         );
       },

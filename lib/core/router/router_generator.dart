@@ -6,13 +6,20 @@ import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/
 import 'package:snapcalls_app/features/booking/ui/views/first_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/second_step_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/third_step_booking_view.dart';
-import 'package:snapcalls_app/features/cart/ui/views/cart_view.dart';
-import 'package:snapcalls_app/features/main/settings/presentation/views/about_app_view.dart';
-import 'package:snapcalls_app/features/main/settings/presentation/views/privacy_policy_view.dart';
-import 'package:snapcalls_app/features/main/settings/presentation/views/technical_support_view.dart';
+import 'package:snapcalls_app/features/emergency/ui/views/emergency_view.dart';
+import 'package:snapcalls_app/features/contacts/ui/views/add_contact_view.dart';
+import 'package:snapcalls_app/features/contacts/ui/views/user_profile_view.dart';
+import 'package:snapcalls_app/features/contacts/ui/views/merge_contact_view.dart';
+import 'package:snapcalls_app/features/chat/ui/views/chat_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/active_call_view.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
+import 'package:snapcalls_app/features/groups/ui/views/groups_view.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/about_app_view.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/privacy_policy_view.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/technical_support_view.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
-import 'package:snapcalls_app/features/order_details/ui/views/order_details_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -55,8 +62,6 @@ class AppRouters {
       case bottomNavBarPageRoute:
         return _buildRoute(const NavBar(), isIOS, settings);
 
-      case cartPageRoute:
-        return _buildRoute(const CartView(), isIOS, settings);
 
       case firstBookingPageRoute:
         return _buildRoute(const FirstStepBookingView(), isIOS, settings);
@@ -70,8 +75,33 @@ class AppRouters {
         return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
       case aboutAppPageRoute:
         return _buildRoute(const AboutAppView(), isIOS, settings);
-      case orderDetailsPageRoute:
-        return _buildRoute(const OrderDetailsView(), isIOS, settings);
+
+      case emergencyPageRoute:
+        return _buildRoute(const EmergencyView(), isIOS, settings);
+
+      case addContactPageRoute:
+        return _buildRoute(const AddContactView(), isIOS, settings);
+
+      case mergeContactPageRoute:
+        return _buildRoute(const MergeContactView(), isIOS, settings);
+        
+      case scheduledPageRoute:
+        return _buildRoute(const ScheduledView(), isIOS, settings);
+
+       case callsPageRoute:
+        return _buildRoute(const CallsView(), isIOS, settings);
+
+       case activeCallPageRoute:
+        return _buildRoute(const ActiveCallView(), isIOS, settings);
+        
+       case groupsPageRoute:
+        return _buildRoute(const GroupsView(), isIOS, settings);
+
+       case userProfilePageRoute:
+        return _buildRoute(const UserProfileView(), isIOS, settings);
+
+       case chatPageRoute:
+        return _buildRoute(const ChatView(), isIOS, settings);
 
       default:
         return null;

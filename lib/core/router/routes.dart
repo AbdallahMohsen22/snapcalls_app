@@ -16,7 +16,6 @@ const String changePassPageRoute = '/changePass';
 const String homePageRoute = '/home';
 const String searchPageRoute = '/search';
 const String servicesPageRoute = '/services';
-const String cartPageRoute = '/cart';
 const String allCategoriesPageRoute = '/allCategories';
 const String allCompaniesPageRoute = '/allCompanies';
 const String allOfficesPageRoute = '/allOffices';
@@ -25,7 +24,6 @@ const String reviewsViewPageRoute = '/reviewsView';
 const String productTypesPageRoute = '/productTypes';
 const String bookmarksPageRoute = '/bookmarksView';
 const String settingsPageRoute = '/settingsView';
-const String chatPageRoute = '/chatView';
 const String auctionsPageRoute = '/auctionsView';
 const String blogPageRoute = '/blogView';
 const String serviceDetailsPageRoute = '/serviceDetailsView';
@@ -36,6 +34,17 @@ const String technicalSupportPageRoute = '/technicalSupportView';
 const String privacyPolicyPageRoute = '/privacyPolicyView';
 const String aboutAppPageRoute = '/aboutAppView';
 const String orderDetailsPageRoute = '/orderDetailsView';
+
+/// New Routes
+const String emergencyPageRoute = '/emergency';
+const String addContactPageRoute = '/addContact';
+const String mergeContactPageRoute = '/mergeContact';
+const String scheduledPageRoute = '/scheduled';
+const String callsPageRoute = '/calls';
+const String activeCallPageRoute = '/activeCall';
+const String userProfilePageRoute = '/userProfile';
+const String chatPageRoute = '/chat';
+const String groupsPageRoute = '/groups';
 
 /// Category Products Routes
 const String categoriesPageRoute = '/categoriesView';
@@ -50,7 +59,6 @@ const String packagesPageRoute = '/packagesPageRoute';
 const String createAdPageRoute = '/createAd';
 
 /// Settings Routes
-const String userProfilePageRoute = '/userProfile';
 const String myAdsPageRoute = '/myAds';
 const String languagePageRoute = '/language';
 const String aboutUsPageRoute = '/aboutUs';

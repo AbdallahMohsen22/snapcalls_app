@@ -126,9 +126,10 @@ class OtpVerification extends StatelessWidget {
                 label: S.of(context).confirm,
                 textStyle:  CustomTextStyle.k500MediumF20.copyWith(
                   color: AppColors.onPrimary,),
-                onPressed: () {
-
-                },
+                onPressed: () => context.pushNamedAndRemoveUntil(
+                  bottomNavBarPageRoute,
+                  predicate: (route) => false,
+                ),
               ),
               hGap20,
             ],
