@@ -134,13 +134,56 @@ class ScheduledCallsList extends StatelessWidget {
             ),
           ),
           SizedBox(width: 8.w),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.shade200),
-              borderRadius: BorderRadius.circular(8.r),
+          PopupMenuButton<String>(
+            offset: const Offset(0, 50),
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r),
             ),
-            padding: const EdgeInsets.all(8),
-            child: const Icon(Icons.call_outlined, color: Colors.grey),
+            onSelected: (value) {
+              debugPrint("Selected $value for voice call");
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: 'instant',
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.svgsInactiveCall,
+                      height: 20.h,
+                    ),
+                    SizedBox(width: 8.w),
+                    Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
+
+                  ],
+                ),
+              ),
+              PopupMenuItem<String>(
+                value: 'schedule',
+                child: Row(
+                  children: [
+                    SvgPicture.asset(
+                      Assets.svgsInactiveScheduled,
+                      height: 20.h,
+                    ),
+                    SizedBox(width: 8.w),
+                    Text('جدولة', style: TextStyle(fontSize: 14.sp)),
+
+                  ],
+                ),
+              ),
+            ],
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey.shade300),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+              padding: EdgeInsets.all(8.r),
+              child: const Icon(
+                Icons.call_outlined,
+                color: Colors.grey,
+              ),
+            ),
           ),
 
         ],

@@ -963,10 +963,10 @@ class S {
     );
   }
 
-  /// `Phone Number`
+  /// `Phone number`
   String get phoneNumber {
     return Intl.message(
-      'Phone Number',
+      'Phone number',
       name: 'phoneNumber',
       desc: '',
       args: [],

@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
-import 'package:snapcalls_app/generated/assets.dart';
 
-class AddContactDialog extends StatefulWidget {
-  const AddContactDialog({super.key});
+class AddContactWithImageDialog extends StatefulWidget {
+  const AddContactWithImageDialog({super.key});
 
   @override
-  State<AddContactDialog> createState() => _AddContactDialogState();
+  State<AddContactWithImageDialog> createState() => _AddContactWithImageDialogState();
 }
 
-class _AddContactDialogState extends State<AddContactDialog> {
+class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
   bool isEmergency = false;
 
   @override
@@ -31,16 +28,18 @@ class _AddContactDialogState extends State<AddContactDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text("اضف الى جهات الاتصالك", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
                   ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                      minimumSize: Size(50.w, 36.h), // Prevent infinite width from theme
                     ),
                     child: Text("حفظ", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14.sp)),
                   ),
-                  Text("اضف الى جهات الاتصال", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
+
                 ],
               ),
               SizedBox(height: 30.h),
@@ -99,9 +98,8 @@ class _AddContactDialogState extends State<AddContactDialog> {
               
               SizedBox(height: 20.h),
               Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 16.sp)),
+                  Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: Dimensions.w400Regular, fontSize: 12.sp)),
                   SizedBox(width: 12.w),
                   GestureDetector(
                     onTap: () {
@@ -110,7 +108,7 @@ class _AddContactDialogState extends State<AddContactDialog> {
                        });
                     },
                     child: Container(
-                      width: 24.w, height: 24.w,
+                      width: 20.w, height: 20.w,
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.red, width: 2), 
                         borderRadius: BorderRadius.circular(6.r),
@@ -128,9 +126,10 @@ class _AddContactDialogState extends State<AddContactDialog> {
                 runSpacing: 12.h,
                 alignment: WrapAlignment.center,
                 children: [
+                  _buildOptionButton("البريد الالكتروني"),
+                  _buildOptionButton("تاريخ الميلاد"),
                    _buildOptionButton("العنوان"),
-                   _buildOptionButton("البريد الالكتروني"),
-                   _buildOptionButton("تاريخ الميلاد"),
+
                 ],
               ),
               SizedBox(height: 10.h),
@@ -151,6 +150,34 @@ class _AddContactDialogState extends State<AddContactDialog> {
   Widget _buildPhoneField() {
     return Row(
       children: [
+        Expanded(
+          child: Container(
+            //padding: EdgeInsets.symmetric(horizontal: 12.w),
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey.shade300),
+              borderRadius: BorderRadius.circular(12.r),
+              color: Colors.white,
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.flag, color: Colors.green, size: 24.sp), // Placeholder for flag
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: TextField(
+                    textAlign: TextAlign.right,
+                    decoration: InputDecoration(
+                      hintText: "رقم الجوال",
+                      border: InputBorder.none,
+                      hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
+                      contentPadding: EdgeInsets.symmetric(vertical: 14.h),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+        SizedBox(width: 12.w),
         Container(
            padding: EdgeInsets.all(6.r),
            decoration: BoxDecoration(
@@ -159,34 +186,8 @@ class _AddContactDialogState extends State<AddContactDialog> {
            ),
            child: Icon(Icons.remove, color: Colors.red, size: 24.sp),
         ),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey.shade300),
-              borderRadius: BorderRadius.circular(12.r),
-              color: Colors.white,
-            ),
-            child: Row(
-               children: [
-                 Icon(Icons.flag, color: Colors.green, size: 24.sp), // Placeholder for flag
-                 SizedBox(width: 12.w),
-                 Expanded(
-                   child: TextField(
-                     textAlign: TextAlign.right,
-                     decoration: InputDecoration(
-                       hintText: "رقم الجوال",
-                       border: InputBorder.none,
-                       hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
-                       contentPadding: EdgeInsets.symmetric(vertical: 14.h),
-                     ),
-                   ),
-                 )
-               ],
-            ),
-          ),
-        )
+
+
       ],
     );
   }

@@ -20,99 +20,101 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
       child: Padding(
         padding: EdgeInsets.all(20.r),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-             Text("جدولة مكالمة", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
-             SizedBox(height: 20.h),
-             
-             // Toggle Buttons
-             Row(
-               mainAxisAlignment: MainAxisAlignment.center,
-               children: [
-                  _buildTypeButton("فيديو", 2),
-                  SizedBox(width: 8.w),
-                  _buildTypeButton("مكالمة صوتية", 1), // Selected in image
-                  // SizedBox(width: 8.w),
-                  // _buildTypeButton("الكل", 0),
-               ],
-             ),
-             SizedBox(height: 20.h),
-
-             CustomFormField(
-               hintText: "الوقت", 
-               fillColor: Colors.white, 
-               borderColor: Colors.grey.shade400,
-               suffixIcon: const Icon(Icons.access_time, color: Colors.grey),
-             ),
-             SizedBox(height: 12.h),
-
-             CustomFormField(
-               hintText: "التاريخ", 
-               fillColor: Colors.white, 
-               borderColor: Colors.grey.shade400,
-               suffixIcon: const Icon(Icons.calendar_today_outlined, color: Colors.grey),
-             ),
-             SizedBox(height: 12.h),
-
-             CustomFormField(
-               hintText: "مدة المكالمة", 
-               fillColor: Colors.white, 
-               borderColor: Colors.grey.shade400,
-               suffixIcon: const Icon(Icons.timer_outlined, color: Colors.grey),
-             ),
-             SizedBox(height: 12.h),
-
-             Container(
-               height: 120.h,
-               //padding: EdgeInsets.symmetric(horizontal: 12.w),
-               decoration: BoxDecoration(
-                 border: Border.all(color: Colors.grey.shade400),
-                 borderRadius: BorderRadius.circular(12.r),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+               Text("جدولة مكالمة", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
+               SizedBox(height: 20.h),
+               
+               // Toggle Buttons
+               Row(
+                 mainAxisAlignment: MainAxisAlignment.center,
+                 children: [
+                    _buildTypeButton("فيديو", 2),
+                    SizedBox(width: 8.w),
+                    _buildTypeButton("مكالمة صوتية", 1), // Selected in image
+                    // SizedBox(width: 8.w),
+                    // _buildTypeButton("الكل", 0),
+                 ],
                ),
-               child: TextField(
-                 textAlign: TextAlign.right,
-                 maxLines: 5,
-                 decoration: InputDecoration(
-                   hintText: "سبب الاتصال",
-                   border: InputBorder.none,
-                   hintStyle: TextStyle(color: Colors.grey.shade300),
+               SizedBox(height: 20.h),
+          
+               CustomFormField(
+                 hintText: "الوقت", 
+                 fillColor: Colors.white, 
+                 borderColor: Colors.grey.shade400,
+                 suffixIcon: const Icon(Icons.access_time, color: Colors.grey),
+               ),
+               SizedBox(height: 12.h),
+          
+               CustomFormField(
+                 hintText: "التاريخ", 
+                 fillColor: Colors.white, 
+                 borderColor: Colors.grey.shade400,
+                 suffixIcon: const Icon(Icons.calendar_today_outlined, color: Colors.grey),
+               ),
+               SizedBox(height: 12.h),
+          
+               CustomFormField(
+                 hintText: "مدة المكالمة", 
+                 fillColor: Colors.white, 
+                 borderColor: Colors.grey.shade400,
+                 suffixIcon: const Icon(Icons.timer_outlined, color: Colors.grey),
+               ),
+               SizedBox(height: 12.h),
+          
+               Container(
+                 height: 120.h,
+                 //padding: EdgeInsets.symmetric(horizontal: 12.w),
+                 decoration: BoxDecoration(
+                   border: Border.all(color: Colors.grey.shade400),
+                   borderRadius: BorderRadius.circular(12.r),
                  ),
-               ),
-             ),
-             
-             SizedBox(height: 20.h),
-             Row(
-               children: [
-                 Expanded(
-                   child: OutlinedButton(
-                     onPressed: () => Navigator.pop(context), // Logic to schedule
-                     style: ElevatedButton.styleFrom(
-                       backgroundColor: AppColors.primaryColor,
-                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-                       padding: EdgeInsets.symmetric(vertical: 12.h),
-                     ),
-                     child: Text("تأكيد", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14.sp)),
+                 child: TextField(
+                   textAlign: TextAlign.right,
+                   maxLines: 5,
+                   decoration: InputDecoration(
+                     hintText: "سبب الاتصال",
+                     border: InputBorder.none,
+                     hintStyle: TextStyle(color: Colors.grey.shade300),
                    ),
                  ),
-                 SizedBox(width: 12.w),
-                 Expanded(
-                   child: OutlinedButton(
-                     onPressed: () => Navigator.pop(context),
-                     style: OutlinedButton.styleFrom(
-                       side: BorderSide(color: Colors.grey.shade300),
-                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-                       padding: EdgeInsets.symmetric(vertical: 12.h),
+               ),
+               
+               SizedBox(height: 20.h),
+               Row(
+                 children: [
+                   Expanded(
+                     child: OutlinedButton(
+                       onPressed: () => Navigator.pop(context), // Logic to schedule
+                       style: ElevatedButton.styleFrom(
+                         backgroundColor: AppColors.primaryColor,
+                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                         padding: EdgeInsets.symmetric(vertical: 12.h),
+                       ),
+                       child: Text("تأكيد", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14.sp)),
                      ),
-                     child: Text("الغاء", style: TextStyle(color: Colors.grey, fontSize: 14.sp)),
                    ),
-                 ),
-
-
-               ],
-             )
-          ],
+                   SizedBox(width: 12.w),
+                   Expanded(
+                     child: OutlinedButton(
+                       onPressed: () => Navigator.pop(context),
+                       style: OutlinedButton.styleFrom(
+                         side: BorderSide(color: Colors.grey.shade300),
+                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                         padding: EdgeInsets.symmetric(vertical: 12.h),
+                       ),
+                       child: Text("الغاء", style: TextStyle(color: Colors.grey, fontSize: 14.sp)),
+                     ),
+                   ),
+          
+          
+                 ],
+               )
+            ],
+          ),
         ),
       ),
     );
