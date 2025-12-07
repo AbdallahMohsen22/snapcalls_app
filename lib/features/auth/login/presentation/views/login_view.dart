@@ -70,9 +70,9 @@ class LoginView extends StatelessWidget {
                   context.pushNamed(otpPageRoute);
                 },
               ),
-              hGap20,
-              const DoNotHaveAccWidget(),
-              hGap20,
+              hGap40,
+              // const DoNotHaveAccWidget(),
+              // hGap20,
             ],
           ),
         ),
