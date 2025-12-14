@@ -1,4 +1,4 @@
-package com.coddive.snapcalls
+package com.coddiv.khattaba
 
 import io.flutter.embedding.android.FlutterActivity
 

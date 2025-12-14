@@ -26,7 +26,10 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -50,19 +53,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBlnIXjpoqCS9NN3a_sn5int2bYgcOlKoc',
-    appId: '1:311682468762:android:4a8e69315ce681a8910823',
-    messagingSenderId: '311682468762',
-    projectId: 'snapcalls-78270',
-    storageBucket: 'snapcalls-78270.firebasestorage.app',
-  );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCIG49nHqn9esTl7kT3KxsHOIHEAgIP2uY',
-    appId: '1:311682468762:ios:20907fcecdda728b910823',
-    messagingSenderId: '311682468762',
-    projectId: 'snapcalls-78270',
-    storageBucket: 'snapcalls-78270.firebasestorage.app',
-    iosBundleId: 'com.coddiv.carakApp',
+    apiKey: 'AIzaSyB_ZvQS5F8lKboiffJaDCEiJmaKoEs8nBA',
+    appId: '1:89050937596:android:5707ef1b5426163f8f7f79',
+    messagingSenderId: '89050937596',
+    projectId: 'khattaba-6417b',
+    storageBucket: 'khattaba-6417b.firebasestorage.app',
   );
 }
