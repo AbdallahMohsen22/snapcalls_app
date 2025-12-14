@@ -569,7 +569,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "petFriendlyFeatures":
             MessageLookupByLibrary.simpleMessage("Pet-Friendly Features"),
         "phone": MessageLookupByLibrary.simpleMessage("Phone"),
-        "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
         "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
             "Phone number already registered"),
         "pinIsIncorrect":

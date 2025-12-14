@@ -131,7 +131,7 @@ class OtpVerification extends StatelessWidget {
                   predicate: (route) => false,
                 ),
               ),
-              hGap20,
+              hGap40,
             ],
           ),
         ),

@@ -97,7 +97,6 @@ class ActiveCallView extends StatelessWidget {
                  ),
                  SizedBox(height: 10.h),
                  Row(
-                   mainAxisAlignment: MainAxisAlignment.start,
                    children: [
                      Container(
                        decoration: BoxDecoration(

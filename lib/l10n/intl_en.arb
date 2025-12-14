@@ -715,6 +715,7 @@
   "oldPassword": "Old Password",
   "confirmPassword": "Confirm Password",
   "pleaseEnterYourOldPassword": "Please enter your old password",
+   "phoneNumber": "Phone number",
   "passwordsMatch": "Passwords match"
 }
 

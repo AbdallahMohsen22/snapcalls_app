@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_dialog.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_with_image_dialog.dart';
 
 
 
@@ -28,7 +28,7 @@ class _QuickContactListState extends State<QuickContactList> {
             if(index == categories.length) {
                return GestureDetector(
                  onTap: () {
-                   //showDialog(context: context, builder: (context) => const AddContactDialog());
+                   showDialog(context: context, builder: (context) => const AddContactWithImageDialog());
                  },
                  child: Container(
                    width: 40.w,

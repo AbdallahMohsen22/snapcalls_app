@@ -673,5 +673,6 @@
   "oldPassword": "كلمة المرور القديمة",
   "confirmPassword": "تاكيد كلمة المرور",
   "pleaseEnterYourOldPassword": "الرجاء ادخال كلمة المرور القديمة",
+  "phoneNumber": "رقم الجوال",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }
