@@ -59,10 +59,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCIG49nHqn9esTl7kT3KxsHOIHEAgIP2uY',
-    appId: '1:311682468762:ios:20907fcecdda728b910823',
+    appId: '1:311682468762:ios:b4bb47e1cd8f4ec6910823',
     messagingSenderId: '311682468762',
     projectId: 'snapcalls-78270',
     storageBucket: 'snapcalls-78270.firebasestorage.app',
-    iosBundleId: 'com.coddiv.carakApp',
+    iosBundleId: 'com.coddive.snapcalls',
   );
+
 }
