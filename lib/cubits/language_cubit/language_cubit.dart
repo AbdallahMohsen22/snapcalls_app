@@ -16,12 +16,6 @@ class LanguageCubit extends Cubit<LanguageState> {
     }
   }
 
-  Future<void> toggleLanguage() async {
-    final current = state.locale.languageCode;
-    final newLocale = current == 'ar' ? const Locale('en') : const Locale('ar');
-    await setLanguage(newLocale);
-  }
-
   Future<void> setLanguage(Locale locale) async {
     await CacheHelper.setData(CacheConstants.appLang, locale.languageCode);
     emit(LanguageChanged(locale));

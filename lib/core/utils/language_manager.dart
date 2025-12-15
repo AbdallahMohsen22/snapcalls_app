@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 enum LanguageType {
   ENGLISH,
   ARABIC,
+  SWEDISH,
 }
 
 const Locale ARABIC_LOCAL = Locale("ar");
 const Locale ENGLISH_LOCAL = Locale("en");
+const Locale SWEDISH_LOCAL = Locale("sv");
 
 extension LanguageTypeExtension on LanguageType {
   String getValue() {
@@ -18,6 +20,8 @@ extension LanguageTypeExtension on LanguageType {
         return LangConstants.english;
       case LanguageType.ARABIC:
         return LangConstants.arabic;
+      case LanguageType.SWEDISH:
+        return LangConstants.swedish;
     }
   }
 }

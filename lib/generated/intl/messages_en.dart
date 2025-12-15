@@ -222,6 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "callNow": MessageLookupByLibrary.simpleMessage("Call Now"),
         "callNowOnWhatsapp":
             MessageLookupByLibrary.simpleMessage("Call now on Whatsapp"),
+        "calls": MessageLookupByLibrary.simpleMessage("Calls"),
         "cancel": MessageLookupByLibrary.simpleMessage("cancel"),
         "carChargingStations": MessageLookupByLibrary.simpleMessage(
             "Car Charging Stations (EV Charging)"),
@@ -443,6 +444,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Grand Total (VAT included)"),
         "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
             "Green Building Certification (LEED, ENERGY STAR)"),
+        "groups": MessageLookupByLibrary.simpleMessage("Groups"),
         "gymFitnessCenter":
             MessageLookupByLibrary.simpleMessage("Gym/Fitness Center"),
         "heating": MessageLookupByLibrary.simpleMessage("Heating"),
@@ -691,6 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Sauna/Steam Room"),
         "schedule_order":
             MessageLookupByLibrary.simpleMessage("Schedule Order"),
+        "scheduling": MessageLookupByLibrary.simpleMessage("Scheduling"),
         "scrollForMore":
             MessageLookupByLibrary.simpleMessage("Scroll for more"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),

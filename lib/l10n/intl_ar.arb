@@ -182,8 +182,8 @@
   },
   "error": "خطأ",
   "success": "نجاح",
-  "carak": "SnapCalls",
-  "@carak": {
+  "snapcall": "Snapcall",
+  "@snapcall": {
     "description": "اسم التطبيق"
   },
   "common_ok": "حسنًا",
@@ -673,5 +673,8 @@
   "oldPassword": "كلمة المرور القديمة",
   "confirmPassword": "تاكيد كلمة المرور",
   "pleaseEnterYourOldPassword": "الرجاء ادخال كلمة المرور القديمة",
+  "calls": "المكالمات",
+  "scheduling": "الجدولة",
+  "groups": "المجموعات",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }

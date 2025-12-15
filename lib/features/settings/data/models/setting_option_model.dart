@@ -2,9 +2,8 @@ import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
-import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
+import 'package:snapcalls_app/core/shared/widgets/language_selection_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class SettingOption {
   const SettingOption({required this.title, required this.onTap});
@@ -14,26 +13,37 @@ class SettingOption {
 }
 
 List<SettingOption> getSettingsOptions(BuildContext context) => [
-  SettingOption(title: "البيانات الشخصية", onTap: () {}), // Personal Data
-  SettingOption(title: "اعدادات الحساب", onTap: () {}), // Account Settings
-  SettingOption(title: "الباقات", onTap: () {}), // Packages
+  SettingOption(title: context.tr.personal_details, onTap: () {}), // Personal Data
+  SettingOption(title: context.tr.account_settings, onTap: () {}), // Account Settings
+  //SettingOption(title: "الباقات", onTap: () {}), // Packages
   SettingOption(
-    title: "سياسة الخصوصية", // Privacy Policy
+    title: context.tr.privacy_policy, // Privacy Policy
     onTap: () => context.pushNamed(privacyPolicyPageRoute),
   ),
-  SettingOption(title: "شروط الاستخدام", onTap: () {}), // Terms of Use
+  SettingOption(title: context.tr.terms_and_conditions, onTap: () {}), // Terms of Use
   SettingOption(
-    title: "عن التطبيق", // About App
+    title: context.tr.about_app, // About App
     onTap: () => context.pushNamed(aboutAppPageRoute),
   ),
   SettingOption(
-    title: "الدعم الفني", // Technical Support (Added based to link to the view)
+    title: context.tr.technical_support, // Technical Support (Added based to link to the view)
     onTap: () => context.pushNamed(technicalSupportPageRoute),
   ),
-  SettingOption(title: "التنبيهات", onTap: () {}), // Notifications
-  SettingOption(title: "التحديثات", onTap: () {}), // Updates
+  SettingOption(title: context.tr.notifications, onTap: () {}), // Notifications
+  // SettingOption(title: "التحديثات", onTap: () {}), // Updates
+
   SettingOption(
-    title: "تسجيل الخروج", // Logout
+    title: context.tr.change_language,
+    onTap: () {
+      showDialog(
+        context: context,
+        builder: (context) => const LanguageSelectionDialog(),
+      );
+    },
+  ),
+
+  SettingOption(
+    title: context.tr.logout, // Logout
     onTap: () {
       CacheHelper.removeData(CacheConstants.rememberMe);
       context.pushNamedAndRemoveUntil(

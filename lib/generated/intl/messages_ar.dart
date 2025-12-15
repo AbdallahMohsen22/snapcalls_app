@@ -218,10 +218,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "callNow": MessageLookupByLibrary.simpleMessage("اتصل الآن"),
         "callNowOnWhatsapp":
             MessageLookupByLibrary.simpleMessage("اتصل الآن على واتساب"),
+        "calls": MessageLookupByLibrary.simpleMessage("المكالمات"),
         "cancel": MessageLookupByLibrary.simpleMessage("الغاء"),
         "carChargingStations": MessageLookupByLibrary.simpleMessage(
             "محطات شحن السيارات الكهربائية"),
-        "carak": MessageLookupByLibrary.simpleMessage("SnapCalls"),
         "card_number":
             MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
         "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
@@ -435,6 +435,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الإجمالي (شامل الضريبة)"),
         "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
             "شهادة البناء الأخضر (LEED، ENERGY STAR)"),
+        "groups": MessageLookupByLibrary.simpleMessage("المجموعات"),
         "gymFitnessCenter": MessageLookupByLibrary.simpleMessage(
             "صالة رياضية / مركز لياقة بدنية"),
         "heating": MessageLookupByLibrary.simpleMessage("التدفئة"),
@@ -678,6 +679,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "saunaSteamRoom":
             MessageLookupByLibrary.simpleMessage("ساونا / غرفة بخار"),
         "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
+        "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
         "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
         "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن..."),

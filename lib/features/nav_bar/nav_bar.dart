@@ -1,4 +1,5 @@
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/features/home/ui/views/home_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
@@ -67,27 +68,27 @@ class _NavBarState extends State<NavBar> {
             BottomNavigationBarItem(
               icon: SvgPicture.asset(Assets.svgsInactiveHome),
               activeIcon: SvgPicture.asset(Assets.svgsActiveHome),
-              label: "الرئيسية", // Home
+              label: context.tr.home, // Home
             ),
              BottomNavigationBarItem(
               icon: SvgPicture.asset(Assets.svgsInactiveCall),
               activeIcon: SvgPicture.asset(Assets.svgsActiveCall),
-              label: "المكالمات", // Calls
+              label: context.tr.calls, // Calls
             ),
              BottomNavigationBarItem(
                icon: SvgPicture.asset(Assets.svgsInactiveScheduled),
               activeIcon: SvgPicture.asset(Assets.svgsActiveScheduled),
-              label: "الجدولة", // Scheduled
+              label: context.tr.scheduling, // Scheduled
             ),
              BottomNavigationBarItem(
               icon: SvgPicture.asset(Assets.svgsGroups),
               activeIcon: SvgPicture.asset(Assets.svgsGroups,color: AppColors.primaryColor,),
-              label: "المجموعات", // Groups
+              label: context.tr.groups, // Groups
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(Assets.svgsSettings),
               activeIcon: SvgPicture.asset(Assets.svgsSettings,color: AppColors.primaryColor,),
-              label: "الاعدادات", // Settings
+              label: context.tr.settings, // Settings
             ),
           ],
           currentIndex: _selectedIndex,

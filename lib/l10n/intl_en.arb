@@ -715,6 +715,9 @@
   "oldPassword": "Old Password",
   "confirmPassword": "Confirm Password",
   "pleaseEnterYourOldPassword": "Please enter your old password",
-  "passwordsMatch": "Passwords match"
+  "passwordsMatch": "Passwords match",
+  "calls": "Calls",
+  "scheduling": "Scheduling",
+  "groups": "Groups"
 }
 

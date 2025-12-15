@@ -1,0 +1,723 @@
+{
+  "@@locale": "sv",
+  
+  "ErrorHandler_success": "framgång",
+  "@ErrorHandler_success": {
+    "description": "Meddelande som visas när en åtgärd lyckas."
+  },
+
+  "ErrorHandler_badRequestError": "felaktig begäran. försök igen senare",
+  "@ErrorHandler_badRequestError": {
+    "description": "Felmeddelande för en felaktig begäran från användaren."
+  },
+
+  "ErrorHandler_noContent": "framgång utan innehåll",
+  "@ErrorHandler_noContent": {
+    "description": "Meddelande för lyckad begäran utan innehåll."
+  },
+
+  "ErrorHandler_multipleChoices": "Välj ett alternativ för att fortsätta",
+  "@ErrorHandler_multipleChoices": {
+    "description": "Meddelande som visas när flera alternativ finns tillgängliga."
+  },
+
+  "ErrorHandler_movedPermanently": "Denna URL är inte längre tillgänglig",
+  "@ErrorHandler_movedPermanently": {
+    "description": "Meddelande för permanent flyttade resurser."
+  },
+
+  "ErrorHandler_forbiddenError": "förbjuden begäran. försök igen senare",
+  "@ErrorHandler_forbiddenError": {
+    "description": "Felmeddelande för förbjudna begäranden."
+  },
+
+  "ErrorHandler_unauthorizedError": "användare obehörig, försök igen senare",
+  "@ErrorHandler_unauthorizedError": {
+    "description": "Felmeddelande för obehörig åtkomst."
+  },
+
+  "ErrorHandler_paymentRequired": "Betalning krävs",
+  "@ErrorHandler_paymentRequired": {
+    "description": "Meddelande som visas när betalning krävs för åtkomst."
+  },
+
+  "ErrorHandler_unprocessableContentError": "obearbetningsbar data, kontrollera den och försök igen",
+  "@ErrorHandler_unprocessableContentError": {
+    "description": "Felmeddelande för obearbetningsbart innehåll eller ogiltiga data."
+  },
+
+  "ErrorHandler_badGateway": "Ogiltiga data, försök igen",
+  "@ErrorHandler_badGateway": {
+    "description": "Felmeddelande för ogiltiga gatewaydata."
+  },
+
+  "ErrorHandler_serviceUnavailable": "Servern är under underhåll",
+  "@ErrorHandler_serviceUnavailable": {
+    "description": "Meddelande när servern inte är tillgänglig på grund av underhåll."
+  },
+
+  "ErrorHandler_notFoundError": "url hittades inte, försök igen senare",
+  "@ErrorHandler_notFoundError": {
+    "description": "Meddelande när den begärda URL:en inte hittas."
+  },
+
+  "ErrorHandler_conflictError": "konflikt hittades, försök igen senare",
+  "@ErrorHandler_conflictError": {
+    "description": "Meddelande som visas när det finns en konflikt i begäran."
+  },
+
+  "ErrorHandler_internalServerError": "något gick fel, försök igen senare",
+  "@ErrorHandler_internalServerError": {
+    "description": "Felmeddelande för interna serverfel."
+  },
+
+  "ErrorHandler_unknownError": "något gick fel, försök igen senare",
+  "@ErrorHandler_unknownError": {
+    "description": "Meddelande för alla okända fel som uppstår."
+  },
+
+  "ErrorHandler_timeoutError": "timeout, försök igen senare",
+  "@ErrorHandler_timeoutError": {
+    "description": "Meddelande som visas när en begäran går ut på tid."
+  },
+
+  "ErrorHandler_defaultError": "något gick fel, försök igen senare",
+  "@ErrorHandler_defaultError": {
+    "description": "Generiskt felmeddelande för reservscenarier."
+  },
+
+  "ErrorHandler_cacheError": "cachefel, försök igen senare",
+  "@ErrorHandler_cacheError": {
+    "description": "Felmeddelande för problem med cachen."
+  },
+
+  "ErrorHandler_noInternetError": "Kontrollera din internetanslutning",
+  "@ErrorHandler_noInternetError": {
+    "description": "Meddelande som visas när det inte finns någon internetanslutning."
+  },
+
+  "ErrorHandler_methodNotAllowedError": "Ej stöds, försök igen senare",
+  "@ErrorHandler_methodNotAllowedError": {
+    "description": "Meddelande för ej stödda eller förbjudna HTTP-metoder."
+  },
+
+  "ErrorHandler_permanentRedirect": "Permanent omdirigering, metod och kropp kommer inte att ändras",
+  "@ErrorHandler_permanentRedirect": {
+    "description": "Meddelande när resursen har omdirigerats permanent."
+  },
+
+  "ErrorHandler_tooManyRequests": "För många begäranden. Försök igen senare.",
+  "@ErrorHandler_tooManyRequests": {
+    "description": "Meddelande som visas när servern har fått för många begäranden."
+  },
+
+  "ErrorHandler_unavailableForLegalReasons": "Åtkomst till denna resurs nekas av juridiska skäl.",
+  "@ErrorHandler_unavailableForLegalReasons": {
+    "description": "Meddelande som visas när åtkomst till en resurs blockeras av juridiska skäl."
+  },
+
+  "ErrorHandler_unknownErrorOccurred": "Okänt fel uppstod",
+  "@ErrorHandler_unknownErrorOccurred": {
+    "description": "Generiskt meddelande för alla okända fel."
+  },
+
+  "ErrorHandler_connectionError": "Anslutning till servern misslyckades",
+  "@ErrorHandler_connectionError": {
+    "description": "Meddelande som visas när anslutningen till servern misslyckas."
+  },
+
+  "ErrorHandler_requestError": "Begäran till servern avbröts",
+  "@ErrorHandler_requestError": {
+    "description": "Meddelande när begäran avbryts innan den är klar."
+  },
+
+  "ErrorHandler_connectionTimeout": "Anslutningstimeout med servern",
+  "@ErrorHandler_connectionTimeout": {
+    "description": "Felmeddelande när anslutningen går ut på tid."
+  },
+
+  "ErrorHandler_connectionToServerFailed": "Anslutning till servern misslyckades på grund av internetanslutning",
+  "@ErrorHandler_connectionToServerFailed": {
+    "description": "Meddelande när serveranslutningen misslyckas på grund av nätverksproblem."
+  },
+
+  "ErrorHandler_receiveTimeout": "Mottagningstimeout i anslutning med servern",
+  "@ErrorHandler_receiveTimeout": {
+    "description": "Meddelande när en mottagningstimeout uppstår i en serveranslutning."
+  },
+
+  "ErrorHandler_sendTimeout": "Sändningstimeout i anslutning med servern",
+  "@ErrorHandler_sendTimeout": {
+    "description": "Meddelande när en sändningstimeout uppstår i en serveranslutning."
+  },
+
+  "ErrorHandler_somethingWentWrong": "Något gick fel",
+  "@ErrorHandler_somethingWentWrong": {
+    "description": "Generiskt felmeddelande för alla ospecificerade problem."
+  },
+
+  "ErrorWidgets_errorOccurred": "Ett fel uppstod!",
+  "@ErrorWidgets_errorOccurred": {
+    "description": "Meddelande som visas när ett fel uppstår."
+  },
+
+  "ErrorWidgets_errorSummary": "Felöversikt",
+  "@ErrorWidgets_errorSummary": {
+    "description": "Etikett för en sektion som sammanfattar ett fel."
+  },
+
+  "ErrorWidgets_errorContext": "Felkontext",
+  "@ErrorWidgets_errorContext": {
+    "description": "Etikett för en sektion som beskriver felets kontext."
+  },
+
+  "ErrorWidgets_exception": "Undantag",
+  "@ErrorWidgets_exception": {
+    "description": "Etikett för ett undantag som orsakade felet."
+  },
+
+  "ErrorWidgets_errorCode": "Felkod",
+  "@ErrorWidgets_errorCode": {
+    "description": "Etikett för att visa felkoden."
+  },
+
+  "NoInternetWidget_noInternetConnection": "Ingen internetanslutning",
+  "@NoInternetWidget_noInternetConnection": {
+    "description": "Meddelande som visas när det inte finns någon internetanslutning."
+  },
+  
+  "NoInternetWidget_checkInternetConnection": "Något är fel med din anslutning, försök igen om en stund",
+  "@NoInternetWidget_checkInternetConnection": {
+    "description": "Meddelande som instruerar användaren att kontrollera sin internetanslutning."
+  },
+
+  "GeneralMessages_error": "Fel: {errCode}, {err}",
+  "@GeneralMessages_error": {
+    "description": "Generellt felmeddelande som visar felkod och felbeskrivning.",
+    "placeholders": {
+      "errCode": {},"err":{}
+
+  }
+  },
+
+  "GeneralMessages_noImageAvailable": "Ingen bild tillgänglig",
+  "@GeneralMessages_noImageAvailable": {
+    "description": "Meddelande som visas när en bild inte är tillgänglig."
+  },
+
+  "GeneralMessages_stateError": "Fel {errCode}",
+  "@GeneralMessages_stateError": {
+    "description": "Generellt felmeddelande som visar felkod vid cubit-tillståndsfel.",
+    "placeholders": {
+      "errCode": {}
+    }
+  },
+  "general_error": "Fel: {errCode}",
+  "@general_error": {
+    "placeholders": {
+      "errCode": {
+        "type": "int",
+        "example": "404"
+      }
+    }
+  },
+  "error": "Fel",
+  "success": "Framgång",
+  "carak": "Carak",
+  "@carak": {
+    "description": "Applikationsnamn"
+  },
+  "errorHandler_success": "Framgång",
+  "errorHandler_badRequest": "Felaktig begäran. Försök igen senare.",
+  "errorHandler_noContent": "Framgång utan innehåll.",
+  "errorHandler_multipleChoices": "Välj ett alternativ för att fortsätta.",
+  "errorHandler_movedPermanently": "Denna URL är inte längre tillgänglig.",
+  "errorHandler_forbidden": "Förbjuden begäran. Försök igen senare.",
+  "errorHandler_unauthorized": "Användare obehörig. Försök igen senare.",
+  "errorHandler_paymentRequired": "Betalning krävs.",
+  "errorHandler_unprocessableContent": "Obearbetningsbar data. Kontrollera och försök igen.",
+  "errorHandler_badGateway": "Ogiltiga data. Försök igen.",
+  "errorHandler_serviceUnavailable": "Servern är under underhåll.",
+  "errorHandler_notFound": "URL hittades inte. Försök igen senare.",
+  "errorHandler_conflict": "Konflikt hittades. Försök igen senare.",
+  "errorHandler_internalServerError": "Något gick fel. Försök igen senare.",
+  "errorHandler_genericError": "Något gick fel. Försök igen senare.",
+  "errorHandler_timeout": "Begäran gick ut på tid. Försök igen senare.",
+  "errorHandler_cacheError": "Cachefel. Försök igen senare.",
+  "errorHandler_noInternet": "Kontrollera din internetanslutning.",
+  "errorHandler_methodNotAllowed": "Ej stöds. Försök igen senare.",
+  "errorHandler_permanentRedirect": "Permanent omdirigering. Metod och kropp kommer inte att ändras.",
+  "errorHandler_tooManyRequests": "För många begäranden. Försök igen senare.",
+  "errorHandler_unavailableForLegalReasons": "Åtkomst nekad av juridiska skäl.",
+  "errorHandler_unknownError": "Ett okänt fel uppstod.",
+  "errorHandler_connectionError": "Anslutning till servern misslyckades.",
+  "errorHandler_requestCancelled": "Begäran till servern avbröts.",
+  "errorHandler_connectionTimeout": "Anslutningstimeout med servern.",
+  "errorHandler_receiveTimeout": "Mottagningstimeout i anslutning med servern.",
+  "errorHandler_sendTimeout": "Sändningstimeout i anslutning med servern.",
+  "errorHandler_somethingWentWrong": "Något gick fel.",
+  "errorWidgets_errorOccurred": "Ett fel uppstod!",
+  "errorWidgets_errorSummary": "Felöversikt",
+  "errorWidgets_errorContext": "Felkontext",
+  "errorWidgets_exception": "Undantag",
+  "errorWidgets_errorCode": "Felkod",
+  "common_ok": "OK",
+  "common_cancel": "Avbryt",
+  "common_yes": "Ja",
+  "common_no": "Nej",
+  "common_success": "Framgång",
+  "common_error": "Fel",
+  "common_next": "Nästa",
+  "common_confirm": "Bekräfta",
+  "common_somethingWentWrong": "Något gick fel. Starta om appen.",
+  "readyToExplore": "Redo att utforska?",
+  "registrationByPhoneNumber": "Registrering via telefonnummer",
+  "login": "Logga in",
+  "phoneNumber": "Telefonnummer",
+  "password": "Lösenord",
+  "dontHaveAnAccount": "Har du inte ett konto,",
+  "rememberMe": "Kom ihåg mig",
+  "forgotPasswordQuestion": "Glömt lösenord?",
+  "forgotPasswordWord": "Glömt lösenord",
+  "pleaseEnterYourPhoneNumber": "Ange ditt telefonnummer",
+  "pleaseEnterAValidPhoneNumber": "Ange ett giltigt telefonnummer",
+  "pleaseEnterYourPassword": "Ange ditt lösenord",
+  "passwordMustBeAtLeast8Characters": "Lösenordet måste vara minst 8 tecken",
+  "register": "Registrera",
+  "firstName": "Förnamn",
+  "lastName": "Efternamn",
+  "email": "E-post",
+  "checkPrivacy": "Genom att skapa ett konto godkänner du våra användarvillkor och integritetspolicy",
+  "privacyAndCondition": "Vår integritet och villkor",
+  "passwordConfirmation": "Bekräfta lösenord",
+  "alreadyHaveAnAccount": "Har du redan ett konto,",
+  "phoneNumberAlreadyRegistered": "Telefonnummer redan registrerat",
+  "pleaseEnterYourFirstName": "Ange ditt förnamn",
+  "pleaseEnterYourLastName": "Ange ditt efternamn",
+  "pleaseEnterYourEmail": "Ange din e-post",
+  "pleaseEnterAValidEmail": "Ange en giltig e-post",
+  "pleaseConfirmYourPassword": "Bekräfta ditt lösenord",
+  "passwordsDoNotMatch": "Lösenorden matchar inte",
+  "enterTheCode": "Ange koden",
+  "enterThe4NumbersThatWereSentToYourPhone": "OTP skickas till <a>{phoneNumber}</a>",
+  "enterConfirmationCode": "Ange bekräftelsekod",
+  "didntReceiveTheVerificationCoderesendTheVerificationCode": "Fick du inte verifieringskoden? <a>Skicka verifieringskoden igen</a>",
+  "pleaseEnterTheActivationCode": "Ange aktiveringskoden",
+  "forgot": "Glömt lösenord",
+  "continueBtn": "Fortsätt",
+  "changePassword": "Ändra lösenord",
+  "newPassword": "Nytt lösenord",
+  "enterNewPassword": "Ange nytt lösenord",
+  "newPasswordConfirmation": "Bekräfta nytt lösenord",
+  "pleaseEnterYourNewPassword": "Ange ditt nya lösenord",
+  "resendOtp": "Skicka OTP igen",
+  "enterOtpCode": "Ange OTP-kod",
+  "otpIsSendTo": "OTP skickas till <a>{phoneNumber}</a>",
+  "pleaseConfirmYourNewPassword": "Bekräfta ditt nya lösenord",
+  "passwordsDoesNotMatch": "Lösenorden matchar inte",
+  "hello": "Hej\n<a>{userName}</a>",
+  "@hello": {
+    "placeholders": {
+      "userName": {}
+    }
+  },
+  "findAHomeApartment": "Hitta ett hem, lägenhet",
+  "addAnAd": "Lägg till en annons",
+  "pricePerMonth": "{price} <a>/Månad</a>",
+  "@pricePerMonth": {
+    "placeholders": {
+      "price": {}
+    }
+  },
+  "sell": "Sälj",
+  "rent": "Hyr",
+  "perMonth": "Per månad",
+  "locationAndUtilities": "Plats och bekvämligheter",
+  "evaluations": "Bedömningar",
+  "viewAll": "Visa alla",
+  "rating": "{ratingCount} Betyg",
+  "@rating": {
+    "placeholders" : {
+      "ratingCount": {}
+    }
+  },
+  "awayFromYourLocation": "{location} från din plats",
+  "callNow": "Ring nu",
+  "areYouSureYouWantToCloseTheApp": "Är du säker på att du vill stänga appen?",
+  "yes": "Ja",
+  "no": "Nej",
+  "bookmarks": "Favoriter",
+  "settings": "Inställningar",
+  "language": "Språk",
+  "deleteAccount": "Ta bort konto",
+  "areYouSureYouWantToDeleteYourAccount": "Är du säker på att du vill ta bort ditt konto?",
+  "logout": "Logga ut",
+  "myAds": "Mina annonser",
+  "confirm": "Bekräfta",
+  "next": "Nästa",
+  "yourPropertyHasBeenSuccessfullyAdded": "Din fastighet har lagts till",
+  "finish": "Slutför",
+  "addMore": "Lägg till mer",
+  "helloFillInTheDetailsOfYourProperty": "Hej, Fyll i detaljerna för din <a>fastighet</a>",
+  "propertyDescription": "Fastighetsbeskrivning",
+  "propertyType": "Fastighetstyp",
+  "whereIsTheLocation": "Var är <a>platsen</a>?",
+  "addPhotosOfYourProperty": "Lägg till <a>foton</a> av din fastighet",
+  "almostDoneContinueFillingOutTheInformation": "Nästan klart. Fortsätt fylla i informationen",
+  "rentalPrice": "Hyrespris",
+  "propertyDetails": "Fastighetsdetaljer",
+  "environmentFacilities": "Miljö/Bekvämligheter",
+  "personalAccount": "Personligt konto",
+  "legalDivisions": "Juridiska avdelningar",
+  "search": "Sök",
+  "searchFor": "Sök efter...",
+  "brief": "Kortfattat",
+  "ratings": "Betyg",
+  "socialMediaLinks": "Sociala medier-länkar",
+  "facebook": "Facebook",
+  "twitter": "Twitter",
+  "youtube": "YouTube",
+  "instagram": "Instagram",
+  "snapchat": "Snapchat",
+  "tiktok": "TikTok",
+  "pinterest": "Pinterest",
+  "aboutUs": "Om oss",
+  "realStateOffices": "Fastighetskontor",
+  "bestConstructionCompanies": "Bästa byggföretag",
+  "realEstates": "Fastigheter",
+  "updateAd": "Uppdatera annons",
+  "changeStatus": "Ändra status",
+  "deleteAd": "Ta bort annons",
+  "addYourReview": "Lägg till din recension",
+  "submitReview": "Skicka recension",
+  "electricity": "El",
+  "waterSupply": "Vattenförsörjning",
+  "gasSupply": "Gasförsörjning",
+  "sewageSystem": "Avloppssystem",
+  "internetWiFi": "Internet/Wi-Fi",
+  "cableTV": "Kabel-TV",
+  "solarPower": "Solenergi",
+  "trashCollection": "Soporhämtning",
+  "recyclingServices": "Återvinningsservice",
+  "heating": "Uppvärmning",
+  "airConditioning": "Luftkonditionering",
+  "smartHomeFeatures": "Smart hem-funktioner",
+  "fullyFurnished": "Fullt möblerad",
+  "modernKitchen": "Modert kök",
+  "walkInCloset": "Walk-in garderob",
+  "laundryRoom": "Tvättrum",
+  "homeOffice": "Hemkontor",
+  "fireplace": "Öppna spisen",
+  "elevator": "Hiss",
+  "gymFitnessCenter": "Gym/Fitnesscenter",
+  "saunaSteamRoom": "Bastu/Ångrum",
+  "indoorPool": "Inomhuspool",
+  "homeTheater": "Hemma bio",
+  "securitySystem": "Säkerhetssystem",
+  "petFriendlyFeatures": "Husdjursvänliga funktioner",
+  "balconyTerrace": "Balkong/Terrass",
+  "gardenYard": "Trädgård/Gård",
+  "swimmingPool": "Simbassäng",
+  "parking": "Parkering (Garage, Infart, Övertäckt parkering)",
+  "playground": "Lekplats",
+  "bbqArea": "Grillplats",
+  "outdoorSeating": "Utomhus sittplats",
+  "privateBeachAccess": "Privat strandtillgång",
+  "rooftopDeck": "Takdäck",
+  "fencedYard": "Inhägnad gård",
+  "security24_7": "24/7 Säkerhet",
+  "gatedCommunity": "Gated community",
+  "clubhouse": "Klubbhus",
+  "sharedGym": "Delat gym",
+  "sharedPool": "Delad pool",
+  "tennisBasketballCourt": "Tennis/Basketplan",
+  "walkingJoggingTrails": "Promenad/Joggingstråk",
+  "dogPark": "Hundpark",
+  "conciergeService": "Concierge-service",
+  "communityGarden": "Gemensam trädgård",
+  "eventSpaces": "Evenemangsutrymmen",
+  "bikeStorage": "Cykelförvaring",
+  "carChargingStations": "Biluppladdningsstationer (EL-uppladdning)",
+  "highSpeedInternet": "Höghastighetsinternet",
+  "conferenceRooms": "Konferensrum",
+  "receptionArea": "Reception",
+  "cafeteria": "Kafeteria",
+  "parkingLot": "Parkering",
+  "securityServices": "Säkerhetstjänster",
+  "restrooms": "Toaletter",
+  "storageSpace": "Förvaringsutrymme",
+  "wheelchairAccessibility": "Rullstolsanpassning",
+  "energyEfficientAppliances": "Energieffektiva apparater",
+  "waterEfficientFixtures": "Vatteneffektiva armaturer",
+  "greenBuildingCertification": "Grön byggcertifiering (LEED, ENERGY STAR)",
+  "proximityToPublicTransport": "Närhet till kollektivtrafik",
+  "proximityToSchools": "Närhet till skolor",
+  "proximityToShoppingCenters": "Närhet till köpcentrum",
+  "proximityToHospitals": "Närhet till sjukhus",
+  "proximityToParks": "Närhet till parker",
+  "noiseReductionFeatures": "Bullerreducerande funktioner",
+  "noReviews": "Inga recensioner",
+  "beTheFirstToReviewThisProperty": "Var först med att recensera denna fastighet",
+  "categories": "Kategorier",
+  "constructionCompanies": "Byggföretag",
+  "realEstateOffices": "Fastighetskontor",
+  "pinIsIncorrect": "PIN-koden är felaktig",
+  "skip": "Hoppa över",
+  "bedroom": "Sovrum",
+  "bathroom": "Badrum",
+  "kitchen": "Kök",
+  "livingRoom": "Vardagsrum",
+  "balcony": "Balkong",
+  "ignore": "Ignorera",
+  "doNotShowAgain": "Visa inte igen",
+  "startYourJourney": "Börja din resa för att ansluta utan \ngränser – gå med nu och kom närmare dem som betyder mest.",
+  "betterCallManagement": "Bättre samtalshantering, bättre produktivitet",
+  "yourCarBrokeDown": "Blev din bil trasig? Oroa dig inte, vi tar dig dit",
+  "start": "Starta",
+  "doNotLetTheCostStopYou": "Låt inte kostnaden stoppa dig... med Cark har vi fixat det åt dig",
+  "welcomeToCarak": "Välkommen till Carak",
+  "contactUs": "Kontakta oss",
+  "others": "Andra",
+  "address": "Adress",
+  "whatsapp": "Whatsapp",
+  "searchNow": "Sök nu",
+  "selectTheTypeOfAdYouWantToAdd": "Välj typ av annons du vill lägga till",
+  "normalAd": "Normal annons",
+  "featuredAd": "Utvald annons",
+  "officeName": "Fastighetsföretagsnamn",
+  "officeAddress": "Fastighetsföretagsadress",
+  "registerAsUser": "Användare",
+  "registerAsOffice": "Fastighetsföretag",
+  "callNowOnWhatsapp": "Ring nu på Whatsapp",
+  "price": "Pris",
+  "noUnitsFound": "Inga enheter hittades",
+  "@timeAgo": {
+    "description": "Tid sedan meddelanden med pluralisering"
+  },
+  "timeAgo": "{count, plural, =0 {just nu} =1 {1 sekund sedan} other {{count} sekunder sedan}}",
+  "timeAgoMinute": "{count, plural, =1 {1 minut sedan} other {{count} minuter sedan}}",
+  "timeAgoHour": "{count, plural, =1 {1 timme sedan} other {{count} timmar sedan}}",
+  "timeAgoDay": "{count, plural, =1 {1 dag sedan} other {{count} dagar sedan}}",
+  "changePassRequestSuccess": "Din begäran om lösenordsändring skickades till administratörerna, de kommer att kontakta dig snart",
+  "propertyDescriptionMustBeAdded": "Fastighetsbeskrivning måste läggas till",
+  "priceMustBeAdded": "Pris måste läggas till",
+  "selectedLocation": "Vald plats",
+  "locationPermissionIsDenied": "Platsbehörighet nekas.",
+  "locationServiceIsDisabled": "Platstjänsten är inaktiverad.",
+  "propertyImages": "Fastighetsbilder",
+  "propertyImagesMustBeAdded": "Fastighetsbilder måste läggas till",
+  "call": "Ring",
+  "engineeringOffices": "Ingenjörskontor",
+  "continueAsAGuest": "Fortsätt som gäst",
+  "selectArea": "Välj område",
+  "createAdFormIndividuals": "Skapa annonsformulär (Privatpersoner)",
+  "termsOfAddition": "Villkor för tillägg",
+  "whyDoYouWantToDeleteThisAd": "Varför vill du ta bort denna annons?",
+  "sold": "Såld",
+  "changedMyMind": "Jag ångrade mig",
+  "includePropertyImagesOnly": "Inkludera endast fastighetsrelaterade bilder (valfritt fält)",
+  "enterPriceCorrectly": "Ange priset i korrekt format (valfritt fält)",
+  "enterBasicDetails": "Ange område, syfte, typ och detaljer",
+  "selectDetailsAccurately": "Välj område, syfte, typ och kategori korrekt",
+  "mentionAreaSize": "Nämn detaljer som område/storlek",
+  "writeInSimpleArabic": "Skriv på enkelt och tydligt arabiska",
+  "scrollForMore": "Scrolla för mer",
+  "iqd": "IQD",
+  "shareLink": "kolla in denna annons https://akark.coddiv.com/product/{productId}",
+  "@shareLink" : {
+    "placeholders": {
+      "productId": {}
+    }
+  },
+  "checkOutThisAd": "Kolla in denna annons",
+  "saled": "Såld",
+  "addImages": "Lägg till bild(er)",
+  "whatsappChat": "Whatsapp-chatt",
+  "month": "Månad",
+  "featured": "Utvald",
+  "whatsappMessage": "Hej, jag är intresserad av din fastighet *{description}* listad för *{price} IQD*. Kan du ge mer detaljer? \nhttps://akark.coddiv.com/product/{id}",
+  "@whatsappMessage": {
+    "placeholders": {
+      "description": {},
+      "price": {},
+      "id": {}
+    }
+  },
+  "pending": "Väntande",
+  "approved": "Godkänd",
+  "rejected": "Avvisad",
+  "notifications": "Notifikationer",
+  "youHaveNoNotificationsYet": "Du har inga notifikationer ännu",
+  "region": "Region",
+  "home": "Hem",
+  "profile": "Profil",
+  "chats": "Chattar",
+  "publicAuctions": "Offentliga auktioner",
+  "newAds": "Nya annonser",
+  "displayAd": "Visa annons",
+  "more": "Mer",
+  "join": "Gå med",
+  "share": "Dela",
+  "packages": "Paket",
+  "blog": "Blogg",
+  "createAd": "Skapa annons",
+  "selectAdType": "Välj annonstyp",
+  "buy": "Köp",
+  "auction": "Auktion",
+  "trade": "Handel",
+  "adTitle": "Annonstitel",
+  "adDescription": "Annonstbeskrivning",
+  "status": "Status",
+  "New": "Ny",
+  "used": "Begagnad",
+  "ad": "annons",
+  "selectType": "Välj typ",
+  "cancel": "avbryt",
+  "createNewAccount": "Skapa nytt konto",
+  "compareBetweenItems": "jämför mellan objekt",
+  "pleaseEnterOtp": "Ange OTP",
+  "otpMustBe6Digits": "OTP måste vara 6 siffror",
+  "seconds": "sekunder",
+  "otpResentSuccessfully": "OTP skickades igen",
+  "welcome": "Välkommen till Carak",
+  "create_account": "Skapa nytt konto",
+  "no_account": "Jag har inget konto, skapa ett",
+  "email_or_phone": "E-post eller mobilnummer",
+  "forgot_password": "Glömt lösenord?",
+  "remember_me": "Kom ihåg mig",
+  "reset_password": "Återställ lösenord",
+  "new_password": "Ange nytt lösenord",
+  "confirm_password": "Bekräfta nytt lösenord",
+  "otp_enter": "Ange OTP-kod",
+  "resend": "Skicka igen?",
+  "services": "Tjänster",
+  "service_details": "Tjänstdetaljer",
+  "service_price": "Tjänstpris",
+  "service_features": "Tjänstfunktioner",
+  "payment_details": "Betalningsdetaljer",
+  "secure_payment": "Säker betalning",
+  "bank_card_number": "Bankkortsnummer",
+  "cvv_code": "CVV-kod",
+  "expiry_date": "Utgångsdatum",
+  "coupon_code": "Lägg till kupongkod",
+  "schedule_order": "Schemalägg order",
+  "agree_terms": "Jag godkänner villkoren",
+  "step1": "Steg 1 - Slutför bokning",
+  "step2": "Steg 2 - Välj plats",
+  "step3": "Steg 3 - Granska information",
+  "total_cost": "Total kostnad",
+  "sub_total": "Delsumma",
+  "service_fee": "Tjänstavgift",
+  "grand_total": "Totalsumma (moms inkluderad)",
+  "feedback": "Hur var din upplevelse med oss?",
+  "excellent": "Utmärkt",
+  "very_good": "Mycket bra",
+  "good": "Bra",
+  "bad": "Dålig",
+  "comment": "Kommentar",
+  "thank_you": "Tack för din tid",
+  "about_app": "Om appen",
+  "privacy_policy": "Integritetspolicy",
+  "support": "Teknisk support",
+  "send": "Skicka",
+  "back": "Tillbaka",
+  "are_you_sure_exit": "Är du säker på att du vill avsluta?",
+  "requests": "Begäranden",
+  "request": "begäran",
+  "request_details": "Begärandedetaljer",
+  "store": "Butik",
+  "loading": "Laddar",
+  "un_known": "Okänd",
+  "maintenance_services": "Underhåll",
+  "emergency_services": "Akutservice",
+  "tires_and_wheels": "Däck och hjul",
+  "spare_parts": "Reservdelar",
+  "tires_wheels": "Däck & Hjul",
+  "technician_services": "Teknikertjänster",
+  "on_site_service": "På plats-tjänst",
+  "all": "Alla",
+  "confirm_order": "Bekräfta order",
+  "service_advantages": "Tjänstfördelar",
+  "service_description": "Med Cark behöver du inte längre oroa dig för däck! Vi erbjuder högkvalitativ däckbyte, hjulinställning och hjulinställningstjänster, levererade snabbt och effektivt, antingen på centret eller på din plats. Du kan välja bland de bästa märkena, och våra tekniska team garanterar säker installation och optimal prestanda för ditt fordon, så att du kan köra med lugn och ro.",
+  "first_step": "Första steget",
+  "complete_booking": "Slutför bokning",
+  "requestSchedule": "Begär schema",
+  "i_agree_on": "Jag godkänner",
+  "terms_and_conditions": "Villkor",
+  "bank_details": "Bankdetaljer",
+  "card_number": "Kortnummer",
+  "cvv": "CVV",
+  "add_coupon_code": "Lägg till kupongkod",
+  "payment_method": "Betalningsmetod",
+  "amount_reserved": "Belopp reserverat via Xescrow",
+  "meeting_delivery": "Möte äger rum mellan båda parter för att leverera produkten",
+  "A_fee_of_SAR_will_be_deducted_from_your_card": "En avgift på SAR 3,67 kommer att dras från ditt kort för att verifiera det. Beloppet återbetalas omedelbart.",
+  "start_date": "Startdatum",
+  "end_date": "Slutdatum",
+  "start_time": "Starttid",
+  "end_time": "Sluttid",
+  "second_step": "Andra steget",
+  "third_step": "Tredje steget",
+  "failed_to_select_location": "Misslyckades med att välja plats",
+  "search_location": "Sök",
+  "select_location": "Välj plats",
+  "data_review": "Dataöversyn",
+  "seller_phone": "Säljarens telefon",
+  "buyer_information": "Köparinformation",
+  "full_name": "Fullständigt namn",
+  "total_service_cost": "Total tjänstkostnad",
+  "stc_pay": "STC Pay",
+  "total_service_cost_with_vat": "Total tjänstkostnad (med moms)",
+  "service_review": "Tjänstgranskning",
+  "buyerInformation": "Köparinformation",
+  "totalCost": "Total kostnad",
+  "grandTotal": "Totalsumma",
+  "subtotal": "Delsumma",
+  "serviceFee": "Tjänstavgift",
+  "totalVat": "Totalt (moms)",
+  "how_was_your_experience_with_us": "Hur var din upplevelse med oss?",
+  "submit": "Skicka",
+  "thanks_for_time": "Tack för din tid",
+  "come_back": "Kom tillbaka",
+  "personal_details": "Personuppgifter",
+  "personal_info": "Personlig information",
+  "account_settings": "Kontoinställningar",
+  "auctions": "Auktioner",
+  "technical_support": "Teknisk support",
+  "terms_of_use": "Användarvillkor",
+  "alerts": "Varningar",
+  "updates": "Uppdateringar",
+  "change_language": "Ändra språk",
+  "name": "Namn",
+  "phone": "Telefon",
+  "leave_your_message": "Lämna ditt meddelande",
+  "about_app_description": "\"Taskora Provider\" är en omfattande app som kopplar dig med ett brett utbud av professionella hem- och tekniska tjänsteleverantörer, allt med lätthet och bekvämlighet. Oavsett om du behöver en rörmokare, en apparattekniker, en elektronikexpert eller någon annan tjänst, erbjuder appen ett flexibelt och säkert sätt att boka rätt tjänst vid din önskade tid. Ragha Provider syftar till att förenkla ditt dagliga liv med sitt användarvänliga gränssnitt, transparenta leverantörsbetyg och uppdateringar av orderstatus i realtid.",
+  "privacy_policy_description": "På Taskura Provider respekterar vi din integritet och är fast beslutna att skydda dina personuppgifter. Vi samlar endast in den information som är nödvändig för att tillhandahålla och förbättra vår tjänst, såsom ditt namn, telefonnummer och plats. Din information kommer inte att delas med några tredje parter utanför tjänstetillhandahållandet, och den lagras med avancerade säkerhetssystem. Genom att använda applikationen godkänner du denna integritetspolicy, och vi kommer att meddela dig om eventuella framtida ändringar i denna policy.",
+  "orders": "Ordrar",
+  "order_details": "Orderdetaljer",
+  "previous_orders": "Tidigare ordrar",
+  "current_orders": "Nuvarande ordrar",
+  "order_code": "orderkod",
+  "track_order": "Spåra order",
+  "quantity": "Kvantitet",
+  "total": "Totalt",
+  "order_accepted": "Orderleveransen har accepterats",
+  "order_pending": "Ordern förbereds",
+  "order_ready": "Din order är redo för leverans",
+  "order_delivered": "Ordern har levererats",
+  "pleaseEnterYourName": "Ange ditt namn",
+  "pleaseEnterAValidPassword": "Ange ett giltigt lösenord",
+  "pleaseEnterYourConfirmPassword": "Ange ditt bekräftelselösenord",
+  "warning": "Varning",
+  "pleaseAcceptTheTermsAndConditions": "Godkänn villkoren",
+  "codeResend": "Kod skickades igen",
+  "codeResendError": "Fel vid återsändning av kod",
+  "oldPassword": "Gammalt lösenord",
+  "confirmPassword": "Bekräfta lösenord",
+  "pleaseEnterYourOldPassword": "Ange ditt gamla lösenord",
+  "passwordsMatch": "Lösenorden matchar",
+  "calls": "Samtal",
+  "scheduling": "Schemaläggning",
+  "groups": "Grupper"
+}
+
