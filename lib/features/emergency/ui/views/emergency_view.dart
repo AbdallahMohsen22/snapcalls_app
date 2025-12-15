@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 
 class EmergencyView extends StatelessWidget {
   const EmergencyView({super.key});
@@ -59,7 +60,7 @@ class EmergencyView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("الارقام الطارئة", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
-                    Text("عرض الكل", style: TextStyle(color: Colors.grey, fontSize: 12.sp)),
+                    Text(context.tr.viewAll, style: TextStyle(color: Colors.grey, fontSize: 12.sp)),
                   ],
                 ),
                 SizedBox(height: 12.h),

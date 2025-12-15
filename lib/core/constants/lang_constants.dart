@@ -3,6 +3,5 @@ class LangConstants {
 
   static const arabic = "ar";
   static const english = "en";
-  static const swedish = "sv";
   static const prefsLangKey = "prefsLangKey";
 }

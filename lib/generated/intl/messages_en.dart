@@ -652,6 +652,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "publicAuctions":
             MessageLookupByLibrary.simpleMessage("Public Auctions"),
         "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
+        "quickConnection":
+            MessageLookupByLibrary.simpleMessage("Quick Connection"),
         "rating": m8,
         "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
         "readyToExplore":
@@ -693,6 +695,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Sauna/Steam Room"),
         "schedule_order":
             MessageLookupByLibrary.simpleMessage("Schedule Order"),
+        "scheduledCalls":
+            MessageLookupByLibrary.simpleMessage("Scheduled Calls"),
         "scheduling": MessageLookupByLibrary.simpleMessage("Scheduling"),
         "scrollForMore":
             MessageLookupByLibrary.simpleMessage("Scroll for more"),

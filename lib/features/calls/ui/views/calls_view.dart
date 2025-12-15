@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 
 class CallsView extends StatelessWidget {
   const CallsView({super.key});
@@ -44,8 +45,8 @@ class CallsView extends StatelessWidget {
                Row(
                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                  children: [
-                   Text("المكالمات", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
-                   Text("عرض الكل", style: TextStyle(color: Colors.grey, fontSize: 12.sp)),
+                   Text(context.tr.calls, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
+                   Text(context.tr.viewAll, style: TextStyle(color: Colors.grey, fontSize: 12.sp)),
                  ],
                ),
                SizedBox(height: 12.h),

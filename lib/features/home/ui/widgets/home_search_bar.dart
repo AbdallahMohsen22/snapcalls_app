@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 
 class HomeSearchBar extends StatelessWidget {
@@ -19,7 +20,7 @@ class HomeSearchBar extends StatelessWidget {
       child: TextField(
         textAlign: TextAlign.right, // Arabic
         decoration: InputDecoration(
-          hintText: 'بحث عن .....', // "Search for..."
+          hintText: context.tr.searchFor, // "Search for..."
           border: InputBorder.none,
           prefixIcon: Padding(
             padding:  EdgeInsets.symmetric(horizontal: 10.w),

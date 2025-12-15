@@ -1,6 +1,6 @@
 {
   "@@locale": "sv",
-  
+
   "ErrorHandler_success": "framgång",
   "@ErrorHandler_success": {
     "description": "Meddelande som visas när en åtgärd lyckas."
@@ -185,7 +185,7 @@
   "@NoInternetWidget_noInternetConnection": {
     "description": "Meddelande som visas när det inte finns någon internetanslutning."
   },
-  
+
   "NoInternetWidget_checkInternetConnection": "Något är fel med din anslutning, försök igen om en stund",
   "@NoInternetWidget_checkInternetConnection": {
     "description": "Meddelande som instruerar användaren att kontrollera sin internetanslutning."
@@ -718,6 +718,7 @@
   "passwordsMatch": "Lösenorden matchar",
   "calls": "Samtal",
   "scheduling": "Schemaläggning",
-  "groups": "Grupper"
+  "groups": "Grupper",
+  "scheduledCalls": "Schemalagda samtal",
+  "quickConnection": "Snabb anslutning"
 }
-

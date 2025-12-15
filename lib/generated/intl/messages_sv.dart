@@ -654,6 +654,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "publicAuctions":
             MessageLookupByLibrary.simpleMessage("Offentliga auktioner"),
         "quantity": MessageLookupByLibrary.simpleMessage("Kvantitet"),
+        "quickConnection":
+            MessageLookupByLibrary.simpleMessage("Snabb anslutning"),
         "rating": m8,
         "ratings": MessageLookupByLibrary.simpleMessage("Betyg"),
         "readyToExplore":
@@ -693,6 +695,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "saunaSteamRoom": MessageLookupByLibrary.simpleMessage("Bastu/Ångrum"),
         "schedule_order":
             MessageLookupByLibrary.simpleMessage("Schemalägg order"),
+        "scheduledCalls":
+            MessageLookupByLibrary.simpleMessage("Schemalagda samtal"),
         "scheduling": MessageLookupByLibrary.simpleMessage("Schemaläggning"),
         "scrollForMore":
             MessageLookupByLibrary.simpleMessage("Scrolla för mer"),

@@ -676,5 +676,10 @@
   "calls": "المكالمات",
   "scheduling": "الجدولة",
   "groups": "المجموعات",
+  "scheduledCalls": "المكالمات المجدولة",
+  "quickConnection": "اتصال سريع",
+  "calls": "المكالمات",
+  "scheduling": "الجدولة",
+  "groups": "المجموعات",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }

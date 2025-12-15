@@ -642,6 +642,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "publicAuctions":
             MessageLookupByLibrary.simpleMessage("المزادات العلنية"),
         "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
+        "quickConnection": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
         "rating": m8,
         "ratings": MessageLookupByLibrary.simpleMessage("تقييمات"),
         "readyToExplore":
@@ -679,6 +680,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "saunaSteamRoom":
             MessageLookupByLibrary.simpleMessage("ساونا / غرفة بخار"),
         "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
+        "scheduledCalls":
+            MessageLookupByLibrary.simpleMessage("المكالمات المجدولة"),
         "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
         "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
         "search": MessageLookupByLibrary.simpleMessage("بحث"),

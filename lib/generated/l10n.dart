@@ -5102,6 +5102,16 @@ class S {
     );
   }
 
+  /// `Scheduled Calls`
+  String get scheduledCalls {
+    return Intl.message(
+      'Scheduled Calls',
+      name: 'scheduledCalls',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Calls`
   String get calls {
     return Intl.message(
@@ -5127,6 +5137,16 @@ class S {
     return Intl.message(
       'Groups',
       name: 'groups',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quick Connection`
+  String get quickConnection {
+    return Intl.message(
+      'Quick Connection',
+      name: 'quickConnection',
       desc: '',
       args: [],
     );

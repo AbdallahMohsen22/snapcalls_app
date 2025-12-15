@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
 
 class FastCallSection extends StatelessWidget {
@@ -17,7 +18,7 @@ class FastCallSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "اتصال سريع",
+                context.tr.quickConnection,
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -25,7 +26,7 @@ class FastCallSection extends StatelessWidget {
                 ),
               ), // Fast Call
               Text(
-                "عرض الكل",
+                context.tr.viewAll,
                 style: CustomTextStyle.k400RegularF12,
               ), // View All
             ],

@@ -716,8 +716,10 @@
   "confirmPassword": "Confirm Password",
   "pleaseEnterYourOldPassword": "Please enter your old password",
   "passwordsMatch": "Passwords match",
+  "scheduledCalls": "Scheduled Calls",
   "calls": "Calls",
   "scheduling": "Scheduling",
-  "groups": "Groups"
+  "groups": "Groups",
+  "quickConnection": "Quick Connection"
 }
 

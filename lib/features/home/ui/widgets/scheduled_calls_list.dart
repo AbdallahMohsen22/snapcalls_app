@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 
@@ -19,7 +20,7 @@ class ScheduledCallsList extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(bottom: 12.h),
               child: Text(
-                "المكالمات المجدولة", // Scheduled Calls
+                context.tr.scheduledCalls, // Scheduled Calls
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -30,7 +31,7 @@ class ScheduledCallsList extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(bottom: 12.h),
               child: Text(
-                "عرض الكل", // Scheduled Calls
+                context.tr.viewAll, // Scheduled Calls
                 style: CustomTextStyle.k400RegularF12,
               ),
             ),

@@ -37,7 +37,7 @@ class _VideoCallAndVoiceCallState extends State<VideoCallAndVoiceCall> {
               child: const Icon(Icons.add, color: AppColors.primaryColor),
             );
           }
-          final isSelected = selectedIndex == index;
+          //final isSelected = selectedIndex == index;
           return GestureDetector(
             onTap: () {
               setState(() {
