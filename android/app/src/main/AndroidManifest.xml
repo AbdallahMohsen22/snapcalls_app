@@ -3,7 +3,7 @@
 
 
     <application
-        android:label="Snap Calls"
+        android:label="Snapcall"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true"
