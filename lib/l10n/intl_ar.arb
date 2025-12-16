@@ -182,8 +182,8 @@
   },
   "error": "خطأ",
   "success": "نجاح",
-  "carak": "SnapCalls",
-  "@carak": {
+  "snapcall": "Snapcall",
+  "@snapcall": {
     "description": "اسم التطبيق"
   },
   "common_ok": "حسنًا",
@@ -673,6 +673,13 @@
   "oldPassword": "كلمة المرور القديمة",
   "confirmPassword": "تاكيد كلمة المرور",
   "pleaseEnterYourOldPassword": "الرجاء ادخال كلمة المرور القديمة",
-  "phoneNumber": "رقم الجوال",
+  "calls": "المكالمات",
+  "scheduling": "الجدولة",
+  "groups": "المجموعات",
+  "scheduledCalls": "المكالمات المجدولة",
+  "quickConnection": "اتصال سريع",
+  "calls": "المكالمات",
+  "scheduling": "الجدولة",
+  "groups": "المجموعات",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }

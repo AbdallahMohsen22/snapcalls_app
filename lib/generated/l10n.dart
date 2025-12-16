@@ -963,10 +963,10 @@ class S {
     );
   }
 
-  /// `Phone number`
+  /// `Phone Number`
   String get phoneNumber {
     return Intl.message(
-      'Phone number',
+      'Phone Number',
       name: 'phoneNumber',
       desc: '',
       args: [],
@@ -5101,6 +5101,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Scheduled Calls`
+  String get scheduledCalls {
+    return Intl.message(
+      'Scheduled Calls',
+      name: 'scheduledCalls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Calls`
+  String get calls {
+    return Intl.message(
+      'Calls',
+      name: 'calls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scheduling`
+  String get scheduling {
+    return Intl.message(
+      'Scheduling',
+      name: 'scheduling',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Groups`
+  String get groups {
+    return Intl.message(
+      'Groups',
+      name: 'groups',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quick Connection`
+  String get quickConnection {
+    return Intl.message(
+      'Quick Connection',
+      name: 'quickConnection',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -5110,6 +5160,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
     return const <Locale>[
       Locale.fromSubtags(languageCode: 'en'),
       Locale.fromSubtags(languageCode: 'ar'),
+      Locale.fromSubtags(languageCode: 'sv'),
     ];
   }
 

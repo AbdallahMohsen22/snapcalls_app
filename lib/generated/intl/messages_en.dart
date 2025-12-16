@@ -222,6 +222,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "callNow": MessageLookupByLibrary.simpleMessage("Call Now"),
         "callNowOnWhatsapp":
             MessageLookupByLibrary.simpleMessage("Call now on Whatsapp"),
+        "calls": MessageLookupByLibrary.simpleMessage("Calls"),
         "cancel": MessageLookupByLibrary.simpleMessage("cancel"),
         "carChargingStations": MessageLookupByLibrary.simpleMessage(
             "Car Charging Stations (EV Charging)"),
@@ -443,6 +444,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Grand Total (VAT included)"),
         "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
             "Green Building Certification (LEED, ENERGY STAR)"),
+        "groups": MessageLookupByLibrary.simpleMessage("Groups"),
         "gymFitnessCenter":
             MessageLookupByLibrary.simpleMessage("Gym/Fitness Center"),
         "heating": MessageLookupByLibrary.simpleMessage("Heating"),
@@ -569,7 +571,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "petFriendlyFeatures":
             MessageLookupByLibrary.simpleMessage("Pet-Friendly Features"),
         "phone": MessageLookupByLibrary.simpleMessage("Phone"),
-        "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
             "Phone number already registered"),
         "pinIsIncorrect":
@@ -650,6 +652,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "publicAuctions":
             MessageLookupByLibrary.simpleMessage("Public Auctions"),
         "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
+        "quickConnection":
+            MessageLookupByLibrary.simpleMessage("Quick Connection"),
         "rating": m8,
         "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
         "readyToExplore":
@@ -691,6 +695,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Sauna/Steam Room"),
         "schedule_order":
             MessageLookupByLibrary.simpleMessage("Schedule Order"),
+        "scheduledCalls":
+            MessageLookupByLibrary.simpleMessage("Scheduled Calls"),
+        "scheduling": MessageLookupByLibrary.simpleMessage("Scheduling"),
         "scrollForMore":
             MessageLookupByLibrary.simpleMessage("Scroll for more"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),

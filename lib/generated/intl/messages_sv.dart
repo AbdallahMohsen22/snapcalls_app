@@ -1,0 +1,855 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a sv locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'sv';
+
+  static String m0(errCode, err) => "Fel: ${errCode}, ${err}";
+
+  static String m1(errCode) => "Fel ${errCode}";
+
+  static String m2(location) => "${location} från din plats";
+
+  static String m3(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+
+  static String m4(errCode) => "Fel: ${errCode}";
+
+  static String m5(userName) => "Hej\n<a>${userName}</a>";
+
+  static String m6(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+
+  static String m7(price) => "${price} <a>/Månad</a>";
+
+  static String m8(ratingCount) => "${ratingCount} Betyg";
+
+  static String m9(productId) =>
+      "kolla in denna annons https://akark.coddiv.com/product/${productId}";
+
+  static String m10(count) =>
+      "${Intl.plural(count, zero: 'just nu', one: '1 sekund sedan', other: '${count} sekunder sedan')}";
+
+  static String m11(count) =>
+      "${Intl.plural(count, one: '1 dag sedan', other: '${count} dagar sedan')}";
+
+  static String m12(count) =>
+      "${Intl.plural(count, one: '1 timme sedan', other: '${count} timmar sedan')}";
+
+  static String m13(count) =>
+      "${Intl.plural(count, one: '1 minut sedan', other: '${count} minuter sedan')}";
+
+  static String m14(description, price, id) =>
+      "Hej, jag är intresserad av din fastighet *${description}* listad för *${price} IQD*. Kan du ge mer detaljer? \nhttps://akark.coddiv.com/product/${id}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "A_fee_of_SAR_will_be_deducted_from_your_card":
+            MessageLookupByLibrary.simpleMessage(
+                "En avgift på SAR 3,67 kommer att dras från ditt kort för att verifiera det. Beloppet återbetalas omedelbart."),
+        "ErrorHandler_badGateway":
+            MessageLookupByLibrary.simpleMessage("Ogiltiga data, försök igen"),
+        "ErrorHandler_badRequestError": MessageLookupByLibrary.simpleMessage(
+            "felaktig begäran. försök igen senare"),
+        "ErrorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+            "cachefel, försök igen senare"),
+        "ErrorHandler_conflictError": MessageLookupByLibrary.simpleMessage(
+            "konflikt hittades, försök igen senare"),
+        "ErrorHandler_connectionError": MessageLookupByLibrary.simpleMessage(
+            "Anslutning till servern misslyckades"),
+        "ErrorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+            "Anslutningstimeout med servern"),
+        "ErrorHandler_connectionToServerFailed":
+            MessageLookupByLibrary.simpleMessage(
+                "Anslutning till servern misslyckades på grund av internetanslutning"),
+        "ErrorHandler_defaultError": MessageLookupByLibrary.simpleMessage(
+            "något gick fel, försök igen senare"),
+        "ErrorHandler_forbiddenError": MessageLookupByLibrary.simpleMessage(
+            "förbjuden begäran. försök igen senare"),
+        "ErrorHandler_internalServerError":
+            MessageLookupByLibrary.simpleMessage(
+                "något gick fel, försök igen senare"),
+        "ErrorHandler_methodNotAllowedError":
+            MessageLookupByLibrary.simpleMessage(
+                "Ej stöds, försök igen senare"),
+        "ErrorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+            "Denna URL är inte längre tillgänglig"),
+        "ErrorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+            "Välj ett alternativ för att fortsätta"),
+        "ErrorHandler_noContent":
+            MessageLookupByLibrary.simpleMessage("framgång utan innehåll"),
+        "ErrorHandler_noInternetError": MessageLookupByLibrary.simpleMessage(
+            "Kontrollera din internetanslutning"),
+        "ErrorHandler_notFoundError": MessageLookupByLibrary.simpleMessage(
+            "url hittades inte, försök igen senare"),
+        "ErrorHandler_paymentRequired":
+            MessageLookupByLibrary.simpleMessage("Betalning krävs"),
+        "ErrorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+            "Permanent omdirigering, metod och kropp kommer inte att ändras"),
+        "ErrorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+            "Mottagningstimeout i anslutning med servern"),
+        "ErrorHandler_requestError": MessageLookupByLibrary.simpleMessage(
+            "Begäran till servern avbröts"),
+        "ErrorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+            "Sändningstimeout i anslutning med servern"),
+        "ErrorHandler_serviceUnavailable":
+            MessageLookupByLibrary.simpleMessage("Servern är under underhåll"),
+        "ErrorHandler_somethingWentWrong":
+            MessageLookupByLibrary.simpleMessage("Något gick fel"),
+        "ErrorHandler_success":
+            MessageLookupByLibrary.simpleMessage("framgång"),
+        "ErrorHandler_timeoutError":
+            MessageLookupByLibrary.simpleMessage("timeout, försök igen senare"),
+        "ErrorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+            "För många begäranden. Försök igen senare."),
+        "ErrorHandler_unauthorizedError": MessageLookupByLibrary.simpleMessage(
+            "användare obehörig, försök igen senare"),
+        "ErrorHandler_unavailableForLegalReasons":
+            MessageLookupByLibrary.simpleMessage(
+                "Åtkomst till denna resurs nekas av juridiska skäl."),
+        "ErrorHandler_unknownError": MessageLookupByLibrary.simpleMessage(
+            "något gick fel, försök igen senare"),
+        "ErrorHandler_unknownErrorOccurred":
+            MessageLookupByLibrary.simpleMessage("Okänt fel uppstod"),
+        "ErrorHandler_unprocessableContentError":
+            MessageLookupByLibrary.simpleMessage(
+                "obearbetningsbar data, kontrollera den och försök igen"),
+        "ErrorWidgets_errorCode":
+            MessageLookupByLibrary.simpleMessage("Felkod"),
+        "ErrorWidgets_errorContext":
+            MessageLookupByLibrary.simpleMessage("Felkontext"),
+        "ErrorWidgets_errorOccurred":
+            MessageLookupByLibrary.simpleMessage("Ett fel uppstod!"),
+        "ErrorWidgets_errorSummary":
+            MessageLookupByLibrary.simpleMessage("Felöversikt"),
+        "ErrorWidgets_exception":
+            MessageLookupByLibrary.simpleMessage("Undantag"),
+        "GeneralMessages_error": m0,
+        "GeneralMessages_noImageAvailable":
+            MessageLookupByLibrary.simpleMessage("Ingen bild tillgänglig"),
+        "GeneralMessages_stateError": m1,
+        "New": MessageLookupByLibrary.simpleMessage("Ny"),
+        "NoInternetWidget_checkInternetConnection":
+            MessageLookupByLibrary.simpleMessage(
+                "Något är fel med din anslutning, försök igen om en stund"),
+        "NoInternetWidget_noInternetConnection":
+            MessageLookupByLibrary.simpleMessage("Ingen internetanslutning"),
+        "aboutUs": MessageLookupByLibrary.simpleMessage("Om oss"),
+        "about_app": MessageLookupByLibrary.simpleMessage("Om appen"),
+        "about_app_description": MessageLookupByLibrary.simpleMessage(
+            "\"Taskora Provider\" är en omfattande app som kopplar dig med ett brett utbud av professionella hem- och tekniska tjänsteleverantörer, allt med lätthet och bekvämlighet. Oavsett om du behöver en rörmokare, en apparattekniker, en elektronikexpert eller någon annan tjänst, erbjuder appen ett flexibelt och säkert sätt att boka rätt tjänst vid din önskade tid. Ragha Provider syftar till att förenkla ditt dagliga liv med sitt användarvänliga gränssnitt, transparenta leverantörsbetyg och uppdateringar av orderstatus i realtid."),
+        "account_settings":
+            MessageLookupByLibrary.simpleMessage("Kontoinställningar"),
+        "ad": MessageLookupByLibrary.simpleMessage("annons"),
+        "adDescription":
+            MessageLookupByLibrary.simpleMessage("Annonstbeskrivning"),
+        "adTitle": MessageLookupByLibrary.simpleMessage("Annonstitel"),
+        "addAnAd": MessageLookupByLibrary.simpleMessage("Lägg till en annons"),
+        "addImages": MessageLookupByLibrary.simpleMessage("Lägg till bild(er)"),
+        "addMore": MessageLookupByLibrary.simpleMessage("Lägg till mer"),
+        "addPhotosOfYourProperty": MessageLookupByLibrary.simpleMessage(
+            "Lägg till <a>foton</a> av din fastighet"),
+        "addYourReview":
+            MessageLookupByLibrary.simpleMessage("Lägg till din recension"),
+        "add_coupon_code":
+            MessageLookupByLibrary.simpleMessage("Lägg till kupongkod"),
+        "address": MessageLookupByLibrary.simpleMessage("Adress"),
+        "agree_terms":
+            MessageLookupByLibrary.simpleMessage("Jag godkänner villkoren"),
+        "airConditioning":
+            MessageLookupByLibrary.simpleMessage("Luftkonditionering"),
+        "alerts": MessageLookupByLibrary.simpleMessage("Varningar"),
+        "all": MessageLookupByLibrary.simpleMessage("Alla"),
+        "almostDoneContinueFillingOutTheInformation":
+            MessageLookupByLibrary.simpleMessage(
+                "Nästan klart. Fortsätt fylla i informationen"),
+        "alreadyHaveAnAccount":
+            MessageLookupByLibrary.simpleMessage("Har du redan ett konto,"),
+        "amount_reserved": MessageLookupByLibrary.simpleMessage(
+            "Belopp reserverat via Xescrow"),
+        "approved": MessageLookupByLibrary.simpleMessage("Godkänd"),
+        "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
+            "Är du säker på att du vill stänga appen?"),
+        "areYouSureYouWantToDeleteYourAccount":
+            MessageLookupByLibrary.simpleMessage(
+                "Är du säker på att du vill ta bort ditt konto?"),
+        "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
+            "Är du säker på att du vill avsluta?"),
+        "auction": MessageLookupByLibrary.simpleMessage("Auktion"),
+        "auctions": MessageLookupByLibrary.simpleMessage("Auktioner"),
+        "awayFromYourLocation": m2,
+        "back": MessageLookupByLibrary.simpleMessage("Tillbaka"),
+        "bad": MessageLookupByLibrary.simpleMessage("Dålig"),
+        "balcony": MessageLookupByLibrary.simpleMessage("Balkong"),
+        "balconyTerrace":
+            MessageLookupByLibrary.simpleMessage("Balkong/Terrass"),
+        "bank_card_number":
+            MessageLookupByLibrary.simpleMessage("Bankkortsnummer"),
+        "bank_details": MessageLookupByLibrary.simpleMessage("Bankdetaljer"),
+        "bathroom": MessageLookupByLibrary.simpleMessage("Badrum"),
+        "bbqArea": MessageLookupByLibrary.simpleMessage("Grillplats"),
+        "beTheFirstToReviewThisProperty": MessageLookupByLibrary.simpleMessage(
+            "Var först med att recensera denna fastighet"),
+        "bedroom": MessageLookupByLibrary.simpleMessage("Sovrum"),
+        "bestConstructionCompanies":
+            MessageLookupByLibrary.simpleMessage("Bästa byggföretag"),
+        "betterCallManagement": MessageLookupByLibrary.simpleMessage(
+            "Bättre samtalshantering, bättre produktivitet"),
+        "bikeStorage": MessageLookupByLibrary.simpleMessage("Cykelförvaring"),
+        "blog": MessageLookupByLibrary.simpleMessage("Blogg"),
+        "bookmarks": MessageLookupByLibrary.simpleMessage("Favoriter"),
+        "brief": MessageLookupByLibrary.simpleMessage("Kortfattat"),
+        "buy": MessageLookupByLibrary.simpleMessage("Köp"),
+        "buyerInformation":
+            MessageLookupByLibrary.simpleMessage("Köparinformation"),
+        "buyer_information":
+            MessageLookupByLibrary.simpleMessage("Köparinformation"),
+        "cableTV": MessageLookupByLibrary.simpleMessage("Kabel-TV"),
+        "cafeteria": MessageLookupByLibrary.simpleMessage("Kafeteria"),
+        "call": MessageLookupByLibrary.simpleMessage("Ring"),
+        "callNow": MessageLookupByLibrary.simpleMessage("Ring nu"),
+        "callNowOnWhatsapp":
+            MessageLookupByLibrary.simpleMessage("Ring nu på Whatsapp"),
+        "calls": MessageLookupByLibrary.simpleMessage("Samtal"),
+        "cancel": MessageLookupByLibrary.simpleMessage("avbryt"),
+        "carChargingStations": MessageLookupByLibrary.simpleMessage(
+            "Biluppladdningsstationer (EL-uppladdning)"),
+        "carak": MessageLookupByLibrary.simpleMessage("Carak"),
+        "card_number": MessageLookupByLibrary.simpleMessage("Kortnummer"),
+        "categories": MessageLookupByLibrary.simpleMessage("Kategorier"),
+        "changePassRequestSuccess": MessageLookupByLibrary.simpleMessage(
+            "Din begäran om lösenordsändring skickades till administratörerna, de kommer att kontakta dig snart"),
+        "changePassword":
+            MessageLookupByLibrary.simpleMessage("Ändra lösenord"),
+        "changeStatus": MessageLookupByLibrary.simpleMessage("Ändra status"),
+        "change_language": MessageLookupByLibrary.simpleMessage("Ändra språk"),
+        "changedMyMind":
+            MessageLookupByLibrary.simpleMessage("Jag ångrade mig"),
+        "chats": MessageLookupByLibrary.simpleMessage("Chattar"),
+        "checkOutThisAd":
+            MessageLookupByLibrary.simpleMessage("Kolla in denna annons"),
+        "checkPrivacy": MessageLookupByLibrary.simpleMessage(
+            "Genom att skapa ett konto godkänner du våra användarvillkor och integritetspolicy"),
+        "clubhouse": MessageLookupByLibrary.simpleMessage("Klubbhus"),
+        "codeResend":
+            MessageLookupByLibrary.simpleMessage("Kod skickades igen"),
+        "codeResendError":
+            MessageLookupByLibrary.simpleMessage("Fel vid återsändning av kod"),
+        "come_back": MessageLookupByLibrary.simpleMessage("Kom tillbaka"),
+        "comment": MessageLookupByLibrary.simpleMessage("Kommentar"),
+        "common_cancel": MessageLookupByLibrary.simpleMessage("Avbryt"),
+        "common_confirm": MessageLookupByLibrary.simpleMessage("Bekräfta"),
+        "common_error": MessageLookupByLibrary.simpleMessage("Fel"),
+        "common_next": MessageLookupByLibrary.simpleMessage("Nästa"),
+        "common_no": MessageLookupByLibrary.simpleMessage("Nej"),
+        "common_ok": MessageLookupByLibrary.simpleMessage("OK"),
+        "common_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+            "Något gick fel. Starta om appen."),
+        "common_success": MessageLookupByLibrary.simpleMessage("Framgång"),
+        "common_yes": MessageLookupByLibrary.simpleMessage("Ja"),
+        "communityGarden":
+            MessageLookupByLibrary.simpleMessage("Gemensam trädgård"),
+        "compareBetweenItems":
+            MessageLookupByLibrary.simpleMessage("jämför mellan objekt"),
+        "complete_booking":
+            MessageLookupByLibrary.simpleMessage("Slutför bokning"),
+        "conciergeService":
+            MessageLookupByLibrary.simpleMessage("Concierge-service"),
+        "conferenceRooms": MessageLookupByLibrary.simpleMessage("Konferensrum"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Bekräfta"),
+        "confirmPassword":
+            MessageLookupByLibrary.simpleMessage("Bekräfta lösenord"),
+        "confirm_order": MessageLookupByLibrary.simpleMessage("Bekräfta order"),
+        "confirm_password":
+            MessageLookupByLibrary.simpleMessage("Bekräfta nytt lösenord"),
+        "constructionCompanies":
+            MessageLookupByLibrary.simpleMessage("Byggföretag"),
+        "contactUs": MessageLookupByLibrary.simpleMessage("Kontakta oss"),
+        "continueAsAGuest":
+            MessageLookupByLibrary.simpleMessage("Fortsätt som gäst"),
+        "continueBtn": MessageLookupByLibrary.simpleMessage("Fortsätt"),
+        "coupon_code":
+            MessageLookupByLibrary.simpleMessage("Lägg till kupongkod"),
+        "createAd": MessageLookupByLibrary.simpleMessage("Skapa annons"),
+        "createAdFormIndividuals": MessageLookupByLibrary.simpleMessage(
+            "Skapa annonsformulär (Privatpersoner)"),
+        "createNewAccount":
+            MessageLookupByLibrary.simpleMessage("Skapa nytt konto"),
+        "create_account":
+            MessageLookupByLibrary.simpleMessage("Skapa nytt konto"),
+        "current_orders":
+            MessageLookupByLibrary.simpleMessage("Nuvarande ordrar"),
+        "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
+        "cvv_code": MessageLookupByLibrary.simpleMessage("CVV-kod"),
+        "data_review": MessageLookupByLibrary.simpleMessage("Dataöversyn"),
+        "deleteAccount": MessageLookupByLibrary.simpleMessage("Ta bort konto"),
+        "deleteAd": MessageLookupByLibrary.simpleMessage("Ta bort annons"),
+        "didntReceiveTheVerificationCoderesendTheVerificationCode":
+            MessageLookupByLibrary.simpleMessage(
+                "Fick du inte verifieringskoden? <a>Skicka verifieringskoden igen</a>"),
+        "displayAd": MessageLookupByLibrary.simpleMessage("Visa annons"),
+        "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
+            "Låt inte kostnaden stoppa dig... med Cark har vi fixat det åt dig"),
+        "doNotShowAgain":
+            MessageLookupByLibrary.simpleMessage("Visa inte igen"),
+        "dogPark": MessageLookupByLibrary.simpleMessage("Hundpark"),
+        "dontHaveAnAccount":
+            MessageLookupByLibrary.simpleMessage("Har du inte ett konto,"),
+        "electricity": MessageLookupByLibrary.simpleMessage("El"),
+        "elevator": MessageLookupByLibrary.simpleMessage("Hiss"),
+        "email": MessageLookupByLibrary.simpleMessage("E-post"),
+        "email_or_phone":
+            MessageLookupByLibrary.simpleMessage("E-post eller mobilnummer"),
+        "emergency_services":
+            MessageLookupByLibrary.simpleMessage("Akutservice"),
+        "end_date": MessageLookupByLibrary.simpleMessage("Slutdatum"),
+        "end_time": MessageLookupByLibrary.simpleMessage("Sluttid"),
+        "energyEfficientAppliances":
+            MessageLookupByLibrary.simpleMessage("Energieffektiva apparater"),
+        "engineeringOffices":
+            MessageLookupByLibrary.simpleMessage("Ingenjörskontor"),
+        "enterBasicDetails": MessageLookupByLibrary.simpleMessage(
+            "Ange område, syfte, typ och detaljer"),
+        "enterConfirmationCode":
+            MessageLookupByLibrary.simpleMessage("Ange bekräftelsekod"),
+        "enterNewPassword":
+            MessageLookupByLibrary.simpleMessage("Ange nytt lösenord"),
+        "enterOtpCode": MessageLookupByLibrary.simpleMessage("Ange OTP-kod"),
+        "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
+            "Ange priset i korrekt format (valfritt fält)"),
+        "enterThe4NumbersThatWereSentToYourPhone": m3,
+        "enterTheCode": MessageLookupByLibrary.simpleMessage("Ange koden"),
+        "environmentFacilities":
+            MessageLookupByLibrary.simpleMessage("Miljö/Bekvämligheter"),
+        "error": MessageLookupByLibrary.simpleMessage("Fel"),
+        "errorHandler_badGateway":
+            MessageLookupByLibrary.simpleMessage("Ogiltiga data. Försök igen."),
+        "errorHandler_badRequest": MessageLookupByLibrary.simpleMessage(
+            "Felaktig begäran. Försök igen senare."),
+        "errorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+            "Cachefel. Försök igen senare."),
+        "errorHandler_conflict": MessageLookupByLibrary.simpleMessage(
+            "Konflikt hittades. Försök igen senare."),
+        "errorHandler_connectionError": MessageLookupByLibrary.simpleMessage(
+            "Anslutning till servern misslyckades."),
+        "errorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+            "Anslutningstimeout med servern."),
+        "errorHandler_forbidden": MessageLookupByLibrary.simpleMessage(
+            "Förbjuden begäran. Försök igen senare."),
+        "errorHandler_genericError": MessageLookupByLibrary.simpleMessage(
+            "Något gick fel. Försök igen senare."),
+        "errorHandler_internalServerError":
+            MessageLookupByLibrary.simpleMessage(
+                "Något gick fel. Försök igen senare."),
+        "errorHandler_methodNotAllowed": MessageLookupByLibrary.simpleMessage(
+            "Ej stöds. Försök igen senare."),
+        "errorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+            "Denna URL är inte längre tillgänglig."),
+        "errorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+            "Välj ett alternativ för att fortsätta."),
+        "errorHandler_noContent":
+            MessageLookupByLibrary.simpleMessage("Framgång utan innehåll."),
+        "errorHandler_noInternet": MessageLookupByLibrary.simpleMessage(
+            "Kontrollera din internetanslutning."),
+        "errorHandler_notFound": MessageLookupByLibrary.simpleMessage(
+            "URL hittades inte. Försök igen senare."),
+        "errorHandler_paymentRequired":
+            MessageLookupByLibrary.simpleMessage("Betalning krävs."),
+        "errorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+            "Permanent omdirigering. Metod och kropp kommer inte att ändras."),
+        "errorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+            "Mottagningstimeout i anslutning med servern."),
+        "errorHandler_requestCancelled": MessageLookupByLibrary.simpleMessage(
+            "Begäran till servern avbröts."),
+        "errorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+            "Sändningstimeout i anslutning med servern."),
+        "errorHandler_serviceUnavailable":
+            MessageLookupByLibrary.simpleMessage("Servern är under underhåll."),
+        "errorHandler_somethingWentWrong":
+            MessageLookupByLibrary.simpleMessage("Något gick fel."),
+        "errorHandler_success":
+            MessageLookupByLibrary.simpleMessage("Framgång"),
+        "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
+            "Begäran gick ut på tid. Försök igen senare."),
+        "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+            "För många begäranden. Försök igen senare."),
+        "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
+            "Användare obehörig. Försök igen senare."),
+        "errorHandler_unavailableForLegalReasons":
+            MessageLookupByLibrary.simpleMessage(
+                "Åtkomst nekad av juridiska skäl."),
+        "errorHandler_unknownError":
+            MessageLookupByLibrary.simpleMessage("Ett okänt fel uppstod."),
+        "errorHandler_unprocessableContent":
+            MessageLookupByLibrary.simpleMessage(
+                "Obearbetningsbar data. Kontrollera och försök igen."),
+        "errorWidgets_errorCode":
+            MessageLookupByLibrary.simpleMessage("Felkod"),
+        "errorWidgets_errorContext":
+            MessageLookupByLibrary.simpleMessage("Felkontext"),
+        "errorWidgets_errorOccurred":
+            MessageLookupByLibrary.simpleMessage("Ett fel uppstod!"),
+        "errorWidgets_errorSummary":
+            MessageLookupByLibrary.simpleMessage("Felöversikt"),
+        "errorWidgets_exception":
+            MessageLookupByLibrary.simpleMessage("Undantag"),
+        "evaluations": MessageLookupByLibrary.simpleMessage("Bedömningar"),
+        "eventSpaces":
+            MessageLookupByLibrary.simpleMessage("Evenemangsutrymmen"),
+        "excellent": MessageLookupByLibrary.simpleMessage("Utmärkt"),
+        "expiry_date": MessageLookupByLibrary.simpleMessage("Utgångsdatum"),
+        "facebook": MessageLookupByLibrary.simpleMessage("Facebook"),
+        "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
+            "Misslyckades med att välja plats"),
+        "featured": MessageLookupByLibrary.simpleMessage("Utvald"),
+        "featuredAd": MessageLookupByLibrary.simpleMessage("Utvald annons"),
+        "feedback": MessageLookupByLibrary.simpleMessage(
+            "Hur var din upplevelse med oss?"),
+        "fencedYard": MessageLookupByLibrary.simpleMessage("Inhägnad gård"),
+        "findAHomeApartment":
+            MessageLookupByLibrary.simpleMessage("Hitta ett hem, lägenhet"),
+        "finish": MessageLookupByLibrary.simpleMessage("Slutför"),
+        "fireplace": MessageLookupByLibrary.simpleMessage("Öppna spisen"),
+        "firstName": MessageLookupByLibrary.simpleMessage("Förnamn"),
+        "first_step": MessageLookupByLibrary.simpleMessage("Första steget"),
+        "forgot": MessageLookupByLibrary.simpleMessage("Glömt lösenord"),
+        "forgotPasswordQuestion":
+            MessageLookupByLibrary.simpleMessage("Glömt lösenord?"),
+        "forgotPasswordWord":
+            MessageLookupByLibrary.simpleMessage("Glömt lösenord"),
+        "forgot_password":
+            MessageLookupByLibrary.simpleMessage("Glömt lösenord?"),
+        "full_name": MessageLookupByLibrary.simpleMessage("Fullständigt namn"),
+        "fullyFurnished":
+            MessageLookupByLibrary.simpleMessage("Fullt möblerad"),
+        "gardenYard": MessageLookupByLibrary.simpleMessage("Trädgård/Gård"),
+        "gasSupply": MessageLookupByLibrary.simpleMessage("Gasförsörjning"),
+        "gatedCommunity":
+            MessageLookupByLibrary.simpleMessage("Gated community"),
+        "general_error": m4,
+        "good": MessageLookupByLibrary.simpleMessage("Bra"),
+        "grandTotal": MessageLookupByLibrary.simpleMessage("Totalsumma"),
+        "grand_total": MessageLookupByLibrary.simpleMessage(
+            "Totalsumma (moms inkluderad)"),
+        "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
+            "Grön byggcertifiering (LEED, ENERGY STAR)"),
+        "groups": MessageLookupByLibrary.simpleMessage("Grupper"),
+        "gymFitnessCenter":
+            MessageLookupByLibrary.simpleMessage("Gym/Fitnesscenter"),
+        "heating": MessageLookupByLibrary.simpleMessage("Uppvärmning"),
+        "hello": m5,
+        "helloFillInTheDetailsOfYourProperty":
+            MessageLookupByLibrary.simpleMessage(
+                "Hej, Fyll i detaljerna för din <a>fastighet</a>"),
+        "highSpeedInternet":
+            MessageLookupByLibrary.simpleMessage("Höghastighetsinternet"),
+        "home": MessageLookupByLibrary.simpleMessage("Hem"),
+        "homeOffice": MessageLookupByLibrary.simpleMessage("Hemkontor"),
+        "homeTheater": MessageLookupByLibrary.simpleMessage("Hemma bio"),
+        "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
+            "Hur var din upplevelse med oss?"),
+        "i_agree_on": MessageLookupByLibrary.simpleMessage("Jag godkänner"),
+        "ignore": MessageLookupByLibrary.simpleMessage("Ignorera"),
+        "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
+            "Inkludera endast fastighetsrelaterade bilder (valfritt fält)"),
+        "indoorPool": MessageLookupByLibrary.simpleMessage("Inomhuspool"),
+        "instagram": MessageLookupByLibrary.simpleMessage("Instagram"),
+        "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
+        "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+        "join": MessageLookupByLibrary.simpleMessage("Gå med"),
+        "kitchen": MessageLookupByLibrary.simpleMessage("Kök"),
+        "language": MessageLookupByLibrary.simpleMessage("Språk"),
+        "lastName": MessageLookupByLibrary.simpleMessage("Efternamn"),
+        "laundryRoom": MessageLookupByLibrary.simpleMessage("Tvättrum"),
+        "leave_your_message":
+            MessageLookupByLibrary.simpleMessage("Lämna ditt meddelande"),
+        "legalDivisions":
+            MessageLookupByLibrary.simpleMessage("Juridiska avdelningar"),
+        "livingRoom": MessageLookupByLibrary.simpleMessage("Vardagsrum"),
+        "loading": MessageLookupByLibrary.simpleMessage("Laddar"),
+        "locationAndUtilities":
+            MessageLookupByLibrary.simpleMessage("Plats och bekvämligheter"),
+        "locationPermissionIsDenied":
+            MessageLookupByLibrary.simpleMessage("Platsbehörighet nekas."),
+        "locationServiceIsDisabled": MessageLookupByLibrary.simpleMessage(
+            "Platstjänsten är inaktiverad."),
+        "login": MessageLookupByLibrary.simpleMessage("Logga in"),
+        "logout": MessageLookupByLibrary.simpleMessage("Logga ut"),
+        "maintenance_services":
+            MessageLookupByLibrary.simpleMessage("Underhåll"),
+        "meeting_delivery": MessageLookupByLibrary.simpleMessage(
+            "Möte äger rum mellan båda parter för att leverera produkten"),
+        "mentionAreaSize": MessageLookupByLibrary.simpleMessage(
+            "Nämn detaljer som område/storlek"),
+        "modernKitchen": MessageLookupByLibrary.simpleMessage("Modert kök"),
+        "month": MessageLookupByLibrary.simpleMessage("Månad"),
+        "more": MessageLookupByLibrary.simpleMessage("Mer"),
+        "myAds": MessageLookupByLibrary.simpleMessage("Mina annonser"),
+        "name": MessageLookupByLibrary.simpleMessage("Namn"),
+        "newAds": MessageLookupByLibrary.simpleMessage("Nya annonser"),
+        "newPassword": MessageLookupByLibrary.simpleMessage("Nytt lösenord"),
+        "newPasswordConfirmation":
+            MessageLookupByLibrary.simpleMessage("Bekräfta nytt lösenord"),
+        "new_password":
+            MessageLookupByLibrary.simpleMessage("Ange nytt lösenord"),
+        "next": MessageLookupByLibrary.simpleMessage("Nästa"),
+        "no": MessageLookupByLibrary.simpleMessage("Nej"),
+        "noReviews": MessageLookupByLibrary.simpleMessage("Inga recensioner"),
+        "noUnitsFound":
+            MessageLookupByLibrary.simpleMessage("Inga enheter hittades"),
+        "no_account": MessageLookupByLibrary.simpleMessage(
+            "Jag har inget konto, skapa ett"),
+        "noiseReductionFeatures": MessageLookupByLibrary.simpleMessage(
+            "Bullerreducerande funktioner"),
+        "normalAd": MessageLookupByLibrary.simpleMessage("Normal annons"),
+        "notifications": MessageLookupByLibrary.simpleMessage("Notifikationer"),
+        "officeAddress":
+            MessageLookupByLibrary.simpleMessage("Fastighetsföretagsadress"),
+        "officeName":
+            MessageLookupByLibrary.simpleMessage("Fastighetsföretagsnamn"),
+        "oldPassword": MessageLookupByLibrary.simpleMessage("Gammalt lösenord"),
+        "on_site_service":
+            MessageLookupByLibrary.simpleMessage("På plats-tjänst"),
+        "order_accepted": MessageLookupByLibrary.simpleMessage(
+            "Orderleveransen har accepterats"),
+        "order_code": MessageLookupByLibrary.simpleMessage("orderkod"),
+        "order_delivered":
+            MessageLookupByLibrary.simpleMessage("Ordern har levererats"),
+        "order_details": MessageLookupByLibrary.simpleMessage("Orderdetaljer"),
+        "order_pending":
+            MessageLookupByLibrary.simpleMessage("Ordern förbereds"),
+        "order_ready": MessageLookupByLibrary.simpleMessage(
+            "Din order är redo för leverans"),
+        "orders": MessageLookupByLibrary.simpleMessage("Ordrar"),
+        "others": MessageLookupByLibrary.simpleMessage("Andra"),
+        "otpIsSendTo": m6,
+        "otpMustBe6Digits":
+            MessageLookupByLibrary.simpleMessage("OTP måste vara 6 siffror"),
+        "otpResentSuccessfully":
+            MessageLookupByLibrary.simpleMessage("OTP skickades igen"),
+        "otp_enter": MessageLookupByLibrary.simpleMessage("Ange OTP-kod"),
+        "outdoorSeating":
+            MessageLookupByLibrary.simpleMessage("Utomhus sittplats"),
+        "packages": MessageLookupByLibrary.simpleMessage("Paket"),
+        "parking": MessageLookupByLibrary.simpleMessage(
+            "Parkering (Garage, Infart, Övertäckt parkering)"),
+        "parkingLot": MessageLookupByLibrary.simpleMessage("Parkering"),
+        "password": MessageLookupByLibrary.simpleMessage("Lösenord"),
+        "passwordConfirmation":
+            MessageLookupByLibrary.simpleMessage("Bekräfta lösenord"),
+        "passwordMustBeAtLeast8Characters":
+            MessageLookupByLibrary.simpleMessage(
+                "Lösenordet måste vara minst 8 tecken"),
+        "passwordsDoNotMatch":
+            MessageLookupByLibrary.simpleMessage("Lösenorden matchar inte"),
+        "passwordsDoesNotMatch":
+            MessageLookupByLibrary.simpleMessage("Lösenorden matchar inte"),
+        "passwordsMatch":
+            MessageLookupByLibrary.simpleMessage("Lösenorden matchar"),
+        "payment_details":
+            MessageLookupByLibrary.simpleMessage("Betalningsdetaljer"),
+        "payment_method":
+            MessageLookupByLibrary.simpleMessage("Betalningsmetod"),
+        "pending": MessageLookupByLibrary.simpleMessage("Väntande"),
+        "perMonth": MessageLookupByLibrary.simpleMessage("Per månad"),
+        "personalAccount":
+            MessageLookupByLibrary.simpleMessage("Personligt konto"),
+        "personal_details":
+            MessageLookupByLibrary.simpleMessage("Personuppgifter"),
+        "personal_info":
+            MessageLookupByLibrary.simpleMessage("Personlig information"),
+        "petFriendlyFeatures":
+            MessageLookupByLibrary.simpleMessage("Husdjursvänliga funktioner"),
+        "phone": MessageLookupByLibrary.simpleMessage("Telefon"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("Telefonnummer"),
+        "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
+            "Telefonnummer redan registrerat"),
+        "pinIsIncorrect":
+            MessageLookupByLibrary.simpleMessage("PIN-koden är felaktig"),
+        "pinterest": MessageLookupByLibrary.simpleMessage("Pinterest"),
+        "playground": MessageLookupByLibrary.simpleMessage("Lekplats"),
+        "pleaseAcceptTheTermsAndConditions":
+            MessageLookupByLibrary.simpleMessage("Godkänn villkoren"),
+        "pleaseConfirmYourNewPassword":
+            MessageLookupByLibrary.simpleMessage("Bekräfta ditt nya lösenord"),
+        "pleaseConfirmYourPassword":
+            MessageLookupByLibrary.simpleMessage("Bekräfta ditt lösenord"),
+        "pleaseEnterAValidEmail":
+            MessageLookupByLibrary.simpleMessage("Ange en giltig e-post"),
+        "pleaseEnterAValidPassword":
+            MessageLookupByLibrary.simpleMessage("Ange ett giltigt lösenord"),
+        "pleaseEnterAValidPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Ange ett giltigt telefonnummer"),
+        "pleaseEnterOtp": MessageLookupByLibrary.simpleMessage("Ange OTP"),
+        "pleaseEnterTheActivationCode":
+            MessageLookupByLibrary.simpleMessage("Ange aktiveringskoden"),
+        "pleaseEnterYourConfirmPassword": MessageLookupByLibrary.simpleMessage(
+            "Ange ditt bekräftelselösenord"),
+        "pleaseEnterYourEmail":
+            MessageLookupByLibrary.simpleMessage("Ange din e-post"),
+        "pleaseEnterYourFirstName":
+            MessageLookupByLibrary.simpleMessage("Ange ditt förnamn"),
+        "pleaseEnterYourLastName":
+            MessageLookupByLibrary.simpleMessage("Ange ditt efternamn"),
+        "pleaseEnterYourName":
+            MessageLookupByLibrary.simpleMessage("Ange ditt namn"),
+        "pleaseEnterYourNewPassword":
+            MessageLookupByLibrary.simpleMessage("Ange ditt nya lösenord"),
+        "pleaseEnterYourOldPassword":
+            MessageLookupByLibrary.simpleMessage("Ange ditt gamla lösenord"),
+        "pleaseEnterYourPassword":
+            MessageLookupByLibrary.simpleMessage("Ange ditt lösenord"),
+        "pleaseEnterYourPhoneNumber":
+            MessageLookupByLibrary.simpleMessage("Ange ditt telefonnummer"),
+        "previous_orders":
+            MessageLookupByLibrary.simpleMessage("Tidigare ordrar"),
+        "price": MessageLookupByLibrary.simpleMessage("Pris"),
+        "priceMustBeAdded":
+            MessageLookupByLibrary.simpleMessage("Pris måste läggas till"),
+        "pricePerMonth": m7,
+        "privacyAndCondition":
+            MessageLookupByLibrary.simpleMessage("Vår integritet och villkor"),
+        "privacy_policy":
+            MessageLookupByLibrary.simpleMessage("Integritetspolicy"),
+        "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
+            "På Taskura Provider respekterar vi din integritet och är fast beslutna att skydda dina personuppgifter. Vi samlar endast in den information som är nödvändig för att tillhandahålla och förbättra vår tjänst, såsom ditt namn, telefonnummer och plats. Din information kommer inte att delas med några tredje parter utanför tjänstetillhandahållandet, och den lagras med avancerade säkerhetssystem. Genom att använda applikationen godkänner du denna integritetspolicy, och vi kommer att meddela dig om eventuella framtida ändringar i denna policy."),
+        "privateBeachAccess":
+            MessageLookupByLibrary.simpleMessage("Privat strandtillgång"),
+        "profile": MessageLookupByLibrary.simpleMessage("Profil"),
+        "propertyDescription":
+            MessageLookupByLibrary.simpleMessage("Fastighetsbeskrivning"),
+        "propertyDescriptionMustBeAdded": MessageLookupByLibrary.simpleMessage(
+            "Fastighetsbeskrivning måste läggas till"),
+        "propertyDetails":
+            MessageLookupByLibrary.simpleMessage("Fastighetsdetaljer"),
+        "propertyImages":
+            MessageLookupByLibrary.simpleMessage("Fastighetsbilder"),
+        "propertyImagesMustBeAdded": MessageLookupByLibrary.simpleMessage(
+            "Fastighetsbilder måste läggas till"),
+        "propertyType": MessageLookupByLibrary.simpleMessage("Fastighetstyp"),
+        "proximityToHospitals":
+            MessageLookupByLibrary.simpleMessage("Närhet till sjukhus"),
+        "proximityToParks":
+            MessageLookupByLibrary.simpleMessage("Närhet till parker"),
+        "proximityToPublicTransport":
+            MessageLookupByLibrary.simpleMessage("Närhet till kollektivtrafik"),
+        "proximityToSchools":
+            MessageLookupByLibrary.simpleMessage("Närhet till skolor"),
+        "proximityToShoppingCenters":
+            MessageLookupByLibrary.simpleMessage("Närhet till köpcentrum"),
+        "publicAuctions":
+            MessageLookupByLibrary.simpleMessage("Offentliga auktioner"),
+        "quantity": MessageLookupByLibrary.simpleMessage("Kvantitet"),
+        "quickConnection":
+            MessageLookupByLibrary.simpleMessage("Snabb anslutning"),
+        "rating": m8,
+        "ratings": MessageLookupByLibrary.simpleMessage("Betyg"),
+        "readyToExplore":
+            MessageLookupByLibrary.simpleMessage("Redo att utforska?"),
+        "realEstateOffices":
+            MessageLookupByLibrary.simpleMessage("Fastighetskontor"),
+        "realEstates": MessageLookupByLibrary.simpleMessage("Fastigheter"),
+        "realStateOffices":
+            MessageLookupByLibrary.simpleMessage("Fastighetskontor"),
+        "receptionArea": MessageLookupByLibrary.simpleMessage("Reception"),
+        "recyclingServices":
+            MessageLookupByLibrary.simpleMessage("Återvinningsservice"),
+        "region": MessageLookupByLibrary.simpleMessage("Region"),
+        "register": MessageLookupByLibrary.simpleMessage("Registrera"),
+        "registerAsOffice":
+            MessageLookupByLibrary.simpleMessage("Fastighetsföretag"),
+        "registerAsUser": MessageLookupByLibrary.simpleMessage("Användare"),
+        "registrationByPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Registrering via telefonnummer"),
+        "rejected": MessageLookupByLibrary.simpleMessage("Avvisad"),
+        "rememberMe": MessageLookupByLibrary.simpleMessage("Kom ihåg mig"),
+        "remember_me": MessageLookupByLibrary.simpleMessage("Kom ihåg mig"),
+        "rent": MessageLookupByLibrary.simpleMessage("Hyr"),
+        "rentalPrice": MessageLookupByLibrary.simpleMessage("Hyrespris"),
+        "request": MessageLookupByLibrary.simpleMessage("begäran"),
+        "requestSchedule": MessageLookupByLibrary.simpleMessage("Begär schema"),
+        "request_details":
+            MessageLookupByLibrary.simpleMessage("Begärandedetaljer"),
+        "requests": MessageLookupByLibrary.simpleMessage("Begäranden"),
+        "resend": MessageLookupByLibrary.simpleMessage("Skicka igen?"),
+        "resendOtp": MessageLookupByLibrary.simpleMessage("Skicka OTP igen"),
+        "reset_password":
+            MessageLookupByLibrary.simpleMessage("Återställ lösenord"),
+        "restrooms": MessageLookupByLibrary.simpleMessage("Toaletter"),
+        "rooftopDeck": MessageLookupByLibrary.simpleMessage("Takdäck"),
+        "saled": MessageLookupByLibrary.simpleMessage("Såld"),
+        "saunaSteamRoom": MessageLookupByLibrary.simpleMessage("Bastu/Ångrum"),
+        "schedule_order":
+            MessageLookupByLibrary.simpleMessage("Schemalägg order"),
+        "scheduledCalls":
+            MessageLookupByLibrary.simpleMessage("Schemalagda samtal"),
+        "scheduling": MessageLookupByLibrary.simpleMessage("Schemaläggning"),
+        "scrollForMore":
+            MessageLookupByLibrary.simpleMessage("Scrolla för mer"),
+        "search": MessageLookupByLibrary.simpleMessage("Sök"),
+        "searchFor": MessageLookupByLibrary.simpleMessage("Sök efter..."),
+        "searchNow": MessageLookupByLibrary.simpleMessage("Sök nu"),
+        "search_location": MessageLookupByLibrary.simpleMessage("Sök"),
+        "second_step": MessageLookupByLibrary.simpleMessage("Andra steget"),
+        "seconds": MessageLookupByLibrary.simpleMessage("sekunder"),
+        "secure_payment":
+            MessageLookupByLibrary.simpleMessage("Säker betalning"),
+        "security24_7": MessageLookupByLibrary.simpleMessage("24/7 Säkerhet"),
+        "securityServices":
+            MessageLookupByLibrary.simpleMessage("Säkerhetstjänster"),
+        "securitySystem":
+            MessageLookupByLibrary.simpleMessage("Säkerhetssystem"),
+        "selectAdType": MessageLookupByLibrary.simpleMessage("Välj annonstyp"),
+        "selectArea": MessageLookupByLibrary.simpleMessage("Välj område"),
+        "selectDetailsAccurately": MessageLookupByLibrary.simpleMessage(
+            "Välj område, syfte, typ och kategori korrekt"),
+        "selectTheTypeOfAdYouWantToAdd": MessageLookupByLibrary.simpleMessage(
+            "Välj typ av annons du vill lägga till"),
+        "selectType": MessageLookupByLibrary.simpleMessage("Välj typ"),
+        "select_location": MessageLookupByLibrary.simpleMessage("Välj plats"),
+        "selectedLocation": MessageLookupByLibrary.simpleMessage("Vald plats"),
+        "sell": MessageLookupByLibrary.simpleMessage("Sälj"),
+        "seller_phone":
+            MessageLookupByLibrary.simpleMessage("Säljarens telefon"),
+        "send": MessageLookupByLibrary.simpleMessage("Skicka"),
+        "serviceFee": MessageLookupByLibrary.simpleMessage("Tjänstavgift"),
+        "service_advantages":
+            MessageLookupByLibrary.simpleMessage("Tjänstfördelar"),
+        "service_description": MessageLookupByLibrary.simpleMessage(
+            "Med Cark behöver du inte längre oroa dig för däck! Vi erbjuder högkvalitativ däckbyte, hjulinställning och hjulinställningstjänster, levererade snabbt och effektivt, antingen på centret eller på din plats. Du kan välja bland de bästa märkena, och våra tekniska team garanterar säker installation och optimal prestanda för ditt fordon, så att du kan köra med lugn och ro."),
+        "service_details":
+            MessageLookupByLibrary.simpleMessage("Tjänstdetaljer"),
+        "service_features":
+            MessageLookupByLibrary.simpleMessage("Tjänstfunktioner"),
+        "service_fee": MessageLookupByLibrary.simpleMessage("Tjänstavgift"),
+        "service_price": MessageLookupByLibrary.simpleMessage("Tjänstpris"),
+        "service_review":
+            MessageLookupByLibrary.simpleMessage("Tjänstgranskning"),
+        "services": MessageLookupByLibrary.simpleMessage("Tjänster"),
+        "settings": MessageLookupByLibrary.simpleMessage("Inställningar"),
+        "sewageSystem": MessageLookupByLibrary.simpleMessage("Avloppssystem"),
+        "share": MessageLookupByLibrary.simpleMessage("Dela"),
+        "shareLink": m9,
+        "sharedGym": MessageLookupByLibrary.simpleMessage("Delat gym"),
+        "sharedPool": MessageLookupByLibrary.simpleMessage("Delad pool"),
+        "skip": MessageLookupByLibrary.simpleMessage("Hoppa över"),
+        "smartHomeFeatures":
+            MessageLookupByLibrary.simpleMessage("Smart hem-funktioner"),
+        "snapchat": MessageLookupByLibrary.simpleMessage("Snapchat"),
+        "socialMediaLinks":
+            MessageLookupByLibrary.simpleMessage("Sociala medier-länkar"),
+        "solarPower": MessageLookupByLibrary.simpleMessage("Solenergi"),
+        "sold": MessageLookupByLibrary.simpleMessage("Såld"),
+        "spare_parts": MessageLookupByLibrary.simpleMessage("Reservdelar"),
+        "start": MessageLookupByLibrary.simpleMessage("Starta"),
+        "startYourJourney": MessageLookupByLibrary.simpleMessage(
+            "Börja din resa för att ansluta utan \ngränser – gå med nu och kom närmare dem som betyder mest."),
+        "start_date": MessageLookupByLibrary.simpleMessage("Startdatum"),
+        "start_time": MessageLookupByLibrary.simpleMessage("Starttid"),
+        "status": MessageLookupByLibrary.simpleMessage("Status"),
+        "stc_pay": MessageLookupByLibrary.simpleMessage("STC Pay"),
+        "step1":
+            MessageLookupByLibrary.simpleMessage("Steg 1 - Slutför bokning"),
+        "step2": MessageLookupByLibrary.simpleMessage("Steg 2 - Välj plats"),
+        "step3": MessageLookupByLibrary.simpleMessage(
+            "Steg 3 - Granska information"),
+        "storageSpace":
+            MessageLookupByLibrary.simpleMessage("Förvaringsutrymme"),
+        "store": MessageLookupByLibrary.simpleMessage("Butik"),
+        "sub_total": MessageLookupByLibrary.simpleMessage("Delsumma"),
+        "submit": MessageLookupByLibrary.simpleMessage("Skicka"),
+        "submitReview":
+            MessageLookupByLibrary.simpleMessage("Skicka recension"),
+        "subtotal": MessageLookupByLibrary.simpleMessage("Delsumma"),
+        "success": MessageLookupByLibrary.simpleMessage("Framgång"),
+        "support": MessageLookupByLibrary.simpleMessage("Teknisk support"),
+        "swimmingPool": MessageLookupByLibrary.simpleMessage("Simbassäng"),
+        "technical_support":
+            MessageLookupByLibrary.simpleMessage("Teknisk support"),
+        "technician_services":
+            MessageLookupByLibrary.simpleMessage("Teknikertjänster"),
+        "tennisBasketballCourt":
+            MessageLookupByLibrary.simpleMessage("Tennis/Basketplan"),
+        "termsOfAddition":
+            MessageLookupByLibrary.simpleMessage("Villkor för tillägg"),
+        "terms_and_conditions": MessageLookupByLibrary.simpleMessage("Villkor"),
+        "terms_of_use": MessageLookupByLibrary.simpleMessage("Användarvillkor"),
+        "thank_you": MessageLookupByLibrary.simpleMessage("Tack för din tid"),
+        "thanks_for_time":
+            MessageLookupByLibrary.simpleMessage("Tack för din tid"),
+        "third_step": MessageLookupByLibrary.simpleMessage("Tredje steget"),
+        "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
+        "timeAgo": m10,
+        "timeAgoDay": m11,
+        "timeAgoHour": m12,
+        "timeAgoMinute": m13,
+        "tires_and_wheels":
+            MessageLookupByLibrary.simpleMessage("Däck och hjul"),
+        "tires_wheels": MessageLookupByLibrary.simpleMessage("Däck & Hjul"),
+        "total": MessageLookupByLibrary.simpleMessage("Totalt"),
+        "totalCost": MessageLookupByLibrary.simpleMessage("Total kostnad"),
+        "totalVat": MessageLookupByLibrary.simpleMessage("Totalt (moms)"),
+        "total_cost": MessageLookupByLibrary.simpleMessage("Total kostnad"),
+        "total_service_cost":
+            MessageLookupByLibrary.simpleMessage("Total tjänstkostnad"),
+        "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
+            "Total tjänstkostnad (med moms)"),
+        "track_order": MessageLookupByLibrary.simpleMessage("Spåra order"),
+        "trade": MessageLookupByLibrary.simpleMessage("Handel"),
+        "trashCollection":
+            MessageLookupByLibrary.simpleMessage("Soporhämtning"),
+        "twitter": MessageLookupByLibrary.simpleMessage("Twitter"),
+        "un_known": MessageLookupByLibrary.simpleMessage("Okänd"),
+        "updateAd": MessageLookupByLibrary.simpleMessage("Uppdatera annons"),
+        "updates": MessageLookupByLibrary.simpleMessage("Uppdateringar"),
+        "used": MessageLookupByLibrary.simpleMessage("Begagnad"),
+        "very_good": MessageLookupByLibrary.simpleMessage("Mycket bra"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("Visa alla"),
+        "walkInCloset":
+            MessageLookupByLibrary.simpleMessage("Walk-in garderob"),
+        "walkingJoggingTrails":
+            MessageLookupByLibrary.simpleMessage("Promenad/Joggingstråk"),
+        "warning": MessageLookupByLibrary.simpleMessage("Varning"),
+        "waterEfficientFixtures":
+            MessageLookupByLibrary.simpleMessage("Vatteneffektiva armaturer"),
+        "waterSupply":
+            MessageLookupByLibrary.simpleMessage("Vattenförsörjning"),
+        "welcome": MessageLookupByLibrary.simpleMessage("Välkommen till Carak"),
+        "welcomeToCarak":
+            MessageLookupByLibrary.simpleMessage("Välkommen till Carak"),
+        "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
+        "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp-chatt"),
+        "whatsappMessage": m14,
+        "wheelchairAccessibility":
+            MessageLookupByLibrary.simpleMessage("Rullstolsanpassning"),
+        "whereIsTheLocation":
+            MessageLookupByLibrary.simpleMessage("Var är <a>platsen</a>?"),
+        "whyDoYouWantToDeleteThisAd": MessageLookupByLibrary.simpleMessage(
+            "Varför vill du ta bort denna annons?"),
+        "writeInSimpleArabic": MessageLookupByLibrary.simpleMessage(
+            "Skriv på enkelt och tydligt arabiska"),
+        "yes": MessageLookupByLibrary.simpleMessage("Ja"),
+        "youHaveNoNotificationsYet": MessageLookupByLibrary.simpleMessage(
+            "Du har inga notifikationer ännu"),
+        "yourCarBrokeDown": MessageLookupByLibrary.simpleMessage(
+            "Blev din bil trasig? Oroa dig inte, vi tar dig dit"),
+        "yourPropertyHasBeenSuccessfullyAdded":
+            MessageLookupByLibrary.simpleMessage(
+                "Din fastighet har lagts till"),
+        "youtube": MessageLookupByLibrary.simpleMessage("YouTube")
+      };
+}

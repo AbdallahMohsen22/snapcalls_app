@@ -715,7 +715,11 @@
   "oldPassword": "Old Password",
   "confirmPassword": "Confirm Password",
   "pleaseEnterYourOldPassword": "Please enter your old password",
-   "phoneNumber": "Phone number",
-  "passwordsMatch": "Passwords match"
+  "passwordsMatch": "Passwords match",
+  "scheduledCalls": "Scheduled Calls",
+  "calls": "Calls",
+  "scheduling": "Scheduling",
+  "groups": "Groups",
+  "quickConnection": "Quick Connection"
 }
 
