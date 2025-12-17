@@ -720,6 +720,7 @@
   "calls": "Calls",
   "scheduling": "Scheduling",
   "groups": "Groups",
+  "fastCall": "Fast call",
   "quickConnection": "Quick Connection"
 }
 

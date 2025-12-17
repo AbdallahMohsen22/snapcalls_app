@@ -5142,6 +5142,16 @@ class S {
     );
   }
 
+  /// `Fast call`
+  String get fastCall {
+    return Intl.message(
+      'Fast call',
+      name: 'fastCall',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Quick Connection`
   String get quickConnection {
     return Intl.message(

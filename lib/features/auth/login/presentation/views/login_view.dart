@@ -11,9 +11,6 @@ class LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final args =
-    //     ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-    //final source = args?["source"] as String? ?? "normal";
 
     return Scaffold(
       body: SafeArea(
@@ -21,14 +18,7 @@ class LoginView extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 20.w),
           child: Column(
             children: [
-              // hGap60,
-              // Center(
-              //   child: Image.asset(
-              //     AppImages.images.appIconAndroid.path,
-              //     height: 121,
-              //     width: 105,
-              //   ),
-              // ),
+
               hGap60,
               StyledText(
                 textAlign: TextAlign.center,

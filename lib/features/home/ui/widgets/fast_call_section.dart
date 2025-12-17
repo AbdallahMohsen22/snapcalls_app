@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
+import 'package:snapcalls_app/generated/assets.dart';
 
 class FastCallSection extends StatelessWidget {
   const FastCallSection({super.key});
@@ -18,7 +20,7 @@ class FastCallSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                context.tr.quickConnection,
+                context.tr.fastCall,
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -108,29 +110,113 @@ class FastCallSection extends StatelessWidget {
                     const Spacer(),
 
 
-                    if (index == 0) ...[
-                      Container(
+                    //if (index == 0) ...[
+                    PopupMenuButton<String>(
+                      offset: const Offset(0, 50),
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      onSelected: (value) {
+                        debugPrint("Selected $value for video call");
+                      },
+                      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                        PopupMenuItem<String>(
+                          value: 'instant',
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                Assets.svgsInactiveCall,
+                                height: 20.h,
+                              ),
+                              SizedBox(width: 8.w),
+                              Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
+
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'schedule',
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                Assets.svgsInactiveScheduled,
+                                height: 20.h,
+                              ),
+                              SizedBox(width: 8.w),
+                              Text('جدولة', style: TextStyle(fontSize: 14.sp)),
+
+                            ],
+                          ),
+                        ),
+                      ],
+                      child: Container(
                         decoration: BoxDecoration(
-                          color: AppColors.primaryColor, // Highlighted action
+                          color: index == 0 ? AppColors.primaryColor: null, // Highlighted action
+                          borderRadius: BorderRadius.circular(12.r),
+                          border:  Border.all(
+                            color: index == 0 ? AppColors.primaryColor : AppColors.greyColor,
+                          ),
+                        ),
+                        padding: EdgeInsets.all(8.r),
+                        child: Icon(
+                          Icons.videocam_outlined,
+                          color: index == 0 ? Colors.white : AppColors.greyColor,
+                        ),
+                      ),
+                    ),
+                    //],
+                    SizedBox(width: 8.w),
+
+                    PopupMenuButton<String>(
+                      offset: const Offset(0, 50),
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      onSelected: (value) {
+                        debugPrint("Selected $value for voice call");
+                      },
+                      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                        PopupMenuItem<String>(
+                          value: 'instant',
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                Assets.svgsInactiveCall,
+                                height: 20.h,
+                              ),
+                              SizedBox(width: 8.w),
+                              Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
+
+                            ],
+                          ),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'schedule',
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                Assets.svgsInactiveScheduled,
+                                height: 20.h,
+                              ),
+                              SizedBox(width: 8.w),
+                              Text('جدولة', style: TextStyle(fontSize: 14.sp)),
+
+                            ],
+                          ),
+                        ),
+                      ],
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(12.r),
                         ),
                         padding: EdgeInsets.all(8.r),
                         child: const Icon(
-                          Icons.videocam_outlined,
-                          color: Colors.white,
+                          Icons.call_outlined,
+                          color: Colors.grey,
                         ),
-                      ),
-                    ],
-                    SizedBox(width: 8.w),
-                    Container(
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      padding: EdgeInsets.all(8.r),
-                      child: const Icon(
-                        Icons.call_outlined,
-                        color: Colors.grey,
                       ),
                     ),
 

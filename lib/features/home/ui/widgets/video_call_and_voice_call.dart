@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:snapcalls_app/core/theme/app_colors.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_simple_contact_dialog.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 
 class VideoCallAndVoiceCall extends StatefulWidget {
@@ -30,7 +31,7 @@ class _VideoCallAndVoiceCallState extends State<VideoCallAndVoiceCall> {
           if(index == categories.length) {
             return GestureDetector(
               onTap: () {
-               // showDialog(context: context, builder: (context) => const AddSimpleContactDialog());
+                showDialog(context: context, builder: (context) => const AddSimpleContactDialog());
               },
               child: Container(
                 width: 40.w,

@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
-import 'package:snapcalls_app/generated/assets.dart';
 
-class AddContactDialog extends StatefulWidget {
-  const AddContactDialog({super.key});
+class AddContactWithImageDialog extends StatefulWidget {
+  const AddContactWithImageDialog({super.key});
 
   @override
-  State<AddContactDialog> createState() => _AddContactDialogState();
+  State<AddContactWithImageDialog> createState() => _AddContactWithImageDialogState();
 }
 
-class _AddContactDialogState extends State<AddContactDialog> {
+class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
   bool isEmergency = false;
 
   @override
@@ -26,93 +23,94 @@ class _AddContactDialogState extends State<AddContactDialog> {
           padding: EdgeInsets.all(20.r),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch, 
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text("اضف الى جهات الاتصالك", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
                   ElevatedButton(
                     onPressed: () => Navigator.pop(context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                      minimumSize: Size(50.w, 36.h), // Prevent infinite width from theme
                     ),
                     child: Text("حفظ", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14.sp)),
                   ),
-                  Text("اضف الى جهات الاتصال", style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
+
                 ],
               ),
               SizedBox(height: 30.h),
-              
+
               // Image Placeholder
               Center(
                 child: Container(
                   width: 120.w,
                   height: 120.w,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade200,
-                    borderRadius: BorderRadius.circular(20.r)
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(20.r)
                   ),
                   child: Icon(Icons.image_outlined, size: 60.r, color: Colors.grey.shade400),
                 ),
               ),
-              
+
               SizedBox(height: 20.h),
               _buildLabel("الاسم الاول"),
               SizedBox(height: 8.h),
               CustomFormField(hintText: "الاسم الاول", fillColor: Colors.white, borderColor: Colors.grey.shade300),
-              
+
               SizedBox(height: 16.h),
               _buildLabel("الاسم الاخير"),
               SizedBox(height: 8.h),
               CustomFormField(hintText: "الاسم الاخير", fillColor: Colors.white, borderColor: Colors.grey.shade300),
-      
+
               SizedBox(height: 16.h),
               _buildLabel("رقم الجوال"),
               SizedBox(height: 8.h),
               _buildPhoneField(),
-      
+
               SizedBox(height: 16.h),
               _buildLabel("رقم الجوال"),
               SizedBox(height: 8.h),
               _buildPhoneField(),
-      
+
               SizedBox(height: 12.h),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {}, 
+                  onPressed: () {},
                   child: Text("اضف رقم جوال", style: TextStyle(color: AppColors.primaryColor, fontSize: 14.sp)),
                 ),
               ),
-      
+
               SizedBox(height: 12.h),
               _buildLabel("ملاحظات"),
               SizedBox(height: 8.h),
               CustomFormField(
-                hintText: "ملاحظات", 
-                maxLines: 4, 
-                fillColor: Colors.white, 
-                borderColor: Colors.grey.shade300
+                  hintText: "ملاحظات",
+                  maxLines: 4,
+                  fillColor: Colors.white,
+                  borderColor: Colors.grey.shade300
               ),
-              
+
               SizedBox(height: 20.h),
               Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: 16.sp)),
+                  Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: Dimensions.w400Regular, fontSize: 12.sp)),
                   SizedBox(width: 12.w),
                   GestureDetector(
                     onTap: () {
-                       setState(() {
-                         isEmergency = !isEmergency;
-                       });
+                      setState(() {
+                        isEmergency = !isEmergency;
+                      });
                     },
                     child: Container(
-                      width: 24.w, height: 24.w,
+                      width: 20.w, height: 20.w,
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.red, width: 2), 
+                        border: Border.all(color: Colors.red, width: 2),
                         borderRadius: BorderRadius.circular(6.r),
                         color: isEmergency ? Colors.red : Colors.transparent,
                       ),
@@ -121,16 +119,17 @@ class _AddContactDialogState extends State<AddContactDialog> {
                   )
                 ],
               ),
-              
+
               SizedBox(height: 30.h),
               Wrap(
                 spacing: 12.w,
                 runSpacing: 12.h,
                 alignment: WrapAlignment.center,
                 children: [
-                   _buildOptionButton("العنوان"),
-                   _buildOptionButton("البريد الالكتروني"),
-                   _buildOptionButton("تاريخ الميلاد"),
+                  _buildOptionButton("البريد الالكتروني"),
+                  _buildOptionButton("تاريخ الميلاد"),
+                  _buildOptionButton("العنوان"),
+
                 ],
               ),
               SizedBox(height: 10.h),
@@ -142,51 +141,53 @@ class _AddContactDialogState extends State<AddContactDialog> {
   }
 
   Widget _buildLabel(String text) {
-     return Align(
-       alignment: Alignment.centerRight,
-       child: Text(text, style: TextStyle(color: Colors.grey, fontSize: 14.sp)),
-     );
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Text(text, style: TextStyle(color: Colors.grey, fontSize: 14.sp)),
+    );
   }
 
   Widget _buildPhoneField() {
     return Row(
       children: [
-        Container(
-           padding: EdgeInsets.all(6.r),
-           decoration: BoxDecoration(
-             shape: BoxShape.circle,
-             border: Border.all(color: Colors.red),
-           ),
-           child: Icon(Icons.remove, color: Colors.red, size: 24.sp),
-        ),
-        SizedBox(width: 12.w),
         Expanded(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            //padding: EdgeInsets.symmetric(horizontal: 12.w),
             decoration: BoxDecoration(
               border: Border.all(color: Colors.grey.shade300),
               borderRadius: BorderRadius.circular(12.r),
               color: Colors.white,
             ),
             child: Row(
-               children: [
-                 Icon(Icons.flag, color: Colors.green, size: 24.sp), // Placeholder for flag
-                 SizedBox(width: 12.w),
-                 Expanded(
-                   child: TextField(
-                     textAlign: TextAlign.right,
-                     decoration: InputDecoration(
-                       hintText: "رقم الجوال",
-                       border: InputBorder.none,
-                       hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
-                       contentPadding: EdgeInsets.symmetric(vertical: 14.h),
-                     ),
-                   ),
-                 )
-               ],
+              children: [
+                Icon(Icons.flag, color: Colors.green, size: 24.sp), // Placeholder for flag
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: TextField(
+                    textAlign: TextAlign.right,
+                    decoration: InputDecoration(
+                      hintText: "رقم الجوال",
+                      border: InputBorder.none,
+                      hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14.sp),
+                      contentPadding: EdgeInsets.symmetric(vertical: 14.h),
+                    ),
+                  ),
+                )
+              ],
             ),
           ),
-        )
+        ),
+        SizedBox(width: 12.w),
+        Container(
+          padding: EdgeInsets.all(6.r),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.red),
+          ),
+          child: Icon(Icons.remove, color: Colors.red, size: 24.sp),
+        ),
+
+
       ],
     );
   }

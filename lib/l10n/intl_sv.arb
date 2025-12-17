@@ -720,5 +720,6 @@
   "scheduling": "Schemaläggning",
   "groups": "Grupper",
   "scheduledCalls": "Schemalagda samtal",
+  "fastCall": "Snabba samtal",
   "quickConnection": "Snabb anslutning"
 }

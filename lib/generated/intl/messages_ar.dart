@@ -405,6 +405,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebook": MessageLookupByLibrary.simpleMessage("فيسبوك"),
         "failed_to_select_location":
             MessageLookupByLibrary.simpleMessage("فشل تحديد الموقع"),
+        "fastCall": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
         "featured": MessageLookupByLibrary.simpleMessage("مميز"),
         "featuredAd": MessageLookupByLibrary.simpleMessage("إعلان مميز"),
         "feedback":

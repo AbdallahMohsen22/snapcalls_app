@@ -415,6 +415,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebook": MessageLookupByLibrary.simpleMessage("Facebook"),
         "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
             "Misslyckades med att välja plats"),
+        "fastCall": MessageLookupByLibrary.simpleMessage("Snabba samtal"),
         "featured": MessageLookupByLibrary.simpleMessage("Utvald"),
         "featuredAd": MessageLookupByLibrary.simpleMessage("Utvald annons"),
         "feedback": MessageLookupByLibrary.simpleMessage(

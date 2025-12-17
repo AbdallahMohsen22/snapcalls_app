@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/views/login_view.dart';
 import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/otp_verification.dart';
+import 'package:snapcalls_app/features/auth/register/presentation/views/register_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/first_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/second_step_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/third_step_booking_view.dart';
@@ -47,6 +48,13 @@ class AppRouters {
       case loginPageRoute:
         return _buildRoute(
           const LoginView(),
+          isIOS,
+          settings,
+        );
+
+        case registerPageRoute:
+        return _buildRoute(
+          const RegisterView(),
           isIOS,
           settings,
         );

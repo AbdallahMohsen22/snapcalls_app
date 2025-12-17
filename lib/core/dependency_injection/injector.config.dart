@@ -16,6 +16,8 @@ import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
     as _i971;
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart'
+    as _i307;
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
     as _i101;
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
@@ -45,6 +47,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i132.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
+    gh.lazySingleton<_i307.ContactCategoriesCubit>(
+        () => appModule.getContactCategoriesCubit());
     gh.lazySingleton<_i796.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
     return this;

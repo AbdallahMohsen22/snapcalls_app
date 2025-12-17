@@ -3,6 +3,7 @@ import 'package:snapcalls_app/core/service/dio_factory.dart';
 import 'package:snapcalls_app/core/service/location_service.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
+import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +21,10 @@ abstract class AppModule {
 
   /// <!------ Language Cubit ------->
   LanguageCubit getLanguageCubit() => LanguageCubit();
+
+  /// <!------ Contact Categories Cubit ------->
+  @lazySingleton
+  ContactCategoriesCubit getContactCategoriesCubit() => ContactCategoriesCubit();
 
   /// <!------ API CLIENT ------->
   @preResolve
