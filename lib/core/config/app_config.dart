@@ -1,13 +1,12 @@
 import 'dart:ui';
 
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
-import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 class AppConfig extends ApplicationConfig {

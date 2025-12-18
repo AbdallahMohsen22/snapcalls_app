@@ -22,5 +22,6 @@ class ApiConstants {
   static const updateCategoryEndPoint = "contact-categories/3?name=ahmed";
   static const deleteCategoryEndPoint = "contact-categories/3";
 
-
+  ///Contacts
+  static const getAllContactsEndPoint = "contacts";
 }
