@@ -162,11 +162,24 @@ class FcmService {
     });
   }
 
+  /// Callback function to update FCM token on server when it refreshes
+  /// This is set from outside to avoid circular dependencies
+  static Future<void> Function(String)? onTokenRefreshCallback;
+
   /// Setup token refresh listener
   static void _setupTokenRefresh() {
     _messaging.onTokenRefresh.listen((newToken) async {
       debugPrint("♻️ FCM Token refreshed: ${newToken.substring(0, 20)}...");
       await CacheHelper.setSecuredString(CacheConstants.fcmToken, newToken);
+      
+      // Update FCM token on server when it refreshes
+      if (onTokenRefreshCallback != null) {
+        try {
+          await onTokenRefreshCallback!(newToken);
+        } catch (e) {
+          debugPrint("⚠️ Failed to update FCM token on server after refresh: $e");
+        }
+      }
     });
     debugPrint("✅ Token refresh listener registered");
   }

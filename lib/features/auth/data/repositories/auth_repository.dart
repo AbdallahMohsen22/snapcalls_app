@@ -2,6 +2,8 @@ import 'package:injectable/injectable.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/service/api_client.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_request_body.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_response_model.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
@@ -11,18 +13,18 @@ import 'dart:convert';
 
 @lazySingleton
 class AuthRepository {
-  final ApiClient _apiClient;
 
   AuthRepository(this._apiClient);
+  final ApiClient _apiClient;
 
   Future<LoginResponseModel> login(LoginRequestBody requestBody) async {
-    return await _apiClient.login(requestBody);
+    return _apiClient.login(requestBody);
   }
 
   Future<RegisterResponseModel> register(
     RegisterRequestBody requestBody,
   ) async {
-    return await _apiClient.register(requestBody);
+    return _apiClient.register(requestBody);
   }
 
   Future<void> saveUserData(UserModel user, String token) async {
@@ -40,7 +42,7 @@ class AuthRepository {
   }
 
   Future<String?> getToken() async {
-    return await CacheHelper.getSecuredString(
+    return CacheHelper.getSecuredString(
       CacheConstants.userAccessTokenKey,
     );
   }
@@ -63,5 +65,11 @@ class AuthRepository {
   Future<bool> isLoggedIn() async {
     final token = await getToken();
     return token != null && token.isNotEmpty;
+  }
+
+  Future<UpdateFCMTokenResponseModel> updateFcmToken(
+    UpdateFCMTokenRequestBody requestBody,
+  ) async {
+    return await _apiClient.updateFcmToken(requestBody);
   }
 }

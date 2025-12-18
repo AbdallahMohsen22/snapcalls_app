@@ -4,10 +4,12 @@ import 'dart:ui';
 import 'package:snapcalls_app/core/config/app_config.dart';
 import 'package:snapcalls_app/core/config/app_initializer.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/exceptions/exception_observer.dart';
 import 'package:snapcalls_app/core/helpers/app_helper.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/service/fcm_service.dart';
+import 'package:snapcalls_app/core/service/fcm_token_service.dart';
 import 'package:snapcalls_app/core/utils/device_utils.dart';
 import 'package:snapcalls_app/core/utils/logger.dart';
 import 'package:snapcalls_app/firebase_options.dart';
@@ -36,6 +38,17 @@ Future<void> _runMyApp() async {
 
   // Initialize App
   await AppInitializer(AppConfig.getInstance()).init();
+
+  // Setup FCM token refresh callback after dependencies are initialized
+  try {
+    final fcmTokenService = di<FcmTokenService>();
+    FcmService.onTokenRefreshCallback = (String newToken) async {
+      await fcmTokenService.updateFcmTokenOnServerWithToken(newToken);
+    };
+    debugPrint("✅ FCM token refresh callback registered");
+  } catch (e) {
+    debugPrint("⚠️ Failed to register FCM token refresh callback: $e");
+  }
 
   final currentLocale = await CacheHelper.getAppLocale();
   final deviceId = await DeviceUtils.getDeviceId();

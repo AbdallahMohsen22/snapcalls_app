@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart' as _i460;
 import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
     as _i971;
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
+import 'package:snapcalls_app/core/service/fcm_token_service.dart' as _i0;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart'
     as _i790;
@@ -61,6 +62,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i975.AuthRepository>(
         () => _i975.AuthRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i0.FcmTokenService>(
+        () => _i0.FcmTokenService(gh<_i975.AuthRepository>()));
     return this;
   }
 }

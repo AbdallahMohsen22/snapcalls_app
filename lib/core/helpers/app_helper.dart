@@ -3,8 +3,11 @@ import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/date_extensions.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/fcm_token_service.dart';
+import 'package:snapcalls_app/core/utils/logger.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 
@@ -213,6 +216,18 @@ Future<Widget> getMainView() async {
   if (token == null || token.isEmpty) {
     return const OnboardingView();
   } else {
+    // User is logged in, update FCM token on server
+    // Run asynchronously to not block app startup
+    Future.microtask(() async {
+      try {
+        final fcmTokenService = di<FcmTokenService>();
+        await fcmTokenService.updateFcmTokenOnServer();
+      } catch (e) {
+        // Log error but don't block app startup
+        logI("⚠️ Failed to update FCM token on app start: $e");
+      }
+    });
+    
     return const NavBar();
   }
 }

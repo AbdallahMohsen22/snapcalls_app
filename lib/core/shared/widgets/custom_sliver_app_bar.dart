@@ -1,10 +1,12 @@
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart' as auth;
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 
-class CustomSliverAppBar extends StatelessWidget {
+class CustomSliverAppBar extends StatefulWidget {
   const CustomSliverAppBar({
     this.currentTab,
     this.title,
@@ -17,15 +19,27 @@ class CustomSliverAppBar extends StatelessWidget {
   final bool showNotification;
 
   @override
+  State<CustomSliverAppBar> createState() => _CustomSliverAppBarState();
+}
+
+class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
+  late final Future<auth.UserModel?> _userFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _userFuture = di<AuthRepository>().getUserData();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (title != null) {
+    if (widget.title != null) {
       return SliverAppBar(
-        automaticallyImplyLeading: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         title: Text(
-          title!,
+          widget.title!,
           style: TextStyle(
             color: AppColors.primaryColor,
             fontWeight: FontWeight.bold,
@@ -43,37 +57,55 @@ class CustomSliverAppBar extends StatelessWidget {
       expandedHeight: 70.h,
       backgroundColor: Colors.transparent, // Match design background
       elevation: 0,
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
+      title: FutureBuilder<auth.UserModel?>(
+        future: _userFuture,
+        builder: (context, snapshot) {
+          final user = snapshot.data;
+          final userName = user?.name ?? 'User';
+          final avatarUrl = user?.avatar;
 
-              CircleAvatar(
-                radius: 20.r,
-                backgroundImage: const NetworkImage("https://i.pravatar.cc/150?img=3"),
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 20.r,
+                    backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
+                    backgroundImage: (avatarUrl != null && avatarUrl.isNotEmpty)
+                        ? NetworkImage(avatarUrl)
+                        : null,
+                    child: (avatarUrl == null || avatarUrl.isEmpty)
+                        ? Icon(
+                            Icons.person,
+                            color: AppColors.primaryColor,
+                            size: 24.sp,
+                          )
+                        : null,
+                  ),
+                  wGap8,
+                  Text(
+                    "${context.tr.welcome} $userName",
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryColor,
+                    ),
+                  ),
+                ],
               ),
-              wGap8,
-              Text(
-                "مرحبا، احمد", // Welcome, Ahmed
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColor,
+              if (widget.showNotification)
+                 IconButton(
+                  onPressed: () {},
+                  icon: const Icon(Icons.notifications_none_outlined, color: AppColors.primaryColor),
+                  style: IconButton.styleFrom(
+                     backgroundColor: Colors.white,
+                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                  ),
                 ),
-              ),
             ],
-          ),
-          if (showNotification)
-             IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.notifications_none_outlined, color: AppColors.primaryColor),
-              style: IconButton.styleFrom(
-                 backgroundColor: Colors.white,
-                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-              ),
-            ),
-        ],
+          );
+        },
       ),
     );
   }

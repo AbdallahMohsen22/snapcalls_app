@@ -616,6 +616,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Ange ditt lösenord"),
         "pleaseEnterYourPhoneNumber":
             MessageLookupByLibrary.simpleMessage("Ange ditt telefonnummer"),
+        "pleaseFillAllFields":
+            MessageLookupByLibrary.simpleMessage("Fyll i alla fält"),
         "previous_orders":
             MessageLookupByLibrary.simpleMessage("Tidigare ordrar"),
         "price": MessageLookupByLibrary.simpleMessage("Pris"),
@@ -829,7 +831,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Vatteneffektiva armaturer"),
         "waterSupply":
             MessageLookupByLibrary.simpleMessage("Vattenförsörjning"),
-        "welcome": MessageLookupByLibrary.simpleMessage("Välkommen till Carak"),
+        "welcome": MessageLookupByLibrary.simpleMessage("Välkomna,"),
         "welcomeToCarak":
             MessageLookupByLibrary.simpleMessage("Välkommen till Carak"),
         "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),

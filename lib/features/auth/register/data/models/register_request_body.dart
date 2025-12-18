@@ -12,12 +12,16 @@ class RegisterRequestBody {
   @JsonKey(name: 'password_confirmation')
   final String passwordConfirmation;
 
+  @JsonKey(name: 'fcm_token')
+  final String? fcmToken;
+
   const RegisterRequestBody({
     required this.name,
     required this.email,
     required this.phone,
     required this.password,
     required this.passwordConfirmation,
+    this.fcmToken,
   });
 
   factory RegisterRequestBody.fromJson(Map<String, dynamic> json) =>

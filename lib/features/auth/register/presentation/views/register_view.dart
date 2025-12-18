@@ -9,6 +9,7 @@ import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/tags/styled_text_tag.dart';
 import 'package:styled_text/widgets/styled_text.dart';
+import 'package:toastification/toastification.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -53,6 +54,7 @@ class _RegisterViewState extends State<RegisterView> {
               } else {
                 // Otherwise, show success message and navigate to OTP or login
                 context.defaultSnackBar(
+                  type: ToastificationType.success,
                   title: S.of(context).ErrorHandler_success,
                   description: message ?? 'Registration successful',
                 );
@@ -71,6 +73,7 @@ class _RegisterViewState extends State<RegisterView> {
               context.defaultSnackBar(
                 title: S.of(context).error,
                 description: errorMessage,
+                type: ToastificationType.error,
               );
             },
           );
@@ -79,175 +82,177 @@ class _RegisterViewState extends State<RegisterView> {
           body: SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Column(
-                children: [
-                  hGap60,
-                  StyledText(
-                    textAlign: TextAlign.center,
-                    text: S.of(context).createNewAccount,
-                    style: CustomTextStyle.kBlack700BoldTextStyle,
-                    tags: {
-                      "a": StyledTextTag(
-                        style: CustomTextStyle.kTextStyleF25.copyWith(
-                          color: context.customColors.onSecondary,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    hGap60,
+                    StyledText(
+                      textAlign: TextAlign.center,
+                      text: S.of(context).createNewAccount,
+                      style: CustomTextStyle.kBlack700BoldTextStyle,
+                      tags: {
+                        "a": StyledTextTag(
+                          style: CustomTextStyle.kTextStyleF25.copyWith(
+                            color: context.customColors.onSecondary,
+                          ),
                         ),
-                      ),
-                    },
-                  ),
-                  hGap60,
+                      },
+                    ),
+                    hGap60,
 
-                  /// Name
-                  Row(
-                    children: [
-                      StyledText(
-                        text: S.of(context).name,
-                        style: CustomTextStyle.k500MediumF12,
-                      ),
-                    ],
-                  ),
-                  hGap5,
-                  CustomFormField(
-                    controller: _nameController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.name,
-                    hint: S.of(context).full_name,
-                    onChanged: (v) {},
-                  ),
-
-                  hGap15,
-
-                  /// Email
-                  Row(
-                    children: [
-                      StyledText(
-                        text: S.of(context).email,
-                        style: CustomTextStyle.k500MediumF12,
-                      ),
-                    ],
-                  ),
-                  hGap5,
-                  CustomFormField(
-                    controller: _emailController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.emailAddress,
-                    hint: S.of(context).email,
-                    onChanged: (v) {},
-                  ),
-
-                  hGap15,
-
-                  /// Phone
-                  Row(
-                    children: [
-                      StyledText(
-                        text: S.of(context).phone,
-                        style: CustomTextStyle.k500MediumF12,
-                      ),
-                    ],
-                  ),
-                  hGap5,
-                  CustomFormField(
-                    controller: _phoneController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.phone,
-                    hint: S.of(context).phoneNumber,
-                    onChanged: (v) {},
-                  ),
-
-                  hGap15,
-
-                  /// Password
-                  Row(
-                    children: [
-                      StyledText(
-                        text: S.of(context).password,
-                        style: CustomTextStyle.k500MediumF12,
-                      ),
-                    ],
-                  ),
-                  hGap5,
-                  CustomFormField(
-                    controller: _passwordController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.text,
-                    isPassword: true,
-                    hint: S.of(context).password,
-                    onChanged: (v) {},
-                  ),
-
-                  hGap15,
-
-                  /// Confirm Password
-                  Row(
-                    children: [
-                      StyledText(
-                        text: S.of(context).confirm_password,
-                        style: CustomTextStyle.k500MediumF12,
-                      ),
-                    ],
-                  ),
-                  hGap5,
-                  CustomFormField(
-                    controller: _confirmPasswordController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.text,
-                    isPassword: true,
-                    hint: S.of(context).confirm_password,
-                    onChanged: (v) {},
-                  ),
-
-                  const Spacer(),
-
-                  BlocBuilder<RegisterCubit, RegisterState>(
-                    builder: (context, state) {
-                      final isLoading = state.maybeWhen(
-                        loading: () => true,
-                        orElse: () => false,
-                      );
-
-                      return CustomBtn(
-                        label: S.of(context).register,
-                        textStyle: CustomTextStyle.k500MediumF20.copyWith(
-                          color: AppColors.onPrimary,
+                    /// Name
+                    Row(
+                      children: [
+                        StyledText(
+                          text: S.of(context).name,
+                          style: CustomTextStyle.k500MediumF12,
                         ),
-                        onPressed: isLoading
-                            ? () {}
-                            : () {
-                                if (_nameController.text.isEmpty ||
-                                    _emailController.text.isEmpty ||
-                                    _phoneController.text.isEmpty ||
-                                    _passwordController.text.isEmpty ||
-                                    _confirmPasswordController.text.isEmpty) {
-                                  context.defaultSnackBar(
-                                    title: S.of(context).error,
-                                    description: 'Please fill all fields',
-                                  );
-                                  return;
-                                }
+                      ],
+                    ),
+                    hGap5,
+                    CustomFormField(
+                      controller: _nameController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.name,
+                      hint: S.of(context).full_name,
+                      onChanged: (v) {},
+                    ),
 
-                                if (_passwordController.text !=
-                                    _confirmPasswordController.text) {
-                                  context.defaultSnackBar(
-                                    title: S.of(context).error,
-                                    description: 'Passwords do not match',
-                                  );
-                                  return;
-                                }
+                    hGap15,
 
-                                context.read<RegisterCubit>().register(
-                                      name: _nameController.text.trim(),
-                                      email: _emailController.text.trim(),
-                                      phone: _phoneController.text.trim(),
-                                      password: _passwordController.text,
-                                      passwordConfirmation:
-                                          _confirmPasswordController.text,
+                    /// Email
+                    Row(
+                      children: [
+                        StyledText(
+                          text: S.of(context).email,
+                          style: CustomTextStyle.k500MediumF12,
+                        ),
+                      ],
+                    ),
+                    hGap5,
+                    CustomFormField(
+                      controller: _emailController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.emailAddress,
+                      hint: S.of(context).email,
+                      onChanged: (v) {},
+                    ),
+
+                    hGap15,
+
+                    /// Phone
+                    Row(
+                      children: [
+                        StyledText(
+                          text: S.of(context).phone,
+                          style: CustomTextStyle.k500MediumF12,
+                        ),
+                      ],
+                    ),
+                    hGap5,
+                    CustomFormField(
+                      controller: _phoneController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.phone,
+                      hint: S.of(context).phoneNumber,
+                      onChanged: (v) {},
+                    ),
+
+                    hGap15,
+
+                    /// Password
+                    Row(
+                      children: [
+                        StyledText(
+                          text: S.of(context).password,
+                          style: CustomTextStyle.k500MediumF12,
+                        ),
+                      ],
+                    ),
+                    hGap5,
+                    CustomFormField(
+                      controller: _passwordController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.text,
+                      isPassword: true,
+                      hint: S.of(context).password,
+                      onChanged: (v) {},
+                    ),
+
+                    hGap15,
+
+                    /// Confirm Password
+                    Row(
+                      children: [
+                        StyledText(
+                          text: S.of(context).confirm_password,
+                          style: CustomTextStyle.k500MediumF12,
+                        ),
+                      ],
+                    ),
+                    hGap5,
+                    CustomFormField(
+                      controller: _confirmPasswordController,
+                      stream: const Stream.empty(),
+                      keyboardType: TextInputType.text,
+                      isPassword: true,
+                      hint: S.of(context).confirm_password,
+                      onChanged: (v) {},
+                    ),
+
+                    //const Spacer(),
+                    hGap100,
+                    BlocBuilder<RegisterCubit, RegisterState>(
+                      builder: (context, state) {
+                        final isLoading = state.maybeWhen(
+                          loading: () => true,
+                          orElse: () => false,
+                        );
+
+                        return CustomBtn(
+                          label: S.of(context).register,
+                          textStyle: CustomTextStyle.k500MediumF20.copyWith(
+                            color: AppColors.onPrimary,
+                          ),
+                          onPressed: isLoading
+                              ? () {}
+                              : () {
+                                  if (_nameController.text.isEmpty ||
+                                      _emailController.text.isEmpty ||
+                                      _phoneController.text.isEmpty ||
+                                      _passwordController.text.isEmpty ||
+                                      _confirmPasswordController.text.isEmpty) {
+                                    context.defaultSnackBar(
+                                      title: S.of(context).error,
+                                      description: 'Please fill all fields',
                                     );
-                              },
-                      );
-                    },
-                  ),
-                  hGap40,
-                ],
+                                    return;
+                                  }
+
+                                  if (_passwordController.text !=
+                                      _confirmPasswordController.text) {
+                                    context.defaultSnackBar(
+                                      title: S.of(context).error,
+                                      description: 'Passwords do not match',
+                                    );
+                                    return;
+                                  }
+
+                                  context.read<RegisterCubit>().register(
+                                        name: _nameController.text.trim(),
+                                        email: _emailController.text.trim(),
+                                        phone: _phoneController.text.trim(),
+                                        password: _passwordController.text,
+                                        passwordConfirmation:
+                                            _confirmPasswordController.text,
+                                      );
+                                },
+                        );
+                      },
+                    ),
+                    hGap40,
+                  ],
+                ),
               ),
             ),
           ),

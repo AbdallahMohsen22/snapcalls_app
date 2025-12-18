@@ -1,6 +1,8 @@
 import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_request_body.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_response_model.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
 import 'package:snapcalls_app/features/auth/register/data/models/register_request_body.dart';
@@ -8,6 +10,7 @@ import 'package:snapcalls_app/features/auth/register/data/models/register_respon
 import 'package:snapcalls_app/features/contacts/data/models/add_category_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_category_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/contact_categories_response_model.dart';
+import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -27,9 +30,19 @@ abstract class ApiClient {
       );
 
 
+  @POST(ApiConstants.updateFcmTokenEndPoint)
+  Future<UpdateFCMTokenResponseModel> updateFcmToken(
+      @Body() UpdateFCMTokenRequestBody updateFCMTokenRequestBody,
+      );
+
+
   /// Contact Categories
   @GET(ApiConstants.contactCategoriesEndPoint)
   Future<ContactCategoriesResponseModel> getContactCategories();
+
+
+  @GET(ApiConstants.getAllUsersEndPoint)
+  Future<GetAllUsersResponseModel> getAllUsers();
 
 
   @POST(ApiConstants.contactCategoriesEndPoint)

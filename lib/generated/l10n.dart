@@ -3732,10 +3732,10 @@ class S {
     );
   }
 
-  /// `Welcome to Carak`
+  /// `Welcome,`
   String get welcome {
     return Intl.message(
-      'Welcome to Carak',
+      'Welcome,',
       name: 'welcome',
       desc: '',
       args: [],
@@ -5147,6 +5147,16 @@ class S {
     return Intl.message(
       'Fast call',
       name: 'fastCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please fill all fields`
+  String get pleaseFillAllFields {
+    return Intl.message(
+      'Please fill all fields',
+      name: 'pleaseFillAllFields',
       desc: '',
       args: [],
     );

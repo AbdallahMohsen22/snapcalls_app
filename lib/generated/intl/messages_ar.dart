@@ -605,6 +605,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "يرجى إدخال كلمة المرور الخاصة بك"),
         "pleaseEnterYourPhoneNumber":
             MessageLookupByLibrary.simpleMessage("يرجى إدخال رقم هاتفك"),
+        "pleaseFillAllFields": MessageLookupByLibrary.simpleMessage(
+            "من فضلك ادخل كل البيانات المطلوبة"),
         "previous_orders":
             MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
         "price": MessageLookupByLibrary.simpleMessage("السعر"),
@@ -808,7 +810,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "waterEfficientFixtures":
             MessageLookupByLibrary.simpleMessage("تركيبات موفرة للمياه"),
         "waterSupply": MessageLookupByLibrary.simpleMessage("إمدادات المياه"),
-        "welcome": MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
+        "welcome": MessageLookupByLibrary.simpleMessage("مرحبا،"),
         "welcomeToCarak":
             MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
         "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),

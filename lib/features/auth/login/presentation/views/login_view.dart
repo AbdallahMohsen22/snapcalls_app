@@ -9,6 +9,7 @@ import 'package:snapcalls_app/cubits/auth/login_cubit/login_state.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/widgets/donot_have_acc_widget.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/styled_text.dart';
+import 'package:toastification/toastification.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
@@ -47,6 +48,7 @@ class _LoginViewState extends State<LoginView> {
               context.defaultSnackBar(
                 title: S.of(context).error,
                 description: message,
+                type: ToastificationType.error
               );
             },
           );
@@ -130,7 +132,8 @@ class _LoginViewState extends State<LoginView> {
                                     _passwordController.text.isEmpty) {
                                   context.defaultSnackBar(
                                     title: S.of(context).error,
-                                    description: 'Please fill all fields',
+                                    type: ToastificationType.error,
+                                    description: S.of(context).pleaseFillAllFields,
                                   );
                                   return;
                                 }

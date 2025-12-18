@@ -34,12 +34,18 @@ class _QuickContactListState extends State<QuickContactList> {
         
         state.when(
           initial: () {
-            // Use default categories initially
-            categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+            // // Use default categories initially
+            // categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+            const Center(
+              child: CircularProgressIndicator(),
+            );
           },
           loading: () {
-            // Show default categories while loading
-            categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+            // // Show default categories while loading
+            // categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+            const Center(
+              child: CircularProgressIndicator(),
+            );
           },
           loaded: (apiCategories) {
             // Add API categories to the list

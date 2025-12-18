@@ -721,5 +721,7 @@
   "groups": "Grupper",
   "scheduledCalls": "Schemalagda samtal",
   "fastCall": "Snabba samtal",
+  "welcome": "Välkomna,",
+  "pleaseFillAllFields": "Fyll i alla fält",
   "quickConnection": "Snabb anslutning"
 }

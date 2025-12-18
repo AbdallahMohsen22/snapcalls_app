@@ -1,5 +1,8 @@
 import 'package:bloc/bloc.dart';
+import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/fcm_token_service.dart';
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
@@ -10,6 +13,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   RegisterCubit() : super(const RegisterState.initial());
 
   final AuthRepository _authRepository = di<AuthRepository>();
+  final FcmTokenService _fcmTokenService = di<FcmTokenService>();
 
   Future<void> register({
     required String name,
@@ -21,12 +25,18 @@ class RegisterCubit extends Cubit<RegisterState> {
     emit(const RegisterState.loading());
 
     try {
+      // Get FCM token from secure storage
+      final fcmToken = await CacheHelper.getSecuredString(
+        CacheConstants.fcmToken,
+      );
+
       final requestBody = RegisterRequestBody(
         name: name,
         email: email,
         phone: phone,
         password: password,
         passwordConfirmation: passwordConfirmation,
+        fcmToken: fcmToken,
       );
 
       final response = await _authRepository.register(requestBody);
@@ -51,6 +61,9 @@ class RegisterCubit extends Cubit<RegisterState> {
             response.token!.isNotEmpty &&
             userModel != null) {
           await _authRepository.saveUserData(userModel, response.token!);
+
+          // Update FCM token on server after successful registration
+          await _fcmTokenService.updateFcmTokenOnServer();
         }
 
         emit(

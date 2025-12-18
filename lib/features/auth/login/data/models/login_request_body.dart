@@ -7,9 +7,13 @@ class LoginRequestBody {
   final String phone;
   final String password;
 
+  @JsonKey(name: 'fcm_token')
+  final String? fcmToken;
+
   const LoginRequestBody({
     required this.phone,
     required this.password,
+    this.fcmToken,
   });
 
   factory LoginRequestBody.fromJson(Map<String, dynamic> json) =>

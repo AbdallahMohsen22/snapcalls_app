@@ -614,6 +614,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please enter your password"),
         "pleaseEnterYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
             "Please enter your phone number"),
+        "pleaseFillAllFields":
+            MessageLookupByLibrary.simpleMessage("Please fill all fields"),
         "previous_orders":
             MessageLookupByLibrary.simpleMessage("Previous Orders"),
         "price": MessageLookupByLibrary.simpleMessage("Price"),
@@ -829,7 +831,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "waterEfficientFixtures":
             MessageLookupByLibrary.simpleMessage("Water-Efficient Fixtures"),
         "waterSupply": MessageLookupByLibrary.simpleMessage("Water Supply"),
-        "welcome": MessageLookupByLibrary.simpleMessage("Welcome to Carak"),
+        "welcome": MessageLookupByLibrary.simpleMessage("Welcome,"),
         "welcomeToCarak":
             MessageLookupByLibrary.simpleMessage("Welcome To Carak"),
         "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),

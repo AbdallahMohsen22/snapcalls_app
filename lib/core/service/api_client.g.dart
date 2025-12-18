@@ -78,6 +78,35 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<UpdateFCMTokenResponseModel> updateFcmToken(
+      UpdateFCMTokenRequestBody updateFCMTokenRequestBody) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(updateFCMTokenRequestBody.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<UpdateFCMTokenResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'save-fcm',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = UpdateFCMTokenResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<ContactCategoriesResponseModel> getContactCategories() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -101,6 +130,33 @@ class _ApiClient implements ApiClient {
               baseUrl,
             ))));
     final value = ContactCategoriesResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
+  Future<GetAllUsersResponseModel> getAllUsers() async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final Map<String, dynamic>? _data = null;
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<GetAllUsersResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'allUsers',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = GetAllUsersResponseModel.fromJson(_result.data!);
     return value;
   }
 

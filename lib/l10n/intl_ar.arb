@@ -682,5 +682,7 @@
   "scheduling": "الجدولة",
   "groups": "المجموعات",
   "fastCall": "اتصال سريع",
+  "welcome": "مرحبا،",
+  "pleaseFillAllFields": "من فضلك ادخل كل البيانات المطلوبة",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }
