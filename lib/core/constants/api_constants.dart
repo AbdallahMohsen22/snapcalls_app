@@ -8,18 +8,19 @@ class ApiConstants {
   // API endpoints
   static const apiBaseUrl = "https://snapcall.coddiv.com/api/";
   static const imageUrl = "https://snapcall.coddiv.com/uploads/";
-  static const registerEndPoint = "auth/register";
-  static const loginEndPoint = "auth/login";
-  static const accountVerificationEndPoint = "/auth/account_verification";
-  static const resendCodeEndPoint = "/auth/resend-code";
-  static const updateFcmTokenEndPoint = "/auth/update_fcm_token";
-  static const changePasswordEndPoint = "/auth/change-password";
-  static const forgetPasswordEndPoint = "/auth/forget-password";
-  static const notificationsEndPoint = "notifications";
+
+  /// Authentication
+  static const registerEndPoint = "register";
+  static const loginEndPoint = "login";
+  static const updateFcmTokenEndPoint = "save-fcm";
+  static const logoutEndPoint = "logout";
+  static const getAllUsersEndPoint = "allUsers";
 
 
-
+  /// Contact Categories
   static const contactCategoriesEndPoint = "contact-categories";
+  static const updateCategoryEndPoint = "contact-categories/3?name=ahmed";
+  static const deleteCategoryEndPoint = "contact-categories/3";
 
 
 }

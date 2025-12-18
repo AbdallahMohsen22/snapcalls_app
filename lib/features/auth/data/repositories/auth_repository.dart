@@ -1,0 +1,67 @@
+import 'package:injectable/injectable.dart';
+import 'package:snapcalls_app/core/constants/cache_constants.dart';
+import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/api_client.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
+import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
+import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
+import 'package:snapcalls_app/features/auth/register/data/models/register_request_body.dart';
+import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
+import 'dart:convert';
+
+@lazySingleton
+class AuthRepository {
+  final ApiClient _apiClient;
+
+  AuthRepository(this._apiClient);
+
+  Future<LoginResponseModel> login(LoginRequestBody requestBody) async {
+    return await _apiClient.login(requestBody);
+  }
+
+  Future<RegisterResponseModel> register(
+    RegisterRequestBody requestBody,
+  ) async {
+    return await _apiClient.register(requestBody);
+  }
+
+  Future<void> saveUserData(UserModel user, String token) async {
+    // Save token
+    await CacheHelper.setSecuredString(
+      CacheConstants.userAccessTokenKey,
+      token,
+    );
+
+    // Save user model as JSON string
+    await CacheHelper.setSecuredString(
+      CacheConstants.currentUser,
+      jsonEncode(user.toJson()),
+    );
+  }
+
+  Future<String?> getToken() async {
+    return await CacheHelper.getSecuredString(
+      CacheConstants.userAccessTokenKey,
+    );
+  }
+
+  Future<UserModel?> getUserData() async {
+    final userJson = await CacheHelper.getSecuredString(
+      CacheConstants.currentUser,
+    );
+    if (userJson != null && userJson.isNotEmpty) {
+      return UserModel.fromJson(jsonDecode(userJson));
+    }
+    return null;
+  }
+
+  Future<void> clearUserData() async {
+    await CacheHelper.removeSecuredData(CacheConstants.userAccessTokenKey);
+    await CacheHelper.removeSecuredData(CacheConstants.currentUser);
+  }
+
+  Future<bool> isLoggedIn() async {
+    final token = await getToken();
+    return token != null && token.isNotEmpty;
+  }
+}

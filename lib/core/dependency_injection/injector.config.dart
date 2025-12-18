@@ -16,12 +16,18 @@ import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
     as _i971;
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart'
+    as _i790;
+import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart'
+    as _i599;
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart'
     as _i307;
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
     as _i101;
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
     as _i968;
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
+    as _i975;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -44,6 +50,8 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.factory<_i101.LanguageCubit>(() => appModule.getLanguageCubit());
+    gh.factory<_i790.LoginCubit>(() => appModule.getLoginCubit());
+    gh.factory<_i599.RegisterCubit>(() => appModule.getRegisterCubit());
     gh.lazySingleton<_i132.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
@@ -51,6 +59,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getContactCategoriesCubit());
     gh.lazySingleton<_i796.ApiClient>(
         () => appModule.getApiClient(gh<_i361.Dio>()));
+    gh.lazySingleton<_i975.AuthRepository>(
+        () => _i975.AuthRepository(gh<_i796.ApiClient>()));
     return this;
   }
 }

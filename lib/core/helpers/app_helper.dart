@@ -205,22 +205,12 @@ Future<TimeOfDay?> pickTime({
 }
 
 Future<Widget> getMainView() async {
-  // final haveSeenOnBoarding =
-  //     (await CacheHelper.getData(CacheConstants.haveSeenOnBoarding)) as bool? ??
-  //     false;
+  // Check if user has a valid token
+  final token = await CacheHelper.getSecuredString(
+    CacheConstants.userAccessTokenKey,
+  );
 
-  final hasLoggedIn =
-      (await CacheHelper.getData(CacheConstants.rememberMe)) as bool? ?? false;
-
-  // if (!haveSeenOnBoarding) {
-  //   return const OnboardingView();
-  // } else if (!hasLoggedIn) {
-  //   return const LoginView();
-  // } else {
-  //   return const NavBar();
-  // }
-
-  if (!hasLoggedIn) {
+  if (token == null || token.isEmpty) {
     return const OnboardingView();
   } else {
     return const NavBar();

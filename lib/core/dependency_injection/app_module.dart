@@ -4,6 +4,8 @@ import 'package:snapcalls_app/core/service/location_service.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
+import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart';
+import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +27,11 @@ abstract class AppModule {
   /// <!------ Contact Categories Cubit ------->
   @lazySingleton
   ContactCategoriesCubit getContactCategoriesCubit() => ContactCategoriesCubit();
+
+  /// <!------ Auth Cubits ------->
+  LoginCubit getLoginCubit() => LoginCubit();
+  
+  RegisterCubit getRegisterCubit() => RegisterCubit();
 
   /// <!------ API CLIENT ------->
   @preResolve

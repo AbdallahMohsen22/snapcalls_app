@@ -30,7 +30,7 @@ class _QuickContactListState extends State<QuickContactList> {
     return BlocBuilder<ContactCategoriesCubit, ContactCategoriesState>(
       builder: (context, state) {
         // Build categories list with "الكل" (All) as first item
-        List<String> categories = ['الكل'];
+        final List<String> categories = ['الكل'];
         
         state.when(
           initial: () {

@@ -15,3 +15,4 @@ class ContactCategoriesState with _$ContactCategoriesState {
   }) = _Error;
 }
 
+

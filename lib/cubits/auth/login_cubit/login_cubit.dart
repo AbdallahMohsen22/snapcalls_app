@@ -1,0 +1,59 @@
+import 'package:bloc/bloc.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/cubits/auth/login_cubit/login_state.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
+import 'package:dio/dio.dart';
+
+class LoginCubit extends Cubit<LoginState> {
+  LoginCubit() : super(const LoginState.initial());
+
+  final AuthRepository _authRepository = di<AuthRepository>();
+
+  Future<void> login(String phone, String password) async {
+    emit(const LoginState.loading());
+
+    try {
+      final requestBody = LoginRequestBody(
+        phone: phone,
+        password: password,
+      );
+
+      final response = await _authRepository.login(requestBody);
+
+      if (response.status && response.token.isNotEmpty) {
+        // Convert LoginUserModel to UserModel
+        final userModel = UserModel.fromLoginUserModel(response.user);
+
+        // Save user data and token
+        await _authRepository.saveUserData(userModel, response.token);
+
+        emit(
+          LoginState.success(
+            user: userModel,
+            token: response.token,
+          ),
+        );
+      } else {
+        emit(
+          LoginState.error(
+            message: response.message,
+          ),
+        );
+      }
+    } on DioException catch (e) {
+      final errorMessage =
+          e.response?.data?['message'] ??
+          e.message ??
+          'Login failed. Please try again.';
+      emit(LoginState.error(message: errorMessage));
+    } catch (e) {
+      emit(
+        LoginState.error(
+          message: e.toString(),
+        ),
+      );
+    }
+  }
+}
