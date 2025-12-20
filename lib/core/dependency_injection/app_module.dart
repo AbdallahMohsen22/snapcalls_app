@@ -6,6 +6,8 @@ import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart';
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,6 +34,12 @@ abstract class AppModule {
   LoginCubit getLoginCubit() => LoginCubit();
   
   RegisterCubit getRegisterCubit() => RegisterCubit();
+
+  /// <!------ Scheduled Cubit ------->
+  ScheduledCubit getScheduledCubit() => ScheduledCubit();
+
+  @lazySingleton
+  ScheduledRepository getScheduledRepository(ApiClient apiClient) => ScheduledRepository(apiClient);
 
   /// <!------ API CLIENT ------->
   @preResolve

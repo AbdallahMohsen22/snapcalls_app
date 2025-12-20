@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/date_extensions.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 
@@ -11,59 +18,122 @@ class ScheduledCallsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
-              child: Text(
-                context.tr.scheduledCalls, // Scheduled Calls
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColor,
+    return BlocProvider(
+      create: (context) => di<ScheduledCubit>()..getScheduledCalls(),
+      child: BlocBuilder<ScheduledCubit, ScheduledState>(
+        builder: (context, state) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: Text(
+                      context.tr.scheduledCalls, // Scheduled Calls
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: Text(
+                      context.tr.viewAll,
+                      style: CustomTextStyle.k400RegularF12,
+                    ),
+                  ),
+                ],
+              ),
+              state.maybeWhen(
+                loading: () => Skeletonizer(
+                  enabled: true,
+                  child: Column(
+                    children: List.generate(
+                      2,
+                      (index) => Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: _buildScheduledItemPlaceholder(context),
+                      ),
+                    ),
+                  ),
                 ),
+                loaded: (calls, hasReachedMax, currentPage) {
+                  if (calls.isEmpty) {
+                    return Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 20.h),
+                        child: Text(
+                          "لا توجد مكالمات مجدولة حالياً",
+                          style: CustomTextStyle.k400RegularF14,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return Column(
+                    children: [
+                      ...calls.map((call) => Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: _buildScheduledItem(
+                          context,
+                          call.receiver?.name ?? "N/A",
+                          call.callDateTime?.stringFormat(DateFormatType.dayOnly) ?? "",
+                          call.callDateTime?.stringFormat(DateFormatType.shortDateTime) ?? "",
+                          call.receiver?.avatar ?? "https://i.pravatar.cc/150?img=11",
+                          call.durationMinutes?.toString() ?? "0",
+                        ),
+                      )),
+                      if (!hasReachedMax)
+                        TextButton(
+                          onPressed: () {
+                            context.read<ScheduledCubit>().getScheduledCalls();
+                          },
+                          child: Text(
+                            context.tr.viewAll, // Reuse View All for load more in simple list
+                            style: TextStyle(fontSize: 12.sp, color: AppColors.primaryColor),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+                error: (message) => Center(
+                  child: Text(
+                    message,
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+                orElse: () => const SizedBox.shrink(),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
-              child: Text(
-                context.tr.viewAll,
-                style: CustomTextStyle.k400RegularF12,
-              ),
-            ),
-          ],
-        ),
-        // Placeholder list items mainly matching design
-        _buildScheduledItem(
-          context,
-          "سامي محمد",
-          "الجمعة",
-          "17-10-2025  11:30 ص",
-          "https://i.pravatar.cc/150?img=11",
-        ),
-        SizedBox(height: 10.h),
-        _buildScheduledItem(
-          context,
-          "محمد احمد",
-          "الجمعة",
-          "17-10-2025  11:30 ص",
-          "https://i.pravatar.cc/150?img=12",
-        ),
-      ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildScheduledItemPlaceholder(BuildContext context) {
+    return _buildScheduledItem(
+      context,
+      "اسم المستخدم",
+      "اليوم",
+      "00-00-0000 00:00 م",
+      "https://i.pravatar.cc/150?img=1",
+      "0",
     );
   }
 
   Widget _buildScheduledItem(
-      BuildContext context,
-      String name,
-      String day,
-      String time,
-      String imgUrl,
-      ) {
+    BuildContext context,
+    String name,
+    String day,
+    String time,
+    String imgUrl,
+    String duration,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -114,11 +184,9 @@ class ScheduledCallsList extends StatelessWidget {
             ],
           ),
           SizedBox(width: 12.w),
-
           const Spacer(),
-
           Text(
-            "10د",
+            "$durationد",
             style: TextStyle(color: Colors.grey, fontSize: 12.sp),
           ),
           SizedBox(width: 8.w),
@@ -155,7 +223,6 @@ class ScheduledCallsList extends StatelessWidget {
                     ),
                     SizedBox(width: 8.w),
                     Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
-
                   ],
                 ),
               ),
@@ -169,7 +236,6 @@ class ScheduledCallsList extends StatelessWidget {
                     ),
                     SizedBox(width: 8.w),
                     Text('جدولة', style: TextStyle(fontSize: 14.sp)),
-
                   ],
                 ),
               ),
@@ -186,7 +252,6 @@ class ScheduledCallsList extends StatelessWidget {
               ),
             ),
           ),
-
         ],
       ),
     );
