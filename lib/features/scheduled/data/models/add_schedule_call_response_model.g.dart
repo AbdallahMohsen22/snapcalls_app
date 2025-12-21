@@ -10,9 +10,9 @@ AddScheduleCallResponseModel _$AddScheduleCallResponseModelFromJson(
         Map<String, dynamic> json) =>
     AddScheduleCallResponseModel(
       callerId: (json['caller_id'] as num?)?.toInt(),
-      receiverId: json['receiver_id'] as String?,
+      receiverId: (json['receiver_id'] as num?)?.toInt(),
       callDateTime: json['call_date_time'] as String?,
-      durationMinutes: json['duration_minutes'] as String?,
+      durationMinutes: (json['duration_minutes'] as num?)?.toInt(),
       reason: json['reason'] as String?,
       type: json['type'] as String?,
       status: json['status'] as String?,

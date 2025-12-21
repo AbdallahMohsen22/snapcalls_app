@@ -29,8 +29,11 @@ import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
     as _i968;
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
     as _i332;
+import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart' as _i590;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
     as _i975;
+import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart'
+    as _i976;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
     as _i681;
 
@@ -58,6 +61,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i790.LoginCubit>(() => appModule.getLoginCubit());
     gh.factory<_i599.RegisterCubit>(() => appModule.getRegisterCubit());
     gh.factory<_i332.ScheduledCubit>(() => appModule.getScheduledCubit());
+    gh.factory<_i590.UsersCubit>(() => appModule.getUsersCubit());
     gh.lazySingleton<_i132.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
@@ -67,6 +71,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i681.ScheduledRepository>(
         () => appModule.getScheduledRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i976.UsersRepository>(
+        () => appModule.getUsersRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i975.AuthRepository>(
         () => _i975.AuthRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i0.FcmTokenService>(

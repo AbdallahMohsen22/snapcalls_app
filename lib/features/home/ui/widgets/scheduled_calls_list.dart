@@ -117,7 +117,7 @@ class ScheduledCallsList extends StatelessWidget {
                 error: (message) => Center(
                   child: Text(
                     message,
-                    style: TextStyle(color: Colors.red),
+                    style: const TextStyle(color: Colors.red),
                   ),
                 ),
                 orElse: () => const SizedBox.shrink(),

@@ -8,13 +8,13 @@ class AddScheduleCallResponseModel {
   final int? callerId;
 
   @JsonKey(name: 'receiver_id')
-  final String? receiverId;
+  final int? receiverId;
 
   @JsonKey(name: 'call_date_time')
   final String? callDateTime;
 
   @JsonKey(name: 'duration_minutes')
-  final String? durationMinutes;
+  final int? durationMinutes;
 
   final String? reason;
   final String? type;
