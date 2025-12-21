@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart';
 
@@ -40,6 +42,36 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       ));
     } catch (e) {
       emit(ScheduledState.error(message: e.toString()));
+    }
+  }
+
+  Future<void> scheduleCall({
+    required int receiverId,
+    required String callDateTime,
+    required int durationMinutes,
+    required String type,
+    required String reason,
+  }) async {
+    emit(const ScheduledState.addScheduleLoading());
+
+    try {
+      final requestBody = AddScheduleCallRequestBody(
+        receiverId: receiverId,
+        callDateTime: callDateTime,
+        durationMinutes: durationMinutes,
+        type: type,
+        reason: reason,
+      );
+
+      final response = await _scheduledRepository.scheduleCall(requestBody);
+      emit(ScheduledState.addScheduleSuccess(response: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ?? 
+          e.message ?? 
+          'Failed to schedule call. Please try again.';
+      emit(ScheduledState.addScheduleError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.addScheduleError(message: e.toString()));
     }
   }
 }

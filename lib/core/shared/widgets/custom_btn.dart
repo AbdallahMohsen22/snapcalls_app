@@ -33,6 +33,17 @@ class CustomBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading == true) {
+      return Container(
+        height: 56.h,
+        alignment: Alignment.center,
+        child: const CircularProgressIndicator(
+          color: AppColors.primaryColor,
+          strokeWidth: 2.5,
+        ),
+      );
+    }
+
     return ElevatedButton(
       onPressed: onPressed,
       style: btnStyle ?? ElevatedButton.styleFrom(

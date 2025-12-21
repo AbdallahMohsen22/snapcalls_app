@@ -9,7 +9,6 @@ import 'package:snapcalls_app/core/extensions/date_extensions.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 
@@ -76,25 +75,40 @@ class ScheduledCallsList extends StatelessWidget {
 
                   return Column(
                     children: [
-                      ...calls.map((call) => Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: _buildScheduledItem(
-                          context,
-                          call.receiver?.name ?? "N/A",
-                          call.callDateTime?.stringFormat(DateFormatType.dayOnly) ?? "",
-                          call.callDateTime?.stringFormat(DateFormatType.shortDateTime) ?? "",
-                          call.receiver?.avatar ?? "https://i.pravatar.cc/150?img=11",
-                          call.durationMinutes?.toString() ?? "0",
+                      ...calls.map(
+                        (call) => Padding(
+                          padding: EdgeInsets.only(bottom: 10.h),
+                          child: _buildScheduledItem(
+                            context,
+                            call.receiver?.name ?? "N/A",
+                            call.callDateTime?.stringFormat(
+                                  DateFormatType.dayOnly,
+                                ) ??
+                                "",
+                            call.callDateTime?.stringFormat(
+                                  DateFormatType.shortDateTime,
+                                ) ??
+                                "",
+                            call.receiver?.avatar ??
+                                "https://i.pravatar.cc/150?img=11",
+                            call.durationMinutes?.toString() ?? "0",
+                            receiverId: call.receiverId,
+                          ),
                         ),
-                      )),
+                      ),
                       if (!hasReachedMax)
                         TextButton(
                           onPressed: () {
                             context.read<ScheduledCubit>().getScheduledCalls();
                           },
                           child: Text(
-                            context.tr.viewAll, // Reuse View All for load more in simple list
-                            style: TextStyle(fontSize: 12.sp, color: AppColors.primaryColor),
+                            context
+                                .tr
+                                .viewAll, // Reuse View All for load more in simple list
+                            style: TextStyle(
+                              fontSize: 12.sp,
+                              color: AppColors.primaryColor,
+                            ),
                           ),
                         ),
                     ],
@@ -132,8 +146,9 @@ class ScheduledCallsList extends StatelessWidget {
     String day,
     String time,
     String imgUrl,
-    String duration,
-  ) {
+    String duration, {
+    int? receiverId,
+  }) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -192,10 +207,15 @@ class ScheduledCallsList extends StatelessWidget {
           SizedBox(width: 8.w),
           GestureDetector(
             onTap: () {
-              showDialog(
-                context: context,
-                builder: (context) => const ScheduleCallDialog(),
-              );
+              if (receiverId != null) {
+                showDialog(
+                  context: context,
+                  builder: (context) => BlocProvider(
+                    create: (context) => di<ScheduledCubit>(),
+                    child: ScheduleCallDialog(receiverId: receiverId),
+                  ),
+                );
+              }
             },
             child: SvgPicture.asset(
               Assets.svgsInactiveScheduled,

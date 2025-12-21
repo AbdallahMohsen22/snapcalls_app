@@ -10,6 +10,7 @@ class CustomFormField extends StatefulWidget {
     this.stream,
     this.onChanged,
     this.isPassword = false,
+    this.obscureText,
     this.keyboardType,
     this.nextAction,
     this.maxLength,
@@ -32,6 +33,7 @@ class CustomFormField extends StatefulWidget {
   final Stream? stream;
   final Function(String)? onChanged;
   final bool isPassword;
+  final bool? obscureText;
   final TextInputType? keyboardType;
   final TextInputAction? nextAction;
   final int? maxLength;
@@ -64,7 +66,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
         return TextFormField(
           controller: widget.controller,
           onChanged: widget.onChanged,
-          obscureText: widget.isPassword,
+          obscureText: widget.obscureText ?? widget.isPassword,
           obscuringCharacter: "*",
           keyboardType: widget.keyboardType,
           textInputAction: widget.nextAction,

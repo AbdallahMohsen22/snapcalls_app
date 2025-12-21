@@ -24,6 +24,11 @@ mixin _$ScheduledState {
             bool hasReachedMax, int currentPage)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -34,6 +39,11 @@ mixin _$ScheduledState {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -44,6 +54,10 @@ mixin _$ScheduledState {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -53,6 +67,10 @@ mixin _$ScheduledState {
     required TResult Function(Loading value) loading,
     required TResult Function(Loaded value) loaded,
     required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -61,6 +79,10 @@ mixin _$ScheduledState {
     TResult? Function(Loading value)? loading,
     TResult? Function(Loaded value)? loaded,
     TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -69,6 +91,10 @@ mixin _$ScheduledState {
     TResult Function(Loading value)? loading,
     TResult Function(Loaded value)? loaded,
     TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -136,6 +162,11 @@ class _$InitialImpl implements Initial {
             bool hasReachedMax, int currentPage)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
   }) {
     return initial();
   }
@@ -149,6 +180,11 @@ class _$InitialImpl implements Initial {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
   }) {
     return initial?.call();
   }
@@ -162,6 +198,10 @@ class _$InitialImpl implements Initial {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -177,6 +217,10 @@ class _$InitialImpl implements Initial {
     required TResult Function(Loading value) loading,
     required TResult Function(Loaded value) loaded,
     required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
   }) {
     return initial(this);
   }
@@ -188,6 +232,10 @@ class _$InitialImpl implements Initial {
     TResult? Function(Loading value)? loading,
     TResult? Function(Loaded value)? loaded,
     TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
   }) {
     return initial?.call(this);
   }
@@ -199,6 +247,10 @@ class _$InitialImpl implements Initial {
     TResult Function(Loading value)? loading,
     TResult Function(Loaded value)? loaded,
     TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -256,6 +308,11 @@ class _$LoadingImpl implements Loading {
             bool hasReachedMax, int currentPage)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
   }) {
     return loading();
   }
@@ -269,6 +326,11 @@ class _$LoadingImpl implements Loading {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
   }) {
     return loading?.call();
   }
@@ -282,6 +344,10 @@ class _$LoadingImpl implements Loading {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -297,6 +363,10 @@ class _$LoadingImpl implements Loading {
     required TResult Function(Loading value) loading,
     required TResult Function(Loaded value) loaded,
     required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
   }) {
     return loading(this);
   }
@@ -308,6 +378,10 @@ class _$LoadingImpl implements Loading {
     TResult? Function(Loading value)? loading,
     TResult? Function(Loaded value)? loaded,
     TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
   }) {
     return loading?.call(this);
   }
@@ -319,6 +393,10 @@ class _$LoadingImpl implements Loading {
     TResult Function(Loading value)? loading,
     TResult Function(Loaded value)? loaded,
     TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -438,6 +516,11 @@ class _$LoadedImpl implements Loaded {
             bool hasReachedMax, int currentPage)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
   }) {
     return loaded(scheduledCalls, hasReachedMax, currentPage);
   }
@@ -451,6 +534,11 @@ class _$LoadedImpl implements Loaded {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
   }) {
     return loaded?.call(scheduledCalls, hasReachedMax, currentPage);
   }
@@ -464,6 +552,10 @@ class _$LoadedImpl implements Loaded {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -479,6 +571,10 @@ class _$LoadedImpl implements Loaded {
     required TResult Function(Loading value) loading,
     required TResult Function(Loaded value) loaded,
     required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
   }) {
     return loaded(this);
   }
@@ -490,6 +586,10 @@ class _$LoadedImpl implements Loaded {
     TResult? Function(Loading value)? loading,
     TResult? Function(Loaded value)? loaded,
     TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
   }) {
     return loaded?.call(this);
   }
@@ -501,6 +601,10 @@ class _$LoadedImpl implements Loaded {
     TResult Function(Loading value)? loading,
     TResult Function(Loaded value)? loaded,
     TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -594,6 +698,11 @@ class _$ErrorImpl implements Error {
             bool hasReachedMax, int currentPage)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
   }) {
     return error(message);
   }
@@ -607,6 +716,11 @@ class _$ErrorImpl implements Error {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
   }) {
     return error?.call(message);
   }
@@ -620,6 +734,10 @@ class _$ErrorImpl implements Error {
             bool hasReachedMax, int currentPage)?
         loaded,
     TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -635,6 +753,10 @@ class _$ErrorImpl implements Error {
     required TResult Function(Loading value) loading,
     required TResult Function(Loaded value) loaded,
     required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
   }) {
     return error(this);
   }
@@ -646,6 +768,10 @@ class _$ErrorImpl implements Error {
     TResult? Function(Loading value)? loading,
     TResult? Function(Loaded value)? loaded,
     TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
   }) {
     return error?.call(this);
   }
@@ -657,6 +783,10 @@ class _$ErrorImpl implements Error {
     TResult Function(Loading value)? loading,
     TResult Function(Loaded value)? loaded,
     TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -672,5 +802,657 @@ abstract class Error implements ScheduledState {
   String get message;
   @JsonKey(ignore: true)
   _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddScheduleInitialImplCopyWith<$Res> {
+  factory _$$AddScheduleInitialImplCopyWith(_$AddScheduleInitialImpl value,
+          $Res Function(_$AddScheduleInitialImpl) then) =
+      __$$AddScheduleInitialImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddScheduleInitialImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AddScheduleInitialImpl>
+    implements _$$AddScheduleInitialImplCopyWith<$Res> {
+  __$$AddScheduleInitialImplCopyWithImpl(_$AddScheduleInitialImpl _value,
+      $Res Function(_$AddScheduleInitialImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AddScheduleInitialImpl implements AddScheduleInitial {
+  const _$AddScheduleInitialImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.addScheduleInitial()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddScheduleInitialImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+  }) {
+    return addScheduleInitial();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+  }) {
+    return addScheduleInitial?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleInitial != null) {
+      return addScheduleInitial();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+  }) {
+    return addScheduleInitial(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+  }) {
+    return addScheduleInitial?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleInitial != null) {
+      return addScheduleInitial(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddScheduleInitial implements ScheduledState {
+  const factory AddScheduleInitial() = _$AddScheduleInitialImpl;
+}
+
+/// @nodoc
+abstract class _$$AddScheduleLoadingImplCopyWith<$Res> {
+  factory _$$AddScheduleLoadingImplCopyWith(_$AddScheduleLoadingImpl value,
+          $Res Function(_$AddScheduleLoadingImpl) then) =
+      __$$AddScheduleLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddScheduleLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AddScheduleLoadingImpl>
+    implements _$$AddScheduleLoadingImplCopyWith<$Res> {
+  __$$AddScheduleLoadingImplCopyWithImpl(_$AddScheduleLoadingImpl _value,
+      $Res Function(_$AddScheduleLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AddScheduleLoadingImpl implements AddScheduleLoading {
+  const _$AddScheduleLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.addScheduleLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddScheduleLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+  }) {
+    return addScheduleLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+  }) {
+    return addScheduleLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleLoading != null) {
+      return addScheduleLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+  }) {
+    return addScheduleLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+  }) {
+    return addScheduleLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleLoading != null) {
+      return addScheduleLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddScheduleLoading implements ScheduledState {
+  const factory AddScheduleLoading() = _$AddScheduleLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$AddScheduleSuccessImplCopyWith<$Res> {
+  factory _$$AddScheduleSuccessImplCopyWith(_$AddScheduleSuccessImpl value,
+          $Res Function(_$AddScheduleSuccessImpl) then) =
+      __$$AddScheduleSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({AddScheduleCallResponseModel response});
+}
+
+/// @nodoc
+class __$$AddScheduleSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AddScheduleSuccessImpl>
+    implements _$$AddScheduleSuccessImplCopyWith<$Res> {
+  __$$AddScheduleSuccessImplCopyWithImpl(_$AddScheduleSuccessImpl _value,
+      $Res Function(_$AddScheduleSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? response = null,
+  }) {
+    return _then(_$AddScheduleSuccessImpl(
+      response: null == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as AddScheduleCallResponseModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
+  const _$AddScheduleSuccessImpl({required this.response});
+
+  @override
+  final AddScheduleCallResponseModel response;
+
+  @override
+  String toString() {
+    return 'ScheduledState.addScheduleSuccess(response: $response)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddScheduleSuccessImpl &&
+            (identical(other.response, response) ||
+                other.response == response));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, response);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddScheduleSuccessImplCopyWith<_$AddScheduleSuccessImpl> get copyWith =>
+      __$$AddScheduleSuccessImplCopyWithImpl<_$AddScheduleSuccessImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+  }) {
+    return addScheduleSuccess(response);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+  }) {
+    return addScheduleSuccess?.call(response);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleSuccess != null) {
+      return addScheduleSuccess(response);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+  }) {
+    return addScheduleSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+  }) {
+    return addScheduleSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleSuccess != null) {
+      return addScheduleSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddScheduleSuccess implements ScheduledState {
+  const factory AddScheduleSuccess(
+          {required final AddScheduleCallResponseModel response}) =
+      _$AddScheduleSuccessImpl;
+
+  AddScheduleCallResponseModel get response;
+  @JsonKey(ignore: true)
+  _$$AddScheduleSuccessImplCopyWith<_$AddScheduleSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddScheduleErrorImplCopyWith<$Res> {
+  factory _$$AddScheduleErrorImplCopyWith(_$AddScheduleErrorImpl value,
+          $Res Function(_$AddScheduleErrorImpl) then) =
+      __$$AddScheduleErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$AddScheduleErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AddScheduleErrorImpl>
+    implements _$$AddScheduleErrorImplCopyWith<$Res> {
+  __$$AddScheduleErrorImplCopyWithImpl(_$AddScheduleErrorImpl _value,
+      $Res Function(_$AddScheduleErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$AddScheduleErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddScheduleErrorImpl implements AddScheduleError {
+  const _$AddScheduleErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.addScheduleError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddScheduleErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddScheduleErrorImplCopyWith<_$AddScheduleErrorImpl> get copyWith =>
+      __$$AddScheduleErrorImplCopyWithImpl<_$AddScheduleErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+  }) {
+    return addScheduleError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+  }) {
+    return addScheduleError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleError != null) {
+      return addScheduleError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+  }) {
+    return addScheduleError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+  }) {
+    return addScheduleError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    required TResult orElse(),
+  }) {
+    if (addScheduleError != null) {
+      return addScheduleError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddScheduleError implements ScheduledState {
+  const factory AddScheduleError({required final String message}) =
+      _$AddScheduleErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$AddScheduleErrorImplCopyWith<_$AddScheduleErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

@@ -16,3 +16,4 @@ class ContactCategoriesState with _$ContactCategoriesState {
 }
 
 
+

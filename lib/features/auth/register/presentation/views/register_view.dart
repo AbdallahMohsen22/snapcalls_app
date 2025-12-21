@@ -24,6 +24,8 @@ class _RegisterViewState extends State<RegisterView> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
+  bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
 
   @override
   void dispose() {
@@ -175,8 +177,22 @@ class _RegisterViewState extends State<RegisterView> {
                       stream: const Stream.empty(),
                       keyboardType: TextInputType.text,
                       isPassword: true,
+                      obscureText: !_isPasswordVisible,
                       hint: S.of(context).password,
                       onChanged: (v) {},
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isPasswordVisible
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: AppColors.hintColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _isPasswordVisible = !_isPasswordVisible;
+                          });
+                        },
+                      ),
                     ),
 
                     hGap15,
@@ -196,8 +212,22 @@ class _RegisterViewState extends State<RegisterView> {
                       stream: const Stream.empty(),
                       keyboardType: TextInputType.text,
                       isPassword: true,
+                      obscureText: !_isConfirmPasswordVisible,
                       hint: S.of(context).confirm_password,
                       onChanged: (v) {},
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _isConfirmPasswordVisible
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          color: AppColors.hintColor,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                          });
+                        },
+                      ),
                     ),
 
                     //const Spacer(),
@@ -214,39 +244,40 @@ class _RegisterViewState extends State<RegisterView> {
                           textStyle: CustomTextStyle.k500MediumF20.copyWith(
                             color: AppColors.onPrimary,
                           ),
-                          onPressed: isLoading
-                              ? () {}
-                              : () {
-                                  if (_nameController.text.isEmpty ||
-                                      _emailController.text.isEmpty ||
-                                      _phoneController.text.isEmpty ||
-                                      _passwordController.text.isEmpty ||
-                                      _confirmPasswordController.text.isEmpty) {
-                                    context.defaultSnackBar(
-                                      title: S.of(context).error,
-                                      description: 'Please fill all fields',
-                                    );
-                                    return;
-                                  }
+                          isLoading: isLoading,
+                          onPressed: () {
+                            if (_nameController.text.isEmpty ||
+                                _emailController.text.isEmpty ||
+                                _phoneController.text.isEmpty ||
+                                _passwordController.text.isEmpty ||
+                                _confirmPasswordController.text.isEmpty) {
+                              context.defaultSnackBar(
+                                title: S.of(context).error,
+                                description: S.of(context).pleaseFillAllFields,
+                                type: ToastificationType.error,
+                              );
+                              return;
+                            }
 
-                                  if (_passwordController.text !=
-                                      _confirmPasswordController.text) {
-                                    context.defaultSnackBar(
-                                      title: S.of(context).error,
-                                      description: 'Passwords do not match',
-                                    );
-                                    return;
-                                  }
+                            if (_passwordController.text !=
+                                _confirmPasswordController.text) {
+                              context.defaultSnackBar(
+                                title: S.of(context).error,
+                                description: S.of(context).passwordsDoNotMatch,
+                                type: ToastificationType.error,
+                              );
+                              return;
+                            }
 
-                                  context.read<RegisterCubit>().register(
-                                        name: _nameController.text.trim(),
-                                        email: _emailController.text.trim(),
-                                        phone: _phoneController.text.trim(),
-                                        password: _passwordController.text,
-                                        passwordConfirmation:
-                                            _confirmPasswordController.text,
-                                      );
-                                },
+                            context.read<RegisterCubit>().register(
+                                  name: _nameController.text.trim(),
+                                  email: _emailController.text.trim(),
+                                  phone: _phoneController.text.trim(),
+                                  password: _passwordController.text,
+                                  passwordConfirmation:
+                                      _confirmPasswordController.text,
+                                );
+                          },
                         );
                       },
                     ),

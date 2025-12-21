@@ -12,6 +12,8 @@ import 'package:snapcalls_app/features/contacts/data/models/add_category_respons
 import 'package:snapcalls_app/features/contacts/data/models/contact_categories_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 
 part 'api_client.g.dart';
@@ -62,5 +64,11 @@ abstract class ApiClient {
   @GET(ApiConstants.getAllScheduledCallsEndPoint)
   Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(
       @Query("page") int page,
+      );
+
+
+  @POST(ApiConstants.addScheduledCallsEndPoint)
+  Future<AddScheduleCallResponseModel> addScheduledCalls(
+      @Body() AddScheduleCallRequestBody addScheduleCallRequestBody,
       );
 }

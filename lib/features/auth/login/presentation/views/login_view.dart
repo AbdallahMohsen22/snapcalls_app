@@ -21,6 +21,7 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  bool _isPasswordVisible = false;
 
   @override
   void dispose() {
@@ -107,8 +108,22 @@ class _LoginViewState extends State<LoginView> {
                     stream: const Stream.empty(),
                     keyboardType: TextInputType.text,
                     isPassword: true,
+                    obscureText: !_isPasswordVisible,
                     hint: S.of(context).password,
                     onChanged: (v) {},
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordVisible
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                        color: AppColors.hintColor,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isPasswordVisible = !_isPasswordVisible;
+                        });
+                      },
+                    ),
                   ),
 
                   const Spacer(),
@@ -125,23 +140,22 @@ class _LoginViewState extends State<LoginView> {
                         textStyle: CustomTextStyle.k500MediumF20.copyWith(
                           color: AppColors.onPrimary,
                         ),
-                        onPressed: isLoading
-                            ? () {}
-                            : () {
-                                if (_phoneController.text.isEmpty ||
-                                    _passwordController.text.isEmpty) {
-                                  context.defaultSnackBar(
-                                    title: S.of(context).error,
-                                    type: ToastificationType.error,
-                                    description: S.of(context).pleaseFillAllFields,
-                                  );
-                                  return;
-                                }
-                                context.read<LoginCubit>().login(
-                                      _phoneController.text.trim(),
-                                      _passwordController.text,
-                                    );
-                              },
+                        isLoading: isLoading,
+                        onPressed: () {
+                          if (_phoneController.text.isEmpty ||
+                              _passwordController.text.isEmpty) {
+                            context.defaultSnackBar(
+                              title: S.of(context).error,
+                              type: ToastificationType.error,
+                              description: S.of(context).pleaseFillAllFields,
+                            );
+                            return;
+                          }
+                          context.read<LoginCubit>().login(
+                                _phoneController.text.trim(),
+                                _passwordController.text,
+                              );
+                        },
                       );
                     },
                   ),
