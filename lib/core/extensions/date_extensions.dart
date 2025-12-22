@@ -29,25 +29,25 @@ extension DateExtensions on DateTime {
   }) {
     switch (formatType) {
       case DateFormatType.shortDate:
-        return DateFormat('MM/dd/yyyy').format(this);
+        return DateFormat('dd/MM/yyyy').format(this);
       case DateFormatType.shortDateTime:
         return DateFormat(
           use24HoursFormat
-              ? 'MM/dd/yyyy HH:mm${showSeconds ? ':ss' : ''}'
-              : 'MM/dd/yyyy h:mm${showSeconds ? ':ss a' : ' a'}',
+              ? 'dd/MM/yyyy HH:mm${showSeconds ? ':ss' : ''}'
+              : 'dd/MM/yyyy h:mm${showSeconds ? ':ss a' : ' a'}',
         ).format(this);
       case DateFormatType.hyphenatedDate:
-        return DateFormat('MM-dd-yyyy').format(this);
+        return DateFormat('dd-MM-yyyy').format(this);
       case DateFormatType.hyphenatedDateTime:
         return DateFormat(
           use24HoursFormat
-              ? 'MM-dd-yyyy HH:mm${showSeconds ? ':ss' : ''}'
-              : 'MM-dd-yyyy h:mm${showSeconds ? ':ss a' : ' a'}',
+              ? 'dd-MM-yyyy HH:mm${showSeconds ? ':ss' : ''}'
+              : 'dd-MM-yyyy h:mm${showSeconds ? ':ss a' : ' a'}',
         ).format(this);
       case DateFormatType.dayMonthYear:
         return DateFormat('dd MMM yyyy').format(this);
       case DateFormatType.monthDayYear:
-        return DateFormat('MM/dd/yyyy').format(this);
+        return DateFormat('dd/MM/yyyy').format(this);
       case DateFormatType.dayOnly:
         return DateFormat('EEEE').format(this);
       case DateFormatType.fullDayMonthYear:
