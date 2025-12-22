@@ -607,6 +607,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("يرجى إدخال رقم هاتفك"),
         "pleaseFillAllFields": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل كل البيانات المطلوبة"),
+        "pleaseSelectAnImage":
+            MessageLookupByLibrary.simpleMessage("يرجي اختيار صورة اولا"),
         "previous_orders":
             MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
         "price": MessageLookupByLibrary.simpleMessage("السعر"),

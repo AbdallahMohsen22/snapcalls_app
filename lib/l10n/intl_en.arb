@@ -723,6 +723,7 @@
   "fastCall": "Fast call",
   "welcome": "Welcome,",
   "pleaseFillAllFields": "Please fill all fields",
-  "quickConnection": "Quick Connection"
+  "quickConnection": "Quick Connection",
+  "pleaseSelectAnImage": "Please select an image"
 }
 

@@ -50,17 +50,58 @@ class _ApiClient implements ApiClient {
 
   @override
   Future<RegisterResponseModel> register(
-      RegisterRequestBody registerRequestBody) async {
+    String name,
+    String email,
+    String phone,
+    String password,
+    String passwordConfirmation,
+    File avatar,
+    String? fcmToken,
+  ) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(registerRequestBody.toJson());
+    final _data = FormData();
+    _data.fields.add(MapEntry(
+      'name',
+      name,
+    ));
+    _data.fields.add(MapEntry(
+      'email',
+      email,
+    ));
+    _data.fields.add(MapEntry(
+      'phone',
+      phone,
+    ));
+    _data.fields.add(MapEntry(
+      'password',
+      password,
+    ));
+    _data.fields.add(MapEntry(
+      'password_confirmation',
+      passwordConfirmation,
+    ));
+    _data.files.add(MapEntry(
+      'avatar',
+      MultipartFile.fromFileSync(
+        avatar.path,
+        filename: avatar.path.split(Platform.pathSeparator).last,
+      ),
+    ));
+    if (fcmToken != null) {
+      _data.fields.add(MapEntry(
+        'fcm_token',
+        fcmToken,
+      ));
+    }
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<RegisterResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
+      contentType: 'multipart/form-data',
     )
             .compose(
               _dio.options,

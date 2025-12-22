@@ -5171,6 +5171,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Please select an image`
+  String get pleaseSelectAnImage {
+    return Intl.message(
+      'Please select an image',
+      name: 'pleaseSelectAnImage',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

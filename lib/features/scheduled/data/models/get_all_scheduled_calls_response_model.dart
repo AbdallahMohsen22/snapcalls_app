@@ -10,7 +10,7 @@ class GetAllScheduledCallsResponseModel {
   final List<ScheduledCallModel> data;
   @JsonKey(name: 'first_page_url')
   final String firstPageUrl;
-  final int from;
+  final int? from;
   @JsonKey(name: 'last_page')
   final int lastPage;
   @JsonKey(name: 'last_page_url')
@@ -23,14 +23,14 @@ class GetAllScheduledCallsResponseModel {
   final int perPage;
   @JsonKey(name: 'prev_page_url')
   final String? prevPageUrl;
-  final int to;
+  final int? to;
   final int total;
 
   GetAllScheduledCallsResponseModel({
     required this.currentPage,
     required this.data,
     required this.firstPageUrl,
-    required this.from,
+    this.from,
     required this.lastPage,
     required this.lastPageUrl,
     required this.links,
@@ -38,7 +38,7 @@ class GetAllScheduledCallsResponseModel {
     required this.path,
     required this.perPage,
     this.prevPageUrl,
-    required this.to,
+    this.to,
     required this.total,
   });
 

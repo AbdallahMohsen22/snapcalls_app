@@ -11,9 +11,11 @@ class RegisterRequestBody {
 
   @JsonKey(name: 'password_confirmation')
   final String passwordConfirmation;
+  final String avatar;
 
   @JsonKey(name: 'fcm_token')
   final String? fcmToken;
+
 
   const RegisterRequestBody({
     required this.name,
@@ -21,6 +23,7 @@ class RegisterRequestBody {
     required this.phone,
     required this.password,
     required this.passwordConfirmation,
+    required this.avatar,
     this.fcmToken,
   });
 

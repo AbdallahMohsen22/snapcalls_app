@@ -723,5 +723,6 @@
   "fastCall": "Snabba samtal",
   "welcome": "Välkomna,",
   "pleaseFillAllFields": "Fyll i alla fält",
-  "quickConnection": "Snabb anslutning"
+  "quickConnection": "Snabb anslutning",
+  "pleaseSelectAnImage": "Vänligen välj en bild"
 }

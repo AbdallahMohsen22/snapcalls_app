@@ -72,16 +72,21 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                   CircleAvatar(
                     radius: 20.r,
                     backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
-                    backgroundImage: (avatarUrl != null && avatarUrl.isNotEmpty)
-                        ? NetworkImage(avatarUrl)
-                        : null,
-                    child: (avatarUrl == null || avatarUrl.isEmpty)
-                        ? Icon(
+                    //clipBehavior: Clip.antiAlias,
+                    child: (avatarUrl != null && avatarUrl.isNotEmpty)
+                        ? CachedNetworkImageWrapper(
+                            imageUrl: avatarUrl.startsWith('http')
+                                ? avatarUrl
+                                : "https://snapcall.coddiv.com/$avatarUrl",
+                            height: 40.r,
+                            width: 40.r,
+                            fit: BoxFit.cover,
+                          )
+                        : Icon(
                             Icons.person,
                             color: AppColors.primaryColor,
                             size: 24.sp,
-                          )
-                        : null,
+                          ),
                   ),
                   wGap8,
                   Text(

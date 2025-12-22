@@ -9,6 +9,8 @@ import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/tags/styled_text_tag.dart';
 import 'package:styled_text/widgets/styled_text.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import 'package:toastification/toastification.dart';
 
 class RegisterView extends StatefulWidget {
@@ -26,6 +28,20 @@ class _RegisterViewState extends State<RegisterView> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
+  File? _imageFile;
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 70,
+    );
+    if (pickedFile != null) {
+      setState(() {
+        _imageFile = File(pickedFile.path);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -100,7 +116,45 @@ class _RegisterViewState extends State<RegisterView> {
                         ),
                       },
                     ),
-                    hGap60,
+                    hGap40,
+                    GestureDetector(
+                      onTap: _pickImage,
+                      child: Stack(
+                        children: [
+                          CircleAvatar(
+                            radius: 50.r,
+                            backgroundColor: context.customColors.onSecondary.withOpacity(0.1),
+                            backgroundImage: _imageFile != null
+                                ? FileImage(_imageFile!)
+                                : null,
+                            child: _imageFile == null
+                                ? Icon(
+                                    Icons.person_outline,
+                                    size: 50.r,
+                                    color: context.customColors.onSecondary,
+                                  )
+                                : null,
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: Container(
+                              padding: EdgeInsets.all(4.w),
+                              decoration: BoxDecoration(
+                                color: context.customColors.onSecondary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.add_a_photo,
+                                size: 20.r,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    hGap40,
 
                     /// Name
                     Row(
@@ -250,10 +304,13 @@ class _RegisterViewState extends State<RegisterView> {
                                 _emailController.text.isEmpty ||
                                 _phoneController.text.isEmpty ||
                                 _passwordController.text.isEmpty ||
-                                _confirmPasswordController.text.isEmpty) {
+                                _confirmPasswordController.text.isEmpty ||
+                                _imageFile == null) {
                               context.defaultSnackBar(
                                 title: S.of(context).error,
-                                description: S.of(context).pleaseFillAllFields,
+                                description: _imageFile == null 
+                                    ? S.of(context).pleaseSelectAnImage 
+                                    : S.of(context).pleaseFillAllFields,
                                 type: ToastificationType.error,
                               );
                               return;
@@ -276,6 +333,7 @@ class _RegisterViewState extends State<RegisterView> {
                                   password: _passwordController.text,
                                   passwordConfirmation:
                                       _confirmPasswordController.text,
+                                  avatar: _imageFile!.path,
                                 );
                           },
                         );

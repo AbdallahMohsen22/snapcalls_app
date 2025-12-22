@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/fcm_service.dart';
 import 'package:snapcalls_app/core/service/fcm_token_service.dart';
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_state.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
@@ -19,10 +20,13 @@ class LoginCubit extends Cubit<LoginState> {
     emit(const LoginState.loading());
 
     try {
-      // Get FCM token from secure storage
-      final fcmToken = await CacheHelper.getSecuredString(
+      // Get FCM token from secure storage, fallback to fetching it if null
+      String? fcmToken = await CacheHelper.getSecuredString(
         CacheConstants.fcmToken,
       );
+      if (fcmToken == null || fcmToken.isEmpty) {
+        fcmToken = await FcmService.getDeviceToken();
+      }
 
       final requestBody = LoginRequestBody(
         phone: phone,

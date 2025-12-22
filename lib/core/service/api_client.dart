@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
@@ -29,9 +30,16 @@ abstract class ApiClient {
       );
 
   @POST(ApiConstants.registerEndPoint)
+  @MultiPart()
   Future<RegisterResponseModel> register(
-      @Body() RegisterRequestBody registerRequestBody,
-      );
+    @Part(name: "name") String name,
+    @Part(name: "email") String email,
+    @Part(name: "phone") String phone,
+    @Part(name: "password") String password,
+    @Part(name: "password_confirmation") String passwordConfirmation,
+    @Part(name: "avatar") File avatar,
+    @Part(name: "fcm_token") String? fcmToken,
+  );
 
 
   @POST(ApiConstants.updateFcmTokenEndPoint)

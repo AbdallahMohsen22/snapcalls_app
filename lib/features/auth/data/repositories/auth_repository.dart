@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:injectable/injectable.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
@@ -24,7 +25,15 @@ class AuthRepository {
   Future<RegisterResponseModel> register(
     RegisterRequestBody requestBody,
   ) async {
-    return _apiClient.register(requestBody);
+    return _apiClient.register(
+      requestBody.name,
+      requestBody.email,
+      requestBody.phone,
+      requestBody.password,
+      requestBody.passwordConfirmation,
+      File(requestBody.avatar),
+      requestBody.fcmToken,
+    );
   }
 
   Future<void> saveUserData(UserModel user, String token) async {

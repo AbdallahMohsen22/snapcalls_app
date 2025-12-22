@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/fcm_service.dart';
 import 'package:snapcalls_app/core/service/fcm_token_service.dart';
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
@@ -21,14 +22,18 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String phone,
     required String password,
     required String passwordConfirmation,
+    required String avatar,
   }) async {
     emit(const RegisterState.loading());
 
     try {
-      // Get FCM token from secure storage
-      final fcmToken = await CacheHelper.getSecuredString(
+      // Get FCM token from secure storage, fallback to fetching it if null
+      String? fcmToken = await CacheHelper.getSecuredString(
         CacheConstants.fcmToken,
       );
+      if (fcmToken == null || fcmToken.isEmpty) {
+        fcmToken = await FcmService.getDeviceToken();
+      }
 
       final requestBody = RegisterRequestBody(
         name: name,
@@ -36,6 +41,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         phone: phone,
         password: password,
         passwordConfirmation: passwordConfirmation,
+        avatar: avatar,
         fcmToken: fcmToken,
       );
 
@@ -49,6 +55,7 @@ class RegisterCubit extends Cubit<RegisterState> {
             name: response.user!.name,
             email: response.user!.email,
             phone: response.user!.phone,
+            avatar: response.user!.avatar,
             isVerified: false,
             otpExpiresAt: response.user!.otpExpiresAt,
             createdAt: response.user!.createdAt,

@@ -38,6 +38,7 @@ RegisterUserModel _$RegisterUserModelFromJson(Map<String, dynamic> json) =>
       phone: json['phone'] as String,
       email: json['email'] as String,
       otpExpiresAt: json['otp_expires_at'] as String?,
+      avatar: json['avatar'] as String?,
       createdAt: json['created_at'] as String,
       updatedAt: json['updated_at'] as String,
     );
@@ -49,6 +50,7 @@ Map<String, dynamic> _$RegisterUserModelToJson(RegisterUserModel instance) =>
       'phone': instance.phone,
       'email': instance.email,
       'otp_expires_at': instance.otpExpiresAt,
+      'avatar': instance.avatar,
       'created_at': instance.createdAt,
       'updated_at': instance.updatedAt,
     };

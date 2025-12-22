@@ -618,6 +618,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Ange ditt telefonnummer"),
         "pleaseFillAllFields":
             MessageLookupByLibrary.simpleMessage("Fyll i alla fält"),
+        "pleaseSelectAnImage":
+            MessageLookupByLibrary.simpleMessage("Vänligen välj en bild"),
         "previous_orders":
             MessageLookupByLibrary.simpleMessage("Tidigare ordrar"),
         "price": MessageLookupByLibrary.simpleMessage("Pris"),

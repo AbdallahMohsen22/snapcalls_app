@@ -684,5 +684,6 @@
   "fastCall": "اتصال سريع",
   "welcome": "مرحبا،",
   "pleaseFillAllFields": "من فضلك ادخل كل البيانات المطلوبة",
+  "pleaseSelectAnImage": "يرجي اختيار صورة اولا",
   "passwordsMatch": "كلمات المرور يتطابقان"
 }

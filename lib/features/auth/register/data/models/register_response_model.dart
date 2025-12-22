@@ -35,6 +35,8 @@ class RegisterUserModel {
   @JsonKey(name: 'otp_expires_at')
   final String? otpExpiresAt;
 
+  final String? avatar;
+
   @JsonKey(name: 'created_at')
   final String createdAt;
 
@@ -47,6 +49,7 @@ class RegisterUserModel {
     required this.phone,
     required this.email,
     this.otpExpiresAt,
+    this.avatar,
     required this.createdAt,
     required this.updatedAt,
   });

@@ -56,12 +56,12 @@ class _QuickContactListState extends State<QuickContactList> {
             }
             // If no categories from API, use defaults
             if (categories.length == 1) {
-              categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+              //categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
             }
           },
           error: (_) {
             // On error, use default categories
-            categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
+            //categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
           },
         );
 
