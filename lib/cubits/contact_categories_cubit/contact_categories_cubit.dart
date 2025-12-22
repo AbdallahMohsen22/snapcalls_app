@@ -10,8 +10,10 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
 
   final ApiClient _apiClient = di<ApiClient>();
 
-  Future<void> getContactCategories() async {
-    emit(const ContactCategoriesState.loading());
+  Future<void> getContactCategories({bool isRefresh = false}) async {
+    if (!isRefresh) {
+      emit(const ContactCategoriesState.loading());
+    }
 
     try {
       // Since the API endpoint returns a single object but categories endpoint typically returns a list,

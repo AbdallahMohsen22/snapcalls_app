@@ -18,85 +18,82 @@ class FastCallSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di<UsersCubit>()..getAllUsers(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  context.tr.fastCall,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primaryColor,
-                  ),
-                ), // Fast Call
-                Text(
-                  context.tr.viewAll,
-                  style: CustomTextStyle.k400RegularF12,
-                ), // View All
-              ],
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(bottom: 12.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                context.tr.fastCall,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primaryColor,
+                ),
+              ), // Fast Call
+              Text(
+                context.tr.viewAll,
+                style: CustomTextStyle.k400RegularF12,
+              ), // View All
+            ],
           ),
-          BlocBuilder<UsersCubit, UsersState>(
-            builder: (context, state) {
-              return state.maybeWhen(
-                loading: () => ListView.separated(
+        ),
+        BlocBuilder<UsersCubit, UsersState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              loading: () => ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 4,
+                separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                itemBuilder: (context, index) {
+                  return _buildSkeletonItem();
+                },
+              ),
+              loaded: (users) {
+                if (users.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20.h),
+                      child: Text(
+                        "لا توجد مستخدمين",
+                        style: CustomTextStyle.k400RegularF14,
+                      ),
+                    ),
+                  );
+                }
+
+                // Limit to first 4 users to match original design
+                final displayUsers = users.take(4).toList();
+
+                return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
+                  itemCount: displayUsers.length,
                   separatorBuilder: (context, index) => SizedBox(height: 12.h),
                   itemBuilder: (context, index) {
-                    return _buildSkeletonItem();
+                    final user = displayUsers[index];
+                    return _buildUserItem(context, user, index);
                   },
-                ),
-                loaded: (users) {
-                  if (users.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20.h),
-                        child: Text(
-                          "لا توجد مستخدمين",
-                          style: CustomTextStyle.k400RegularF14,
-                        ),
-                      ),
-                    );
-                  }
-
-                  // Limit to first 4 users to match original design
-                  final displayUsers = users.take(4).toList();
-
-                  return ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: displayUsers.length,
-                    separatorBuilder: (context, index) => SizedBox(height: 12.h),
-                    itemBuilder: (context, index) {
-                      final user = displayUsers[index];
-                      return _buildUserItem(context, user, index);
-                    },
-                  );
-                },
-                error: (message) => Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 20.h),
-                    child: Text(
-                      message,
-                      style: TextStyle(color: Colors.red, fontSize: 12.sp),
-                    ),
+                );
+              },
+              error: (message) => Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20.h),
+                  child: Text(
+                    message,
+                    style: TextStyle(color: Colors.red, fontSize: 12.sp),
                   ),
                 ),
-                orElse: () => const SizedBox.shrink(),
-              );
-            },
-          ),
-        ],
-      ),
+              ),
+              orElse: () => const SizedBox.shrink(),
+            );
+          },
+        ),
+      ],
     );
   }
 
@@ -199,10 +196,22 @@ class FastCallSection extends StatelessWidget {
               },
               child: CircleAvatar(
                 radius: 20.r,
-                backgroundImage: NetworkImage(avatarUrl),
-                onBackgroundImageError: (exception, stackTrace) {
-                  // Handle image error if needed
-                },
+                backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
+                //clipBehavior: Clip.antiAlias,
+                child: (avatarUrl.isNotEmpty)
+                    ? CachedNetworkImageWrapper(
+                  imageUrl: avatarUrl.startsWith('http')
+                      ? avatarUrl
+                      : "https://snapcall.coddiv.com/$avatarUrl",
+                  height: 40.r,
+                  width: 40.r,
+                  fit: BoxFit.cover,
+                )
+                    : Icon(
+                  Icons.person,
+                  color: AppColors.primaryColor,
+                  size: 24.sp,
+                ),
               ),
             ),
             SizedBox(width: 12.w),
@@ -247,15 +256,18 @@ class FastCallSection extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              onSelected: (value) {
+              onSelected: (value) async {
                 if (value == 'schedule') {
-                  showDialog(
+                  final result = await showDialog(
                     context: context,
                     builder: (dialogContext) => BlocProvider(
                       create: (context) => di<ScheduledCubit>(),
                       child: ScheduleCallDialog(receiverId: user.id),
                     ),
                   );
+                  if (result == true && context.mounted) {
+                    context.read<ScheduledCubit>().getScheduledCalls();
+                  }
                 } else if (value == 'instant') {
                   debugPrint("Instant video call to ${user.id}");
                   // Handle instant video call
@@ -311,15 +323,18 @@ class FastCallSection extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.r),
               ),
-              onSelected: (value) {
+              onSelected: (value) async {
                 if (value == 'schedule') {
-                  showDialog(
+                  final result = await showDialog(
                     context: context,
                     builder: (dialogContext) => BlocProvider(
                       create: (context) => di<ScheduledCubit>(),
                       child: ScheduleCallDialog(receiverId: user.id),
                     ),
                   );
+                  if (result == true && context.mounted) {
+                    context.read<ScheduledCubit>().getScheduledCalls();
+                  }
                 } else if (value == 'instant') {
                   debugPrint("Instant voice call to ${user.id}");
                   // Handle instant voice call

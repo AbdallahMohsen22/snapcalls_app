@@ -9,10 +9,12 @@ class UsersCubit extends Cubit<UsersState> {
 
   final UsersRepository _usersRepository = di<UsersRepository>();
 
-  Future<void> getAllUsers() async {
+  Future<void> getAllUsers({bool isRefresh = false}) async {
     if (state is Loading) return;
 
-    emit(const UsersState.loading());
+    if (!isRefresh) {
+      emit(const UsersState.loading());
+    }
 
     try {
       final response = await _usersRepository.getAllUsers();

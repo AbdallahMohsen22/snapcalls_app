@@ -3,20 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
 class ScheduleCallDialog extends StatefulWidget {
-  final int receiverId;
 
   const ScheduleCallDialog({
-    super.key,
-    required this.receiverId,
+    required this.receiverId, super.key,
   });
+  final int receiverId;
 
   @override
   State<ScheduleCallDialog> createState() => _ScheduleCallDialogState();
@@ -144,7 +141,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
               description: 'Call scheduled successfully',
               type: ToastificationType.success,
             );
-            Navigator.pop(context);
+            Navigator.pop(context, true);
           },
           addScheduleError: (message) {
             context.defaultSnackBar(

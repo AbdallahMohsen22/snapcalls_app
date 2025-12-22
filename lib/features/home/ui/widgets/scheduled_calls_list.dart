@@ -17,9 +17,7 @@ class ScheduledCallsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di<ScheduledCubit>()..getScheduledCalls(),
-      child: BlocBuilder<ScheduledCubit, ScheduledState>(
+    return BlocBuilder<ScheduledCubit, ScheduledState>(
         builder: (context, state) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,8 +123,7 @@ class ScheduledCallsList extends StatelessWidget {
             ],
           );
         },
-      ),
-    );
+      );
   }
 
   Widget _buildScheduledItemPlaceholder(BuildContext context) {
@@ -206,15 +203,18 @@ class ScheduledCallsList extends StatelessWidget {
           ),
           SizedBox(width: 8.w),
           GestureDetector(
-            onTap: () {
+            onTap: () async {
               if (receiverId != null) {
-                showDialog(
+                final result = await showDialog(
                   context: context,
-                  builder: (context) => BlocProvider(
+                  builder: (dialogContext) => BlocProvider(
                     create: (context) => di<ScheduledCubit>(),
                     child: ScheduleCallDialog(receiverId: receiverId),
                   ),
                 );
+                if (result == true && context.mounted) {
+                  context.read<ScheduledCubit>().getScheduledCalls();
+                }
               }
             },
             child: SvgPicture.asset(
@@ -229,7 +229,19 @@ class ScheduledCallsList extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.r),
             ),
-            onSelected: (value) {
+            onSelected: (value) async {
+              if (value == 'schedule' && receiverId != null) {
+                final result = await showDialog(
+                  context: context,
+                  builder: (dialogContext) => BlocProvider(
+                    create: (context) => di<ScheduledCubit>(),
+                    child: ScheduleCallDialog(receiverId: receiverId),
+                  ),
+                );
+                if (result == true && context.mounted) {
+                  context.read<ScheduledCubit>().getScheduledCalls();
+                }
+              }
               debugPrint("Selected $value for voice call");
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
