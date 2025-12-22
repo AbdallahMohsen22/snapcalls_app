@@ -11,6 +11,8 @@ import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart
 import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/home_search_bar.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/fast_call_section.dart';
+import 'package:snapcalls_app/features/home/ui/widgets/contacts_section.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -40,6 +42,7 @@ class _HomeViewState extends State<HomeView> {
                     context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true),
                     context.read<ContactCategoriesCubit>().getContactCategories(isRefresh: true),
                     context.read<UsersCubit>().getAllUsers(isRefresh: true),
+                    context.read<ContactsCubit>().getAllContacts(isRefresh: true),
                   ]);
                 },
                 child: CustomScrollView(
@@ -59,6 +62,8 @@ class _HomeViewState extends State<HomeView> {
                             SizedBox(height: 20.h),
                             // Quick Actions / categories
                             const QuickContactList(),
+                            SizedBox(height: 12.h),
+                            const ContactsSection(),
                             SizedBox(height: 20.h),
                             const ScheduledCallsList(),
                             SizedBox(height: 20.h),

@@ -74,11 +74,14 @@ class _QuickContactListState extends State<QuickContactList> {
             itemBuilder: (context, index) {
               if (index == categories.length) {
                 return GestureDetector(
-                  onTap: () {
-                    showDialog(
+                  onTap: () async {
+                    final result = await showDialog(
                       context: context,
                       builder: (context) => const AddContactWithImageDialog(),
                     );
+                    if (result == true && mounted) {
+                      context.read<ContactCategoriesCubit>().getContactCategories(isRefresh: true);
+                    }
                   },
                   child: Container(
                     width: 40.w,

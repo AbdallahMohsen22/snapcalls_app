@@ -24,6 +24,7 @@ class ApiConstants {
 
   ///Contacts
   static const getAllContactsEndPoint = "contacts";
+  static const addContactEndPoint = "contacts";
 
   ///Scheduled Calls
   static const getAllScheduledCallsEndPoint = "scheduled-calls";

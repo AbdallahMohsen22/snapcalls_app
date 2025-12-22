@@ -4,6 +4,7 @@ import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_state.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:country_code_picker/country_code_picker.dart';
@@ -50,6 +51,7 @@ class _MyAppState extends State<MyApp> {
             BlocProvider(create: (_) => di<LanguageCubit>()),
             BlocProvider(create: (_) => di<ContactCategoriesCubit>()),
             BlocProvider(create: (_) => di<UsersCubit>()),
+            BlocProvider(create: (_) => di<ContactsCubit>()),
           ],
           child: BlocBuilder<LanguageCubit, LanguageState>(
             builder: (context, langState) {

@@ -74,6 +74,7 @@ class ContactModel {
   final String phone;
   final String? email;
   final String? notes;
+  final String? avatar;
 
   @JsonKey(name: 'is_internal')
   final int isInternal;
@@ -92,6 +93,7 @@ class ContactModel {
     required this.phone,
     this.email,
     this.notes,
+    this.avatar,
     required this.isInternal,
     required this.createdAt,
     required this.updatedAt,

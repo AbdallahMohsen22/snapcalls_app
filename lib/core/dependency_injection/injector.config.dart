@@ -23,6 +23,8 @@ import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart'
     as _i599;
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart'
     as _i307;
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart'
+    as _i408;
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
     as _i101;
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
@@ -32,6 +34,8 @@ import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart' as _i590;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
     as _i975;
+import 'package:snapcalls_app/features/contacts/data/repos/contacts_repository.dart'
+    as _i484;
 import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart'
     as _i976;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
@@ -62,6 +66,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i599.RegisterCubit>(() => appModule.getRegisterCubit());
     gh.factory<_i332.ScheduledCubit>(() => appModule.getScheduledCubit());
     gh.factory<_i590.UsersCubit>(() => appModule.getUsersCubit());
+    gh.factory<_i408.ContactsCubit>(() => appModule.getContactsCubit());
     gh.lazySingleton<_i132.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
@@ -73,6 +78,8 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getScheduledRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i976.UsersRepository>(
         () => appModule.getUsersRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i484.ContactsRepository>(
+        () => appModule.getContactsRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i975.AuthRepository>(
         () => _i975.AuthRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i0.FcmTokenService>(

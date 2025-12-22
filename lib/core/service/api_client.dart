@@ -10,6 +10,8 @@ import 'package:snapcalls_app/features/auth/register/data/models/register_reques
 import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_category_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_category_response_model.dart';
+import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
+import 'package:snapcalls_app/features/contacts/data/models/add_contact_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/contact_categories_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
@@ -57,8 +59,7 @@ abstract class ApiClient {
   Future<GetAllUsersResponseModel> getAllUsers();
 
 
-  @GET(ApiConstants.getAllContactsEndPoint)
-  Future<GetAllContactsResponseModel> getAllContacts();
+
 
 
   @POST(ApiConstants.contactCategoriesEndPoint)
@@ -66,6 +67,16 @@ abstract class ApiClient {
       @Body() AddCategoryRequestBody addCategoryRequestBody,
       );
 
+  ///Contacts
+
+  @GET(ApiConstants.getAllContactsEndPoint)
+  Future<GetAllContactsResponseModel> getAllContacts();
+
+
+  @POST(ApiConstants.addContactEndPoint)
+  Future<AddContactResponseModel> addContact(
+    @Body() FormData formData,
+  );
 
 
   ///Get All Scheduled Calls

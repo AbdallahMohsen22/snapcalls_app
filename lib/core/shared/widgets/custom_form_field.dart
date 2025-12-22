@@ -29,6 +29,7 @@ class CustomFormField extends StatefulWidget {
     this.controller,
     this.fillColor,
     this.borderColor,
+    this.validator,
   });
   final Stream? stream;
   final Function(String)? onChanged;
@@ -52,6 +53,7 @@ class CustomFormField extends StatefulWidget {
   final TextEditingController? controller;
   final Color? fillColor;
   final Color? borderColor;
+  final Function(String?)? validator;
 
   @override
   State<CustomFormField> createState() => _CustomFormFieldState();
@@ -106,6 +108,12 @@ class _CustomFormFieldState extends State<CustomFormField> {
               borderSide: BorderSide(color: AppColors.primaryColor),
             ),
           ),
+          validator: (value) {
+            if (widget.validator != null) {
+              return widget.validator!(value);
+            }
+            return null;
+          },
         );
       },
     );

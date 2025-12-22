@@ -202,6 +202,35 @@ class _ApiClient implements ApiClient {
   }
 
   @override
+  Future<AddCategoryResponseModel> addCategories(
+      AddCategoryRequestBody addCategoryRequestBody) async {
+    const _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(addCategoryRequestBody.toJson());
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<AddCategoryResponseModel>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              'contact-categories',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = AddCategoryResponseModel.fromJson(_result.data!);
+    return value;
+  }
+
+  @override
   Future<GetAllContactsResponseModel> getAllContacts() async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -229,22 +258,20 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<AddCategoryResponseModel> addCategories(
-      AddCategoryRequestBody addCategoryRequestBody) async {
+  Future<AddContactResponseModel> addContact(FormData formData) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(addCategoryRequestBody.toJson());
+    final _data = formData;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<AddCategoryResponseModel>(Options(
+        _setStreamType<AddContactResponseModel>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
             .compose(
               _dio.options,
-              'contact-categories',
+              'contacts',
               queryParameters: queryParameters,
               data: _data,
             )
@@ -253,7 +280,7 @@ class _ApiClient implements ApiClient {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = AddCategoryResponseModel.fromJson(_result.data!);
+    final value = AddContactResponseModel.fromJson(_result.data!);
     return value;
   }
 
