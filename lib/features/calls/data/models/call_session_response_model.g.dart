@@ -1,0 +1,61 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'call_session_response_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+CallSessionResponseModel _$CallSessionResponseModelFromJson(
+        Map<String, dynamic> json) =>
+    CallSessionResponseModel(
+      id: (json['id'] as num).toInt(),
+      callerId: (json['caller_id'] as num).toInt(),
+      receiverId: (json['receiver_id'] as num?)?.toInt(),
+      groupId: (json['group_id'] as num?)?.toInt(),
+      scheduledCallId: (json['scheduled_call_id'] as num?)?.toInt(),
+      type: json['type'] as String,
+      status: json['status'] as String,
+      startedAt: json['started_at'] == null
+          ? null
+          : DateTime.parse(json['started_at'] as String),
+      endedAt: json['ended_at'] == null
+          ? null
+          : DateTime.parse(json['ended_at'] as String),
+      durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
+      channelName: json['channel_name'] as String?,
+      token: json['token'] as String?,
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
+      caller: json['caller'] == null
+          ? null
+          : UserModel.fromJson(json['caller'] as Map<String, dynamic>),
+      receiver: json['receiver'] == null
+          ? null
+          : UserModel.fromJson(json['receiver'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CallSessionResponseModelToJson(
+        CallSessionResponseModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'caller_id': instance.callerId,
+      'receiver_id': instance.receiverId,
+      'group_id': instance.groupId,
+      'scheduled_call_id': instance.scheduledCallId,
+      'type': instance.type,
+      'status': instance.status,
+      'started_at': instance.startedAt?.toIso8601String(),
+      'ended_at': instance.endedAt?.toIso8601String(),
+      'duration_seconds': instance.durationSeconds,
+      'channel_name': instance.channelName,
+      'token': instance.token,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'updated_at': instance.updatedAt?.toIso8601String(),
+      'caller': instance.caller,
+      'receiver': instance.receiver,
+    };

@@ -16,17 +16,53 @@ class ApiConstants {
   static const logoutEndPoint = "logout";
   static const getAllUsersEndPoint = "allUsers";
 
-
   /// Contact Categories
   static const contactCategoriesEndPoint = "contact-categories";
-  static const updateCategoryEndPoint = "contact-categories/3?name=ahmed";
-  static const deleteCategoryEndPoint = "contact-categories/3";
+  static String updateCategoryEndPoint(int id) => "contact-categories/$id";
+  static String deleteCategoryEndPoint(int id) => "contact-categories/$id";
 
   ///Contacts
   static const getAllContactsEndPoint = "contacts";
   static const addContactEndPoint = "contacts";
+  static String updateContactEndPoint(int id) => "contacts/$id";
+  static String getContactEndPoint(int id) => "contacts/$id";
+  static String deleteContactEndPoint(int id) => "contacts/$id";
 
   ///Scheduled Calls
   static const getAllScheduledCallsEndPoint = "scheduled-calls";
   static const addScheduledCallsEndPoint = "scheduled-calls";
+  static String getScheduledCallEndPoint(int id) => "scheduled-calls/$id";
+  static String acceptScheduledCallEndPoint(int id) =>
+      "scheduled-calls/$id/accept";
+  static String rejectScheduledCallEndPoint(int id) =>
+      "scheduled-calls/$id/reject";
+  static String updateScheduledCallDurationEndPoint(int id) =>
+      "scheduled-calls/$id/update-duration";
+  static String cancelScheduledCallEndPoint(int id) =>
+      "scheduled-calls/$id/cancel";
+  static const scheduledCallsCalendarEndPoint = "scheduled-calls/calendar";
+
+  ///Call Sessions
+  static const startCallSessionEndPoint = "call/start";
+  static String endCallSessionEndPoint(int id) => "call/$id/end";
+  static const callHistoryEndPoint = "call/history";
+  static String callDetailsEndPoint(int id) => "call/$id";
+
+  ///Groups
+  static const getAllGroupsEndPoint = "groups";
+  static const addGroupEndPoint = "groups";
+  static String getGroupEndPoint(int id) => "groups/$id";
+  static String deleteGroupEndPoint(int id) => "groups/$id";
+  static String addGroupMemberEndPoint(int id) => "groups/$id/members";
+  static String removeGroupMemberEndPoint(int groupId, int userId) =>
+      "groups/$groupId/members/$userId";
+  static String startGroupCallEndPoint(int id) => "groups/$id/call/start";
+  static String endGroupCallEndPoint(int id) => "groups/call/$id/end";
+  static const getAllGroupCallsEndPoint = "groups/calls";
+
+  ///Subscriptions
+  static const getAllPlansEndPoint = "plans";
+  static String getPlanEndPoint(int id) => "plans/$id";
+  static const subscribeEndPoint = "subscribe";
+  static const myPlanEndPoint = "my-plan";
 }

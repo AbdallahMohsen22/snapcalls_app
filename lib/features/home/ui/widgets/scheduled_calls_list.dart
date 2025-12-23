@@ -7,8 +7,11 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/date_extensions.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
+import 'package:snapcalls_app/core/router/routes.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart' as calls_state;
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 
@@ -17,7 +20,27 @@ class ScheduledCallsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ScheduledCubit, ScheduledState>(
+    return BlocListener<CallsCubit, calls_state.CallsState>(
+      listener: (context, state) {
+        state.maybeWhen(
+          startCallSuccess: (callSession) {
+            context.pushNamed(
+              videoCallPageRoute,
+              arguments: {
+                'callSession': callSession,
+                'isVideoCall': callSession.type == 'video',
+              },
+            );
+          },
+          startCallError: (message) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(message)),
+            );
+          },
+          orElse: () {},
+        );
+      },
+      child: BlocBuilder<ScheduledCubit, ScheduledState>(
         builder: (context, state) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,7 +51,7 @@ class ScheduledCallsList extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.only(bottom: 12.h),
                     child: Text(
-                      context.tr.scheduledCalls, // Scheduled Calls
+                      context.tr.scheduledCalls,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
@@ -91,6 +114,7 @@ class ScheduledCallsList extends StatelessWidget {
                                 "https://i.pravatar.cc/150?img=11",
                             call.durationMinutes?.toString() ?? "0",
                             receiverId: call.receiverId,
+                            scheduledCallId: call.id,
                           ),
                         ),
                       ),
@@ -100,9 +124,7 @@ class ScheduledCallsList extends StatelessWidget {
                             context.read<ScheduledCubit>().getScheduledCalls();
                           },
                           child: Text(
-                            context
-                                .tr
-                                .viewAll, // Reuse View All for load more in simple list
+                            context.tr.viewAll,
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: AppColors.primaryColor,
@@ -123,7 +145,8 @@ class ScheduledCallsList extends StatelessWidget {
             ],
           );
         },
-      );
+      ),
+    );
   }
 
   Widget _buildScheduledItemPlaceholder(BuildContext context) {
@@ -145,6 +168,7 @@ class ScheduledCallsList extends StatelessWidget {
     String imgUrl,
     String duration, {
     int? receiverId,
+    int? scheduledCallId,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -241,8 +265,13 @@ class ScheduledCallsList extends StatelessWidget {
                 if (result == true && context.mounted) {
                   context.read<ScheduledCubit>().getScheduledCalls();
                 }
+              } else if (value == 'instant') {
+                context.read<CallsCubit>().startCallSession(
+                      scheduledCallId: scheduledCallId,
+                      receiverId: receiverId,
+                      type: 'audio',
+                    );
               }
-              debugPrint("Selected $value for voice call");
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
               PopupMenuItem<String>(

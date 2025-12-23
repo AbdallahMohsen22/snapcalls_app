@@ -74,4 +74,106 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       emit(ScheduledState.addScheduleError(message: e.toString()));
     }
   }
+
+  Future<void> acceptScheduledCall(int id) async {
+    emit(const ScheduledState.acceptCallLoading());
+
+    try {
+      await _scheduledRepository.acceptScheduledCall(id);
+      emit(const ScheduledState.acceptCallSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to accept call. Please try again.';
+      emit(ScheduledState.acceptCallError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.acceptCallError(message: e.toString()));
+    }
+  }
+
+  Future<void> rejectScheduledCall(int id) async {
+    emit(const ScheduledState.rejectCallLoading());
+
+    try {
+      await _scheduledRepository.rejectScheduledCall(id);
+      emit(const ScheduledState.rejectCallSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to reject call. Please try again.';
+      emit(ScheduledState.rejectCallError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.rejectCallError(message: e.toString()));
+    }
+  }
+
+  Future<void> updateScheduledCallDuration({
+    required int id,
+    required int durationMinutes,
+  }) async {
+    emit(const ScheduledState.updateDurationLoading());
+
+    try {
+      await _scheduledRepository.updateScheduledCallDuration(
+        id: id,
+        durationMinutes: durationMinutes,
+      );
+      emit(const ScheduledState.updateDurationSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to update duration. Please try again.';
+      emit(ScheduledState.updateDurationError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.updateDurationError(message: e.toString()));
+    }
+  }
+
+  Future<void> cancelScheduledCall(int id) async {
+    emit(const ScheduledState.cancelCallLoading());
+
+    try {
+      await _scheduledRepository.cancelScheduledCall(id);
+      emit(const ScheduledState.cancelCallSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to cancel call. Please try again.';
+      emit(ScheduledState.cancelCallError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.cancelCallError(message: e.toString()));
+    }
+  }
+
+  Future<void> getScheduledCallDetails(int id) async {
+    emit(const ScheduledState.getCallDetailsLoading());
+
+    try {
+      final response = await _scheduledRepository.getScheduledCallDetails(id);
+      emit(ScheduledState.getCallDetailsSuccess(call: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to load call details. Please try again.';
+      emit(ScheduledState.getCallDetailsError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.getCallDetailsError(message: e.toString()));
+    }
+  }
+
+  Future<void> getScheduledCallsCalendar() async {
+    emit(const ScheduledState.calendarLoading());
+
+    try {
+      final response = await _scheduledRepository.getScheduledCallsCalendar();
+      emit(ScheduledState.calendarSuccess(calendar: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to load calendar. Please try again.';
+      emit(ScheduledState.calendarError(message: errorMessage));
+    } catch (e) {
+      emit(ScheduledState.calendarError(message: e.toString()));
+    }
+  }
 }

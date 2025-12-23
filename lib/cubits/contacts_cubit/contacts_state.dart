@@ -22,4 +22,29 @@ class ContactsState with _$ContactsState {
   const factory ContactsState.addContactError({
     required String message,
   }) = AddContactError;
+
+  // States for updating contact
+  const factory ContactsState.updateContactLoading() = UpdateContactLoading;
+  const factory ContactsState.updateContactSuccess({
+    required AddContactResponseModel response,
+  }) = UpdateContactSuccess;
+  const factory ContactsState.updateContactError({
+    required String message,
+  }) = UpdateContactError;
+
+  // States for getting single contact
+  const factory ContactsState.getContactLoading() = GetContactLoading;
+  const factory ContactsState.getContactSuccess({
+    required ContactModel contact,
+  }) = GetContactSuccess;
+  const factory ContactsState.getContactError({
+    required String message,
+  }) = GetContactError;
+
+  // States for deleting contact
+  const factory ContactsState.deleteContactLoading() = DeleteContactLoading;
+  const factory ContactsState.deleteContactSuccess() = DeleteContactSuccess;
+  const factory ContactsState.deleteContactError({
+    required String message,
+  }) = DeleteContactError;
 }

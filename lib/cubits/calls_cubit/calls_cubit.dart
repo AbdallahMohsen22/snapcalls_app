@@ -1,0 +1,72 @@
+import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
+import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
+
+class CallsCubit extends Cubit<CallsState> {
+  CallsCubit() : super(const CallsState.initial());
+
+  final CallRepository _callRepository = di<CallRepository>();
+
+  Future<void> getCallHistory({bool isRefresh = false}) async {
+    if (state is Loading) return;
+
+    if (!isRefresh) {
+      emit(const CallsState.loading());
+    }
+
+    try {
+      final response = await _callRepository.getCallHistory();
+      emit(CallsState.loaded(calls: response.data));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to load call history. Please try again.';
+      emit(CallsState.error(message: errorMessage));
+    } catch (e) {
+      emit(CallsState.error(message: e.toString()));
+    }
+  }
+
+  Future<void> startCallSession({
+    int? scheduledCallId,
+    int? receiverId,
+    required String type, // 'video' or 'audio'
+  }) async {
+    emit(const CallsState.startCallLoading());
+
+    try {
+      final response = await _callRepository.startCallSession(
+        scheduledCallId: scheduledCallId,
+        receiverId: receiverId,
+        type: type,
+      );
+      emit(CallsState.startCallSuccess(callSession: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to start call. Please try again.';
+      emit(CallsState.startCallError(message: errorMessage));
+    } catch (e) {
+      emit(CallsState.startCallError(message: e.toString()));
+    }
+  }
+
+  Future<void> endCallSession(int sessionId) async {
+    emit(const CallsState.endCallLoading());
+
+    try {
+      await _callRepository.endCallSession(sessionId);
+      emit(const CallsState.endCallSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to end call. Please try again.';
+      emit(CallsState.endCallError(message: errorMessage));
+    } catch (e) {
+      emit(CallsState.endCallError(message: e.toString()));
+    }
+  }
+}
+

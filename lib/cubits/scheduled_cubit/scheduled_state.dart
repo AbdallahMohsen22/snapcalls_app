@@ -24,4 +24,33 @@ class ScheduledState with _$ScheduledState {
   const factory ScheduledState.addScheduleError({
     required String message,
   }) = AddScheduleError;
+
+  // States for scheduled call actions
+  const factory ScheduledState.acceptCallLoading() = AcceptCallLoading;
+  const factory ScheduledState.acceptCallSuccess() = AcceptCallSuccess;
+  const factory ScheduledState.acceptCallError({required String message}) = AcceptCallError;
+
+  const factory ScheduledState.rejectCallLoading() = RejectCallLoading;
+  const factory ScheduledState.rejectCallSuccess() = RejectCallSuccess;
+  const factory ScheduledState.rejectCallError({required String message}) = RejectCallError;
+
+  const factory ScheduledState.updateDurationLoading() = UpdateDurationLoading;
+  const factory ScheduledState.updateDurationSuccess() = UpdateDurationSuccess;
+  const factory ScheduledState.updateDurationError({required String message}) = UpdateDurationError;
+
+  const factory ScheduledState.cancelCallLoading() = CancelCallLoading;
+  const factory ScheduledState.cancelCallSuccess() = CancelCallSuccess;
+  const factory ScheduledState.cancelCallError({required String message}) = CancelCallError;
+
+  const factory ScheduledState.getCallDetailsLoading() = GetCallDetailsLoading;
+  const factory ScheduledState.getCallDetailsSuccess({
+    required ScheduledCallModel call,
+  }) = GetCallDetailsSuccess;
+  const factory ScheduledState.getCallDetailsError({required String message}) = GetCallDetailsError;
+
+  const factory ScheduledState.calendarLoading() = CalendarLoading;
+  const factory ScheduledState.calendarSuccess({
+    required Map<String, dynamic> calendar,
+  }) = CalendarSuccess;
+  const factory ScheduledState.calendarError({required String message}) = CalendarError;
 }

@@ -9,9 +9,16 @@ import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/cubits/groups_cubit/groups_cubit.dart';
+import 'package:snapcalls_app/cubits/subscriptions_cubit/subscriptions_cubit.dart';
+import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart';
 import 'package:snapcalls_app/features/contacts/data/repos/contacts_repository.dart';
 import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart';
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart';
+import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
+import 'package:snapcalls_app/features/groups/data/repositories/groups_repository.dart';
+import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -56,6 +63,27 @@ abstract class AppModule {
 
   @lazySingleton
   ContactsRepository getContactsRepository(ApiClient apiClient) => ContactsRepository(apiClient);
+
+  /// <!------ Calls Cubit ------->
+  CallsCubit getCallsCubit() => CallsCubit();
+
+  @lazySingleton
+  CallRepository getCallRepository(ApiClient apiClient) => CallRepository(apiClient);
+
+  /// <!------ Groups Cubit ------->
+  GroupsCubit getGroupsCubit() => GroupsCubit();
+
+  @lazySingleton
+  GroupsRepository getGroupsRepository(ApiClient apiClient) => GroupsRepository(apiClient);
+
+  /// <!------ Subscriptions Cubit ------->
+  SubscriptionsCubit getSubscriptionsCubit() => SubscriptionsCubit();
+
+  @lazySingleton
+  SubscriptionsRepository getSubscriptionsRepository(ApiClient apiClient) => SubscriptionsRepository(apiClient);
+
+  /// <!------ Agora Call Cubit ------->
+  AgoraCallCubit getAgoraCallCubit() => AgoraCallCubit();
 
   /// <!------ API CLIENT ------->
   @preResolve

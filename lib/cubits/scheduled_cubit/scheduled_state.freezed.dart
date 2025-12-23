@@ -29,6 +29,24 @@ mixin _$ScheduledState {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -44,6 +62,24 @@ mixin _$ScheduledState {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -58,6 +94,24 @@ mixin _$ScheduledState {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -71,6 +125,28 @@ mixin _$ScheduledState {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -83,6 +159,24 @@ mixin _$ScheduledState {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -95,6 +189,24 @@ mixin _$ScheduledState {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -167,6 +279,24 @@ class _$InitialImpl implements Initial {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return initial();
   }
@@ -185,6 +315,24 @@ class _$InitialImpl implements Initial {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return initial?.call();
   }
@@ -202,6 +350,24 @@ class _$InitialImpl implements Initial {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -221,6 +387,28 @@ class _$InitialImpl implements Initial {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return initial(this);
   }
@@ -236,6 +424,24 @@ class _$InitialImpl implements Initial {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return initial?.call(this);
   }
@@ -251,6 +457,24 @@ class _$InitialImpl implements Initial {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -313,6 +537,24 @@ class _$LoadingImpl implements Loading {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return loading();
   }
@@ -331,6 +573,24 @@ class _$LoadingImpl implements Loading {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return loading?.call();
   }
@@ -348,6 +608,24 @@ class _$LoadingImpl implements Loading {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -367,6 +645,28 @@ class _$LoadingImpl implements Loading {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return loading(this);
   }
@@ -382,6 +682,24 @@ class _$LoadingImpl implements Loading {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return loading?.call(this);
   }
@@ -397,6 +715,24 @@ class _$LoadingImpl implements Loading {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -521,6 +857,24 @@ class _$LoadedImpl implements Loaded {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return loaded(scheduledCalls, hasReachedMax, currentPage);
   }
@@ -539,6 +893,24 @@ class _$LoadedImpl implements Loaded {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return loaded?.call(scheduledCalls, hasReachedMax, currentPage);
   }
@@ -556,6 +928,24 @@ class _$LoadedImpl implements Loaded {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -575,6 +965,28 @@ class _$LoadedImpl implements Loaded {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return loaded(this);
   }
@@ -590,6 +1002,24 @@ class _$LoadedImpl implements Loaded {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return loaded?.call(this);
   }
@@ -605,6 +1035,24 @@ class _$LoadedImpl implements Loaded {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -703,6 +1151,24 @@ class _$ErrorImpl implements Error {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return error(message);
   }
@@ -721,6 +1187,24 @@ class _$ErrorImpl implements Error {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return error?.call(message);
   }
@@ -738,6 +1222,24 @@ class _$ErrorImpl implements Error {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -757,6 +1259,28 @@ class _$ErrorImpl implements Error {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return error(this);
   }
@@ -772,6 +1296,24 @@ class _$ErrorImpl implements Error {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return error?.call(this);
   }
@@ -787,6 +1329,24 @@ class _$ErrorImpl implements Error {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -854,6 +1414,24 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return addScheduleInitial();
   }
@@ -872,6 +1450,24 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return addScheduleInitial?.call();
   }
@@ -889,6 +1485,24 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleInitial != null) {
@@ -908,6 +1522,28 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return addScheduleInitial(this);
   }
@@ -923,6 +1559,24 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return addScheduleInitial?.call(this);
   }
@@ -938,6 +1592,24 @@ class _$AddScheduleInitialImpl implements AddScheduleInitial {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleInitial != null) {
@@ -1000,6 +1672,24 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return addScheduleLoading();
   }
@@ -1018,6 +1708,24 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return addScheduleLoading?.call();
   }
@@ -1035,6 +1743,24 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleLoading != null) {
@@ -1054,6 +1780,28 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return addScheduleLoading(this);
   }
@@ -1069,6 +1817,24 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return addScheduleLoading?.call(this);
   }
@@ -1084,6 +1850,24 @@ class _$AddScheduleLoadingImpl implements AddScheduleLoading {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleLoading != null) {
@@ -1174,6 +1958,24 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return addScheduleSuccess(response);
   }
@@ -1192,6 +1994,24 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return addScheduleSuccess?.call(response);
   }
@@ -1209,6 +2029,24 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleSuccess != null) {
@@ -1228,6 +2066,28 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return addScheduleSuccess(this);
   }
@@ -1243,6 +2103,24 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return addScheduleSuccess?.call(this);
   }
@@ -1258,6 +2136,24 @@ class _$AddScheduleSuccessImpl implements AddScheduleSuccess {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleSuccess != null) {
@@ -1354,6 +2250,24 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     required TResult Function(AddScheduleCallResponseModel response)
         addScheduleSuccess,
     required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
   }) {
     return addScheduleError(message);
   }
@@ -1372,6 +2286,24 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     TResult? Function(AddScheduleCallResponseModel response)?
         addScheduleSuccess,
     TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
   }) {
     return addScheduleError?.call(message);
   }
@@ -1389,6 +2321,24 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     TResult Function()? addScheduleLoading,
     TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
     TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleError != null) {
@@ -1408,6 +2358,28 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     required TResult Function(AddScheduleLoading value) addScheduleLoading,
     required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
     required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
   }) {
     return addScheduleError(this);
   }
@@ -1423,6 +2395,24 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     TResult? Function(AddScheduleLoading value)? addScheduleLoading,
     TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
   }) {
     return addScheduleError?.call(this);
   }
@@ -1438,6 +2428,24 @@ class _$AddScheduleErrorImpl implements AddScheduleError {
     TResult Function(AddScheduleLoading value)? addScheduleLoading,
     TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
     TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
     required TResult orElse(),
   }) {
     if (addScheduleError != null) {
@@ -1454,5 +2462,4926 @@ abstract class AddScheduleError implements ScheduledState {
   String get message;
   @JsonKey(ignore: true)
   _$$AddScheduleErrorImplCopyWith<_$AddScheduleErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AcceptCallLoadingImplCopyWith<$Res> {
+  factory _$$AcceptCallLoadingImplCopyWith(_$AcceptCallLoadingImpl value,
+          $Res Function(_$AcceptCallLoadingImpl) then) =
+      __$$AcceptCallLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AcceptCallLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AcceptCallLoadingImpl>
+    implements _$$AcceptCallLoadingImplCopyWith<$Res> {
+  __$$AcceptCallLoadingImplCopyWithImpl(_$AcceptCallLoadingImpl _value,
+      $Res Function(_$AcceptCallLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AcceptCallLoadingImpl implements AcceptCallLoading {
+  const _$AcceptCallLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.acceptCallLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AcceptCallLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return acceptCallLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return acceptCallLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallLoading != null) {
+      return acceptCallLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return acceptCallLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return acceptCallLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallLoading != null) {
+      return acceptCallLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AcceptCallLoading implements ScheduledState {
+  const factory AcceptCallLoading() = _$AcceptCallLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$AcceptCallSuccessImplCopyWith<$Res> {
+  factory _$$AcceptCallSuccessImplCopyWith(_$AcceptCallSuccessImpl value,
+          $Res Function(_$AcceptCallSuccessImpl) then) =
+      __$$AcceptCallSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AcceptCallSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AcceptCallSuccessImpl>
+    implements _$$AcceptCallSuccessImplCopyWith<$Res> {
+  __$$AcceptCallSuccessImplCopyWithImpl(_$AcceptCallSuccessImpl _value,
+      $Res Function(_$AcceptCallSuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AcceptCallSuccessImpl implements AcceptCallSuccess {
+  const _$AcceptCallSuccessImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.acceptCallSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AcceptCallSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return acceptCallSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return acceptCallSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallSuccess != null) {
+      return acceptCallSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return acceptCallSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return acceptCallSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallSuccess != null) {
+      return acceptCallSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AcceptCallSuccess implements ScheduledState {
+  const factory AcceptCallSuccess() = _$AcceptCallSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$AcceptCallErrorImplCopyWith<$Res> {
+  factory _$$AcceptCallErrorImplCopyWith(_$AcceptCallErrorImpl value,
+          $Res Function(_$AcceptCallErrorImpl) then) =
+      __$$AcceptCallErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$AcceptCallErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$AcceptCallErrorImpl>
+    implements _$$AcceptCallErrorImplCopyWith<$Res> {
+  __$$AcceptCallErrorImplCopyWithImpl(
+      _$AcceptCallErrorImpl _value, $Res Function(_$AcceptCallErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$AcceptCallErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AcceptCallErrorImpl implements AcceptCallError {
+  const _$AcceptCallErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.acceptCallError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AcceptCallErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AcceptCallErrorImplCopyWith<_$AcceptCallErrorImpl> get copyWith =>
+      __$$AcceptCallErrorImplCopyWithImpl<_$AcceptCallErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return acceptCallError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return acceptCallError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallError != null) {
+      return acceptCallError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return acceptCallError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return acceptCallError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (acceptCallError != null) {
+      return acceptCallError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AcceptCallError implements ScheduledState {
+  const factory AcceptCallError({required final String message}) =
+      _$AcceptCallErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$AcceptCallErrorImplCopyWith<_$AcceptCallErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$RejectCallLoadingImplCopyWith<$Res> {
+  factory _$$RejectCallLoadingImplCopyWith(_$RejectCallLoadingImpl value,
+          $Res Function(_$RejectCallLoadingImpl) then) =
+      __$$RejectCallLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$RejectCallLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$RejectCallLoadingImpl>
+    implements _$$RejectCallLoadingImplCopyWith<$Res> {
+  __$$RejectCallLoadingImplCopyWithImpl(_$RejectCallLoadingImpl _value,
+      $Res Function(_$RejectCallLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$RejectCallLoadingImpl implements RejectCallLoading {
+  const _$RejectCallLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.rejectCallLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$RejectCallLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return rejectCallLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return rejectCallLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallLoading != null) {
+      return rejectCallLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return rejectCallLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return rejectCallLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallLoading != null) {
+      return rejectCallLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RejectCallLoading implements ScheduledState {
+  const factory RejectCallLoading() = _$RejectCallLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$RejectCallSuccessImplCopyWith<$Res> {
+  factory _$$RejectCallSuccessImplCopyWith(_$RejectCallSuccessImpl value,
+          $Res Function(_$RejectCallSuccessImpl) then) =
+      __$$RejectCallSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$RejectCallSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$RejectCallSuccessImpl>
+    implements _$$RejectCallSuccessImplCopyWith<$Res> {
+  __$$RejectCallSuccessImplCopyWithImpl(_$RejectCallSuccessImpl _value,
+      $Res Function(_$RejectCallSuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$RejectCallSuccessImpl implements RejectCallSuccess {
+  const _$RejectCallSuccessImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.rejectCallSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$RejectCallSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return rejectCallSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return rejectCallSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallSuccess != null) {
+      return rejectCallSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return rejectCallSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return rejectCallSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallSuccess != null) {
+      return rejectCallSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RejectCallSuccess implements ScheduledState {
+  const factory RejectCallSuccess() = _$RejectCallSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$RejectCallErrorImplCopyWith<$Res> {
+  factory _$$RejectCallErrorImplCopyWith(_$RejectCallErrorImpl value,
+          $Res Function(_$RejectCallErrorImpl) then) =
+      __$$RejectCallErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$RejectCallErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$RejectCallErrorImpl>
+    implements _$$RejectCallErrorImplCopyWith<$Res> {
+  __$$RejectCallErrorImplCopyWithImpl(
+      _$RejectCallErrorImpl _value, $Res Function(_$RejectCallErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$RejectCallErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$RejectCallErrorImpl implements RejectCallError {
+  const _$RejectCallErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.rejectCallError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RejectCallErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RejectCallErrorImplCopyWith<_$RejectCallErrorImpl> get copyWith =>
+      __$$RejectCallErrorImplCopyWithImpl<_$RejectCallErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return rejectCallError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return rejectCallError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallError != null) {
+      return rejectCallError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return rejectCallError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return rejectCallError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (rejectCallError != null) {
+      return rejectCallError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RejectCallError implements ScheduledState {
+  const factory RejectCallError({required final String message}) =
+      _$RejectCallErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$RejectCallErrorImplCopyWith<_$RejectCallErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$UpdateDurationLoadingImplCopyWith<$Res> {
+  factory _$$UpdateDurationLoadingImplCopyWith(
+          _$UpdateDurationLoadingImpl value,
+          $Res Function(_$UpdateDurationLoadingImpl) then) =
+      __$$UpdateDurationLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UpdateDurationLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$UpdateDurationLoadingImpl>
+    implements _$$UpdateDurationLoadingImplCopyWith<$Res> {
+  __$$UpdateDurationLoadingImplCopyWithImpl(_$UpdateDurationLoadingImpl _value,
+      $Res Function(_$UpdateDurationLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$UpdateDurationLoadingImpl implements UpdateDurationLoading {
+  const _$UpdateDurationLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.updateDurationLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateDurationLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return updateDurationLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return updateDurationLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationLoading != null) {
+      return updateDurationLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return updateDurationLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return updateDurationLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationLoading != null) {
+      return updateDurationLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateDurationLoading implements ScheduledState {
+  const factory UpdateDurationLoading() = _$UpdateDurationLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$UpdateDurationSuccessImplCopyWith<$Res> {
+  factory _$$UpdateDurationSuccessImplCopyWith(
+          _$UpdateDurationSuccessImpl value,
+          $Res Function(_$UpdateDurationSuccessImpl) then) =
+      __$$UpdateDurationSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UpdateDurationSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$UpdateDurationSuccessImpl>
+    implements _$$UpdateDurationSuccessImplCopyWith<$Res> {
+  __$$UpdateDurationSuccessImplCopyWithImpl(_$UpdateDurationSuccessImpl _value,
+      $Res Function(_$UpdateDurationSuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$UpdateDurationSuccessImpl implements UpdateDurationSuccess {
+  const _$UpdateDurationSuccessImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.updateDurationSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateDurationSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return updateDurationSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return updateDurationSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationSuccess != null) {
+      return updateDurationSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return updateDurationSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return updateDurationSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationSuccess != null) {
+      return updateDurationSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateDurationSuccess implements ScheduledState {
+  const factory UpdateDurationSuccess() = _$UpdateDurationSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$UpdateDurationErrorImplCopyWith<$Res> {
+  factory _$$UpdateDurationErrorImplCopyWith(_$UpdateDurationErrorImpl value,
+          $Res Function(_$UpdateDurationErrorImpl) then) =
+      __$$UpdateDurationErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$UpdateDurationErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$UpdateDurationErrorImpl>
+    implements _$$UpdateDurationErrorImplCopyWith<$Res> {
+  __$$UpdateDurationErrorImplCopyWithImpl(_$UpdateDurationErrorImpl _value,
+      $Res Function(_$UpdateDurationErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$UpdateDurationErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UpdateDurationErrorImpl implements UpdateDurationError {
+  const _$UpdateDurationErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.updateDurationError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateDurationErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateDurationErrorImplCopyWith<_$UpdateDurationErrorImpl> get copyWith =>
+      __$$UpdateDurationErrorImplCopyWithImpl<_$UpdateDurationErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return updateDurationError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return updateDurationError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationError != null) {
+      return updateDurationError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return updateDurationError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return updateDurationError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (updateDurationError != null) {
+      return updateDurationError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateDurationError implements ScheduledState {
+  const factory UpdateDurationError({required final String message}) =
+      _$UpdateDurationErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$UpdateDurationErrorImplCopyWith<_$UpdateDurationErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CancelCallLoadingImplCopyWith<$Res> {
+  factory _$$CancelCallLoadingImplCopyWith(_$CancelCallLoadingImpl value,
+          $Res Function(_$CancelCallLoadingImpl) then) =
+      __$$CancelCallLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$CancelCallLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CancelCallLoadingImpl>
+    implements _$$CancelCallLoadingImplCopyWith<$Res> {
+  __$$CancelCallLoadingImplCopyWithImpl(_$CancelCallLoadingImpl _value,
+      $Res Function(_$CancelCallLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$CancelCallLoadingImpl implements CancelCallLoading {
+  const _$CancelCallLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.cancelCallLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$CancelCallLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return cancelCallLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return cancelCallLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallLoading != null) {
+      return cancelCallLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return cancelCallLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return cancelCallLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallLoading != null) {
+      return cancelCallLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CancelCallLoading implements ScheduledState {
+  const factory CancelCallLoading() = _$CancelCallLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$CancelCallSuccessImplCopyWith<$Res> {
+  factory _$$CancelCallSuccessImplCopyWith(_$CancelCallSuccessImpl value,
+          $Res Function(_$CancelCallSuccessImpl) then) =
+      __$$CancelCallSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$CancelCallSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CancelCallSuccessImpl>
+    implements _$$CancelCallSuccessImplCopyWith<$Res> {
+  __$$CancelCallSuccessImplCopyWithImpl(_$CancelCallSuccessImpl _value,
+      $Res Function(_$CancelCallSuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$CancelCallSuccessImpl implements CancelCallSuccess {
+  const _$CancelCallSuccessImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.cancelCallSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$CancelCallSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return cancelCallSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return cancelCallSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallSuccess != null) {
+      return cancelCallSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return cancelCallSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return cancelCallSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallSuccess != null) {
+      return cancelCallSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CancelCallSuccess implements ScheduledState {
+  const factory CancelCallSuccess() = _$CancelCallSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$CancelCallErrorImplCopyWith<$Res> {
+  factory _$$CancelCallErrorImplCopyWith(_$CancelCallErrorImpl value,
+          $Res Function(_$CancelCallErrorImpl) then) =
+      __$$CancelCallErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$CancelCallErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CancelCallErrorImpl>
+    implements _$$CancelCallErrorImplCopyWith<$Res> {
+  __$$CancelCallErrorImplCopyWithImpl(
+      _$CancelCallErrorImpl _value, $Res Function(_$CancelCallErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$CancelCallErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CancelCallErrorImpl implements CancelCallError {
+  const _$CancelCallErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.cancelCallError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CancelCallErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CancelCallErrorImplCopyWith<_$CancelCallErrorImpl> get copyWith =>
+      __$$CancelCallErrorImplCopyWithImpl<_$CancelCallErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return cancelCallError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return cancelCallError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallError != null) {
+      return cancelCallError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return cancelCallError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return cancelCallError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (cancelCallError != null) {
+      return cancelCallError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CancelCallError implements ScheduledState {
+  const factory CancelCallError({required final String message}) =
+      _$CancelCallErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$CancelCallErrorImplCopyWith<_$CancelCallErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetCallDetailsLoadingImplCopyWith<$Res> {
+  factory _$$GetCallDetailsLoadingImplCopyWith(
+          _$GetCallDetailsLoadingImpl value,
+          $Res Function(_$GetCallDetailsLoadingImpl) then) =
+      __$$GetCallDetailsLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$GetCallDetailsLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$GetCallDetailsLoadingImpl>
+    implements _$$GetCallDetailsLoadingImplCopyWith<$Res> {
+  __$$GetCallDetailsLoadingImplCopyWithImpl(_$GetCallDetailsLoadingImpl _value,
+      $Res Function(_$GetCallDetailsLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$GetCallDetailsLoadingImpl implements GetCallDetailsLoading {
+  const _$GetCallDetailsLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.getCallDetailsLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetCallDetailsLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return getCallDetailsLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return getCallDetailsLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsLoading != null) {
+      return getCallDetailsLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return getCallDetailsLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return getCallDetailsLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsLoading != null) {
+      return getCallDetailsLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetCallDetailsLoading implements ScheduledState {
+  const factory GetCallDetailsLoading() = _$GetCallDetailsLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$GetCallDetailsSuccessImplCopyWith<$Res> {
+  factory _$$GetCallDetailsSuccessImplCopyWith(
+          _$GetCallDetailsSuccessImpl value,
+          $Res Function(_$GetCallDetailsSuccessImpl) then) =
+      __$$GetCallDetailsSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({ScheduledCallModel call});
+}
+
+/// @nodoc
+class __$$GetCallDetailsSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$GetCallDetailsSuccessImpl>
+    implements _$$GetCallDetailsSuccessImplCopyWith<$Res> {
+  __$$GetCallDetailsSuccessImplCopyWithImpl(_$GetCallDetailsSuccessImpl _value,
+      $Res Function(_$GetCallDetailsSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? call = null,
+  }) {
+    return _then(_$GetCallDetailsSuccessImpl(
+      call: null == call
+          ? _value.call
+          : call // ignore: cast_nullable_to_non_nullable
+              as ScheduledCallModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetCallDetailsSuccessImpl implements GetCallDetailsSuccess {
+  const _$GetCallDetailsSuccessImpl({required this.call});
+
+  @override
+  final ScheduledCallModel call;
+
+  @override
+  String toString() {
+    return 'ScheduledState.getCallDetailsSuccess(call: $call)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetCallDetailsSuccessImpl &&
+            (identical(other.call, call) || other.call == call));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, call);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetCallDetailsSuccessImplCopyWith<_$GetCallDetailsSuccessImpl>
+      get copyWith => __$$GetCallDetailsSuccessImplCopyWithImpl<
+          _$GetCallDetailsSuccessImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return getCallDetailsSuccess(call);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return getCallDetailsSuccess?.call(call);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsSuccess != null) {
+      return getCallDetailsSuccess(call);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return getCallDetailsSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return getCallDetailsSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsSuccess != null) {
+      return getCallDetailsSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetCallDetailsSuccess implements ScheduledState {
+  const factory GetCallDetailsSuccess(
+      {required final ScheduledCallModel call}) = _$GetCallDetailsSuccessImpl;
+
+  ScheduledCallModel get call;
+  @JsonKey(ignore: true)
+  _$$GetCallDetailsSuccessImplCopyWith<_$GetCallDetailsSuccessImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetCallDetailsErrorImplCopyWith<$Res> {
+  factory _$$GetCallDetailsErrorImplCopyWith(_$GetCallDetailsErrorImpl value,
+          $Res Function(_$GetCallDetailsErrorImpl) then) =
+      __$$GetCallDetailsErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$GetCallDetailsErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$GetCallDetailsErrorImpl>
+    implements _$$GetCallDetailsErrorImplCopyWith<$Res> {
+  __$$GetCallDetailsErrorImplCopyWithImpl(_$GetCallDetailsErrorImpl _value,
+      $Res Function(_$GetCallDetailsErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$GetCallDetailsErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetCallDetailsErrorImpl implements GetCallDetailsError {
+  const _$GetCallDetailsErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.getCallDetailsError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetCallDetailsErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetCallDetailsErrorImplCopyWith<_$GetCallDetailsErrorImpl> get copyWith =>
+      __$$GetCallDetailsErrorImplCopyWithImpl<_$GetCallDetailsErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return getCallDetailsError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return getCallDetailsError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsError != null) {
+      return getCallDetailsError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return getCallDetailsError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return getCallDetailsError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (getCallDetailsError != null) {
+      return getCallDetailsError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetCallDetailsError implements ScheduledState {
+  const factory GetCallDetailsError({required final String message}) =
+      _$GetCallDetailsErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$GetCallDetailsErrorImplCopyWith<_$GetCallDetailsErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CalendarLoadingImplCopyWith<$Res> {
+  factory _$$CalendarLoadingImplCopyWith(_$CalendarLoadingImpl value,
+          $Res Function(_$CalendarLoadingImpl) then) =
+      __$$CalendarLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$CalendarLoadingImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CalendarLoadingImpl>
+    implements _$$CalendarLoadingImplCopyWith<$Res> {
+  __$$CalendarLoadingImplCopyWithImpl(
+      _$CalendarLoadingImpl _value, $Res Function(_$CalendarLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$CalendarLoadingImpl implements CalendarLoading {
+  const _$CalendarLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ScheduledState.calendarLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$CalendarLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return calendarLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return calendarLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarLoading != null) {
+      return calendarLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return calendarLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return calendarLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarLoading != null) {
+      return calendarLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CalendarLoading implements ScheduledState {
+  const factory CalendarLoading() = _$CalendarLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$CalendarSuccessImplCopyWith<$Res> {
+  factory _$$CalendarSuccessImplCopyWith(_$CalendarSuccessImpl value,
+          $Res Function(_$CalendarSuccessImpl) then) =
+      __$$CalendarSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Map<String, dynamic> calendar});
+}
+
+/// @nodoc
+class __$$CalendarSuccessImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CalendarSuccessImpl>
+    implements _$$CalendarSuccessImplCopyWith<$Res> {
+  __$$CalendarSuccessImplCopyWithImpl(
+      _$CalendarSuccessImpl _value, $Res Function(_$CalendarSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? calendar = null,
+  }) {
+    return _then(_$CalendarSuccessImpl(
+      calendar: null == calendar
+          ? _value._calendar
+          : calendar // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CalendarSuccessImpl implements CalendarSuccess {
+  const _$CalendarSuccessImpl({required final Map<String, dynamic> calendar})
+      : _calendar = calendar;
+
+  final Map<String, dynamic> _calendar;
+  @override
+  Map<String, dynamic> get calendar {
+    if (_calendar is EqualUnmodifiableMapView) return _calendar;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_calendar);
+  }
+
+  @override
+  String toString() {
+    return 'ScheduledState.calendarSuccess(calendar: $calendar)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CalendarSuccessImpl &&
+            const DeepCollectionEquality().equals(other._calendar, _calendar));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_calendar));
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CalendarSuccessImplCopyWith<_$CalendarSuccessImpl> get copyWith =>
+      __$$CalendarSuccessImplCopyWithImpl<_$CalendarSuccessImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return calendarSuccess(calendar);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return calendarSuccess?.call(calendar);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarSuccess != null) {
+      return calendarSuccess(calendar);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return calendarSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return calendarSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarSuccess != null) {
+      return calendarSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CalendarSuccess implements ScheduledState {
+  const factory CalendarSuccess(
+      {required final Map<String, dynamic> calendar}) = _$CalendarSuccessImpl;
+
+  Map<String, dynamic> get calendar;
+  @JsonKey(ignore: true)
+  _$$CalendarSuccessImplCopyWith<_$CalendarSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CalendarErrorImplCopyWith<$Res> {
+  factory _$$CalendarErrorImplCopyWith(
+          _$CalendarErrorImpl value, $Res Function(_$CalendarErrorImpl) then) =
+      __$$CalendarErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$CalendarErrorImplCopyWithImpl<$Res>
+    extends _$ScheduledStateCopyWithImpl<$Res, _$CalendarErrorImpl>
+    implements _$$CalendarErrorImplCopyWith<$Res> {
+  __$$CalendarErrorImplCopyWithImpl(
+      _$CalendarErrorImpl _value, $Res Function(_$CalendarErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$CalendarErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CalendarErrorImpl implements CalendarError {
+  const _$CalendarErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ScheduledState.calendarError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CalendarErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CalendarErrorImplCopyWith<_$CalendarErrorImpl> get copyWith =>
+      __$$CalendarErrorImplCopyWithImpl<_$CalendarErrorImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addScheduleInitial,
+    required TResult Function() addScheduleLoading,
+    required TResult Function(AddScheduleCallResponseModel response)
+        addScheduleSuccess,
+    required TResult Function(String message) addScheduleError,
+    required TResult Function() acceptCallLoading,
+    required TResult Function() acceptCallSuccess,
+    required TResult Function(String message) acceptCallError,
+    required TResult Function() rejectCallLoading,
+    required TResult Function() rejectCallSuccess,
+    required TResult Function(String message) rejectCallError,
+    required TResult Function() updateDurationLoading,
+    required TResult Function() updateDurationSuccess,
+    required TResult Function(String message) updateDurationError,
+    required TResult Function() cancelCallLoading,
+    required TResult Function() cancelCallSuccess,
+    required TResult Function(String message) cancelCallError,
+    required TResult Function() getCallDetailsLoading,
+    required TResult Function(ScheduledCallModel call) getCallDetailsSuccess,
+    required TResult Function(String message) getCallDetailsError,
+    required TResult Function() calendarLoading,
+    required TResult Function(Map<String, dynamic> calendar) calendarSuccess,
+    required TResult Function(String message) calendarError,
+  }) {
+    return calendarError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addScheduleInitial,
+    TResult? Function()? addScheduleLoading,
+    TResult? Function(AddScheduleCallResponseModel response)?
+        addScheduleSuccess,
+    TResult? Function(String message)? addScheduleError,
+    TResult? Function()? acceptCallLoading,
+    TResult? Function()? acceptCallSuccess,
+    TResult? Function(String message)? acceptCallError,
+    TResult? Function()? rejectCallLoading,
+    TResult? Function()? rejectCallSuccess,
+    TResult? Function(String message)? rejectCallError,
+    TResult? Function()? updateDurationLoading,
+    TResult? Function()? updateDurationSuccess,
+    TResult? Function(String message)? updateDurationError,
+    TResult? Function()? cancelCallLoading,
+    TResult? Function()? cancelCallSuccess,
+    TResult? Function(String message)? cancelCallError,
+    TResult? Function()? getCallDetailsLoading,
+    TResult? Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult? Function(String message)? getCallDetailsError,
+    TResult? Function()? calendarLoading,
+    TResult? Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult? Function(String message)? calendarError,
+  }) {
+    return calendarError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ScheduledCallModel> scheduledCalls,
+            bool hasReachedMax, int currentPage)?
+        loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addScheduleInitial,
+    TResult Function()? addScheduleLoading,
+    TResult Function(AddScheduleCallResponseModel response)? addScheduleSuccess,
+    TResult Function(String message)? addScheduleError,
+    TResult Function()? acceptCallLoading,
+    TResult Function()? acceptCallSuccess,
+    TResult Function(String message)? acceptCallError,
+    TResult Function()? rejectCallLoading,
+    TResult Function()? rejectCallSuccess,
+    TResult Function(String message)? rejectCallError,
+    TResult Function()? updateDurationLoading,
+    TResult Function()? updateDurationSuccess,
+    TResult Function(String message)? updateDurationError,
+    TResult Function()? cancelCallLoading,
+    TResult Function()? cancelCallSuccess,
+    TResult Function(String message)? cancelCallError,
+    TResult Function()? getCallDetailsLoading,
+    TResult Function(ScheduledCallModel call)? getCallDetailsSuccess,
+    TResult Function(String message)? getCallDetailsError,
+    TResult Function()? calendarLoading,
+    TResult Function(Map<String, dynamic> calendar)? calendarSuccess,
+    TResult Function(String message)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarError != null) {
+      return calendarError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddScheduleInitial value) addScheduleInitial,
+    required TResult Function(AddScheduleLoading value) addScheduleLoading,
+    required TResult Function(AddScheduleSuccess value) addScheduleSuccess,
+    required TResult Function(AddScheduleError value) addScheduleError,
+    required TResult Function(AcceptCallLoading value) acceptCallLoading,
+    required TResult Function(AcceptCallSuccess value) acceptCallSuccess,
+    required TResult Function(AcceptCallError value) acceptCallError,
+    required TResult Function(RejectCallLoading value) rejectCallLoading,
+    required TResult Function(RejectCallSuccess value) rejectCallSuccess,
+    required TResult Function(RejectCallError value) rejectCallError,
+    required TResult Function(UpdateDurationLoading value)
+        updateDurationLoading,
+    required TResult Function(UpdateDurationSuccess value)
+        updateDurationSuccess,
+    required TResult Function(UpdateDurationError value) updateDurationError,
+    required TResult Function(CancelCallLoading value) cancelCallLoading,
+    required TResult Function(CancelCallSuccess value) cancelCallSuccess,
+    required TResult Function(CancelCallError value) cancelCallError,
+    required TResult Function(GetCallDetailsLoading value)
+        getCallDetailsLoading,
+    required TResult Function(GetCallDetailsSuccess value)
+        getCallDetailsSuccess,
+    required TResult Function(GetCallDetailsError value) getCallDetailsError,
+    required TResult Function(CalendarLoading value) calendarLoading,
+    required TResult Function(CalendarSuccess value) calendarSuccess,
+    required TResult Function(CalendarError value) calendarError,
+  }) {
+    return calendarError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult? Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult? Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult? Function(AddScheduleError value)? addScheduleError,
+    TResult? Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult? Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult? Function(AcceptCallError value)? acceptCallError,
+    TResult? Function(RejectCallLoading value)? rejectCallLoading,
+    TResult? Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult? Function(RejectCallError value)? rejectCallError,
+    TResult? Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult? Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult? Function(UpdateDurationError value)? updateDurationError,
+    TResult? Function(CancelCallLoading value)? cancelCallLoading,
+    TResult? Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult? Function(CancelCallError value)? cancelCallError,
+    TResult? Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult? Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult? Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult? Function(CalendarLoading value)? calendarLoading,
+    TResult? Function(CalendarSuccess value)? calendarSuccess,
+    TResult? Function(CalendarError value)? calendarError,
+  }) {
+    return calendarError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddScheduleInitial value)? addScheduleInitial,
+    TResult Function(AddScheduleLoading value)? addScheduleLoading,
+    TResult Function(AddScheduleSuccess value)? addScheduleSuccess,
+    TResult Function(AddScheduleError value)? addScheduleError,
+    TResult Function(AcceptCallLoading value)? acceptCallLoading,
+    TResult Function(AcceptCallSuccess value)? acceptCallSuccess,
+    TResult Function(AcceptCallError value)? acceptCallError,
+    TResult Function(RejectCallLoading value)? rejectCallLoading,
+    TResult Function(RejectCallSuccess value)? rejectCallSuccess,
+    TResult Function(RejectCallError value)? rejectCallError,
+    TResult Function(UpdateDurationLoading value)? updateDurationLoading,
+    TResult Function(UpdateDurationSuccess value)? updateDurationSuccess,
+    TResult Function(UpdateDurationError value)? updateDurationError,
+    TResult Function(CancelCallLoading value)? cancelCallLoading,
+    TResult Function(CancelCallSuccess value)? cancelCallSuccess,
+    TResult Function(CancelCallError value)? cancelCallError,
+    TResult Function(GetCallDetailsLoading value)? getCallDetailsLoading,
+    TResult Function(GetCallDetailsSuccess value)? getCallDetailsSuccess,
+    TResult Function(GetCallDetailsError value)? getCallDetailsError,
+    TResult Function(CalendarLoading value)? calendarLoading,
+    TResult Function(CalendarSuccess value)? calendarSuccess,
+    TResult Function(CalendarError value)? calendarError,
+    required TResult orElse(),
+  }) {
+    if (calendarError != null) {
+      return calendarError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CalendarError implements ScheduledState {
+  const factory CalendarError({required final String message}) =
+      _$CalendarErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$CalendarErrorImplCopyWith<_$CalendarErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

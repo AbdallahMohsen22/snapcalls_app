@@ -18,6 +18,24 @@ import 'package:snapcalls_app/features/home/data/models/get_all_users_response_m
 import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart'
+    show ScheduledCallModel;
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart'
+    show ContactModel;
+import 'package:snapcalls_app/features/scheduled/data/models/update_scheduled_call_duration_request_body.dart';
+import 'package:snapcalls_app/features/contacts/data/models/update_category_request_body.dart';
+import 'package:snapcalls_app/features/calls/data/models/start_call_session_request_body.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_history_response_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/get_all_groups_response_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/add_group_request_body.dart';
+import 'package:snapcalls_app/features/groups/data/models/add_group_member_request_body.dart';
+import 'package:snapcalls_app/features/groups/data/models/group_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/get_all_plans_response_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_model.dart';
 
 part 'api_client.g.dart';
 
@@ -28,8 +46,8 @@ abstract class ApiClient {
   /// Auth
   @POST(ApiConstants.loginEndPoint)
   Future<LoginResponseModel> login(
-      @Body() LoginRequestBody loginRequestBody,
-      );
+    @Body() LoginRequestBody loginRequestBody,
+  );
 
   @POST(ApiConstants.registerEndPoint)
   @MultiPart()
@@ -43,51 +61,152 @@ abstract class ApiClient {
     @Part(name: "fcm_token") String? fcmToken,
   );
 
-
   @POST(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFCMTokenResponseModel> updateFcmToken(
-      @Body() UpdateFCMTokenRequestBody updateFCMTokenRequestBody,
-      );
-
+    @Body() UpdateFCMTokenRequestBody updateFCMTokenRequestBody,
+  );
 
   /// Contact Categories
   @GET(ApiConstants.contactCategoriesEndPoint)
   Future<ContactCategoriesResponseModel> getContactCategories();
 
-
   @GET(ApiConstants.getAllUsersEndPoint)
   Future<GetAllUsersResponseModel> getAllUsers();
 
-
-
-
-
   @POST(ApiConstants.contactCategoriesEndPoint)
   Future<AddCategoryResponseModel> addCategories(
-      @Body() AddCategoryRequestBody addCategoryRequestBody,
-      );
+    @Body() AddCategoryRequestBody addCategoryRequestBody,
+  );
 
   ///Contacts
 
   @GET(ApiConstants.getAllContactsEndPoint)
   Future<GetAllContactsResponseModel> getAllContacts();
 
-
   @POST(ApiConstants.addContactEndPoint)
   Future<AddContactResponseModel> addContact(
     @Body() FormData formData,
   );
 
-
   ///Get All Scheduled Calls
   @GET(ApiConstants.getAllScheduledCallsEndPoint)
   Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(
-      @Query("page") int page,
-      );
-
+    @Query("page") int page,
+  );
 
   @POST(ApiConstants.addScheduledCallsEndPoint)
   Future<AddScheduleCallResponseModel> addScheduledCalls(
-      @Body() AddScheduleCallRequestBody addScheduleCallRequestBody,
-      );
+    @Body() AddScheduleCallRequestBody addScheduleCallRequestBody,
+  );
+
+  @GET("scheduled-calls/{id}")
+  Future<ScheduledCallModel> getScheduledCallDetails(@Path("id") int id);
+
+  @POST("scheduled-calls/{id}/accept")
+  Future<AddScheduleCallResponseModel> acceptScheduledCall(@Path("id") int id);
+
+  @POST("scheduled-calls/{id}/reject")
+  Future<AddScheduleCallResponseModel> rejectScheduledCall(@Path("id") int id);
+
+  @POST("scheduled-calls/{id}/update-duration")
+  Future<AddScheduleCallResponseModel> updateScheduledCallDuration(
+    @Path("id") int id,
+    @Body() UpdateScheduledCallDurationRequestBody requestBody,
+  );
+
+  @POST("scheduled-calls/{id}/cancel")
+  Future<AddScheduleCallResponseModel> cancelScheduledCall(@Path("id") int id);
+
+  @GET(ApiConstants.scheduledCallsCalendarEndPoint)
+  Future<CalendarResponseModel> getScheduledCallsCalendar();
+
+  /// Contact Categories
+  @PUT("contact-categories/{id}")
+  Future<AddCategoryResponseModel> updateCategory(
+    @Path("id") int id,
+    @Query("name") String name,
+  );
+
+  @DELETE("contact-categories/{id}")
+  Future<void> deleteCategory(@Path("id") int id);
+
+  /// Contacts
+  @POST("contacts/{id}")
+  @MultiPart()
+  Future<AddContactResponseModel> updateContact(
+    @Path("id") int id,
+    @Body() FormData formData,
+  );
+
+  @GET("contacts/{id}")
+  Future<ContactModel> getContact(@Path("id") int id);
+
+  @DELETE("contacts/{id}")
+  Future<void> deleteContact(@Path("id") int id);
+
+  /// Auth
+  @POST(ApiConstants.logoutEndPoint)
+  Future<void> logout();
+
+  /// Call Sessions
+  @POST(ApiConstants.startCallSessionEndPoint)
+  Future<CallSessionResponseModel> startCallSession(
+    @Body() StartCallSessionRequestBody requestBody,
+  );
+
+  @POST("call/{id}/end")
+  Future<CallSessionResponseModel> endCallSession(@Path("id") int id);
+
+  @GET(ApiConstants.callHistoryEndPoint)
+  Future<CallHistoryResponseModel> getCallHistory();
+
+  @GET("call/{id}")
+  Future<CallSessionResponseModel> getCallDetails(@Path("id") int id);
+
+  /// Groups
+  @GET(ApiConstants.getAllGroupsEndPoint)
+  Future<GetAllGroupsResponseModel> getAllGroups();
+
+  @POST(ApiConstants.addGroupEndPoint)
+  Future<GroupModel> addGroup(@Body() AddGroupRequestBody requestBody);
+
+  @GET("groups/{id}")
+  Future<GroupModel> getGroup(@Path("id") int id);
+
+  @DELETE("groups/{id}")
+  Future<void> deleteGroup(@Path("id") int id);
+
+  @POST("groups/{id}/members")
+  Future<GroupModel> addGroupMember(
+    @Path("id") int id,
+    @Body() AddGroupMemberRequestBody requestBody,
+  );
+
+  @DELETE("groups/{groupId}/members/{userId}")
+  Future<void> removeGroupMember(
+    @Path("groupId") int groupId,
+    @Path("userId") int userId,
+  );
+
+  @POST("groups/{id}/call/start")
+  Future<CallSessionResponseModel> startGroupCall(@Path("id") int id);
+
+  @POST("groups/call/{id}/end")
+  Future<CallSessionResponseModel> endGroupCall(@Path("id") int id);
+
+  @GET(ApiConstants.getAllGroupCallsEndPoint)
+  Future<CallHistoryResponseModel> getAllGroupCalls();
+
+  /// Subscriptions
+  @GET(ApiConstants.getAllPlansEndPoint)
+  Future<GetAllPlansResponseModel> getAllPlans();
+
+  @GET("plans/{id}")
+  Future<PlanModel> getPlan(@Path("id") int id);
+
+  @POST(ApiConstants.subscribeEndPoint)
+  Future<SubscriptionModel> subscribe(@Body() SubscribeRequestBody requestBody);
+
+  @GET(ApiConstants.myPlanEndPoint)
+  Future<SubscriptionModel> getMyPlan();
 }

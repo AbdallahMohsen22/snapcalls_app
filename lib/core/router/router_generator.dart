@@ -21,6 +21,8 @@ import 'package:snapcalls_app/features/settings/presentation/views/privacy_polic
 import 'package:snapcalls_app/features/settings/presentation/views/technical_support_view.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -101,6 +103,19 @@ class AppRouters {
 
        case activeCallPageRoute:
         return _buildRoute(const ActiveCallView(), isIOS, settings);
+
+       case videoCallPageRoute:
+        final args = settings.arguments as Map<String, dynamic>;
+        final callSession = args['callSession'] as CallSessionResponseModel;
+        final isVideoCall = args['isVideoCall'] as bool? ?? true;
+        return _buildRoute(
+          VideoCallView(
+            callSession: callSession,
+            isVideoCall: isVideoCall,
+          ),
+          isIOS,
+          settings,
+        );
         
        case groupsPageRoute:
         return _buildRoute(const GroupsView(), isIOS, settings);

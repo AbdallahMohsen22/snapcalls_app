@@ -81,4 +81,9 @@ class AuthRepository {
   ) async {
     return await _apiClient.updateFcmToken(requestBody);
   }
+
+  Future<void> logout() async {
+    await _apiClient.logout();
+    await clearUserData();
+  }
 }

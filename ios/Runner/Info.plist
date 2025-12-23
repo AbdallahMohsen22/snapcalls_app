@@ -47,5 +47,9 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSCameraUsageDescription</key>
+		<string>This app needs access to camera for video calls</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>This app needs access to microphone for audio and video calls</string>
 	</dict>
 </plist>

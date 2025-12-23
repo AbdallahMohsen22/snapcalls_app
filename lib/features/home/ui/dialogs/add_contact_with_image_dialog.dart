@@ -10,7 +10,7 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart' as categories;
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
-import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart' as contacts_state;
 import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
@@ -82,7 +82,7 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ContactsCubit, ContactsState>(
+    return BlocListener<ContactsCubit, contacts_state.ContactsState>(
       listener: (context, state) {
         state.maybeWhen(
           addContactSuccess: (response) {
@@ -126,7 +126,7 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                           color: AppColors.primaryColor
                         )
                       ),
-                      BlocBuilder<ContactsCubit, ContactsState>(
+                      BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
                         builder: (context, state) {
                           final isLoading = state.maybeWhen(
                             addContactLoading: () => true,

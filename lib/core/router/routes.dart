@@ -42,6 +42,7 @@ const String mergeContactPageRoute = '/mergeContact';
 const String scheduledPageRoute = '/scheduled';
 const String callsPageRoute = '/calls';
 const String activeCallPageRoute = '/activeCall';
+const String videoCallPageRoute = '/videoCall';
 const String userProfilePageRoute = '/userProfile';
 const String chatPageRoute = '/chat';
 const String groupsPageRoute = '/groups';

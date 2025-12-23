@@ -17,29 +17,41 @@ import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
 import 'package:snapcalls_app/core/service/fcm_token_service.dart' as _i0;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart'
+    as _i120;
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart'
     as _i790;
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart'
     as _i599;
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart' as _i900;
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart'
     as _i307;
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart'
     as _i408;
+import 'package:snapcalls_app/cubits/groups_cubit/groups_cubit.dart' as _i833;
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
     as _i101;
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
     as _i968;
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
     as _i332;
+import 'package:snapcalls_app/cubits/subscriptions_cubit/subscriptions_cubit.dart'
+    as _i557;
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart' as _i590;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
     as _i975;
+import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart'
+    as _i914;
 import 'package:snapcalls_app/features/contacts/data/repos/contacts_repository.dart'
     as _i484;
+import 'package:snapcalls_app/features/groups/data/repositories/groups_repository.dart'
+    as _i86;
 import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart'
     as _i976;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
     as _i681;
+import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart'
+    as _i596;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -67,6 +79,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i332.ScheduledCubit>(() => appModule.getScheduledCubit());
     gh.factory<_i590.UsersCubit>(() => appModule.getUsersCubit());
     gh.factory<_i408.ContactsCubit>(() => appModule.getContactsCubit());
+    gh.factory<_i900.CallsCubit>(() => appModule.getCallsCubit());
+    gh.factory<_i833.GroupsCubit>(() => appModule.getGroupsCubit());
+    gh.factory<_i557.SubscriptionsCubit>(
+        () => appModule.getSubscriptionsCubit());
+    gh.factory<_i120.AgoraCallCubit>(() => appModule.getAgoraCallCubit());
     gh.lazySingleton<_i132.LocationService>(
         () => appModule.getLocationService());
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
@@ -80,6 +97,12 @@ extension GetItInjectableX on _i174.GetIt {
         () => appModule.getUsersRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i484.ContactsRepository>(
         () => appModule.getContactsRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i914.CallRepository>(
+        () => appModule.getCallRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i86.GroupsRepository>(
+        () => appModule.getGroupsRepository(gh<_i796.ApiClient>()));
+    gh.lazySingleton<_i596.SubscriptionsRepository>(
+        () => appModule.getSubscriptionsRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i975.AuthRepository>(
         () => _i975.AuthRepository(gh<_i796.ApiClient>()));
     gh.lazySingleton<_i0.FcmTokenService>(

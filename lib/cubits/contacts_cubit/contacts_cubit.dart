@@ -4,6 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
+import 'package:snapcalls_app/features/contacts/data/models/add_contact_response_model.dart';
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart' show ContactModel;
 import 'package:snapcalls_app/features/contacts/data/repos/contacts_repository.dart';
 
 class ContactsCubit extends Cubit<ContactsState> {
@@ -58,6 +60,70 @@ class ContactsCubit extends Cubit<ContactsState> {
       emit(ContactsState.addContactError(message: errorMessage));
     } catch (e) {
       emit(ContactsState.addContactError(message: e.toString()));
+    }
+  }
+
+  Future<void> updateContact({
+    required int id,
+    required String name,
+    required String categoryId,
+    required String phone,
+    required String email,
+    String? notes,
+    File? avatar,
+  }) async {
+    emit(const ContactsState.updateContactLoading());
+
+    try {
+      final response = await _contactsRepository.updateContact(
+        id: id,
+        name: name,
+        categoryId: categoryId,
+        phone: phone,
+        email: email,
+        notes: notes,
+        avatar: avatar,
+      );
+      emit(ContactsState.updateContactSuccess(response: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to update contact. Please try again.';
+      emit(ContactsState.updateContactError(message: errorMessage));
+    } catch (e) {
+      emit(ContactsState.updateContactError(message: e.toString()));
+    }
+  }
+
+  Future<void> getContact(int id) async {
+    emit(const ContactsState.getContactLoading());
+
+    try {
+      final response = await _contactsRepository.getContact(id);
+      emit(ContactsState.getContactSuccess(contact: response));
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to load contact. Please try again.';
+      emit(ContactsState.getContactError(message: errorMessage));
+    } catch (e) {
+      emit(ContactsState.getContactError(message: e.toString()));
+    }
+  }
+
+  Future<void> deleteContact(int id) async {
+    emit(const ContactsState.deleteContactLoading());
+
+    try {
+      await _contactsRepository.deleteContact(id);
+      emit(const ContactsState.deleteContactSuccess());
+    } on DioException catch (e) {
+      final errorMessage = e.response?.data?['message'] ??
+          e.message ??
+          'Failed to delete contact. Please try again.';
+      emit(ContactsState.deleteContactError(message: errorMessage));
+    } catch (e) {
+      emit(ContactsState.deleteContactError(message: e.toString()));
     }
   }
 }

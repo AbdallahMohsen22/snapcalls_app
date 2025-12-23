@@ -27,6 +27,16 @@ mixin _$ContactsState {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -39,6 +49,15 @@ mixin _$ContactsState {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +70,15 @@ mixin _$ContactsState {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -64,6 +92,15 @@ mixin _$ContactsState {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -76,6 +113,15 @@ mixin _$ContactsState {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -88,6 +134,15 @@ mixin _$ContactsState {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -158,6 +213,16 @@ class _$InitialImpl implements Initial {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return initial();
   }
@@ -173,6 +238,15 @@ class _$InitialImpl implements Initial {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return initial?.call();
   }
@@ -188,6 +262,15 @@ class _$InitialImpl implements Initial {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -207,6 +290,15 @@ class _$InitialImpl implements Initial {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return initial(this);
   }
@@ -222,6 +314,15 @@ class _$InitialImpl implements Initial {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return initial?.call(this);
   }
@@ -237,6 +338,15 @@ class _$InitialImpl implements Initial {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -297,6 +407,16 @@ class _$LoadingImpl implements Loading {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return loading();
   }
@@ -312,6 +432,15 @@ class _$LoadingImpl implements Loading {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return loading?.call();
   }
@@ -327,6 +456,15 @@ class _$LoadingImpl implements Loading {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -346,6 +484,15 @@ class _$LoadingImpl implements Loading {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return loading(this);
   }
@@ -361,6 +508,15 @@ class _$LoadingImpl implements Loading {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return loading?.call(this);
   }
@@ -376,6 +532,15 @@ class _$LoadingImpl implements Loading {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -469,6 +634,16 @@ class _$LoadedImpl implements Loaded {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return loaded(contacts);
   }
@@ -484,6 +659,15 @@ class _$LoadedImpl implements Loaded {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return loaded?.call(contacts);
   }
@@ -499,6 +683,15 @@ class _$LoadedImpl implements Loaded {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -518,6 +711,15 @@ class _$LoadedImpl implements Loaded {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return loaded(this);
   }
@@ -533,6 +735,15 @@ class _$LoadedImpl implements Loaded {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return loaded?.call(this);
   }
@@ -548,6 +759,15 @@ class _$LoadedImpl implements Loaded {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -640,6 +860,16 @@ class _$ErrorImpl implements Error {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return error(message);
   }
@@ -655,6 +885,15 @@ class _$ErrorImpl implements Error {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return error?.call(message);
   }
@@ -670,6 +909,15 @@ class _$ErrorImpl implements Error {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -689,6 +937,15 @@ class _$ErrorImpl implements Error {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return error(this);
   }
@@ -704,6 +961,15 @@ class _$ErrorImpl implements Error {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return error?.call(this);
   }
@@ -719,6 +985,15 @@ class _$ErrorImpl implements Error {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -784,6 +1059,16 @@ class _$AddContactInitialImpl implements AddContactInitial {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return addContactInitial();
   }
@@ -799,6 +1084,15 @@ class _$AddContactInitialImpl implements AddContactInitial {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return addContactInitial?.call();
   }
@@ -814,6 +1108,15 @@ class _$AddContactInitialImpl implements AddContactInitial {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactInitial != null) {
@@ -833,6 +1136,15 @@ class _$AddContactInitialImpl implements AddContactInitial {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return addContactInitial(this);
   }
@@ -848,6 +1160,15 @@ class _$AddContactInitialImpl implements AddContactInitial {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return addContactInitial?.call(this);
   }
@@ -863,6 +1184,15 @@ class _$AddContactInitialImpl implements AddContactInitial {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactInitial != null) {
@@ -923,6 +1253,16 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return addContactLoading();
   }
@@ -938,6 +1278,15 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return addContactLoading?.call();
   }
@@ -953,6 +1302,15 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactLoading != null) {
@@ -972,6 +1330,15 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return addContactLoading(this);
   }
@@ -987,6 +1354,15 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return addContactLoading?.call(this);
   }
@@ -1002,6 +1378,15 @@ class _$AddContactLoadingImpl implements AddContactLoading {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactLoading != null) {
@@ -1090,6 +1475,16 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return addContactSuccess(response);
   }
@@ -1105,6 +1500,15 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return addContactSuccess?.call(response);
   }
@@ -1120,6 +1524,15 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactSuccess != null) {
@@ -1139,6 +1552,15 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return addContactSuccess(this);
   }
@@ -1154,6 +1576,15 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return addContactSuccess?.call(this);
   }
@@ -1169,6 +1600,15 @@ class _$AddContactSuccessImpl implements AddContactSuccess {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactSuccess != null) {
@@ -1263,6 +1703,16 @@ class _$AddContactErrorImpl implements AddContactError {
     required TResult Function(AddContactResponseModel response)
         addContactSuccess,
     required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
   }) {
     return addContactError(message);
   }
@@ -1278,6 +1728,15 @@ class _$AddContactErrorImpl implements AddContactError {
     TResult? Function()? addContactLoading,
     TResult? Function(AddContactResponseModel response)? addContactSuccess,
     TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
   }) {
     return addContactError?.call(message);
   }
@@ -1293,6 +1752,15 @@ class _$AddContactErrorImpl implements AddContactError {
     TResult Function()? addContactLoading,
     TResult Function(AddContactResponseModel response)? addContactSuccess,
     TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactError != null) {
@@ -1312,6 +1780,15 @@ class _$AddContactErrorImpl implements AddContactError {
     required TResult Function(AddContactLoading value) addContactLoading,
     required TResult Function(AddContactSuccess value) addContactSuccess,
     required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
   }) {
     return addContactError(this);
   }
@@ -1327,6 +1804,15 @@ class _$AddContactErrorImpl implements AddContactError {
     TResult? Function(AddContactLoading value)? addContactLoading,
     TResult? Function(AddContactSuccess value)? addContactSuccess,
     TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
   }) {
     return addContactError?.call(this);
   }
@@ -1342,6 +1828,15 @@ class _$AddContactErrorImpl implements AddContactError {
     TResult Function(AddContactLoading value)? addContactLoading,
     TResult Function(AddContactSuccess value)? addContactSuccess,
     TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
     required TResult orElse(),
   }) {
     if (addContactError != null) {
@@ -1358,5 +1853,1922 @@ abstract class AddContactError implements ContactsState {
   String get message;
   @JsonKey(ignore: true)
   _$$AddContactErrorImplCopyWith<_$AddContactErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$UpdateContactLoadingImplCopyWith<$Res> {
+  factory _$$UpdateContactLoadingImplCopyWith(_$UpdateContactLoadingImpl value,
+          $Res Function(_$UpdateContactLoadingImpl) then) =
+      __$$UpdateContactLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UpdateContactLoadingImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$UpdateContactLoadingImpl>
+    implements _$$UpdateContactLoadingImplCopyWith<$Res> {
+  __$$UpdateContactLoadingImplCopyWithImpl(_$UpdateContactLoadingImpl _value,
+      $Res Function(_$UpdateContactLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$UpdateContactLoadingImpl implements UpdateContactLoading {
+  const _$UpdateContactLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ContactsState.updateContactLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateContactLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return updateContactLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return updateContactLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactLoading != null) {
+      return updateContactLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return updateContactLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return updateContactLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactLoading != null) {
+      return updateContactLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateContactLoading implements ContactsState {
+  const factory UpdateContactLoading() = _$UpdateContactLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$UpdateContactSuccessImplCopyWith<$Res> {
+  factory _$$UpdateContactSuccessImplCopyWith(_$UpdateContactSuccessImpl value,
+          $Res Function(_$UpdateContactSuccessImpl) then) =
+      __$$UpdateContactSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({AddContactResponseModel response});
+}
+
+/// @nodoc
+class __$$UpdateContactSuccessImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$UpdateContactSuccessImpl>
+    implements _$$UpdateContactSuccessImplCopyWith<$Res> {
+  __$$UpdateContactSuccessImplCopyWithImpl(_$UpdateContactSuccessImpl _value,
+      $Res Function(_$UpdateContactSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? response = null,
+  }) {
+    return _then(_$UpdateContactSuccessImpl(
+      response: null == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as AddContactResponseModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UpdateContactSuccessImpl implements UpdateContactSuccess {
+  const _$UpdateContactSuccessImpl({required this.response});
+
+  @override
+  final AddContactResponseModel response;
+
+  @override
+  String toString() {
+    return 'ContactsState.updateContactSuccess(response: $response)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateContactSuccessImpl &&
+            (identical(other.response, response) ||
+                other.response == response));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, response);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateContactSuccessImplCopyWith<_$UpdateContactSuccessImpl>
+      get copyWith =>
+          __$$UpdateContactSuccessImplCopyWithImpl<_$UpdateContactSuccessImpl>(
+              this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return updateContactSuccess(response);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return updateContactSuccess?.call(response);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactSuccess != null) {
+      return updateContactSuccess(response);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return updateContactSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return updateContactSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactSuccess != null) {
+      return updateContactSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateContactSuccess implements ContactsState {
+  const factory UpdateContactSuccess(
+          {required final AddContactResponseModel response}) =
+      _$UpdateContactSuccessImpl;
+
+  AddContactResponseModel get response;
+  @JsonKey(ignore: true)
+  _$$UpdateContactSuccessImplCopyWith<_$UpdateContactSuccessImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$UpdateContactErrorImplCopyWith<$Res> {
+  factory _$$UpdateContactErrorImplCopyWith(_$UpdateContactErrorImpl value,
+          $Res Function(_$UpdateContactErrorImpl) then) =
+      __$$UpdateContactErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$UpdateContactErrorImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$UpdateContactErrorImpl>
+    implements _$$UpdateContactErrorImplCopyWith<$Res> {
+  __$$UpdateContactErrorImplCopyWithImpl(_$UpdateContactErrorImpl _value,
+      $Res Function(_$UpdateContactErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$UpdateContactErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UpdateContactErrorImpl implements UpdateContactError {
+  const _$UpdateContactErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ContactsState.updateContactError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateContactErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateContactErrorImplCopyWith<_$UpdateContactErrorImpl> get copyWith =>
+      __$$UpdateContactErrorImplCopyWithImpl<_$UpdateContactErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return updateContactError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return updateContactError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactError != null) {
+      return updateContactError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return updateContactError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return updateContactError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (updateContactError != null) {
+      return updateContactError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class UpdateContactError implements ContactsState {
+  const factory UpdateContactError({required final String message}) =
+      _$UpdateContactErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$UpdateContactErrorImplCopyWith<_$UpdateContactErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetContactLoadingImplCopyWith<$Res> {
+  factory _$$GetContactLoadingImplCopyWith(_$GetContactLoadingImpl value,
+          $Res Function(_$GetContactLoadingImpl) then) =
+      __$$GetContactLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$GetContactLoadingImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$GetContactLoadingImpl>
+    implements _$$GetContactLoadingImplCopyWith<$Res> {
+  __$$GetContactLoadingImplCopyWithImpl(_$GetContactLoadingImpl _value,
+      $Res Function(_$GetContactLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$GetContactLoadingImpl implements GetContactLoading {
+  const _$GetContactLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ContactsState.getContactLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$GetContactLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return getContactLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return getContactLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactLoading != null) {
+      return getContactLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return getContactLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return getContactLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactLoading != null) {
+      return getContactLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetContactLoading implements ContactsState {
+  const factory GetContactLoading() = _$GetContactLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$GetContactSuccessImplCopyWith<$Res> {
+  factory _$$GetContactSuccessImplCopyWith(_$GetContactSuccessImpl value,
+          $Res Function(_$GetContactSuccessImpl) then) =
+      __$$GetContactSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({ContactModel contact});
+}
+
+/// @nodoc
+class __$$GetContactSuccessImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$GetContactSuccessImpl>
+    implements _$$GetContactSuccessImplCopyWith<$Res> {
+  __$$GetContactSuccessImplCopyWithImpl(_$GetContactSuccessImpl _value,
+      $Res Function(_$GetContactSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? contact = null,
+  }) {
+    return _then(_$GetContactSuccessImpl(
+      contact: null == contact
+          ? _value.contact
+          : contact // ignore: cast_nullable_to_non_nullable
+              as ContactModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetContactSuccessImpl implements GetContactSuccess {
+  const _$GetContactSuccessImpl({required this.contact});
+
+  @override
+  final ContactModel contact;
+
+  @override
+  String toString() {
+    return 'ContactsState.getContactSuccess(contact: $contact)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetContactSuccessImpl &&
+            (identical(other.contact, contact) || other.contact == contact));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, contact);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetContactSuccessImplCopyWith<_$GetContactSuccessImpl> get copyWith =>
+      __$$GetContactSuccessImplCopyWithImpl<_$GetContactSuccessImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return getContactSuccess(contact);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return getContactSuccess?.call(contact);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactSuccess != null) {
+      return getContactSuccess(contact);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return getContactSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return getContactSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactSuccess != null) {
+      return getContactSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetContactSuccess implements ContactsState {
+  const factory GetContactSuccess({required final ContactModel contact}) =
+      _$GetContactSuccessImpl;
+
+  ContactModel get contact;
+  @JsonKey(ignore: true)
+  _$$GetContactSuccessImplCopyWith<_$GetContactSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$GetContactErrorImplCopyWith<$Res> {
+  factory _$$GetContactErrorImplCopyWith(_$GetContactErrorImpl value,
+          $Res Function(_$GetContactErrorImpl) then) =
+      __$$GetContactErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$GetContactErrorImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$GetContactErrorImpl>
+    implements _$$GetContactErrorImplCopyWith<$Res> {
+  __$$GetContactErrorImplCopyWithImpl(
+      _$GetContactErrorImpl _value, $Res Function(_$GetContactErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$GetContactErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$GetContactErrorImpl implements GetContactError {
+  const _$GetContactErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ContactsState.getContactError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$GetContactErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$GetContactErrorImplCopyWith<_$GetContactErrorImpl> get copyWith =>
+      __$$GetContactErrorImplCopyWithImpl<_$GetContactErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return getContactError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return getContactError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactError != null) {
+      return getContactError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return getContactError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return getContactError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (getContactError != null) {
+      return getContactError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class GetContactError implements ContactsState {
+  const factory GetContactError({required final String message}) =
+      _$GetContactErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$GetContactErrorImplCopyWith<_$GetContactErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$DeleteContactLoadingImplCopyWith<$Res> {
+  factory _$$DeleteContactLoadingImplCopyWith(_$DeleteContactLoadingImpl value,
+          $Res Function(_$DeleteContactLoadingImpl) then) =
+      __$$DeleteContactLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$DeleteContactLoadingImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$DeleteContactLoadingImpl>
+    implements _$$DeleteContactLoadingImplCopyWith<$Res> {
+  __$$DeleteContactLoadingImplCopyWithImpl(_$DeleteContactLoadingImpl _value,
+      $Res Function(_$DeleteContactLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$DeleteContactLoadingImpl implements DeleteContactLoading {
+  const _$DeleteContactLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ContactsState.deleteContactLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteContactLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return deleteContactLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return deleteContactLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactLoading != null) {
+      return deleteContactLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return deleteContactLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return deleteContactLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactLoading != null) {
+      return deleteContactLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class DeleteContactLoading implements ContactsState {
+  const factory DeleteContactLoading() = _$DeleteContactLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$DeleteContactSuccessImplCopyWith<$Res> {
+  factory _$$DeleteContactSuccessImplCopyWith(_$DeleteContactSuccessImpl value,
+          $Res Function(_$DeleteContactSuccessImpl) then) =
+      __$$DeleteContactSuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$DeleteContactSuccessImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$DeleteContactSuccessImpl>
+    implements _$$DeleteContactSuccessImplCopyWith<$Res> {
+  __$$DeleteContactSuccessImplCopyWithImpl(_$DeleteContactSuccessImpl _value,
+      $Res Function(_$DeleteContactSuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$DeleteContactSuccessImpl implements DeleteContactSuccess {
+  const _$DeleteContactSuccessImpl();
+
+  @override
+  String toString() {
+    return 'ContactsState.deleteContactSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteContactSuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return deleteContactSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return deleteContactSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactSuccess != null) {
+      return deleteContactSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return deleteContactSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return deleteContactSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactSuccess != null) {
+      return deleteContactSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class DeleteContactSuccess implements ContactsState {
+  const factory DeleteContactSuccess() = _$DeleteContactSuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$DeleteContactErrorImplCopyWith<$Res> {
+  factory _$$DeleteContactErrorImplCopyWith(_$DeleteContactErrorImpl value,
+          $Res Function(_$DeleteContactErrorImpl) then) =
+      __$$DeleteContactErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$DeleteContactErrorImplCopyWithImpl<$Res>
+    extends _$ContactsStateCopyWithImpl<$Res, _$DeleteContactErrorImpl>
+    implements _$$DeleteContactErrorImplCopyWith<$Res> {
+  __$$DeleteContactErrorImplCopyWithImpl(_$DeleteContactErrorImpl _value,
+      $Res Function(_$DeleteContactErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$DeleteContactErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$DeleteContactErrorImpl implements DeleteContactError {
+  const _$DeleteContactErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ContactsState.deleteContactError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$DeleteContactErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$DeleteContactErrorImplCopyWith<_$DeleteContactErrorImpl> get copyWith =>
+      __$$DeleteContactErrorImplCopyWithImpl<_$DeleteContactErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactModel> contacts) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addContactInitial,
+    required TResult Function() addContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        addContactSuccess,
+    required TResult Function(String message) addContactError,
+    required TResult Function() updateContactLoading,
+    required TResult Function(AddContactResponseModel response)
+        updateContactSuccess,
+    required TResult Function(String message) updateContactError,
+    required TResult Function() getContactLoading,
+    required TResult Function(ContactModel contact) getContactSuccess,
+    required TResult Function(String message) getContactError,
+    required TResult Function() deleteContactLoading,
+    required TResult Function() deleteContactSuccess,
+    required TResult Function(String message) deleteContactError,
+  }) {
+    return deleteContactError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactModel> contacts)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addContactInitial,
+    TResult? Function()? addContactLoading,
+    TResult? Function(AddContactResponseModel response)? addContactSuccess,
+    TResult? Function(String message)? addContactError,
+    TResult? Function()? updateContactLoading,
+    TResult? Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult? Function(String message)? updateContactError,
+    TResult? Function()? getContactLoading,
+    TResult? Function(ContactModel contact)? getContactSuccess,
+    TResult? Function(String message)? getContactError,
+    TResult? Function()? deleteContactLoading,
+    TResult? Function()? deleteContactSuccess,
+    TResult? Function(String message)? deleteContactError,
+  }) {
+    return deleteContactError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactModel> contacts)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addContactInitial,
+    TResult Function()? addContactLoading,
+    TResult Function(AddContactResponseModel response)? addContactSuccess,
+    TResult Function(String message)? addContactError,
+    TResult Function()? updateContactLoading,
+    TResult Function(AddContactResponseModel response)? updateContactSuccess,
+    TResult Function(String message)? updateContactError,
+    TResult Function()? getContactLoading,
+    TResult Function(ContactModel contact)? getContactSuccess,
+    TResult Function(String message)? getContactError,
+    TResult Function()? deleteContactLoading,
+    TResult Function()? deleteContactSuccess,
+    TResult Function(String message)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactError != null) {
+      return deleteContactError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(Initial value) initial,
+    required TResult Function(Loading value) loading,
+    required TResult Function(Loaded value) loaded,
+    required TResult Function(Error value) error,
+    required TResult Function(AddContactInitial value) addContactInitial,
+    required TResult Function(AddContactLoading value) addContactLoading,
+    required TResult Function(AddContactSuccess value) addContactSuccess,
+    required TResult Function(AddContactError value) addContactError,
+    required TResult Function(UpdateContactLoading value) updateContactLoading,
+    required TResult Function(UpdateContactSuccess value) updateContactSuccess,
+    required TResult Function(UpdateContactError value) updateContactError,
+    required TResult Function(GetContactLoading value) getContactLoading,
+    required TResult Function(GetContactSuccess value) getContactSuccess,
+    required TResult Function(GetContactError value) getContactError,
+    required TResult Function(DeleteContactLoading value) deleteContactLoading,
+    required TResult Function(DeleteContactSuccess value) deleteContactSuccess,
+    required TResult Function(DeleteContactError value) deleteContactError,
+  }) {
+    return deleteContactError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(Initial value)? initial,
+    TResult? Function(Loading value)? loading,
+    TResult? Function(Loaded value)? loaded,
+    TResult? Function(Error value)? error,
+    TResult? Function(AddContactInitial value)? addContactInitial,
+    TResult? Function(AddContactLoading value)? addContactLoading,
+    TResult? Function(AddContactSuccess value)? addContactSuccess,
+    TResult? Function(AddContactError value)? addContactError,
+    TResult? Function(UpdateContactLoading value)? updateContactLoading,
+    TResult? Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult? Function(UpdateContactError value)? updateContactError,
+    TResult? Function(GetContactLoading value)? getContactLoading,
+    TResult? Function(GetContactSuccess value)? getContactSuccess,
+    TResult? Function(GetContactError value)? getContactError,
+    TResult? Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult? Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult? Function(DeleteContactError value)? deleteContactError,
+  }) {
+    return deleteContactError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(Initial value)? initial,
+    TResult Function(Loading value)? loading,
+    TResult Function(Loaded value)? loaded,
+    TResult Function(Error value)? error,
+    TResult Function(AddContactInitial value)? addContactInitial,
+    TResult Function(AddContactLoading value)? addContactLoading,
+    TResult Function(AddContactSuccess value)? addContactSuccess,
+    TResult Function(AddContactError value)? addContactError,
+    TResult Function(UpdateContactLoading value)? updateContactLoading,
+    TResult Function(UpdateContactSuccess value)? updateContactSuccess,
+    TResult Function(UpdateContactError value)? updateContactError,
+    TResult Function(GetContactLoading value)? getContactLoading,
+    TResult Function(GetContactSuccess value)? getContactSuccess,
+    TResult Function(GetContactError value)? getContactError,
+    TResult Function(DeleteContactLoading value)? deleteContactLoading,
+    TResult Function(DeleteContactSuccess value)? deleteContactSuccess,
+    TResult Function(DeleteContactError value)? deleteContactError,
+    required TResult orElse(),
+  }) {
+    if (deleteContactError != null) {
+      return deleteContactError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class DeleteContactError implements ContactsState {
+  const factory DeleteContactError({required final String message}) =
+      _$DeleteContactErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$DeleteContactErrorImplCopyWith<_$DeleteContactErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
