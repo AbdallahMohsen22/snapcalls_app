@@ -140,9 +140,10 @@ dependencies:
   googleapis_auth: ^2.0.0
   pretty_dio_logger: ^1.4.0
   tf_dio_cache: ^1.0.2
-  dio_cache_interceptor_hive_store: ^4.0.0
-  qr_flutter: ^4.1.0
+  #dio_cache_interceptor_hive_store: ^4.0.0
+  #qr_flutter: ^4.1.0
   flutter_rating_bar: ^4.0.1
+  agora_rtc_engine: ^6.5.3
 
 dev_dependencies:
   # Core Flutter Dependencies
