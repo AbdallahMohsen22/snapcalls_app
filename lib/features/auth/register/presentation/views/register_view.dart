@@ -304,13 +304,10 @@ class _RegisterViewState extends State<RegisterView> {
                                 _emailController.text.isEmpty ||
                                 _phoneController.text.isEmpty ||
                                 _passwordController.text.isEmpty ||
-                                _confirmPasswordController.text.isEmpty ||
-                                _imageFile == null) {
+                                _confirmPasswordController.text.isEmpty) {
                               context.defaultSnackBar(
                                 title: S.of(context).error,
-                                description: _imageFile == null 
-                                    ? S.of(context).pleaseSelectAnImage 
-                                    : S.of(context).pleaseFillAllFields,
+                                description: S.of(context).pleaseFillAllFields,
                                 type: ToastificationType.error,
                               );
                               return;
@@ -333,7 +330,7 @@ class _RegisterViewState extends State<RegisterView> {
                                   password: _passwordController.text,
                                   passwordConfirmation:
                                       _confirmPasswordController.text,
-                                  avatar: _imageFile!.path,
+                                  avatar: _imageFile?.path,
                                 );
                           },
                         );

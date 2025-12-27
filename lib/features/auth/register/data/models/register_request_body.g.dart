@@ -13,7 +13,7 @@ RegisterRequestBody _$RegisterRequestBodyFromJson(Map<String, dynamic> json) =>
       phone: json['phone'] as String,
       password: json['password'] as String,
       passwordConfirmation: json['password_confirmation'] as String,
-      avatar: json['avatar'] as String,
+      avatar: json['avatar'] as String?,
       fcmToken: json['fcm_token'] as String?,
     );
 

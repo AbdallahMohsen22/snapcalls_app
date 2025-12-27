@@ -4,42 +4,55 @@ import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 part 'get_all_scheduled_calls_response_model.g.dart';
 
 @JsonSerializable()
+class ScheduledCallsResponseWrapper {
+  @JsonKey(name: 'accepted_calls')
+  final GetAllScheduledCallsResponseModel acceptedCalls;
+
+  ScheduledCallsResponseWrapper({required this.acceptedCalls});
+
+  factory ScheduledCallsResponseWrapper.fromJson(Map<String, dynamic> json) =>
+      _$ScheduledCallsResponseWrapperFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ScheduledCallsResponseWrapperToJson(this);
+}
+
+@JsonSerializable()
 class GetAllScheduledCallsResponseModel {
   @JsonKey(name: 'current_page')
-  final int currentPage;
-  final List<ScheduledCallModel> data;
+  final int? currentPage;
+  final List<ScheduledCallModel>? data;
   @JsonKey(name: 'first_page_url')
-  final String firstPageUrl;
+  final String? firstPageUrl;
   final int? from;
   @JsonKey(name: 'last_page')
-  final int lastPage;
+  final int? lastPage;
   @JsonKey(name: 'last_page_url')
-  final String lastPageUrl;
-  final List<PaginationLinkModel> links;
+  final String? lastPageUrl;
+  final List<PaginationLinkModel>? links;
   @JsonKey(name: 'next_page_url')
   final String? nextPageUrl;
-  final String path;
+  final String? path;
   @JsonKey(name: 'per_page')
-  final int perPage;
+  final int? perPage;
   @JsonKey(name: 'prev_page_url')
   final String? prevPageUrl;
   final int? to;
-  final int total;
+  final int? total;
 
   GetAllScheduledCallsResponseModel({
-    required this.currentPage,
-    required this.data,
-    required this.firstPageUrl,
+    this.currentPage,
+    this.data,
+    this.firstPageUrl,
     this.from,
-    required this.lastPage,
-    required this.lastPageUrl,
-    required this.links,
+    this.lastPage,
+    this.lastPageUrl,
+    this.links,
     this.nextPageUrl,
-    required this.path,
-    required this.perPage,
+    this.path,
+    this.perPage,
     this.prevPageUrl,
     this.to,
-    required this.total,
+    this.total,
   });
 
   factory GetAllScheduledCallsResponseModel.fromJson(

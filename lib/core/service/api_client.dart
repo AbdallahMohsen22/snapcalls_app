@@ -39,6 +39,7 @@ import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_m
 
 part 'api_client.g.dart';
 
+
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
 abstract class ApiClient {
   factory ApiClient(Dio dio, {String baseUrl}) = _ApiClient;
@@ -50,15 +51,8 @@ abstract class ApiClient {
   );
 
   @POST(ApiConstants.registerEndPoint)
-  @MultiPart()
   Future<RegisterResponseModel> register(
-    @Part(name: "name") String name,
-    @Part(name: "email") String email,
-    @Part(name: "phone") String phone,
-    @Part(name: "password") String password,
-    @Part(name: "password_confirmation") String passwordConfirmation,
-    @Part(name: "avatar") File avatar,
-    @Part(name: "fcm_token") String? fcmToken,
+    @Body() FormData formData,
   );
 
   @POST(ApiConstants.updateFcmTokenEndPoint)
@@ -90,7 +84,7 @@ abstract class ApiClient {
 
   ///Get All Scheduled Calls
   @GET(ApiConstants.getAllScheduledCallsEndPoint)
-  Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(
+  Future<ScheduledCallsResponseWrapper> getAllScheduledCalls(
     @Query("page") int page,
   );
 

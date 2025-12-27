@@ -11,7 +11,8 @@ class ScheduledRepository {
   ScheduledRepository(this._apiClient);
 
   Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(int page) async {
-    return await _apiClient.getAllScheduledCalls(page);
+    final response = await _apiClient.getAllScheduledCalls(page);
+    return response.acceptedCalls;
   }
 
   Future<AddScheduleCallResponseModel> scheduleCall(

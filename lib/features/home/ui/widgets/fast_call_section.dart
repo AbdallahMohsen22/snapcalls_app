@@ -16,8 +16,19 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart' as calls_state;
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 
-class FastCallSection extends StatelessWidget {
+class FastCallSection extends StatefulWidget {
   const FastCallSection({super.key});
+
+  @override
+  State<FastCallSection> createState() => _FastCallSectionState();
+}
+
+class _FastCallSectionState extends State<FastCallSection> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<UsersCubit>().getAllUsers();
+  }
 
   @override
   Widget build(BuildContext context) {

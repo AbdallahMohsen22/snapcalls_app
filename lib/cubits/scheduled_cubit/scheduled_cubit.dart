@@ -31,14 +31,15 @@ class ScheduledCubit extends Cubit<ScheduledState> {
     try {
       final response = await _scheduledRepository.getAllScheduledCalls(pageToFetch);
       
+      final newData = response.data ?? [];
       final allCalls = isRefresh 
-          ? response.data 
-          : [...currentCalls, ...response.data];
+          ? newData 
+          : [...currentCalls, ...newData];
 
       emit(ScheduledState.loaded(
         scheduledCalls: allCalls,
         hasReachedMax: response.nextPageUrl == null,
-        currentPage: response.currentPage,
+        currentPage: response.currentPage ?? 1,
       ));
     } catch (e) {
       emit(ScheduledState.error(message: e.toString()));

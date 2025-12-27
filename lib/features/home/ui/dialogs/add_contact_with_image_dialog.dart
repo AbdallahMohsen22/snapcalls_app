@@ -276,28 +276,28 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                   ),
 
                   SizedBox(height: 20.h),
-                  Row(
-                    children: [
-                      Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.normal, fontSize: 12.sp)),
-                      SizedBox(width: 12.w),
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            isEmergency = !isEmergency;
-                          });
-                        },
-                        child: Container(
-                          width: 20.w, height: 20.w,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.red, width: 2),
-                            borderRadius: BorderRadius.circular(6.r),
-                            color: isEmergency ? Colors.red : Colors.transparent,
-                          ),
-                          child: isEmergency ? Icon(Icons.check, size: 16.sp, color: Colors.white) : null,
-                        ),
-                      )
-                    ],
-                  ),
+                  // Row(
+                  //   children: [
+                  //     Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.normal, fontSize: 12.sp)),
+                  //     SizedBox(width: 12.w),
+                  //     GestureDetector(
+                  //       onTap: () {
+                  //         setState(() {
+                  //           isEmergency = !isEmergency;
+                  //         });
+                  //       },
+                  //       child: Container(
+                  //         width: 20.w, height: 20.w,
+                  //         decoration: BoxDecoration(
+                  //           border: Border.all(color: Colors.red, width: 2),
+                  //           borderRadius: BorderRadius.circular(6.r),
+                  //           color: isEmergency ? Colors.red : Colors.transparent,
+                  //         ),
+                  //         child: isEmergency ? Icon(Icons.check, size: 16.sp, color: Colors.white) : null,
+                  //       ),
+                  //     )
+                  //   ],
+                  // ),
                   SizedBox(height: 10.h),
                 ],
               ),

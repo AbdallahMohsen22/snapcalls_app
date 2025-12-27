@@ -10,6 +10,7 @@ import 'package:snapcalls_app/features/auth/login/data/models/login_request_body
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
 import 'package:snapcalls_app/features/auth/register/data/models/register_request_body.dart';
 import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
+import 'package:dio/dio.dart';
 import 'dart:convert';
 
 @lazySingleton
@@ -25,15 +26,23 @@ class AuthRepository {
   Future<RegisterResponseModel> register(
     RegisterRequestBody requestBody,
   ) async {
-    return _apiClient.register(
-      requestBody.name,
-      requestBody.email,
-      requestBody.phone,
-      requestBody.password,
-      requestBody.passwordConfirmation,
-      File(requestBody.avatar),
-      requestBody.fcmToken,
-    );
+    final formData = FormData.fromMap({
+      'name': requestBody.name,
+      'email': requestBody.email,
+      'phone': requestBody.phone,
+      'password': requestBody.password,
+      'password_confirmation': requestBody.passwordConfirmation,
+      'fcm_token': requestBody.fcmToken,
+    });
+
+    if (requestBody.avatar != null && requestBody.avatar!.isNotEmpty) {
+      formData.files.add(MapEntry(
+        'avatar',
+        await MultipartFile.fromFile(requestBody.avatar!),
+      ));
+    }
+
+    return _apiClient.register(formData);
   }
 
   Future<void> saveUserData(UserModel user, String token) async {

@@ -22,7 +22,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String phone,
     required String password,
     required String passwordConfirmation,
-    required String avatar,
+    String? avatar,
   }) async {
     emit(const RegisterState.loading());
 

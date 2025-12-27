@@ -8,7 +8,6 @@ import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/quick_contact_list.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart';
-import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/home_search_bar.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/fast_call_section.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/contacts_section.dart';

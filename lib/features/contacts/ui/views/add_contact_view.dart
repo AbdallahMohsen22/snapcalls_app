@@ -55,13 +55,13 @@ class AddContactView extends StatelessWidget {
                     child: Text("ملاحظات", style: TextStyle(color: Colors.grey.shade400)),
                   ),
                    SizedBox(height: 10.h),
-                   Row(
-                     mainAxisAlignment: MainAxisAlignment.end,
-                     children: [
-                       Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
-                       Checkbox(value: false, onChanged: (v) {}, activeColor: Colors.red,),
-                     ],
-                   ),
+                   // Row(
+                   //   mainAxisAlignment: MainAxisAlignment.end,
+                   //   children: [
+                   //     Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                   //     Checkbox(value: false, onChanged: (v) {}, activeColor: Colors.red,),
+                   //   ],
+                   // ),
                    SizedBox(height: 20.h),
                    Row(
                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,

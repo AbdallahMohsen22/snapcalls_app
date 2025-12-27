@@ -72,13 +72,13 @@ class _ContactsSectionState extends State<ContactsSection> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: EdgeInsets.zero,
-                  itemCount: contacts.length + 1,
+                  itemCount: contacts.length,
                   separatorBuilder: (context, index) => SizedBox(width: 12.w),
                   itemBuilder: (context, index) {
-                    if (index == 0) {
-                      return _buildAllItem();
-                    }
-                    final contact = contacts[index - 1];
+                    // if (index == 0) {
+                    //   return _buildAllItem();
+                    // }
+                    final contact = contacts[index];
                     return _buildContactItem(context, contact);
                   },
                 ),
@@ -126,16 +126,16 @@ class _ContactsSectionState extends State<ContactsSection> {
             ),
           ],
         ),
-        SizedBox(height: 6.h),
-        Text(
-          "الكل",
-          style: TextStyle(
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w500,
-            color: Colors.black,
-          ),
-          textAlign: TextAlign.center,
-        ),
+        // SizedBox(height: 6.h),
+        // Text(
+        //   "الكل",
+        //   style: TextStyle(
+        //     fontSize: 12.sp,
+        //     fontWeight: FontWeight.w500,
+        //     color: Colors.black,
+        //   ),
+        //   textAlign: TextAlign.center,
+        // ),
       ],
     );
   }

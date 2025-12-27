@@ -6,26 +6,39 @@ part of 'get_all_scheduled_calls_response_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
+ScheduledCallsResponseWrapper _$ScheduledCallsResponseWrapperFromJson(
+        Map<String, dynamic> json) =>
+    ScheduledCallsResponseWrapper(
+      acceptedCalls: GetAllScheduledCallsResponseModel.fromJson(
+          json['accepted_calls'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ScheduledCallsResponseWrapperToJson(
+        ScheduledCallsResponseWrapper instance) =>
+    <String, dynamic>{
+      'accepted_calls': instance.acceptedCalls,
+    };
+
 GetAllScheduledCallsResponseModel _$GetAllScheduledCallsResponseModelFromJson(
         Map<String, dynamic> json) =>
     GetAllScheduledCallsResponseModel(
-      currentPage: (json['current_page'] as num).toInt(),
-      data: (json['data'] as List<dynamic>)
-          .map((e) => ScheduledCallModel.fromJson(e as Map<String, dynamic>))
+      currentPage: (json['current_page'] as num?)?.toInt(),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => ScheduledCallModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      firstPageUrl: json['first_page_url'] as String,
+      firstPageUrl: json['first_page_url'] as String?,
       from: (json['from'] as num?)?.toInt(),
-      lastPage: (json['last_page'] as num).toInt(),
-      lastPageUrl: json['last_page_url'] as String,
-      links: (json['links'] as List<dynamic>)
-          .map((e) => PaginationLinkModel.fromJson(e as Map<String, dynamic>))
+      lastPage: (json['last_page'] as num?)?.toInt(),
+      lastPageUrl: json['last_page_url'] as String?,
+      links: (json['links'] as List<dynamic>?)
+          ?.map((e) => PaginationLinkModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       nextPageUrl: json['next_page_url'] as String?,
-      path: json['path'] as String,
-      perPage: (json['per_page'] as num).toInt(),
+      path: json['path'] as String?,
+      perPage: (json['per_page'] as num?)?.toInt(),
       prevPageUrl: json['prev_page_url'] as String?,
       to: (json['to'] as num?)?.toInt(),
-      total: (json['total'] as num).toInt(),
+      total: (json['total'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$GetAllScheduledCallsResponseModelToJson(
