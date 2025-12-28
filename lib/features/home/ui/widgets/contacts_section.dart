@@ -5,9 +5,11 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
-import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart' as contacts_state;
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
+    as contacts_state;
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart' as calls_state;
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
+    as calls_state;
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/generated/assets.dart';
@@ -52,7 +54,10 @@ class _ContactsSectionState extends State<ContactsSection> {
         );
       },
       child: BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
-        buildWhen: (previous, current) => current is contacts_state.Loading || current is contacts_state.Loaded || current is contacts_state.Error,
+        buildWhen: (previous, current) =>
+            current is contacts_state.Loading ||
+            current is contacts_state.Loaded ||
+            current is contacts_state.Error,
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => SizedBox(
@@ -94,49 +99,6 @@ class _ContactsSectionState extends State<ContactsSection> {
           );
         },
       ),
-    );
-  }
-
-  Widget _buildAllItem() {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Stack(
-          children: [
-            Container(
-              width: 60.r,
-              height: 60.r,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Color(0xFF00E676),
-              ),
-            ),
-            Positioned(
-              top: 2.r,
-              right: 2.r,
-              child: Container(
-                width: 12.r,
-                height: 12.r,
-                decoration: BoxDecoration(
-                  color: Colors.green,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2.r),
-                ),
-              ),
-            ),
-          ],
-        ),
-        // SizedBox(height: 6.h),
-        // Text(
-        //   "الكل",
-        //   style: TextStyle(
-        //     fontSize: 12.sp,
-        //     fontWeight: FontWeight.w500,
-        //     color: Colors.black,
-        //   ),
-        //   textAlign: TextAlign.center,
-        // ),
-      ],
     );
   }
 
@@ -207,10 +169,19 @@ class _ContactsSectionState extends State<ContactsSection> {
     );
   }
 
-  void _showContactMenu(BuildContext context, ContactModel contact, Offset position) {
+  void _showContactMenu(
+    BuildContext context,
+    ContactModel contact,
+    Offset position,
+  ) {
     showMenu<String>(
       context: context,
-      position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
+      position: RelativeRect.fromLTRB(
+        position.dx,
+        position.dy,
+        position.dx,
+        position.dy,
+      ),
       items: [
         PopupMenuItem<String>(
           value: 'video',
@@ -254,13 +225,13 @@ class _ContactsSectionState extends State<ContactsSection> {
           ),
         );
         if (result == true && context.mounted) {
-          context.read<ScheduledCubit>().getScheduledCalls();
+          context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
         }
       } else {
         context.read<CallsCubit>().startCallSession(
-              receiverId: contact.userId,
-              type: value == 'video' ? 'video' : 'audio',
-            );
+          receiverId: contact.userId,
+          type: value == 'video' ? 'video' : 'audio',
+        );
       }
     });
   }

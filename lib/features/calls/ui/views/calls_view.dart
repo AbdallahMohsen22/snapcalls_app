@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
+import 'package:snapcalls_app/features/calls/widgets/dial_pad.dart';
 
 class CallsView extends StatelessWidget {
   const CallsView({super.key});
@@ -105,6 +106,18 @@ class CallsView extends StatelessWidget {
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => const DialPad(),
+          );
+        },
+        backgroundColor: AppColors.primaryColor,
+        child: const Icon(Icons.dialpad, color: Colors.white),
       ),
     );
   }

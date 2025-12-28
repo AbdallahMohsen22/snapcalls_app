@@ -4,7 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_with_image_dialog.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_simple_contact_dialog.dart';
 
 class QuickContactList extends StatefulWidget {
   const QuickContactList({super.key});
@@ -31,7 +32,7 @@ class _QuickContactListState extends State<QuickContactList> {
       builder: (context, state) {
         // Build categories list with "الكل" (All) as first item
         final List<String> categories = ['الكل'];
-        
+
         state.when(
           initial: () {
             // // Use default categories initially
@@ -77,10 +78,12 @@ class _QuickContactListState extends State<QuickContactList> {
                   onTap: () async {
                     final result = await showDialog(
                       context: context,
-                      builder: (context) => const AddContactWithImageDialog(),
+                      builder: (context) => const AddSimpleContactDialog(),
                     );
                     if (result == true && mounted) {
-                      context.read<ContactCategoriesCubit>().getContactCategories(isRefresh: true);
+                      context.read<ContactsCubit>().getAllContacts(
+                        isRefresh: true,
+                      );
                     }
                   },
                   child: Container(
@@ -107,7 +110,9 @@ class _QuickContactListState extends State<QuickContactList> {
                     color: isSelected ? AppColors.primaryColor : Colors.white,
                     borderRadius: BorderRadius.circular(8.r),
                     border: Border.all(
-                      color: isSelected ? AppColors.primaryColor : Colors.grey.shade300,
+                      color: isSelected
+                          ? AppColors.primaryColor
+                          : Colors.grey.shade300,
                     ),
                   ),
                   child: Text(

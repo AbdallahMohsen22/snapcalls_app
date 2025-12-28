@@ -13,7 +13,8 @@ import 'package:snapcalls_app/features/home/data/models/get_all_users_response_m
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart' as calls_state;
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
+    as calls_state;
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 
 class FastCallSection extends StatefulWidget {
@@ -102,7 +103,8 @@ class _FastCallSectionState extends State<FastCallSection> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: displayUsers.length,
-                    separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                    separatorBuilder: (context, index) =>
+                        SizedBox(height: 12.h),
                     itemBuilder: (context, index) {
                       final user = displayUsers[index];
                       return _buildUserItem(context, user, index);
@@ -289,13 +291,15 @@ class _FastCallSectionState extends State<FastCallSection> {
                   ),
                 );
                 if (result == true && context.mounted) {
-                  context.read<ScheduledCubit>().getScheduledCalls();
+                  context.read<ScheduledCubit>().getScheduledCalls(
+                    isRefresh: true,
+                  );
                 }
               } else if (value == 'instant') {
                 context.read<CallsCubit>().startCallSession(
-                      receiverId: user.id,
-                      type: 'video',
-                    );
+                  receiverId: user.id,
+                  type: 'video',
+                );
               }
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
@@ -331,7 +335,9 @@ class _FastCallSectionState extends State<FastCallSection> {
                 color: index == 0 ? AppColors.primaryColor : null,
                 borderRadius: BorderRadius.circular(12.r),
                 border: Border.all(
-                  color: index == 0 ? AppColors.primaryColor : AppColors.greyColor,
+                  color: index == 0
+                      ? AppColors.primaryColor
+                      : AppColors.greyColor,
                 ),
               ),
               padding: EdgeInsets.all(8.r),
@@ -358,13 +364,15 @@ class _FastCallSectionState extends State<FastCallSection> {
                   ),
                 );
                 if (result == true && context.mounted) {
-                  context.read<ScheduledCubit>().getScheduledCalls();
+                  context.read<ScheduledCubit>().getScheduledCalls(
+                    isRefresh: true,
+                  );
                 }
               } else if (value == 'instant') {
                 context.read<CallsCubit>().startCallSession(
-                      receiverId: user.id,
-                      type: 'audio',
-                    );
+                  receiverId: user.id,
+                  type: 'audio',
+                );
               }
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[

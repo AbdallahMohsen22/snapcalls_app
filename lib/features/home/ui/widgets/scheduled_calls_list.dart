@@ -11,7 +11,8 @@ import 'package:snapcalls_app/core/router/routes.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart' as calls_state;
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
+    as calls_state;
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 
@@ -101,7 +102,7 @@ class ScheduledCallsList extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 10.h),
                           child: _buildScheduledItem(
                             context,
-                            call.receiver?.name ?? "N/A",
+                            call.receiver?.name ?? "Unknown",
                             call.callDateTime?.stringFormat(
                                   DateFormatType.dayOnly,
                                 ) ??
@@ -110,8 +111,7 @@ class ScheduledCallsList extends StatelessWidget {
                                   DateFormatType.shortDateTime,
                                 ) ??
                                 "",
-                            call.receiver?.avatar ??
-                                "https://i.pravatar.cc/150?img=11",
+                            call.receiver?.avatar ?? "https://i.pravatar.cc/150?img=11",
                             call.durationMinutes?.toString() ?? "0",
                             receiverId: call.receiverId,
                             scheduledCallId: call.id,
@@ -189,6 +189,7 @@ class ScheduledCallsList extends StatelessWidget {
           CircleAvatar(
             backgroundImage: NetworkImage(imgUrl),
             radius: 20.r,
+            //child: CachedNetworkImageWrapper(imageUrl: imgUrl),
           ),
           SizedBox(width: 9.w),
           Column(
@@ -237,7 +238,9 @@ class ScheduledCallsList extends StatelessWidget {
                   ),
                 );
                 if (result == true && context.mounted) {
-                  context.read<ScheduledCubit>().getScheduledCalls();
+                  context.read<ScheduledCubit>().getScheduledCalls(
+                    isRefresh: true,
+                  );
                 }
               }
             },
@@ -263,14 +266,16 @@ class ScheduledCallsList extends StatelessWidget {
                   ),
                 );
                 if (result == true && context.mounted) {
-                  context.read<ScheduledCubit>().getScheduledCalls();
+                  context.read<ScheduledCubit>().getScheduledCalls(
+                    isRefresh: true,
+                  );
                 }
               } else if (value == 'instant') {
                 context.read<CallsCubit>().startCallSession(
-                      scheduledCallId: scheduledCallId,
-                      receiverId: receiverId,
-                      type: 'audio',
-                    );
+                  scheduledCallId: scheduledCallId,
+                  receiverId: receiverId,
+                  type: 'audio',
+                );
               }
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[

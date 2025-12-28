@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:snapcalls_app/core/theme/app_colors.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/add_simple_contact_dialog.dart';
+import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_with_image_dialog.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 
 class VideoCallAndVoiceCall extends StatefulWidget {
@@ -13,14 +16,14 @@ class VideoCallAndVoiceCall extends StatefulWidget {
 }
 
 class _VideoCallAndVoiceCallState extends State<VideoCallAndVoiceCall> {
-
   int selectedIndex = 0;
-  final List<String> categories = [Assets.svgsVideoCall, Assets.svgsVoiceCall,];
+  final List<String> categories = [
+    Assets.svgsVideoCall,
+    Assets.svgsVoiceCall,
+  ];
 
   @override
   Widget build(BuildContext context) {
-
-
     return SizedBox(
       height: 40.h,
       child: ListView.separated(
@@ -28,10 +31,24 @@ class _VideoCallAndVoiceCallState extends State<VideoCallAndVoiceCall> {
         itemCount: categories.length + 1, // +1 for "+" button
         separatorBuilder: (context, index) => SizedBox(width: 8.w),
         itemBuilder: (context, index) {
-          if(index == categories.length) {
+          if (index == categories.length) {
             return GestureDetector(
-              onTap: () {
-                showDialog(context: context, builder: (context) => const AddSimpleContactDialog());
+              onTap: () async {
+                final result = await showDialog(
+                  context: context,
+                  builder: (context) => const AddContactWithImageDialog(),
+                );
+                if (result == true && mounted) {
+                  // Refresh categories and contacts
+                  Future.wait([
+                    context.read<ContactCategoriesCubit>().getContactCategories(
+                      isRefresh: true,
+                    ),
+                    context.read<ContactsCubit>().getAllContacts(
+                      isRefresh: true,
+                    ),
+                  ]);
+                }
               },
               child: Container(
                 width: 40.w,
