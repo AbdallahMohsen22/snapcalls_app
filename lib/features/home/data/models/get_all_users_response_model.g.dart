@@ -7,18 +7,18 @@ part of 'get_all_users_response_model.dart';
 // **************************************************************************
 
 GetAllUsersResponseModel _$GetAllUsersResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    GetAllUsersResponseModel(
-      users: (json['users'] as List<dynamic>)
-          .map((e) => AllUsersModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  Map<String, dynamic> json,
+) => GetAllUsersResponseModel(
+  users:
+      (json['users'] as List<dynamic>?)
+          ?.map((e) => AllUsersModel.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      [],
+);
 
 Map<String, dynamic> _$GetAllUsersResponseModelToJson(
-        GetAllUsersResponseModel instance) =>
-    <String, dynamic>{
-      'users': instance.users,
-    };
+  GetAllUsersResponseModel instance,
+) => <String, dynamic>{'users': instance.users};
 
 AllUsersModel _$AllUsersModelFromJson(Map<String, dynamic> json) =>
     AllUsersModel(

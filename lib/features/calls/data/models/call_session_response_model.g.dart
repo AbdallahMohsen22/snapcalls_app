@@ -7,24 +7,24 @@ part of 'call_session_response_model.dart';
 // **************************************************************************
 
 CallSessionResponseModel _$CallSessionResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    CallSessionResponseModel(
-      role: json['role'] as String?,
-      session: json['session'] == null
-          ? null
-          : CallSessionModel.fromJson(json['session'] as Map<String, dynamic>),
-      channel: json['channel'] as String?,
-      agoraToken: json['agoraToken'] as String?,
-    );
+  Map<String, dynamic> json,
+) => CallSessionResponseModel(
+  role: json['role'] as String?,
+  session: json['session'] == null
+      ? null
+      : CallSessionModel.fromJson(json['session'] as Map<String, dynamic>),
+  channel: json['channel'] as String?,
+  agoraToken: json['agoraToken'] as String?,
+);
 
 Map<String, dynamic> _$CallSessionResponseModelToJson(
-        CallSessionResponseModel instance) =>
-    <String, dynamic>{
-      'role': instance.role,
-      'session': instance.session,
-      'channel': instance.channel,
-      'agoraToken': instance.agoraToken,
-    };
+  CallSessionResponseModel instance,
+) => <String, dynamic>{
+  'role': instance.role,
+  'session': instance.session,
+  'channel': instance.channel,
+  'agoraToken': instance.agoraToken,
+};
 
 CallSessionModel _$CallSessionModelFromJson(Map<String, dynamic> json) =>
     CallSessionModel(

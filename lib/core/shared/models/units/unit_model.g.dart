@@ -7,28 +7,18 @@ part of 'unit_model.dart';
 // **************************************************************************
 
 UnitModel _$UnitModelFromJson(Map<String, dynamic> json) => UnitModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: json['data'] == null
-          ? null
-          : UnitDataModel.fromJson(json['data'] as Map<String, dynamic>),
-    );
+  success: json['success'] as bool?,
+  message: json['message'] as String?,
+  data: json['data'] == null
+      ? null
+      : UnitDataModel.fromJson(json['data'] as Map<String, dynamic>),
+);
 
-Map<String, dynamic> _$UnitModelToJson(UnitModel instance) {
-  final val = <String, dynamic>{
-    'page': instance.page,
-  };
-
-  void writeNotNull(String key, dynamic value) {
-    if (value != null) {
-      val[key] = value;
-    }
-  }
-
-  writeNotNull('product_type_id', instance.productTypeId);
-  val['category_id'] = instance.categoryId;
-  return val;
-}
+Map<String, dynamic> _$UnitModelToJson(UnitModel instance) => <String, dynamic>{
+  'page': instance.page,
+  if (instance.productTypeId case final value?) 'product_type_id': value,
+  'category_id': instance.categoryId,
+};
 
 UnitDataModel _$UnitDataModelFromJson(Map<String, dynamic> json) =>
     UnitDataModel(
@@ -85,29 +75,26 @@ Map<String, dynamic> _$UnitDetailsModelToJson(UnitDetailsModel instance) =>
     <String, dynamic>{};
 
 ImageModel _$ImageModelFromJson(Map<String, dynamic> json) => ImageModel(
-      id: json['id'] as num?,
-      path: json['path'] as String?,
-      productId: json['product_id'] as num?,
-    );
+  id: json['id'] as num?,
+  path: json['path'] as String?,
+  productId: json['product_id'] as num?,
+);
 
 Map<String, dynamic> _$ImageModelToJson(ImageModel instance) =>
     <String, dynamic>{};
 
 LocationModel _$LocationModelFromJson(Map<String, dynamic> json) =>
-    LocationModel(
-      lat: json['lat'] as String?,
-      long: json['long'] as String?,
-    );
+    LocationModel(lat: json['lat'] as String?, long: json['long'] as String?);
 
 Map<String, dynamic> _$LocationModelToJson(LocationModel instance) =>
     <String, dynamic>{};
 
 OwnerModel _$OwnerModelFromJson(Map<String, dynamic> json) => OwnerModel(
-      firstName: json['first_name'] as String?,
-      lastName: json['last_name'] as String?,
-      phone: json['phone'] as String?,
-      id: json['id'] as num?,
-    );
+  firstName: json['first_name'] as String?,
+  lastName: json['last_name'] as String?,
+  phone: json['phone'] as String?,
+  id: json['id'] as num?,
+);
 
 Map<String, dynamic> _$OwnerModelToJson(OwnerModel instance) =>
     <String, dynamic>{};

@@ -7,13 +7,9 @@ part of 'update_category_request_body.dart';
 // **************************************************************************
 
 UpdateCategoryRequestBody _$UpdateCategoryRequestBodyFromJson(
-        Map<String, dynamic> json) =>
-    UpdateCategoryRequestBody(
-      name: json['name'] as String,
-    );
+  Map<String, dynamic> json,
+) => UpdateCategoryRequestBody(name: json['name'] as String);
 
 Map<String, dynamic> _$UpdateCategoryRequestBodyToJson(
-        UpdateCategoryRequestBody instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-    };
+  UpdateCategoryRequestBody instance,
+) => <String, dynamic>{'name': instance.name};

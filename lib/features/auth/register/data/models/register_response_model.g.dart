@@ -7,29 +7,28 @@ part of 'register_response_model.dart';
 // **************************************************************************
 
 RegisterResponseModel _$RegisterResponseModelFromJson(
-        Map<String, dynamic> json) =>
-    RegisterResponseModel(
-      status: json['status'] as bool,
-      message: json['message'] as String?,
-      user: json['user'] == null
-          ? null
-          : RegisterUserModel.fromJson(json['user'] as Map<String, dynamic>),
-      token: json['token'] as String?,
-      errors: json['errors'] == null
-          ? null
-          : RegisterErrorsModel.fromJson(
-              json['errors'] as Map<String, dynamic>),
-    );
+  Map<String, dynamic> json,
+) => RegisterResponseModel(
+  status: json['status'] as bool,
+  message: json['message'] as String?,
+  user: json['user'] == null
+      ? null
+      : RegisterUserModel.fromJson(json['user'] as Map<String, dynamic>),
+  token: json['token'] as String?,
+  errors: json['errors'] == null
+      ? null
+      : RegisterErrorsModel.fromJson(json['errors'] as Map<String, dynamic>),
+);
 
 Map<String, dynamic> _$RegisterResponseModelToJson(
-        RegisterResponseModel instance) =>
-    <String, dynamic>{
-      'status': instance.status,
-      'message': instance.message,
-      'user': instance.user,
-      'token': instance.token,
-      'errors': instance.errors,
-    };
+  RegisterResponseModel instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'message': instance.message,
+  'user': instance.user,
+  'token': instance.token,
+  'errors': instance.errors,
+};
 
 RegisterUserModel _$RegisterUserModelFromJson(Map<String, dynamic> json) =>
     RegisterUserModel(
@@ -55,17 +54,13 @@ Map<String, dynamic> _$RegisterUserModelToJson(RegisterUserModel instance) =>
       'updated_at': instance.updatedAt,
     };
 
-RegisterErrorsModel _$RegisterErrorsModelFromJson(Map<String, dynamic> json) =>
-    RegisterErrorsModel(
-      phone:
-          (json['phone'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      email:
-          (json['email'] as List<dynamic>?)?.map((e) => e as String).toList(),
-    );
+RegisterErrorsModel _$RegisterErrorsModelFromJson(
+  Map<String, dynamic> json,
+) => RegisterErrorsModel(
+  phone: (json['phone'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  email: (json['email'] as List<dynamic>?)?.map((e) => e as String).toList(),
+);
 
 Map<String, dynamic> _$RegisterErrorsModelToJson(
-        RegisterErrorsModel instance) =>
-    <String, dynamic>{
-      'phone': instance.phone,
-      'email': instance.email,
-    };
+  RegisterErrorsModel instance,
+) => <String, dynamic>{'phone': instance.phone, 'email': instance.email};

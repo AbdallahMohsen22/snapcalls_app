@@ -1,5 +1,5 @@
 import 'package:snapcalls_app/core/core.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 
 /// NativeHiveService is a concrete implementation of the HiveService abstract class.
 /// It manages Hive initialization, CRUD operations, and registering Hive adapters.

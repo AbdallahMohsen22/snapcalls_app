@@ -8,7 +8,7 @@ part of 'test_model.dart';
 
 class DBTestModelAdapter extends TypeAdapter<DBTestModel> {
   @override
-  final int typeId = 0;
+  final typeId = 0;
 
   @override
   DBTestModel read(BinaryReader reader) {
@@ -26,9 +26,7 @@ class DBTestModelAdapter extends TypeAdapter<DBTestModel> {
   @override
   void write(BinaryWriter writer, DBTestModel obj) {
     writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.id)
+      ..writeByte(3)
       ..writeByte(1)
       ..write(obj.firstField)
       ..writeByte(2)

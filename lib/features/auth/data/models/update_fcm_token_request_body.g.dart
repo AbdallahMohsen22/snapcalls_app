@@ -7,13 +7,9 @@ part of 'update_fcm_token_request_body.dart';
 // **************************************************************************
 
 UpdateFCMTokenRequestBody _$UpdateFCMTokenRequestBodyFromJson(
-        Map<String, dynamic> json) =>
-    UpdateFCMTokenRequestBody(
-      fcmToken: json['fcm_token'] as String,
-    );
+  Map<String, dynamic> json,
+) => UpdateFCMTokenRequestBody(fcmToken: json['fcm_token'] as String);
 
 Map<String, dynamic> _$UpdateFCMTokenRequestBodyToJson(
-        UpdateFCMTokenRequestBody instance) =>
-    <String, dynamic>{
-      'fcm_token': instance.fcmToken,
-    };
+  UpdateFCMTokenRequestBody instance,
+) => <String, dynamic>{'fcm_token': instance.fcmToken};

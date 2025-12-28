@@ -7,14 +7,11 @@ part of 'update_scheduled_call_duration_request_body.dart';
 // **************************************************************************
 
 UpdateScheduledCallDurationRequestBody
-    _$UpdateScheduledCallDurationRequestBodyFromJson(
-            Map<String, dynamic> json) =>
-        UpdateScheduledCallDurationRequestBody(
-          durationMinutes: (json['duration_minutes'] as num).toInt(),
-        );
+_$UpdateScheduledCallDurationRequestBodyFromJson(Map<String, dynamic> json) =>
+    UpdateScheduledCallDurationRequestBody(
+      durationMinutes: (json['duration_minutes'] as num).toInt(),
+    );
 
 Map<String, dynamic> _$UpdateScheduledCallDurationRequestBodyToJson(
-        UpdateScheduledCallDurationRequestBody instance) =>
-    <String, dynamic>{
-      'duration_minutes': instance.durationMinutes,
-    };
+  UpdateScheduledCallDurationRequestBody instance,
+) => <String, dynamic>{'duration_minutes': instance.durationMinutes};

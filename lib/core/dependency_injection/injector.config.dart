@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 // **************************************************************************
@@ -54,21 +55,14 @@ import 'package:snapcalls_app/features/subscriptions/data/repositories/subscript
     as _i596;
 
 extension GetItInjectableX on _i174.GetIt {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
-    final gh = _i526.GetItHelper(
-      this,
-      environment,
-      environmentFilter,
-    );
+    final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
-    await gh.factoryAsync<_i361.Dio>(
-      () => appModule.dio,
-      preResolve: true,
-    );
+    await gh.factoryAsync<_i361.Dio>(() => appModule.dio, preResolve: true);
     await gh.factoryAsync<_i460.SharedPreferences>(
       () => appModule.prefs,
       preResolve: true,
@@ -82,31 +76,43 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i900.CallsCubit>(() => appModule.getCallsCubit());
     gh.factory<_i833.GroupsCubit>(() => appModule.getGroupsCubit());
     gh.factory<_i557.SubscriptionsCubit>(
-        () => appModule.getSubscriptionsCubit());
+      () => appModule.getSubscriptionsCubit(),
+    );
     gh.factory<_i120.AgoraCallCubit>(() => appModule.getAgoraCallCubit());
     gh.lazySingleton<_i132.LocationService>(
-        () => appModule.getLocationService());
+      () => appModule.getLocationService(),
+    );
     gh.lazySingleton<_i968.LocationCubit>(() => appModule.getLocationCubit());
     gh.lazySingleton<_i307.ContactCategoriesCubit>(
-        () => appModule.getContactCategoriesCubit());
+      () => appModule.getContactCategoriesCubit(),
+    );
     gh.lazySingleton<_i796.ApiClient>(
-        () => appModule.getApiClient(gh<_i361.Dio>()));
+      () => appModule.getApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i681.ScheduledRepository>(
-        () => appModule.getScheduledRepository(gh<_i796.ApiClient>()));
+      () => appModule.getScheduledRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i976.UsersRepository>(
-        () => appModule.getUsersRepository(gh<_i796.ApiClient>()));
+      () => appModule.getUsersRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i484.ContactsRepository>(
-        () => appModule.getContactsRepository(gh<_i796.ApiClient>()));
+      () => appModule.getContactsRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i914.CallRepository>(
-        () => appModule.getCallRepository(gh<_i796.ApiClient>()));
+      () => appModule.getCallRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i86.GroupsRepository>(
-        () => appModule.getGroupsRepository(gh<_i796.ApiClient>()));
+      () => appModule.getGroupsRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i596.SubscriptionsRepository>(
-        () => appModule.getSubscriptionsRepository(gh<_i796.ApiClient>()));
+      () => appModule.getSubscriptionsRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i975.AuthRepository>(
-        () => _i975.AuthRepository(gh<_i796.ApiClient>()));
+      () => _i975.AuthRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i0.FcmTokenService>(
-        () => _i0.FcmTokenService(gh<_i975.AuthRepository>()));
+      () => _i0.FcmTokenService(gh<_i975.AuthRepository>()),
+    );
     return this;
   }
 }

@@ -13,8 +13,8 @@ AddGroupRequestBody _$AddGroupRequestBodyFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$AddGroupRequestBodyToJson(
-        AddGroupRequestBody instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'description': instance.description,
-    };
+  AddGroupRequestBody instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'description': instance.description,
+};

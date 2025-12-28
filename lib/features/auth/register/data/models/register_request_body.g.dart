@@ -18,13 +18,13 @@ RegisterRequestBody _$RegisterRequestBodyFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$RegisterRequestBodyToJson(
-        RegisterRequestBody instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'email': instance.email,
-      'phone': instance.phone,
-      'password': instance.password,
-      'password_confirmation': instance.passwordConfirmation,
-      'avatar': instance.avatar,
-      'fcm_token': instance.fcmToken,
-    };
+  RegisterRequestBody instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'email': instance.email,
+  'phone': instance.phone,
+  'password': instance.password,
+  'password_confirmation': instance.passwordConfirmation,
+  'avatar': instance.avatar,
+  'fcm_token': instance.fcmToken,
+};

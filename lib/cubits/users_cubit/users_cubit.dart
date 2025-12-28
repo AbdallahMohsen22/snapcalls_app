@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -24,7 +26,9 @@ class UsersCubit extends Cubit<UsersState> {
           e.message ??
           'Failed to load users. Please try again.';
       emit(UsersState.error(message: errorMessage));
-    } catch (e) {
+    } catch (e,stackTrace) {
+      log(e.toString());
+      log(stackTrace.toString());
       emit(UsersState.error(message: e.toString()));
     }
   }

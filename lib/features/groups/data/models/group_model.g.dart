@@ -7,20 +7,20 @@ part of 'group_model.dart';
 // **************************************************************************
 
 GroupModel _$GroupModelFromJson(Map<String, dynamic> json) => GroupModel(
-      id: (json['id'] as num).toInt(),
-      name: json['name'] as String,
-      description: json['description'] as String?,
-      createdBy: (json['created_by'] as num).toInt(),
-      createdAt: json['created_at'] == null
-          ? null
-          : DateTime.parse(json['created_at'] as String),
-      updatedAt: json['updated_at'] == null
-          ? null
-          : DateTime.parse(json['updated_at'] as String),
-      members: (json['members'] as List<dynamic>?)
-          ?.map((e) => UserModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  id: (json['id'] as num).toInt(),
+  name: json['name'] as String,
+  description: json['description'] as String?,
+  createdBy: (json['created_by'] as num).toInt(),
+  createdAt: json['created_at'] == null
+      ? null
+      : DateTime.parse(json['created_at'] as String),
+  updatedAt: json['updated_at'] == null
+      ? null
+      : DateTime.parse(json['updated_at'] as String),
+  members: (json['members'] as List<dynamic>?)
+      ?.map((e) => UserModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
 
 Map<String, dynamic> _$GroupModelToJson(GroupModel instance) =>
     <String, dynamic>{

@@ -1,6 +1,6 @@
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/shared/models/reviews/reviews_model.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive.dart';
 
 class UserCacheService {
   static const String _boxName = CacheConstants.userBoxName;

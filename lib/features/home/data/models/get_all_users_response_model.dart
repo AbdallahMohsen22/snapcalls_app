@@ -4,6 +4,7 @@ part 'get_all_users_response_model.g.dart';
 
 @JsonSerializable()
 class GetAllUsersResponseModel {
+  @JsonKey(defaultValue: [])
   final List<AllUsersModel> users;
 
   const GetAllUsersResponseModel({

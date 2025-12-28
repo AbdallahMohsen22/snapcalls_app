@@ -6,12 +6,12 @@ part 'contacts_state.freezed.dart';
 
 @freezed
 class ContactsState with _$ContactsState {
-  const factory ContactsState.initial() = _Initial;
-  const factory ContactsState.loading() = _Loading;
+  const factory ContactsState.initial() = Initial;
+  const factory ContactsState.loading() = Loading;
   const factory ContactsState.loaded({
     required List<ContactModel> contacts,
-  }) = _Loaded;
-  const factory ContactsState.error({required String message}) = _Error;
+  }) = Loaded;
+  const factory ContactsState.error({required String message}) = Error;
 
   // States for adding contact
   const factory ContactsState.addContactInitial() = _AddContactInitialState;

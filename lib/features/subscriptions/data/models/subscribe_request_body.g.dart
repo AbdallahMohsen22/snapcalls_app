@@ -7,15 +7,15 @@ part of 'subscribe_request_body.dart';
 // **************************************************************************
 
 SubscribeRequestBody _$SubscribeRequestBodyFromJson(
-        Map<String, dynamic> json) =>
-    SubscribeRequestBody(
-      planId: (json['plan_id'] as num).toInt(),
-      paymentMethod: json['payment_method'] as String,
-    );
+  Map<String, dynamic> json,
+) => SubscribeRequestBody(
+  planId: (json['plan_id'] as num).toInt(),
+  paymentMethod: json['payment_method'] as String,
+);
 
 Map<String, dynamic> _$SubscribeRequestBodyToJson(
-        SubscribeRequestBody instance) =>
-    <String, dynamic>{
-      'plan_id': instance.planId,
-      'payment_method': instance.paymentMethod,
-    };
+  SubscribeRequestBody instance,
+) => <String, dynamic>{
+  'plan_id': instance.planId,
+  'payment_method': instance.paymentMethod,
+};
