@@ -78,7 +78,7 @@ class _FastCallSectionState extends State<FastCallSection> {
                     ),
                   );
                 }
-                final displayUsers = users.take(4).toList();
+                final displayUsers = users;
                 return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
