@@ -5,6 +5,50 @@ part 'call_session_response_model.g.dart';
 
 @JsonSerializable()
 class CallSessionResponseModel {
+  final String? role;
+  final CallSessionModel? session;
+  final String? channel;
+  final String? agoraToken;
+
+  CallSessionResponseModel({
+    this.role,
+    this.session,
+    this.channel,
+    this.agoraToken,
+  });
+
+  // Getters for components that still expect the old flat structure
+  int get id => session?.id ?? 0;
+  int get callerId => session?.callerId ?? 0;
+  int? get receiverId => session?.receiverId;
+  int? get scheduledCallId => session?.scheduledCallId;
+  String get type => session?.type ?? 'audio';
+  String get status => session?.status ?? 'unknown';
+  String? get channelName => channel ?? session?.agoraChannel;
+  String? get token => agoraToken ?? session?.token;
+  UserModel? get receiver => session?.receiver;
+  UserModel? get caller => session?.caller;
+  int? get durationSeconds => session?.durationSeconds;
+
+  factory CallSessionResponseModel.fromJson(Map<String, dynamic> json) {
+    // Handle both old flat structure and new nested structure
+    if (json.containsKey('session')) {
+      return _$CallSessionResponseModelFromJson(json);
+    } else {
+      // If it's the old flat structure, we can map it to the session field
+      return CallSessionResponseModel(
+        session: CallSessionModel.fromJson(json),
+        channel: json['channel_name'] as String?,
+        agoraToken: json['token'] as String?,
+      );
+    }
+  }
+
+  Map<String, dynamic> toJson() => _$CallSessionResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class CallSessionModel {
   final int id;
   @JsonKey(name: 'caller_id')
   final int callerId;
@@ -14,15 +58,19 @@ class CallSessionResponseModel {
   final int? groupId;
   @JsonKey(name: 'scheduled_call_id')
   final int? scheduledCallId;
-  final String type; // 'video' or 'audio'
+  final String? type; // 'video' or 'audio'
   final String status;
-  @JsonKey(name: 'started_at')
+  @JsonKey(name: 'start_time')
+  final DateTime? startTime;
+  @JsonKey(name: 'started_at') // Support old key
   final DateTime? startedAt;
   @JsonKey(name: 'ended_at')
   final DateTime? endedAt;
   @JsonKey(name: 'duration_seconds')
   final int? durationSeconds;
-  @JsonKey(name: 'channel_name')
+  @JsonKey(name: 'agora_channel')
+  final String? agoraChannel;
+  @JsonKey(name: 'channel_name') // Support old key
   final String? channelName;
   @JsonKey(name: 'token')
   final String? token;
@@ -33,17 +81,19 @@ class CallSessionResponseModel {
   final UserModel? caller;
   final UserModel? receiver;
 
-  CallSessionResponseModel({
+  CallSessionModel({
     required this.id,
     required this.callerId,
     this.receiverId,
     this.groupId,
     this.scheduledCallId,
-    required this.type,
+    this.type,
     required this.status,
+    this.startTime,
     this.startedAt,
     this.endedAt,
     this.durationSeconds,
+    this.agoraChannel,
     this.channelName,
     this.token,
     this.createdAt,
@@ -52,9 +102,8 @@ class CallSessionResponseModel {
     this.receiver,
   });
 
-  factory CallSessionResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$CallSessionResponseModelFromJson(json);
+  factory CallSessionModel.fromJson(Map<String, dynamic> json) =>
+      _$CallSessionModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$CallSessionResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$CallSessionModelToJson(this);
 }
-

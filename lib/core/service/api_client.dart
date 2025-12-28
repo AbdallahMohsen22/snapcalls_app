@@ -64,13 +64,17 @@ abstract class ApiClient {
   @GET(ApiConstants.contactCategoriesEndPoint)
   Future<ContactCategoriesResponseModel> getContactCategories();
 
-  @GET(ApiConstants.getAllUsersEndPoint)
-  Future<GetAllUsersResponseModel> getAllUsers();
 
   @POST(ApiConstants.contactCategoriesEndPoint)
   Future<AddCategoryResponseModel> addCategories(
-    @Body() AddCategoryRequestBody addCategoryRequestBody,
-  );
+      @Body() AddCategoryRequestBody addCategoryRequestBody,
+      );
+
+
+  @GET(ApiConstants.getAllUsersEndPoint)
+  Future<GetAllUsersResponseModel> getAllUsers();
+
+
 
   ///Contacts
 

@@ -27,8 +27,13 @@ mixin _$CallsState {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -41,8 +46,11 @@ mixin _$CallsState {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -55,51 +63,63 @@ mixin _$CallsState {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -141,7 +161,7 @@ class __$$InitialImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$InitialImpl implements Initial {
+class _$InitialImpl implements _Initial {
   const _$InitialImpl();
 
   @override
@@ -170,8 +190,13 @@ class _$InitialImpl implements Initial {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return initial();
   }
@@ -187,8 +212,11 @@ class _$InitialImpl implements Initial {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return initial?.call();
   }
@@ -204,8 +232,11 @@ class _$InitialImpl implements Initial {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -217,16 +248,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return initial(this);
   }
@@ -234,16 +268,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return initial?.call(this);
   }
@@ -251,16 +288,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -270,8 +310,8 @@ class _$InitialImpl implements Initial {
   }
 }
 
-abstract class Initial implements CallsState {
-  const factory Initial() = _$InitialImpl;
+abstract class _Initial implements CallsState {
+  const factory _Initial() = _$InitialImpl;
 }
 
 /// @nodoc
@@ -292,7 +332,7 @@ class __$$LoadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LoadingImpl implements Loading {
+class _$LoadingImpl implements _Loading {
   const _$LoadingImpl();
 
   @override
@@ -321,8 +361,13 @@ class _$LoadingImpl implements Loading {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return loading();
   }
@@ -338,8 +383,11 @@ class _$LoadingImpl implements Loading {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return loading?.call();
   }
@@ -355,8 +403,11 @@ class _$LoadingImpl implements Loading {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -368,16 +419,19 @@ class _$LoadingImpl implements Loading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return loading(this);
   }
@@ -385,16 +439,19 @@ class _$LoadingImpl implements Loading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return loading?.call(this);
   }
@@ -402,16 +459,19 @@ class _$LoadingImpl implements Loading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -421,8 +481,8 @@ class _$LoadingImpl implements Loading {
   }
 }
 
-abstract class Loading implements CallsState {
-  const factory Loading() = _$LoadingImpl;
+abstract class _Loading implements CallsState {
+  const factory _Loading() = _$LoadingImpl;
 }
 
 /// @nodoc
@@ -458,7 +518,7 @@ class __$$LoadedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LoadedImpl implements Loaded {
+class _$LoadedImpl implements _Loaded {
   const _$LoadedImpl({required final List<CallSessionResponseModel> calls})
       : _calls = calls;
 
@@ -505,8 +565,13 @@ class _$LoadedImpl implements Loaded {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return loaded(calls);
   }
@@ -522,8 +587,11 @@ class _$LoadedImpl implements Loaded {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return loaded?.call(calls);
   }
@@ -539,8 +607,11 @@ class _$LoadedImpl implements Loaded {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -552,16 +623,19 @@ class _$LoadedImpl implements Loaded {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return loaded(this);
   }
@@ -569,16 +643,19 @@ class _$LoadedImpl implements Loaded {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return loaded?.call(this);
   }
@@ -586,16 +663,19 @@ class _$LoadedImpl implements Loaded {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -605,8 +685,8 @@ class _$LoadedImpl implements Loaded {
   }
 }
 
-abstract class Loaded implements CallsState {
-  const factory Loaded({required final List<CallSessionResponseModel> calls}) =
+abstract class _Loaded implements CallsState {
+  const factory _Loaded({required final List<CallSessionResponseModel> calls}) =
       _$LoadedImpl;
 
   List<CallSessionResponseModel> get calls;
@@ -648,7 +728,7 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ErrorImpl implements Error {
+class _$ErrorImpl implements _Error {
   const _$ErrorImpl({required this.message});
 
   @override
@@ -688,8 +768,13 @@ class _$ErrorImpl implements Error {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return error(message);
   }
@@ -705,8 +790,11 @@ class _$ErrorImpl implements Error {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return error?.call(message);
   }
@@ -722,8 +810,11 @@ class _$ErrorImpl implements Error {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -735,16 +826,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return error(this);
   }
@@ -752,16 +846,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return error?.call(this);
   }
@@ -769,16 +866,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -788,8 +888,8 @@ class _$ErrorImpl implements Error {
   }
 }
 
-abstract class Error implements CallsState {
-  const factory Error({required final String message}) = _$ErrorImpl;
+abstract class _Error implements CallsState {
+  const factory _Error({required final String message}) = _$ErrorImpl;
 
   String get message;
   @JsonKey(ignore: true)
@@ -815,7 +915,7 @@ class __$$StartCallLoadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$StartCallLoadingImpl implements StartCallLoading {
+class _$StartCallLoadingImpl implements _StartCallLoading {
   const _$StartCallLoadingImpl();
 
   @override
@@ -844,8 +944,13 @@ class _$StartCallLoadingImpl implements StartCallLoading {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return startCallLoading();
   }
@@ -861,8 +966,11 @@ class _$StartCallLoadingImpl implements StartCallLoading {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return startCallLoading?.call();
   }
@@ -878,8 +986,11 @@ class _$StartCallLoadingImpl implements StartCallLoading {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallLoading != null) {
@@ -891,16 +1002,19 @@ class _$StartCallLoadingImpl implements StartCallLoading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return startCallLoading(this);
   }
@@ -908,16 +1022,19 @@ class _$StartCallLoadingImpl implements StartCallLoading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return startCallLoading?.call(this);
   }
@@ -925,16 +1042,19 @@ class _$StartCallLoadingImpl implements StartCallLoading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallLoading != null) {
@@ -944,8 +1064,8 @@ class _$StartCallLoadingImpl implements StartCallLoading {
   }
 }
 
-abstract class StartCallLoading implements CallsState {
-  const factory StartCallLoading() = _$StartCallLoadingImpl;
+abstract class _StartCallLoading implements CallsState {
+  const factory _StartCallLoading() = _$StartCallLoadingImpl;
 }
 
 /// @nodoc
@@ -981,7 +1101,7 @@ class __$$StartCallSuccessImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$StartCallSuccessImpl implements StartCallSuccess {
+class _$StartCallSuccessImpl implements _StartCallSuccess {
   const _$StartCallSuccessImpl({required this.callSession});
 
   @override
@@ -1023,8 +1143,13 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return startCallSuccess(callSession);
   }
@@ -1040,8 +1165,11 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return startCallSuccess?.call(callSession);
   }
@@ -1057,8 +1185,11 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallSuccess != null) {
@@ -1070,16 +1201,19 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return startCallSuccess(this);
   }
@@ -1087,16 +1221,19 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return startCallSuccess?.call(this);
   }
@@ -1104,16 +1241,19 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallSuccess != null) {
@@ -1123,8 +1263,8 @@ class _$StartCallSuccessImpl implements StartCallSuccess {
   }
 }
 
-abstract class StartCallSuccess implements CallsState {
-  const factory StartCallSuccess(
+abstract class _StartCallSuccess implements CallsState {
+  const factory _StartCallSuccess(
           {required final CallSessionResponseModel callSession}) =
       _$StartCallSuccessImpl;
 
@@ -1167,7 +1307,7 @@ class __$$StartCallErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$StartCallErrorImpl implements StartCallError {
+class _$StartCallErrorImpl implements _StartCallError {
   const _$StartCallErrorImpl({required this.message});
 
   @override
@@ -1208,8 +1348,13 @@ class _$StartCallErrorImpl implements StartCallError {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return startCallError(message);
   }
@@ -1225,8 +1370,11 @@ class _$StartCallErrorImpl implements StartCallError {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return startCallError?.call(message);
   }
@@ -1242,8 +1390,11 @@ class _$StartCallErrorImpl implements StartCallError {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallError != null) {
@@ -1255,16 +1406,19 @@ class _$StartCallErrorImpl implements StartCallError {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return startCallError(this);
   }
@@ -1272,16 +1426,19 @@ class _$StartCallErrorImpl implements StartCallError {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return startCallError?.call(this);
   }
@@ -1289,16 +1446,19 @@ class _$StartCallErrorImpl implements StartCallError {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (startCallError != null) {
@@ -1308,8 +1468,8 @@ class _$StartCallErrorImpl implements StartCallError {
   }
 }
 
-abstract class StartCallError implements CallsState {
-  const factory StartCallError({required final String message}) =
+abstract class _StartCallError implements CallsState {
+  const factory _StartCallError({required final String message}) =
       _$StartCallErrorImpl;
 
   String get message;
@@ -1336,7 +1496,7 @@ class __$$EndCallLoadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$EndCallLoadingImpl implements EndCallLoading {
+class _$EndCallLoadingImpl implements _EndCallLoading {
   const _$EndCallLoadingImpl();
 
   @override
@@ -1365,8 +1525,13 @@ class _$EndCallLoadingImpl implements EndCallLoading {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return endCallLoading();
   }
@@ -1382,8 +1547,11 @@ class _$EndCallLoadingImpl implements EndCallLoading {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return endCallLoading?.call();
   }
@@ -1399,8 +1567,11 @@ class _$EndCallLoadingImpl implements EndCallLoading {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallLoading != null) {
@@ -1412,16 +1583,19 @@ class _$EndCallLoadingImpl implements EndCallLoading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return endCallLoading(this);
   }
@@ -1429,16 +1603,19 @@ class _$EndCallLoadingImpl implements EndCallLoading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return endCallLoading?.call(this);
   }
@@ -1446,16 +1623,19 @@ class _$EndCallLoadingImpl implements EndCallLoading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallLoading != null) {
@@ -1465,8 +1645,8 @@ class _$EndCallLoadingImpl implements EndCallLoading {
   }
 }
 
-abstract class EndCallLoading implements CallsState {
-  const factory EndCallLoading() = _$EndCallLoadingImpl;
+abstract class _EndCallLoading implements CallsState {
+  const factory _EndCallLoading() = _$EndCallLoadingImpl;
 }
 
 /// @nodoc
@@ -1474,6 +1654,8 @@ abstract class _$$EndCallSuccessImplCopyWith<$Res> {
   factory _$$EndCallSuccessImplCopyWith(_$EndCallSuccessImpl value,
           $Res Function(_$EndCallSuccessImpl) then) =
       __$$EndCallSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({CallSessionResponseModel? callSession});
 }
 
 /// @nodoc
@@ -1483,26 +1665,52 @@ class __$$EndCallSuccessImplCopyWithImpl<$Res>
   __$$EndCallSuccessImplCopyWithImpl(
       _$EndCallSuccessImpl _value, $Res Function(_$EndCallSuccessImpl) _then)
       : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? callSession = freezed,
+  }) {
+    return _then(_$EndCallSuccessImpl(
+      callSession: freezed == callSession
+          ? _value.callSession
+          : callSession // ignore: cast_nullable_to_non_nullable
+              as CallSessionResponseModel?,
+    ));
+  }
 }
 
 /// @nodoc
 
-class _$EndCallSuccessImpl implements EndCallSuccess {
-  const _$EndCallSuccessImpl();
+class _$EndCallSuccessImpl implements _EndCallSuccess {
+  const _$EndCallSuccessImpl({this.callSession});
+
+  @override
+  final CallSessionResponseModel? callSession;
 
   @override
   String toString() {
-    return 'CallsState.endCallSuccess()';
+    return 'CallsState.endCallSuccess(callSession: $callSession)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$EndCallSuccessImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$EndCallSuccessImpl &&
+            (identical(other.callSession, callSession) ||
+                other.callSession == callSession));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, callSession);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$EndCallSuccessImplCopyWith<_$EndCallSuccessImpl> get copyWith =>
+      __$$EndCallSuccessImplCopyWithImpl<_$EndCallSuccessImpl>(
+          this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -1516,10 +1724,15 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
-    return endCallSuccess();
+    return endCallSuccess(callSession);
   }
 
   @override
@@ -1533,10 +1746,13 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
-    return endCallSuccess?.call();
+    return endCallSuccess?.call(callSession);
   }
 
   @override
@@ -1550,12 +1766,15 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallSuccess != null) {
-      return endCallSuccess();
+      return endCallSuccess(callSession);
     }
     return orElse();
   }
@@ -1563,16 +1782,19 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return endCallSuccess(this);
   }
@@ -1580,16 +1802,19 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return endCallSuccess?.call(this);
   }
@@ -1597,16 +1822,19 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallSuccess != null) {
@@ -1616,8 +1844,14 @@ class _$EndCallSuccessImpl implements EndCallSuccess {
   }
 }
 
-abstract class EndCallSuccess implements CallsState {
-  const factory EndCallSuccess() = _$EndCallSuccessImpl;
+abstract class _EndCallSuccess implements CallsState {
+  const factory _EndCallSuccess({final CallSessionResponseModel? callSession}) =
+      _$EndCallSuccessImpl;
+
+  CallSessionResponseModel? get callSession;
+  @JsonKey(ignore: true)
+  _$$EndCallSuccessImplCopyWith<_$EndCallSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -1653,7 +1887,7 @@ class __$$EndCallErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$EndCallErrorImpl implements EndCallError {
+class _$EndCallErrorImpl implements _EndCallError {
   const _$EndCallErrorImpl({required this.message});
 
   @override
@@ -1693,8 +1927,13 @@ class _$EndCallErrorImpl implements EndCallError {
         startCallSuccess,
     required TResult Function(String message) startCallError,
     required TResult Function() endCallLoading,
-    required TResult Function() endCallSuccess,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
     required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
   }) {
     return endCallError(message);
   }
@@ -1710,8 +1949,11 @@ class _$EndCallErrorImpl implements EndCallError {
     TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult? Function(String message)? startCallError,
     TResult? Function()? endCallLoading,
-    TResult? Function()? endCallSuccess,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
   }) {
     return endCallError?.call(message);
   }
@@ -1727,8 +1969,11 @@ class _$EndCallErrorImpl implements EndCallError {
     TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
     TResult Function(String message)? startCallError,
     TResult Function()? endCallLoading,
-    TResult Function()? endCallSuccess,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
     TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallError != null) {
@@ -1740,16 +1985,19 @@ class _$EndCallErrorImpl implements EndCallError {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Loading value) loading,
-    required TResult Function(Loaded value) loaded,
-    required TResult Function(Error value) error,
-    required TResult Function(StartCallLoading value) startCallLoading,
-    required TResult Function(StartCallSuccess value) startCallSuccess,
-    required TResult Function(StartCallError value) startCallError,
-    required TResult Function(EndCallLoading value) endCallLoading,
-    required TResult Function(EndCallSuccess value) endCallSuccess,
-    required TResult Function(EndCallError value) endCallError,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
   }) {
     return endCallError(this);
   }
@@ -1757,16 +2005,19 @@ class _$EndCallErrorImpl implements EndCallError {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Loading value)? loading,
-    TResult? Function(Loaded value)? loaded,
-    TResult? Function(Error value)? error,
-    TResult? Function(StartCallLoading value)? startCallLoading,
-    TResult? Function(StartCallSuccess value)? startCallSuccess,
-    TResult? Function(StartCallError value)? startCallError,
-    TResult? Function(EndCallLoading value)? endCallLoading,
-    TResult? Function(EndCallSuccess value)? endCallSuccess,
-    TResult? Function(EndCallError value)? endCallError,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
   }) {
     return endCallError?.call(this);
   }
@@ -1774,16 +2025,19 @@ class _$EndCallErrorImpl implements EndCallError {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Loading value)? loading,
-    TResult Function(Loaded value)? loaded,
-    TResult Function(Error value)? error,
-    TResult Function(StartCallLoading value)? startCallLoading,
-    TResult Function(StartCallSuccess value)? startCallSuccess,
-    TResult Function(StartCallError value)? startCallError,
-    TResult Function(EndCallLoading value)? endCallLoading,
-    TResult Function(EndCallSuccess value)? endCallSuccess,
-    TResult Function(EndCallError value)? endCallError,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
     required TResult orElse(),
   }) {
     if (endCallError != null) {
@@ -1793,12 +2047,593 @@ class _$EndCallErrorImpl implements EndCallError {
   }
 }
 
-abstract class EndCallError implements CallsState {
-  const factory EndCallError({required final String message}) =
+abstract class _EndCallError implements CallsState {
+  const factory _EndCallError({required final String message}) =
       _$EndCallErrorImpl;
 
   String get message;
   @JsonKey(ignore: true)
   _$$EndCallErrorImplCopyWith<_$EndCallErrorImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CallDetailsLoadingImplCopyWith<$Res> {
+  factory _$$CallDetailsLoadingImplCopyWith(_$CallDetailsLoadingImpl value,
+          $Res Function(_$CallDetailsLoadingImpl) then) =
+      __$$CallDetailsLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$CallDetailsLoadingImplCopyWithImpl<$Res>
+    extends _$CallsStateCopyWithImpl<$Res, _$CallDetailsLoadingImpl>
+    implements _$$CallDetailsLoadingImplCopyWith<$Res> {
+  __$$CallDetailsLoadingImplCopyWithImpl(_$CallDetailsLoadingImpl _value,
+      $Res Function(_$CallDetailsLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$CallDetailsLoadingImpl implements _CallDetailsLoading {
+  const _$CallDetailsLoadingImpl();
+
+  @override
+  String toString() {
+    return 'CallsState.callDetailsLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$CallDetailsLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<CallSessionResponseModel> calls) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() startCallLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        startCallSuccess,
+    required TResult Function(String message) startCallError,
+    required TResult Function() endCallLoading,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
+    required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
+  }) {
+    return callDetailsLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? startCallLoading,
+    TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult? Function(String message)? startCallError,
+    TResult? Function()? endCallLoading,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
+  }) {
+    return callDetailsLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? startCallLoading,
+    TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult Function(String message)? startCallError,
+    TResult Function()? endCallLoading,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsLoading != null) {
+      return callDetailsLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
+  }) {
+    return callDetailsLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
+  }) {
+    return callDetailsLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsLoading != null) {
+      return callDetailsLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _CallDetailsLoading implements CallsState {
+  const factory _CallDetailsLoading() = _$CallDetailsLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$CallDetailsSuccessImplCopyWith<$Res> {
+  factory _$$CallDetailsSuccessImplCopyWith(_$CallDetailsSuccessImpl value,
+          $Res Function(_$CallDetailsSuccessImpl) then) =
+      __$$CallDetailsSuccessImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({CallSessionResponseModel callSession});
+}
+
+/// @nodoc
+class __$$CallDetailsSuccessImplCopyWithImpl<$Res>
+    extends _$CallsStateCopyWithImpl<$Res, _$CallDetailsSuccessImpl>
+    implements _$$CallDetailsSuccessImplCopyWith<$Res> {
+  __$$CallDetailsSuccessImplCopyWithImpl(_$CallDetailsSuccessImpl _value,
+      $Res Function(_$CallDetailsSuccessImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? callSession = null,
+  }) {
+    return _then(_$CallDetailsSuccessImpl(
+      callSession: null == callSession
+          ? _value.callSession
+          : callSession // ignore: cast_nullable_to_non_nullable
+              as CallSessionResponseModel,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CallDetailsSuccessImpl implements _CallDetailsSuccess {
+  const _$CallDetailsSuccessImpl({required this.callSession});
+
+  @override
+  final CallSessionResponseModel callSession;
+
+  @override
+  String toString() {
+    return 'CallsState.callDetailsSuccess(callSession: $callSession)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CallDetailsSuccessImpl &&
+            (identical(other.callSession, callSession) ||
+                other.callSession == callSession));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, callSession);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CallDetailsSuccessImplCopyWith<_$CallDetailsSuccessImpl> get copyWith =>
+      __$$CallDetailsSuccessImplCopyWithImpl<_$CallDetailsSuccessImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<CallSessionResponseModel> calls) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() startCallLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        startCallSuccess,
+    required TResult Function(String message) startCallError,
+    required TResult Function() endCallLoading,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
+    required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
+  }) {
+    return callDetailsSuccess(callSession);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? startCallLoading,
+    TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult? Function(String message)? startCallError,
+    TResult? Function()? endCallLoading,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
+  }) {
+    return callDetailsSuccess?.call(callSession);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? startCallLoading,
+    TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult Function(String message)? startCallError,
+    TResult Function()? endCallLoading,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsSuccess != null) {
+      return callDetailsSuccess(callSession);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
+  }) {
+    return callDetailsSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
+  }) {
+    return callDetailsSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsSuccess != null) {
+      return callDetailsSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _CallDetailsSuccess implements CallsState {
+  const factory _CallDetailsSuccess(
+          {required final CallSessionResponseModel callSession}) =
+      _$CallDetailsSuccessImpl;
+
+  CallSessionResponseModel get callSession;
+  @JsonKey(ignore: true)
+  _$$CallDetailsSuccessImplCopyWith<_$CallDetailsSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$CallDetailsErrorImplCopyWith<$Res> {
+  factory _$$CallDetailsErrorImplCopyWith(_$CallDetailsErrorImpl value,
+          $Res Function(_$CallDetailsErrorImpl) then) =
+      __$$CallDetailsErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$CallDetailsErrorImplCopyWithImpl<$Res>
+    extends _$CallsStateCopyWithImpl<$Res, _$CallDetailsErrorImpl>
+    implements _$$CallDetailsErrorImplCopyWith<$Res> {
+  __$$CallDetailsErrorImplCopyWithImpl(_$CallDetailsErrorImpl _value,
+      $Res Function(_$CallDetailsErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$CallDetailsErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CallDetailsErrorImpl implements _CallDetailsError {
+  const _$CallDetailsErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'CallsState.callDetailsError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CallDetailsErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CallDetailsErrorImplCopyWith<_$CallDetailsErrorImpl> get copyWith =>
+      __$$CallDetailsErrorImplCopyWithImpl<_$CallDetailsErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<CallSessionResponseModel> calls) loaded,
+    required TResult Function(String message) error,
+    required TResult Function() startCallLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        startCallSuccess,
+    required TResult Function(String message) startCallError,
+    required TResult Function() endCallLoading,
+    required TResult Function(CallSessionResponseModel? callSession)
+        endCallSuccess,
+    required TResult Function(String message) endCallError,
+    required TResult Function() callDetailsLoading,
+    required TResult Function(CallSessionResponseModel callSession)
+        callDetailsSuccess,
+    required TResult Function(String message) callDetailsError,
+  }) {
+    return callDetailsError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? startCallLoading,
+    TResult? Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult? Function(String message)? startCallError,
+    TResult? Function()? endCallLoading,
+    TResult? Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult? Function(String message)? endCallError,
+    TResult? Function()? callDetailsLoading,
+    TResult? Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult? Function(String message)? callDetailsError,
+  }) {
+    return callDetailsError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<CallSessionResponseModel> calls)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? startCallLoading,
+    TResult Function(CallSessionResponseModel callSession)? startCallSuccess,
+    TResult Function(String message)? startCallError,
+    TResult Function()? endCallLoading,
+    TResult Function(CallSessionResponseModel? callSession)? endCallSuccess,
+    TResult Function(String message)? endCallError,
+    TResult Function()? callDetailsLoading,
+    TResult Function(CallSessionResponseModel callSession)? callDetailsSuccess,
+    TResult Function(String message)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsError != null) {
+      return callDetailsError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Loaded value) loaded,
+    required TResult Function(_Error value) error,
+    required TResult Function(_StartCallLoading value) startCallLoading,
+    required TResult Function(_StartCallSuccess value) startCallSuccess,
+    required TResult Function(_StartCallError value) startCallError,
+    required TResult Function(_EndCallLoading value) endCallLoading,
+    required TResult Function(_EndCallSuccess value) endCallSuccess,
+    required TResult Function(_EndCallError value) endCallError,
+    required TResult Function(_CallDetailsLoading value) callDetailsLoading,
+    required TResult Function(_CallDetailsSuccess value) callDetailsSuccess,
+    required TResult Function(_CallDetailsError value) callDetailsError,
+  }) {
+    return callDetailsError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Loaded value)? loaded,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_StartCallLoading value)? startCallLoading,
+    TResult? Function(_StartCallSuccess value)? startCallSuccess,
+    TResult? Function(_StartCallError value)? startCallError,
+    TResult? Function(_EndCallLoading value)? endCallLoading,
+    TResult? Function(_EndCallSuccess value)? endCallSuccess,
+    TResult? Function(_EndCallError value)? endCallError,
+    TResult? Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult? Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult? Function(_CallDetailsError value)? callDetailsError,
+  }) {
+    return callDetailsError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Loaded value)? loaded,
+    TResult Function(_Error value)? error,
+    TResult Function(_StartCallLoading value)? startCallLoading,
+    TResult Function(_StartCallSuccess value)? startCallSuccess,
+    TResult Function(_StartCallError value)? startCallError,
+    TResult Function(_EndCallLoading value)? endCallLoading,
+    TResult Function(_EndCallSuccess value)? endCallSuccess,
+    TResult Function(_EndCallError value)? endCallError,
+    TResult Function(_CallDetailsLoading value)? callDetailsLoading,
+    TResult Function(_CallDetailsSuccess value)? callDetailsSuccess,
+    TResult Function(_CallDetailsError value)? callDetailsError,
+    required TResult orElse(),
+  }) {
+    if (callDetailsError != null) {
+      return callDetailsError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _CallDetailsError implements CallsState {
+  const factory _CallDetailsError({required final String message}) =
+      _$CallDetailsErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$CallDetailsErrorImplCopyWith<_$CallDetailsErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

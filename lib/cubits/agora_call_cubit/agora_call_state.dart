@@ -5,29 +5,27 @@ part 'agora_call_state.freezed.dart';
 
 @freezed
 class AgoraCallState with _$AgoraCallState {
-  const factory AgoraCallState.initial() = Initial;
-  const factory AgoraCallState.initializing() = Initializing;
-  const factory AgoraCallState.joining() = Joining;
+  const factory AgoraCallState.initial() = _Initial;
+  const factory AgoraCallState.initializing() = _Initializing;
+  const factory AgoraCallState.joining() = _Joining;
   const factory AgoraCallState.joined({
     required String channelName,
     required int localUid,
-  }) = Joined;
-  const factory AgoraCallState.leaving() = Leaving;
-  const factory AgoraCallState.left() = Left;
-  const factory AgoraCallState.error({required String message}) = Error;
+  }) = _Joined;
+  const factory AgoraCallState.leaving() = _Leaving;
+  const factory AgoraCallState.left() = _Left;
+  const factory AgoraCallState.error({required String message}) = _Error;
 
   // Call control states
-  const factory AgoraCallState.muted({required bool isMuted}) = Muted;
-  const factory AgoraCallState.videoToggled({required bool isVideoEnabled}) = VideoToggled;
-  const factory AgoraCallState.speakerToggled({required bool isSpeakerEnabled}) = SpeakerToggled;
-  const factory AgoraCallState.cameraSwitched() = CameraSwitched;
+  const factory AgoraCallState.muted(bool isMuted) = _Muted;
+  const factory AgoraCallState.videoToggled(bool isVideoEnabled) =
+      _VideoToggled;
+  const factory AgoraCallState.speakerToggled(bool isSpeakerEnabled) =
+      _SpeakerToggled;
+  const factory AgoraCallState.cameraSwitched() = _CameraSwitched;
 
   // Remote users
-  const factory AgoraCallState.remoteUserJoined({
-    required int remoteUid,
-  }) = RemoteUserJoined;
-  const factory AgoraCallState.remoteUserLeft({
-    required int remoteUid,
-  }) = RemoteUserLeft;
+  const factory AgoraCallState.remoteUserJoined(int remoteUid) =
+      _RemoteUserJoined;
+  const factory AgoraCallState.remoteUserLeft(int remoteUid) = _RemoteUserLeft;
 }
-

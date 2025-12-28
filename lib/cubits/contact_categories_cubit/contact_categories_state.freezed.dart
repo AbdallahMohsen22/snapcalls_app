@@ -23,6 +23,9 @@ mixin _$ContactCategoriesState {
     required TResult Function(List<ContactCategoriesResponseModel> categories)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -31,6 +34,9 @@ mixin _$ContactCategoriesState {
     TResult? Function()? loading,
     TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -39,31 +45,43 @@ mixin _$ContactCategoriesState {
     TResult Function()? loading,
     TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -89,25 +107,28 @@ class _$ContactCategoriesStateCopyWithImpl<$Res,
 }
 
 /// @nodoc
-abstract class _$$InitialImplCopyWith<$Res> {
-  factory _$$InitialImplCopyWith(
-          _$InitialImpl value, $Res Function(_$InitialImpl) then) =
-      __$$InitialImplCopyWithImpl<$Res>;
+abstract class _$$ContactCategoriesInitialImplCopyWith<$Res> {
+  factory _$$ContactCategoriesInitialImplCopyWith(
+          _$ContactCategoriesInitialImpl value,
+          $Res Function(_$ContactCategoriesInitialImpl) then) =
+      __$$ContactCategoriesInitialImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$InitialImplCopyWithImpl<$Res>
-    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$InitialImpl>
-    implements _$$InitialImplCopyWith<$Res> {
-  __$$InitialImplCopyWithImpl(
-      _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
+class __$$ContactCategoriesInitialImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res,
+        _$ContactCategoriesInitialImpl>
+    implements _$$ContactCategoriesInitialImplCopyWith<$Res> {
+  __$$ContactCategoriesInitialImplCopyWithImpl(
+      _$ContactCategoriesInitialImpl _value,
+      $Res Function(_$ContactCategoriesInitialImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$InitialImpl implements _Initial {
-  const _$InitialImpl();
+class _$ContactCategoriesInitialImpl implements ContactCategoriesInitial {
+  const _$ContactCategoriesInitialImpl();
 
   @override
   String toString() {
@@ -117,7 +138,8 @@ class _$InitialImpl implements _Initial {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$InitialImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$ContactCategoriesInitialImpl);
   }
 
   @override
@@ -131,6 +153,9 @@ class _$InitialImpl implements _Initial {
     required TResult Function(List<ContactCategoriesResponseModel> categories)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
   }) {
     return initial();
   }
@@ -142,6 +167,9 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? loading,
     TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
   }) {
     return initial?.call();
   }
@@ -153,6 +181,9 @@ class _$InitialImpl implements _Initial {
     TResult Function()? loading,
     TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -164,10 +195,13 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
   }) {
     return initial(this);
   }
@@ -175,10 +209,13 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
   }) {
     return initial?.call(this);
   }
@@ -186,10 +223,13 @@ class _$InitialImpl implements _Initial {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -199,30 +239,33 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements ContactCategoriesState {
-  const factory _Initial() = _$InitialImpl;
+abstract class ContactCategoriesInitial implements ContactCategoriesState {
+  const factory ContactCategoriesInitial() = _$ContactCategoriesInitialImpl;
 }
 
 /// @nodoc
-abstract class _$$LoadingImplCopyWith<$Res> {
-  factory _$$LoadingImplCopyWith(
-          _$LoadingImpl value, $Res Function(_$LoadingImpl) then) =
-      __$$LoadingImplCopyWithImpl<$Res>;
+abstract class _$$ContactCategoriesLoadingImplCopyWith<$Res> {
+  factory _$$ContactCategoriesLoadingImplCopyWith(
+          _$ContactCategoriesLoadingImpl value,
+          $Res Function(_$ContactCategoriesLoadingImpl) then) =
+      __$$ContactCategoriesLoadingImplCopyWithImpl<$Res>;
 }
 
 /// @nodoc
-class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$LoadingImpl>
-    implements _$$LoadingImplCopyWith<$Res> {
-  __$$LoadingImplCopyWithImpl(
-      _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
+class __$$ContactCategoriesLoadingImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res,
+        _$ContactCategoriesLoadingImpl>
+    implements _$$ContactCategoriesLoadingImplCopyWith<$Res> {
+  __$$ContactCategoriesLoadingImplCopyWithImpl(
+      _$ContactCategoriesLoadingImpl _value,
+      $Res Function(_$ContactCategoriesLoadingImpl) _then)
       : super(_value, _then);
 }
 
 /// @nodoc
 
-class _$LoadingImpl implements _Loading {
-  const _$LoadingImpl();
+class _$ContactCategoriesLoadingImpl implements ContactCategoriesLoading {
+  const _$ContactCategoriesLoadingImpl();
 
   @override
   String toString() {
@@ -232,7 +275,8 @@ class _$LoadingImpl implements _Loading {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$LoadingImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$ContactCategoriesLoadingImpl);
   }
 
   @override
@@ -246,6 +290,9 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(List<ContactCategoriesResponseModel> categories)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
   }) {
     return loading();
   }
@@ -257,6 +304,9 @@ class _$LoadingImpl implements _Loading {
     TResult? Function()? loading,
     TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
   }) {
     return loading?.call();
   }
@@ -268,6 +318,9 @@ class _$LoadingImpl implements _Loading {
     TResult Function()? loading,
     TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -279,10 +332,13 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
   }) {
     return loading(this);
   }
@@ -290,10 +346,13 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
   }) {
     return loading?.call(this);
   }
@@ -301,10 +360,13 @@ class _$LoadingImpl implements _Loading {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -314,25 +376,28 @@ class _$LoadingImpl implements _Loading {
   }
 }
 
-abstract class _Loading implements ContactCategoriesState {
-  const factory _Loading() = _$LoadingImpl;
+abstract class ContactCategoriesLoading implements ContactCategoriesState {
+  const factory ContactCategoriesLoading() = _$ContactCategoriesLoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$LoadedImplCopyWith<$Res> {
-  factory _$$LoadedImplCopyWith(
-          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
-      __$$LoadedImplCopyWithImpl<$Res>;
+abstract class _$$ContactCategoriesLoadedImplCopyWith<$Res> {
+  factory _$$ContactCategoriesLoadedImplCopyWith(
+          _$ContactCategoriesLoadedImpl value,
+          $Res Function(_$ContactCategoriesLoadedImpl) then) =
+      __$$ContactCategoriesLoadedImplCopyWithImpl<$Res>;
   @useResult
   $Res call({List<ContactCategoriesResponseModel> categories});
 }
 
 /// @nodoc
-class __$$LoadedImplCopyWithImpl<$Res>
-    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$LoadedImpl>
-    implements _$$LoadedImplCopyWith<$Res> {
-  __$$LoadedImplCopyWithImpl(
-      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
+class __$$ContactCategoriesLoadedImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res,
+        _$ContactCategoriesLoadedImpl>
+    implements _$$ContactCategoriesLoadedImplCopyWith<$Res> {
+  __$$ContactCategoriesLoadedImplCopyWithImpl(
+      _$ContactCategoriesLoadedImpl _value,
+      $Res Function(_$ContactCategoriesLoadedImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -340,7 +405,7 @@ class __$$LoadedImplCopyWithImpl<$Res>
   $Res call({
     Object? categories = null,
   }) {
-    return _then(_$LoadedImpl(
+    return _then(_$ContactCategoriesLoadedImpl(
       categories: null == categories
           ? _value._categories
           : categories // ignore: cast_nullable_to_non_nullable
@@ -351,8 +416,8 @@ class __$$LoadedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(
+class _$ContactCategoriesLoadedImpl implements ContactCategoriesLoaded {
+  const _$ContactCategoriesLoadedImpl(
       {required final List<ContactCategoriesResponseModel> categories})
       : _categories = categories;
 
@@ -373,7 +438,7 @@ class _$LoadedImpl implements _Loaded {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$LoadedImpl &&
+            other is _$ContactCategoriesLoadedImpl &&
             const DeepCollectionEquality()
                 .equals(other._categories, _categories));
   }
@@ -385,8 +450,9 @@ class _$LoadedImpl implements _Loaded {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
+  _$$ContactCategoriesLoadedImplCopyWith<_$ContactCategoriesLoadedImpl>
+      get copyWith => __$$ContactCategoriesLoadedImplCopyWithImpl<
+          _$ContactCategoriesLoadedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -396,6 +462,9 @@ class _$LoadedImpl implements _Loaded {
     required TResult Function(List<ContactCategoriesResponseModel> categories)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
   }) {
     return loaded(categories);
   }
@@ -407,6 +476,9 @@ class _$LoadedImpl implements _Loaded {
     TResult? Function()? loading,
     TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
   }) {
     return loaded?.call(categories);
   }
@@ -418,6 +490,9 @@ class _$LoadedImpl implements _Loaded {
     TResult Function()? loading,
     TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -429,10 +504,13 @@ class _$LoadedImpl implements _Loaded {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
   }) {
     return loaded(this);
   }
@@ -440,10 +518,13 @@ class _$LoadedImpl implements _Loaded {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
   }) {
     return loaded?.call(this);
   }
@@ -451,10 +532,13 @@ class _$LoadedImpl implements _Loaded {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
     required TResult orElse(),
   }) {
     if (loaded != null) {
@@ -464,32 +548,35 @@ class _$LoadedImpl implements _Loaded {
   }
 }
 
-abstract class _Loaded implements ContactCategoriesState {
-  const factory _Loaded(
+abstract class ContactCategoriesLoaded implements ContactCategoriesState {
+  const factory ContactCategoriesLoaded(
           {required final List<ContactCategoriesResponseModel> categories}) =
-      _$LoadedImpl;
+      _$ContactCategoriesLoadedImpl;
 
   List<ContactCategoriesResponseModel> get categories;
   @JsonKey(ignore: true)
-  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$ContactCategoriesLoadedImplCopyWith<_$ContactCategoriesLoadedImpl>
+      get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class _$$ErrorImplCopyWith<$Res> {
-  factory _$$ErrorImplCopyWith(
-          _$ErrorImpl value, $Res Function(_$ErrorImpl) then) =
-      __$$ErrorImplCopyWithImpl<$Res>;
+abstract class _$$ContactCategoriesErrorImplCopyWith<$Res> {
+  factory _$$ContactCategoriesErrorImplCopyWith(
+          _$ContactCategoriesErrorImpl value,
+          $Res Function(_$ContactCategoriesErrorImpl) then) =
+      __$$ContactCategoriesErrorImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
 
 /// @nodoc
-class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$ErrorImpl>
-    implements _$$ErrorImplCopyWith<$Res> {
-  __$$ErrorImplCopyWithImpl(
-      _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
+class __$$ContactCategoriesErrorImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res,
+        _$ContactCategoriesErrorImpl>
+    implements _$$ContactCategoriesErrorImplCopyWith<$Res> {
+  __$$ContactCategoriesErrorImplCopyWithImpl(
+      _$ContactCategoriesErrorImpl _value,
+      $Res Function(_$ContactCategoriesErrorImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
@@ -497,7 +584,7 @@ class __$$ErrorImplCopyWithImpl<$Res>
   $Res call({
     Object? message = null,
   }) {
-    return _then(_$ErrorImpl(
+    return _then(_$ContactCategoriesErrorImpl(
       message: null == message
           ? _value.message
           : message // ignore: cast_nullable_to_non_nullable
@@ -508,8 +595,8 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ErrorImpl implements _Error {
-  const _$ErrorImpl({required this.message});
+class _$ContactCategoriesErrorImpl implements ContactCategoriesError {
+  const _$ContactCategoriesErrorImpl({required this.message});
 
   @override
   final String message;
@@ -523,7 +610,7 @@ class _$ErrorImpl implements _Error {
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$ErrorImpl &&
+            other is _$ContactCategoriesErrorImpl &&
             (identical(other.message, message) || other.message == message));
   }
 
@@ -533,8 +620,9 @@ class _$ErrorImpl implements _Error {
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
-      __$$ErrorImplCopyWithImpl<_$ErrorImpl>(this, _$identity);
+  _$$ContactCategoriesErrorImplCopyWith<_$ContactCategoriesErrorImpl>
+      get copyWith => __$$ContactCategoriesErrorImplCopyWithImpl<
+          _$ContactCategoriesErrorImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -544,6 +632,9 @@ class _$ErrorImpl implements _Error {
     required TResult Function(List<ContactCategoriesResponseModel> categories)
         loaded,
     required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
   }) {
     return error(message);
   }
@@ -555,6 +646,9 @@ class _$ErrorImpl implements _Error {
     TResult? Function()? loading,
     TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
   }) {
     return error?.call(message);
   }
@@ -566,6 +660,9 @@ class _$ErrorImpl implements _Error {
     TResult Function()? loading,
     TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
     TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -577,10 +674,13 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Initial value) initial,
-    required TResult Function(_Loading value) loading,
-    required TResult Function(_Loaded value) loaded,
-    required TResult Function(_Error value) error,
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
   }) {
     return error(this);
   }
@@ -588,10 +688,13 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Initial value)? initial,
-    TResult? Function(_Loading value)? loading,
-    TResult? Function(_Loaded value)? loaded,
-    TResult? Function(_Error value)? error,
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
   }) {
     return error?.call(this);
   }
@@ -599,10 +702,13 @@ class _$ErrorImpl implements _Error {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Initial value)? initial,
-    TResult Function(_Loading value)? loading,
-    TResult Function(_Loaded value)? loaded,
-    TResult Function(_Error value)? error,
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -612,11 +718,444 @@ class _$ErrorImpl implements _Error {
   }
 }
 
-abstract class _Error implements ContactCategoriesState {
-  const factory _Error({required final String message}) = _$ErrorImpl;
+abstract class ContactCategoriesError implements ContactCategoriesState {
+  const factory ContactCategoriesError({required final String message}) =
+      _$ContactCategoriesErrorImpl;
 
   String get message;
   @JsonKey(ignore: true)
-  _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>
+  _$$ContactCategoriesErrorImplCopyWith<_$ContactCategoriesErrorImpl>
+      get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$AddCategoryLoadingImplCopyWith<$Res> {
+  factory _$$AddCategoryLoadingImplCopyWith(_$AddCategoryLoadingImpl value,
+          $Res Function(_$AddCategoryLoadingImpl) then) =
+      __$$AddCategoryLoadingImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddCategoryLoadingImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$AddCategoryLoadingImpl>
+    implements _$$AddCategoryLoadingImplCopyWith<$Res> {
+  __$$AddCategoryLoadingImplCopyWithImpl(_$AddCategoryLoadingImpl _value,
+      $Res Function(_$AddCategoryLoadingImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AddCategoryLoadingImpl implements AddCategoryLoading {
+  const _$AddCategoryLoadingImpl();
+
+  @override
+  String toString() {
+    return 'ContactCategoriesState.addLoading()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddCategoryLoadingImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactCategoriesResponseModel> categories)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
+  }) {
+    return addLoading();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
+  }) {
+    return addLoading?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
+    required TResult orElse(),
+  }) {
+    if (addLoading != null) {
+      return addLoading();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
+  }) {
+    return addLoading(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
+  }) {
+    return addLoading?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
+    required TResult orElse(),
+  }) {
+    if (addLoading != null) {
+      return addLoading(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddCategoryLoading implements ContactCategoriesState {
+  const factory AddCategoryLoading() = _$AddCategoryLoadingImpl;
+}
+
+/// @nodoc
+abstract class _$$AddCategorySuccessImplCopyWith<$Res> {
+  factory _$$AddCategorySuccessImplCopyWith(_$AddCategorySuccessImpl value,
+          $Res Function(_$AddCategorySuccessImpl) then) =
+      __$$AddCategorySuccessImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$AddCategorySuccessImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$AddCategorySuccessImpl>
+    implements _$$AddCategorySuccessImplCopyWith<$Res> {
+  __$$AddCategorySuccessImplCopyWithImpl(_$AddCategorySuccessImpl _value,
+      $Res Function(_$AddCategorySuccessImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$AddCategorySuccessImpl implements AddCategorySuccess {
+  const _$AddCategorySuccessImpl();
+
+  @override
+  String toString() {
+    return 'ContactCategoriesState.addSuccess()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$AddCategorySuccessImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactCategoriesResponseModel> categories)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
+  }) {
+    return addSuccess();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
+  }) {
+    return addSuccess?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
+    required TResult orElse(),
+  }) {
+    if (addSuccess != null) {
+      return addSuccess();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
+  }) {
+    return addSuccess(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
+  }) {
+    return addSuccess?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
+    required TResult orElse(),
+  }) {
+    if (addSuccess != null) {
+      return addSuccess(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddCategorySuccess implements ContactCategoriesState {
+  const factory AddCategorySuccess() = _$AddCategorySuccessImpl;
+}
+
+/// @nodoc
+abstract class _$$AddCategoryErrorImplCopyWith<$Res> {
+  factory _$$AddCategoryErrorImplCopyWith(_$AddCategoryErrorImpl value,
+          $Res Function(_$AddCategoryErrorImpl) then) =
+      __$$AddCategoryErrorImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({String message});
+}
+
+/// @nodoc
+class __$$AddCategoryErrorImplCopyWithImpl<$Res>
+    extends _$ContactCategoriesStateCopyWithImpl<$Res, _$AddCategoryErrorImpl>
+    implements _$$AddCategoryErrorImplCopyWith<$Res> {
+  __$$AddCategoryErrorImplCopyWithImpl(_$AddCategoryErrorImpl _value,
+      $Res Function(_$AddCategoryErrorImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? message = null,
+  }) {
+    return _then(_$AddCategoryErrorImpl(
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$AddCategoryErrorImpl implements AddCategoryError {
+  const _$AddCategoryErrorImpl({required this.message});
+
+  @override
+  final String message;
+
+  @override
+  String toString() {
+    return 'ContactCategoriesState.addError(message: $message)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$AddCategoryErrorImpl &&
+            (identical(other.message, message) || other.message == message));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, message);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$AddCategoryErrorImplCopyWith<_$AddCategoryErrorImpl> get copyWith =>
+      __$$AddCategoryErrorImplCopyWithImpl<_$AddCategoryErrorImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(List<ContactCategoriesResponseModel> categories)
+        loaded,
+    required TResult Function(String message) error,
+    required TResult Function() addLoading,
+    required TResult Function() addSuccess,
+    required TResult Function(String message) addError,
+  }) {
+    return addError(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult? Function(String message)? error,
+    TResult? Function()? addLoading,
+    TResult? Function()? addSuccess,
+    TResult? Function(String message)? addError,
+  }) {
+    return addError?.call(message);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(List<ContactCategoriesResponseModel> categories)? loaded,
+    TResult Function(String message)? error,
+    TResult Function()? addLoading,
+    TResult Function()? addSuccess,
+    TResult Function(String message)? addError,
+    required TResult orElse(),
+  }) {
+    if (addError != null) {
+      return addError(message);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(ContactCategoriesInitial value) initial,
+    required TResult Function(ContactCategoriesLoading value) loading,
+    required TResult Function(ContactCategoriesLoaded value) loaded,
+    required TResult Function(ContactCategoriesError value) error,
+    required TResult Function(AddCategoryLoading value) addLoading,
+    required TResult Function(AddCategorySuccess value) addSuccess,
+    required TResult Function(AddCategoryError value) addError,
+  }) {
+    return addError(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(ContactCategoriesInitial value)? initial,
+    TResult? Function(ContactCategoriesLoading value)? loading,
+    TResult? Function(ContactCategoriesLoaded value)? loaded,
+    TResult? Function(ContactCategoriesError value)? error,
+    TResult? Function(AddCategoryLoading value)? addLoading,
+    TResult? Function(AddCategorySuccess value)? addSuccess,
+    TResult? Function(AddCategoryError value)? addError,
+  }) {
+    return addError?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ContactCategoriesInitial value)? initial,
+    TResult Function(ContactCategoriesLoading value)? loading,
+    TResult Function(ContactCategoriesLoaded value)? loaded,
+    TResult Function(ContactCategoriesError value)? error,
+    TResult Function(AddCategoryLoading value)? addLoading,
+    TResult Function(AddCategorySuccess value)? addSuccess,
+    TResult Function(AddCategoryError value)? addError,
+    required TResult orElse(),
+  }) {
+    if (addError != null) {
+      return addError(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class AddCategoryError implements ContactCategoriesState {
+  const factory AddCategoryError({required final String message}) =
+      _$AddCategoryErrorImpl;
+
+  String get message;
+  @JsonKey(ignore: true)
+  _$$AddCategoryErrorImplCopyWith<_$AddCategoryErrorImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

@@ -7,12 +7,6 @@ version: 1.0.0+1
 environment:
   sdk: ^3.9.0
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
   async:
   cupertino_icons: ^1.0.8
@@ -159,8 +153,8 @@ dev_dependencies:
   json_serializable: ^6.7.1 # JSON serialization code generator
   hive_generator: ^2.0.1 # Generates TypeAdapters for Hive
   injectable_generator: ^2.6.2 # Dependency injection code generator
-  retrofit_generator: 7.0.8 # Generator for Retrofit-based HTTP client
-  flutter_lints: ^4.0.0 # Downgraded for compatibility
+  # retrofit_generator: ^8.2.0 
+  analyzer: ^6.4.1
 
   # Web Support
   build_web_compilers: ^4.0.11 # Wraps dart2js and DDC compilers
@@ -173,58 +167,3 @@ flutter_intl:
   main_locale: en
   arb_dir: lib/l10n
   output_dir: lib/generated
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
-flutter:
-  generate: true
-
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
-  uses-material-design: true
-
-  assets:
-    - assets/images/
-    - assets/svgs/
-
-  fonts:
-    - family: Cairo
-      fonts:
-        - asset: assets/fonts/Cairo-Black.ttf
-          weight: 900
-        - asset: assets/fonts/Cairo-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/Cairo-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/Cairo-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Cairo-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Cairo-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Cairo-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Cairo-ExtraLight.ttf
-          weight: 200
-
-    - family: Alexandria
-      fonts:
-        - asset: assets/fonts/Alexandria-Black.ttf
-          weight: 900
-        - asset: assets/fonts/Alexandria-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/Alexandria-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/Alexandria-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Alexandria-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Alexandria-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Alexandria-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Alexandria-ExtraLight.ttf
-          weight: 200

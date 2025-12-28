@@ -17,7 +17,7 @@ class AgoraService {
   bool _isMuted = false;
   bool _isVideoEnabled = true;
   bool _isSpeakerEnabled = true;
-  
+
   // Callbacks
   Function(int remoteUid)? onRemoteUserJoined;
   Function(int remoteUid)? onRemoteUserLeft;
@@ -41,10 +41,12 @@ class AgoraService {
 
     try {
       _engine = createAgoraRtcEngine();
-      await _engine!.initialize(RtcEngineContext(
-        appId: AgoraConstants.appId,
-        channelProfile: ChannelProfileType.channelProfileCommunication,
-      ));
+      await _engine!.initialize(
+        RtcEngineContext(
+          appId: AgoraConstants.appId,
+          channelProfile: ChannelProfileType.channelProfileCommunication,
+        ),
+      );
 
       // Enable video
       await _engine!.enableVideo();
@@ -60,9 +62,14 @@ class AgoraService {
           onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
             onRemoteUserJoined?.call(remoteUid);
           },
-          onUserOffline: (RtcConnection connection, int remoteUid, UserOfflineReasonType reason) {
-            onRemoteUserLeft?.call(remoteUid);
-          },
+          onUserOffline:
+              (
+                RtcConnection connection,
+                int remoteUid,
+                UserOfflineReasonType reason,
+              ) {
+                onRemoteUserLeft?.call(remoteUid);
+              },
           onLeaveChannel: (RtcConnection connection, RtcStats stats) {
             _isJoined = false;
             _localUid = null;
@@ -81,12 +88,28 @@ class AgoraService {
     }
   }
 
+  Future<bool>? _permissionRequest;
+
   /// Request permissions for camera and microphone
   Future<bool> requestPermissions() async {
-    final cameraStatus = await Permission.camera.request();
-    final microphoneStatus = await Permission.microphone.request();
+    if (_permissionRequest != null) return _permissionRequest!;
 
-    return cameraStatus.isGranted && microphoneStatus.isGranted;
+    _permissionRequest = _performRequestPermissions();
+    try {
+      return await _permissionRequest!;
+    } finally {
+      _permissionRequest = null;
+    }
+  }
+
+  Future<bool> _performRequestPermissions() async {
+    final statuses = await [
+      Permission.camera,
+      Permission.microphone,
+    ].request();
+
+    return statuses[Permission.camera] == PermissionStatus.granted &&
+        statuses[Permission.microphone] == PermissionStatus.granted;
   }
 
   /// Join a channel
@@ -105,6 +128,7 @@ class AgoraService {
     // Request permissions
     final hasPermissions = await requestPermissions();
     if (!hasPermissions) {
+      onError?.call("Permissions not granted");
       return false;
     }
 
@@ -119,20 +143,27 @@ class AgoraService {
         options: const ChannelMediaOptions(
           clientRoleType: ClientRoleType.clientRoleBroadcaster,
           channelProfile: ChannelProfileType.channelProfileCommunication,
+          publishMicrophoneTrack: true,
+          publishCameraTrack: true,
+          autoSubscribeAudio: true,
+          autoSubscribeVideo: true,
         ),
       );
 
       return true;
     } catch (e) {
       debugPrint('Error joining channel: $e');
+      onError?.call(e.toString());
       return false;
     }
   }
 
   /// Leave the channel
   Future<void> leaveChannel() async {
-    if (_engine != null && _isJoined) {
-      await _engine!.leaveChannel();
+    if (_engine != null) {
+      if (_isJoined) {
+        await _engine!.leaveChannel();
+      }
       _isJoined = false;
       _localUid = null;
       _channelName = null;
@@ -160,7 +191,9 @@ class AgoraService {
 
     try {
       _isVideoEnabled = !_isVideoEnabled;
+      // Use both muteLocalVideoStream and enableLocalVideo for better compatibility
       await _engine!.muteLocalVideoStream(!_isVideoEnabled);
+      await _engine!.enableLocalVideo(_isVideoEnabled);
       return true;
     } catch (e) {
       debugPrint('Error toggling video: $e');
@@ -174,6 +207,7 @@ class AgoraService {
 
     try {
       _isSpeakerEnabled = !_isSpeakerEnabled;
+      // Some devices require a slight delay or being in joined state
       await _engine!.setEnableSpeakerphone(_isSpeakerEnabled);
       return true;
     } catch (e) {
@@ -199,10 +233,11 @@ class AgoraService {
   Future<void> dispose() async {
     if (_engine != null) {
       await leaveChannel();
+      // Wait a bit for leave channel to process
+      await Future.delayed(const Duration(milliseconds: 200));
       await _engine!.release();
       _engine = null;
       _isInitialized = false;
     }
   }
 }
-

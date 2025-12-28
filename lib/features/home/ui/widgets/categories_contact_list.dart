@@ -4,17 +4,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart';
-import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/add_simple_contact_dialog.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_category_dialog.dart';
 
-class QuickContactList extends StatefulWidget {
-  const QuickContactList({super.key});
+class CategoriesContactList extends StatefulWidget {
+  const CategoriesContactList({super.key});
 
   @override
-  State<QuickContactList> createState() => _QuickContactListState();
+  State<CategoriesContactList> createState() => _CategoriesContactListState();
 }
 
-class _QuickContactListState extends State<QuickContactList> {
+class _CategoriesContactListState extends State<CategoriesContactList> {
   int selectedIndex = 0;
 
   @override
@@ -33,21 +32,7 @@ class _QuickContactListState extends State<QuickContactList> {
         // Build categories list with "الكل" (All) as first item
         final List<String> categories = ['الكل'];
 
-        state.when(
-          initial: () {
-            // // Use default categories initially
-            // categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
-            const Center(
-              child: CircularProgressIndicator(),
-            );
-          },
-          loading: () {
-            // // Show default categories while loading
-            // categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
-            const Center(
-              child: CircularProgressIndicator(),
-            );
-          },
+        state.maybeWhen(
           loaded: (apiCategories) {
             // Add API categories to the list
             for (var category in apiCategories) {
@@ -55,15 +40,8 @@ class _QuickContactListState extends State<QuickContactList> {
                 categories.add(category.name!);
               }
             }
-            // If no categories from API, use defaults
-            if (categories.length == 1) {
-              //categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
-            }
           },
-          error: (_) {
-            // On error, use default categories
-            //categories.addAll(['العائلة', 'الاصدقاء', 'المنزل', 'العمل']);
-          },
+          orElse: () {},
         );
 
         return SizedBox(
@@ -78,12 +56,14 @@ class _QuickContactListState extends State<QuickContactList> {
                   onTap: () async {
                     final result = await showDialog(
                       context: context,
-                      builder: (context) => const AddSimpleContactDialog(),
+                      builder: (context) => const AddCategoryDialog(),
                     );
                     if (result == true && mounted) {
-                      context.read<ContactsCubit>().getAllContacts(
-                        isRefresh: true,
-                      );
+                      context
+                          .read<ContactCategoriesCubit>()
+                          .getContactCategories(
+                            isRefresh: true,
+                          );
                     }
                   },
                   child: Container(

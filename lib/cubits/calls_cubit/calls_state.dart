@@ -6,23 +6,34 @@ part 'calls_state.freezed.dart';
 
 @freezed
 class CallsState with _$CallsState {
-  const factory CallsState.initial() = Initial;
-  const factory CallsState.loading() = Loading;
+  const factory CallsState.initial() = _Initial;
+  const factory CallsState.loading() = _Loading;
   const factory CallsState.loaded({
     required List<CallSessionResponseModel> calls,
-  }) = Loaded;
-  const factory CallsState.error({required String message}) = Error;
+  }) = _Loaded;
+  const factory CallsState.error({required String message}) = _Error;
 
   // Start call states
-  const factory CallsState.startCallLoading() = StartCallLoading;
+  const factory CallsState.startCallLoading() = _StartCallLoading;
   const factory CallsState.startCallSuccess({
     required CallSessionResponseModel callSession,
-  }) = StartCallSuccess;
-  const factory CallsState.startCallError({required String message}) = StartCallError;
+  }) = _StartCallSuccess;
+  const factory CallsState.startCallError({required String message}) =
+      _StartCallError;
 
   // End call states
-  const factory CallsState.endCallLoading() = EndCallLoading;
-  const factory CallsState.endCallSuccess() = EndCallSuccess;
-  const factory CallsState.endCallError({required String message}) = EndCallError;
-}
+  const factory CallsState.endCallLoading() = _EndCallLoading;
+  const factory CallsState.endCallSuccess({
+    CallSessionResponseModel? callSession,
+  }) = _EndCallSuccess;
+  const factory CallsState.endCallError({required String message}) =
+      _EndCallError;
 
+  // Call details states
+  const factory CallsState.callDetailsLoading() = _CallDetailsLoading;
+  const factory CallsState.callDetailsSuccess({
+    required CallSessionResponseModel callSession,
+  }) = _CallDetailsSuccess;
+  const factory CallsState.callDetailsError({required String message}) =
+      _CallDetailsError;
+}

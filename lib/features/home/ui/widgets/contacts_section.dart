@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/router/routes.dart';
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
     as contacts_state;
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
-    as calls_state;
-import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
@@ -33,72 +30,53 @@ class _ContactsSectionState extends State<ContactsSection> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CallsCubit, calls_state.CallsState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          startCallSuccess: (callSession) {
-            context.pushNamed(
-              videoCallPageRoute,
-              arguments: {
-                'callSession': callSession,
-                'isVideoCall': callSession.type == 'video',
-              },
-            );
-          },
-          startCallError: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
-          },
-          orElse: () {},
-        );
-      },
-      child: BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
-        buildWhen: (previous, current) =>
-            current is contacts_state.Loading ||
-            current is contacts_state.Loaded ||
-            current is contacts_state.Error,
-        builder: (context, state) {
-          return state.maybeWhen(
-            loading: () => SizedBox(
-              height: 90.h,
+    return BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
+      buildWhen: (previous, current) => current.maybeMap(
+        loading: (_) => true,
+        loaded: (_) => true,
+        error: (_) => true,
+        orElse: () => false,
+      ),
+      builder: (context, state) {
+        return state.maybeWhen(
+          loading: () => SizedBox(
+            height: 90.h,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.zero,
+              itemCount: 5,
+              separatorBuilder: (context, index) => SizedBox(width: 12.w),
+              itemBuilder: (context, index) => _buildSkeletonItem(),
+            ),
+          ),
+          loaded: (contacts) {
+            return Container(
+              height: 95.h,
+              alignment: Alignment.centerRight,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.zero,
-                itemCount: 5,
+                itemCount: contacts.length,
                 separatorBuilder: (context, index) => SizedBox(width: 12.w),
-                itemBuilder: (context, index) => _buildSkeletonItem(),
+                itemBuilder: (context, index) {
+                  // if (index == 0) {
+                  //   return _buildAllItem();
+                  // }
+                  final contact = contacts[index];
+                  return _buildContactItem(context, contact);
+                },
               ),
+            );
+          },
+          error: (message) => Center(
+            child: Text(
+              message,
+              style: TextStyle(color: Colors.red, fontSize: 12.sp),
             ),
-            loaded: (contacts) {
-              return Container(
-                height: 95.h,
-                alignment: Alignment.centerRight,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.zero,
-                  itemCount: contacts.length,
-                  separatorBuilder: (context, index) => SizedBox(width: 12.w),
-                  itemBuilder: (context, index) {
-                    // if (index == 0) {
-                    //   return _buildAllItem();
-                    // }
-                    final contact = contacts[index];
-                    return _buildContactItem(context, contact);
-                  },
-                ),
-              );
-            },
-            error: (message) => Center(
-              child: Text(
-                message,
-                style: TextStyle(color: Colors.red, fontSize: 12.sp),
-              ),
-            ),
-            orElse: () => const SizedBox.shrink(),
-          );
-        },
-      ),
+          ),
+          orElse: () => const SizedBox.shrink(),
+        );
+      },
     );
   }
 

@@ -12,35 +12,39 @@ class ScheduledCubit extends Cubit<ScheduledState> {
   final ScheduledRepository _scheduledRepository = di<ScheduledRepository>();
 
   Future<void> getScheduledCalls({bool isRefresh = false}) async {
-    if (state is Loading) return;
+    final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
+    if (isLoading) return;
 
-    final currentState = state;
     int pageToFetch = 1;
     List<ScheduledCallModel> currentCalls = [];
 
-    if (!isRefresh && currentState is Loaded) {
-      if (currentState.hasReachedMax) return;
-      pageToFetch = currentState.currentPage + 1;
-      currentCalls = currentState.scheduledCalls;
-    }
+    state.mapOrNull(
+      loaded: (s) {
+        if (s.hasReachedMax && !isRefresh) return;
+        pageToFetch = isRefresh ? 1 : s.currentPage + 1;
+        currentCalls = s.scheduledCalls;
+      },
+    );
 
-    if (isRefresh || currentState is! Loaded) {
+    if (isRefresh || state.mapOrNull(loaded: (_) => false) == null) {
       emit(const ScheduledState.loading());
     }
 
     try {
-      final response = await _scheduledRepository.getAllScheduledCalls(pageToFetch);
-      
-      final newData = response.data ?? [];
-      final allCalls = isRefresh 
-          ? newData 
-          : [...currentCalls, ...newData];
+      final response = await _scheduledRepository.getAllScheduledCalls(
+        pageToFetch,
+      );
 
-      emit(ScheduledState.loaded(
-        scheduledCalls: allCalls,
-        hasReachedMax: response.nextPageUrl == null,
-        currentPage: response.currentPage ?? 1,
-      ));
+      final newData = response.data ?? [];
+      final allCalls = isRefresh ? newData : [...currentCalls, ...newData];
+
+      emit(
+        ScheduledState.loaded(
+          scheduledCalls: allCalls,
+          hasReachedMax: response.nextPageUrl == null,
+          currentPage: response.currentPage ?? 1,
+        ),
+      );
     } catch (e) {
       emit(ScheduledState.error(message: e.toString()));
     }
@@ -67,8 +71,9 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.scheduleCall(requestBody);
       emit(ScheduledState.addScheduleSuccess(response: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ?? 
-          e.message ?? 
+      final errorMessage =
+          e.response?.data?['message'] ??
+          e.message ??
           'Failed to schedule call. Please try again.';
       emit(ScheduledState.addScheduleError(message: errorMessage));
     } catch (e) {
@@ -83,7 +88,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.acceptScheduledCall(id);
       emit(const ScheduledState.acceptCallSuccess());
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to accept call. Please try again.';
       emit(ScheduledState.acceptCallError(message: errorMessage));
@@ -99,7 +105,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.rejectScheduledCall(id);
       emit(const ScheduledState.rejectCallSuccess());
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to reject call. Please try again.';
       emit(ScheduledState.rejectCallError(message: errorMessage));
@@ -121,7 +128,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       );
       emit(const ScheduledState.updateDurationSuccess());
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to update duration. Please try again.';
       emit(ScheduledState.updateDurationError(message: errorMessage));
@@ -137,7 +145,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.cancelScheduledCall(id);
       emit(const ScheduledState.cancelCallSuccess());
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to cancel call. Please try again.';
       emit(ScheduledState.cancelCallError(message: errorMessage));
@@ -153,7 +162,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.getScheduledCallDetails(id);
       emit(ScheduledState.getCallDetailsSuccess(call: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load call details. Please try again.';
       emit(ScheduledState.getCallDetailsError(message: errorMessage));
@@ -169,7 +179,8 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.getScheduledCallsCalendar();
       emit(ScheduledState.calendarSuccess(calendar: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load calendar. Please try again.';
       emit(ScheduledState.calendarError(message: errorMessage));

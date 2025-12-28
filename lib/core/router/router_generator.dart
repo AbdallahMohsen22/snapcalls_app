@@ -22,6 +22,7 @@ import 'package:snapcalls_app/features/settings/presentation/views/technical_sup
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -46,7 +47,6 @@ class AppRouters {
       case onBoardingRoute:
         return _buildRoute(const OnboardingView(), isIOS, settings);
 
-
       case loginPageRoute:
         return _buildRoute(
           const LoginView(),
@@ -54,24 +54,22 @@ class AppRouters {
           settings,
         );
 
-        case registerPageRoute:
+      case registerPageRoute:
         return _buildRoute(
           const RegisterView(),
           isIOS,
           settings,
         );
 
-        case otpPageRoute:
+      case otpPageRoute:
         return _buildRoute(
           const OtpVerification(),
           isIOS,
           settings,
         );
 
-
       case bottomNavBarPageRoute:
         return _buildRoute(const NavBar(), isIOS, settings);
-
 
       case firstBookingPageRoute:
         return _buildRoute(const FirstStepBookingView(), isIOS, settings);
@@ -94,17 +92,20 @@ class AppRouters {
 
       case mergeContactPageRoute:
         return _buildRoute(const MergeContactView(), isIOS, settings);
-        
+
       case scheduledPageRoute:
         return _buildRoute(const ScheduledView(), isIOS, settings);
 
-       case callsPageRoute:
+      case scheduledCallDetailsPageRoute:
+        return _buildRoute(const ScheduledCallDetailsView(), isIOS, settings);
+
+      case callsPageRoute:
         return _buildRoute(const CallsView(), isIOS, settings);
 
-       case activeCallPageRoute:
+      case activeCallPageRoute:
         return _buildRoute(const ActiveCallView(), isIOS, settings);
 
-       case videoCallPageRoute:
+      case videoCallPageRoute:
         final args = settings.arguments as Map<String, dynamic>;
         final callSession = args['callSession'] as CallSessionResponseModel;
         final isVideoCall = args['isVideoCall'] as bool? ?? true;
@@ -116,14 +117,14 @@ class AppRouters {
           isIOS,
           settings,
         );
-        
-       case groupsPageRoute:
+
+      case groupsPageRoute:
         return _buildRoute(const GroupsView(), isIOS, settings);
 
-       case userProfilePageRoute:
+      case userProfilePageRoute:
         return _buildRoute(const UserProfileView(), isIOS, settings);
 
-       case chatPageRoute:
+      case chatPageRoute:
         return _buildRoute(const ChatView(), isIOS, settings);
 
       default:

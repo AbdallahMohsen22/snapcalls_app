@@ -10,7 +10,8 @@ class CallsCubit extends Cubit<CallsState> {
   final CallRepository _callRepository = di<CallRepository>();
 
   Future<void> getCallHistory({bool isRefresh = false}) async {
-    if (state is Loading) return;
+    final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
+    if (isLoading) return;
 
     if (!isRefresh) {
       emit(const CallsState.loading());
@@ -20,7 +21,8 @@ class CallsCubit extends Cubit<CallsState> {
       final response = await _callRepository.getCallHistory();
       emit(CallsState.loaded(calls: response.data));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load call history. Please try again.';
       emit(CallsState.error(message: errorMessage));
@@ -44,7 +46,8 @@ class CallsCubit extends Cubit<CallsState> {
       );
       emit(CallsState.startCallSuccess(callSession: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to start call. Please try again.';
       emit(CallsState.startCallError(message: errorMessage));
@@ -57,10 +60,11 @@ class CallsCubit extends Cubit<CallsState> {
     emit(const CallsState.endCallLoading());
 
     try {
-      await _callRepository.endCallSession(sessionId);
-      emit(const CallsState.endCallSuccess());
+      final response = await _callRepository.endCallSession(sessionId);
+      emit(CallsState.endCallSuccess(callSession: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to end call. Please try again.';
       emit(CallsState.endCallError(message: errorMessage));
@@ -68,5 +72,21 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.endCallError(message: e.toString()));
     }
   }
-}
 
+  Future<void> getCallDetails(int sessionId) async {
+    emit(const CallsState.callDetailsLoading());
+
+    try {
+      final response = await _callRepository.getCallDetails(sessionId);
+      emit(CallsState.callDetailsSuccess(callSession: response));
+    } on DioException catch (e) {
+      final errorMessage =
+          e.response?.data?['message'] ??
+          e.message ??
+          'Failed to load call details. Please try again.';
+      emit(CallsState.callDetailsError(message: errorMessage));
+    } catch (e) {
+      emit(CallsState.callDetailsError(message: e.toString()));
+    }
+  }
+}

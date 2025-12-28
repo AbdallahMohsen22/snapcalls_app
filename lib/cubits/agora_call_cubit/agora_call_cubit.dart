@@ -59,29 +59,21 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
   Future<void> toggleMute() async {
     final success = await _agoraService.toggleMute();
     if (success) {
-      emit(AgoraCallState.muted(isMuted: _agoraService.isMuted));
+      emit(AgoraCallState.muted(_agoraService.isMuted));
     }
   }
 
   Future<void> toggleVideo() async {
     final success = await _agoraService.toggleVideo();
     if (success) {
-      emit(
-        AgoraCallState.videoToggled(
-          isVideoEnabled: _agoraService.isVideoEnabled,
-        ),
-      );
+      emit(AgoraCallState.videoToggled(_agoraService.isVideoEnabled));
     }
   }
 
   Future<void> toggleSpeaker() async {
     final success = await _agoraService.toggleSpeaker();
     if (success) {
-      emit(
-        AgoraCallState.speakerToggled(
-          isSpeakerEnabled: _agoraService.isSpeakerEnabled,
-        ),
-      );
+      emit(AgoraCallState.speakerToggled(_agoraService.isSpeakerEnabled));
     }
   }
 
@@ -93,11 +85,11 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
   }
 
   void onRemoteUserJoined(int remoteUid) {
-    emit(AgoraCallState.remoteUserJoined(remoteUid: remoteUid));
+    emit(AgoraCallState.remoteUserJoined(remoteUid));
   }
 
   void onRemoteUserLeft(int remoteUid) {
-    emit(AgoraCallState.remoteUserLeft(remoteUid: remoteUid));
+    emit(AgoraCallState.remoteUserLeft(remoteUid));
   }
 
   @override

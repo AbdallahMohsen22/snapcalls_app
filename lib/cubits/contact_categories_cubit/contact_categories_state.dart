@@ -5,16 +5,19 @@ part 'contact_categories_state.freezed.dart';
 
 @freezed
 class ContactCategoriesState with _$ContactCategoriesState {
-  const factory ContactCategoriesState.initial() = _Initial;
-  const factory ContactCategoriesState.loading() = _Loading;
+  const factory ContactCategoriesState.initial() = ContactCategoriesInitial;
+  const factory ContactCategoriesState.loading() = ContactCategoriesLoading;
   const factory ContactCategoriesState.loaded({
     required List<ContactCategoriesResponseModel> categories,
-  }) = _Loaded;
+  }) = ContactCategoriesLoaded;
   const factory ContactCategoriesState.error({
     required String message,
-  }) = _Error;
+  }) = ContactCategoriesError;
+
+  // Add category states
+  const factory ContactCategoriesState.addLoading() = AddCategoryLoading;
+  const factory ContactCategoriesState.addSuccess() = AddCategorySuccess;
+  const factory ContactCategoriesState.addError({
+    required String message,
+  }) = AddCategoryError;
 }
-
-
-
-

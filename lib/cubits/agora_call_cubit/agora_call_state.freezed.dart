@@ -70,53 +70,53 @@ mixin _$AgoraCallState {
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -158,7 +158,7 @@ class __$$InitialImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$InitialImpl implements Initial {
+class _$InitialImpl implements _Initial {
   const _$InitialImpl();
 
   @override
@@ -242,19 +242,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return initial(this);
   }
@@ -262,19 +262,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return initial?.call(this);
   }
@@ -282,19 +282,19 @@ class _$InitialImpl implements Initial {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (initial != null) {
@@ -304,8 +304,8 @@ class _$InitialImpl implements Initial {
   }
 }
 
-abstract class Initial implements AgoraCallState {
-  const factory Initial() = _$InitialImpl;
+abstract class _Initial implements AgoraCallState {
+  const factory _Initial() = _$InitialImpl;
 }
 
 /// @nodoc
@@ -326,7 +326,7 @@ class __$$InitializingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$InitializingImpl implements Initializing {
+class _$InitializingImpl implements _Initializing {
   const _$InitializingImpl();
 
   @override
@@ -410,19 +410,19 @@ class _$InitializingImpl implements Initializing {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return initializing(this);
   }
@@ -430,19 +430,19 @@ class _$InitializingImpl implements Initializing {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return initializing?.call(this);
   }
@@ -450,19 +450,19 @@ class _$InitializingImpl implements Initializing {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (initializing != null) {
@@ -472,8 +472,8 @@ class _$InitializingImpl implements Initializing {
   }
 }
 
-abstract class Initializing implements AgoraCallState {
-  const factory Initializing() = _$InitializingImpl;
+abstract class _Initializing implements AgoraCallState {
+  const factory _Initializing() = _$InitializingImpl;
 }
 
 /// @nodoc
@@ -494,7 +494,7 @@ class __$$JoiningImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$JoiningImpl implements Joining {
+class _$JoiningImpl implements _Joining {
   const _$JoiningImpl();
 
   @override
@@ -578,19 +578,19 @@ class _$JoiningImpl implements Joining {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return joining(this);
   }
@@ -598,19 +598,19 @@ class _$JoiningImpl implements Joining {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return joining?.call(this);
   }
@@ -618,19 +618,19 @@ class _$JoiningImpl implements Joining {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (joining != null) {
@@ -640,8 +640,8 @@ class _$JoiningImpl implements Joining {
   }
 }
 
-abstract class Joining implements AgoraCallState {
-  const factory Joining() = _$JoiningImpl;
+abstract class _Joining implements AgoraCallState {
+  const factory _Joining() = _$JoiningImpl;
 }
 
 /// @nodoc
@@ -682,7 +682,7 @@ class __$$JoinedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$JoinedImpl implements Joined {
+class _$JoinedImpl implements _Joined {
   const _$JoinedImpl({required this.channelName, required this.localUid});
 
   @override
@@ -782,19 +782,19 @@ class _$JoinedImpl implements Joined {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return joined(this);
   }
@@ -802,19 +802,19 @@ class _$JoinedImpl implements Joined {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return joined?.call(this);
   }
@@ -822,19 +822,19 @@ class _$JoinedImpl implements Joined {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (joined != null) {
@@ -844,8 +844,8 @@ class _$JoinedImpl implements Joined {
   }
 }
 
-abstract class Joined implements AgoraCallState {
-  const factory Joined(
+abstract class _Joined implements AgoraCallState {
+  const factory _Joined(
       {required final String channelName,
       required final int localUid}) = _$JoinedImpl;
 
@@ -874,7 +874,7 @@ class __$$LeavingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LeavingImpl implements Leaving {
+class _$LeavingImpl implements _Leaving {
   const _$LeavingImpl();
 
   @override
@@ -958,19 +958,19 @@ class _$LeavingImpl implements Leaving {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return leaving(this);
   }
@@ -978,19 +978,19 @@ class _$LeavingImpl implements Leaving {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return leaving?.call(this);
   }
@@ -998,19 +998,19 @@ class _$LeavingImpl implements Leaving {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (leaving != null) {
@@ -1020,8 +1020,8 @@ class _$LeavingImpl implements Leaving {
   }
 }
 
-abstract class Leaving implements AgoraCallState {
-  const factory Leaving() = _$LeavingImpl;
+abstract class _Leaving implements AgoraCallState {
+  const factory _Leaving() = _$LeavingImpl;
 }
 
 /// @nodoc
@@ -1041,7 +1041,7 @@ class __$$LeftImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LeftImpl implements Left {
+class _$LeftImpl implements _Left {
   const _$LeftImpl();
 
   @override
@@ -1125,19 +1125,19 @@ class _$LeftImpl implements Left {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return left(this);
   }
@@ -1145,19 +1145,19 @@ class _$LeftImpl implements Left {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return left?.call(this);
   }
@@ -1165,19 +1165,19 @@ class _$LeftImpl implements Left {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (left != null) {
@@ -1187,8 +1187,8 @@ class _$LeftImpl implements Left {
   }
 }
 
-abstract class Left implements AgoraCallState {
-  const factory Left() = _$LeftImpl;
+abstract class _Left implements AgoraCallState {
+  const factory _Left() = _$LeftImpl;
 }
 
 /// @nodoc
@@ -1224,7 +1224,7 @@ class __$$ErrorImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ErrorImpl implements Error {
+class _$ErrorImpl implements _Error {
   const _$ErrorImpl({required this.message});
 
   @override
@@ -1319,19 +1319,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return error(this);
   }
@@ -1339,19 +1339,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return error?.call(this);
   }
@@ -1359,19 +1359,19 @@ class _$ErrorImpl implements Error {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -1381,8 +1381,8 @@ class _$ErrorImpl implements Error {
   }
 }
 
-abstract class Error implements AgoraCallState {
-  const factory Error({required final String message}) = _$ErrorImpl;
+abstract class _Error implements AgoraCallState {
+  const factory _Error({required final String message}) = _$ErrorImpl;
 
   String get message;
   @JsonKey(ignore: true)
@@ -1413,7 +1413,7 @@ class __$$MutedImplCopyWithImpl<$Res>
     Object? isMuted = null,
   }) {
     return _then(_$MutedImpl(
-      isMuted: null == isMuted
+      null == isMuted
           ? _value.isMuted
           : isMuted // ignore: cast_nullable_to_non_nullable
               as bool,
@@ -1423,8 +1423,8 @@ class __$$MutedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$MutedImpl implements Muted {
-  const _$MutedImpl({required this.isMuted});
+class _$MutedImpl implements _Muted {
+  const _$MutedImpl(this.isMuted);
 
   @override
   final bool isMuted;
@@ -1518,19 +1518,19 @@ class _$MutedImpl implements Muted {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return muted(this);
   }
@@ -1538,19 +1538,19 @@ class _$MutedImpl implements Muted {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return muted?.call(this);
   }
@@ -1558,19 +1558,19 @@ class _$MutedImpl implements Muted {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (muted != null) {
@@ -1580,8 +1580,8 @@ class _$MutedImpl implements Muted {
   }
 }
 
-abstract class Muted implements AgoraCallState {
-  const factory Muted({required final bool isMuted}) = _$MutedImpl;
+abstract class _Muted implements AgoraCallState {
+  const factory _Muted(final bool isMuted) = _$MutedImpl;
 
   bool get isMuted;
   @JsonKey(ignore: true)
@@ -1612,7 +1612,7 @@ class __$$VideoToggledImplCopyWithImpl<$Res>
     Object? isVideoEnabled = null,
   }) {
     return _then(_$VideoToggledImpl(
-      isVideoEnabled: null == isVideoEnabled
+      null == isVideoEnabled
           ? _value.isVideoEnabled
           : isVideoEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
@@ -1622,8 +1622,8 @@ class __$$VideoToggledImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$VideoToggledImpl implements VideoToggled {
-  const _$VideoToggledImpl({required this.isVideoEnabled});
+class _$VideoToggledImpl implements _VideoToggled {
+  const _$VideoToggledImpl(this.isVideoEnabled);
 
   @override
   final bool isVideoEnabled;
@@ -1718,19 +1718,19 @@ class _$VideoToggledImpl implements VideoToggled {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return videoToggled(this);
   }
@@ -1738,19 +1738,19 @@ class _$VideoToggledImpl implements VideoToggled {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return videoToggled?.call(this);
   }
@@ -1758,19 +1758,19 @@ class _$VideoToggledImpl implements VideoToggled {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (videoToggled != null) {
@@ -1780,9 +1780,8 @@ class _$VideoToggledImpl implements VideoToggled {
   }
 }
 
-abstract class VideoToggled implements AgoraCallState {
-  const factory VideoToggled({required final bool isVideoEnabled}) =
-      _$VideoToggledImpl;
+abstract class _VideoToggled implements AgoraCallState {
+  const factory _VideoToggled(final bool isVideoEnabled) = _$VideoToggledImpl;
 
   bool get isVideoEnabled;
   @JsonKey(ignore: true)
@@ -1813,7 +1812,7 @@ class __$$SpeakerToggledImplCopyWithImpl<$Res>
     Object? isSpeakerEnabled = null,
   }) {
     return _then(_$SpeakerToggledImpl(
-      isSpeakerEnabled: null == isSpeakerEnabled
+      null == isSpeakerEnabled
           ? _value.isSpeakerEnabled
           : isSpeakerEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
@@ -1823,8 +1822,8 @@ class __$$SpeakerToggledImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$SpeakerToggledImpl implements SpeakerToggled {
-  const _$SpeakerToggledImpl({required this.isSpeakerEnabled});
+class _$SpeakerToggledImpl implements _SpeakerToggled {
+  const _$SpeakerToggledImpl(this.isSpeakerEnabled);
 
   @override
   final bool isSpeakerEnabled;
@@ -1920,19 +1919,19 @@ class _$SpeakerToggledImpl implements SpeakerToggled {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return speakerToggled(this);
   }
@@ -1940,19 +1939,19 @@ class _$SpeakerToggledImpl implements SpeakerToggled {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return speakerToggled?.call(this);
   }
@@ -1960,19 +1959,19 @@ class _$SpeakerToggledImpl implements SpeakerToggled {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (speakerToggled != null) {
@@ -1982,8 +1981,8 @@ class _$SpeakerToggledImpl implements SpeakerToggled {
   }
 }
 
-abstract class SpeakerToggled implements AgoraCallState {
-  const factory SpeakerToggled({required final bool isSpeakerEnabled}) =
+abstract class _SpeakerToggled implements AgoraCallState {
+  const factory _SpeakerToggled(final bool isSpeakerEnabled) =
       _$SpeakerToggledImpl;
 
   bool get isSpeakerEnabled;
@@ -2010,7 +2009,7 @@ class __$$CameraSwitchedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$CameraSwitchedImpl implements CameraSwitched {
+class _$CameraSwitchedImpl implements _CameraSwitched {
   const _$CameraSwitchedImpl();
 
   @override
@@ -2094,19 +2093,19 @@ class _$CameraSwitchedImpl implements CameraSwitched {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return cameraSwitched(this);
   }
@@ -2114,19 +2113,19 @@ class _$CameraSwitchedImpl implements CameraSwitched {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return cameraSwitched?.call(this);
   }
@@ -2134,19 +2133,19 @@ class _$CameraSwitchedImpl implements CameraSwitched {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (cameraSwitched != null) {
@@ -2156,8 +2155,8 @@ class _$CameraSwitchedImpl implements CameraSwitched {
   }
 }
 
-abstract class CameraSwitched implements AgoraCallState {
-  const factory CameraSwitched() = _$CameraSwitchedImpl;
+abstract class _CameraSwitched implements AgoraCallState {
+  const factory _CameraSwitched() = _$CameraSwitchedImpl;
 }
 
 /// @nodoc
@@ -2183,7 +2182,7 @@ class __$$RemoteUserJoinedImplCopyWithImpl<$Res>
     Object? remoteUid = null,
   }) {
     return _then(_$RemoteUserJoinedImpl(
-      remoteUid: null == remoteUid
+      null == remoteUid
           ? _value.remoteUid
           : remoteUid // ignore: cast_nullable_to_non_nullable
               as int,
@@ -2193,8 +2192,8 @@ class __$$RemoteUserJoinedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$RemoteUserJoinedImpl implements RemoteUserJoined {
-  const _$RemoteUserJoinedImpl({required this.remoteUid});
+class _$RemoteUserJoinedImpl implements _RemoteUserJoined {
+  const _$RemoteUserJoinedImpl(this.remoteUid);
 
   @override
   final int remoteUid;
@@ -2290,19 +2289,19 @@ class _$RemoteUserJoinedImpl implements RemoteUserJoined {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return remoteUserJoined(this);
   }
@@ -2310,19 +2309,19 @@ class _$RemoteUserJoinedImpl implements RemoteUserJoined {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return remoteUserJoined?.call(this);
   }
@@ -2330,19 +2329,19 @@ class _$RemoteUserJoinedImpl implements RemoteUserJoined {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (remoteUserJoined != null) {
@@ -2352,9 +2351,8 @@ class _$RemoteUserJoinedImpl implements RemoteUserJoined {
   }
 }
 
-abstract class RemoteUserJoined implements AgoraCallState {
-  const factory RemoteUserJoined({required final int remoteUid}) =
-      _$RemoteUserJoinedImpl;
+abstract class _RemoteUserJoined implements AgoraCallState {
+  const factory _RemoteUserJoined(final int remoteUid) = _$RemoteUserJoinedImpl;
 
   int get remoteUid;
   @JsonKey(ignore: true)
@@ -2385,7 +2383,7 @@ class __$$RemoteUserLeftImplCopyWithImpl<$Res>
     Object? remoteUid = null,
   }) {
     return _then(_$RemoteUserLeftImpl(
-      remoteUid: null == remoteUid
+      null == remoteUid
           ? _value.remoteUid
           : remoteUid // ignore: cast_nullable_to_non_nullable
               as int,
@@ -2395,8 +2393,8 @@ class __$$RemoteUserLeftImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$RemoteUserLeftImpl implements RemoteUserLeft {
-  const _$RemoteUserLeftImpl({required this.remoteUid});
+class _$RemoteUserLeftImpl implements _RemoteUserLeft {
+  const _$RemoteUserLeftImpl(this.remoteUid);
 
   @override
   final int remoteUid;
@@ -2492,19 +2490,19 @@ class _$RemoteUserLeftImpl implements RemoteUserLeft {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(Initial value) initial,
-    required TResult Function(Initializing value) initializing,
-    required TResult Function(Joining value) joining,
-    required TResult Function(Joined value) joined,
-    required TResult Function(Leaving value) leaving,
-    required TResult Function(Left value) left,
-    required TResult Function(Error value) error,
-    required TResult Function(Muted value) muted,
-    required TResult Function(VideoToggled value) videoToggled,
-    required TResult Function(SpeakerToggled value) speakerToggled,
-    required TResult Function(CameraSwitched value) cameraSwitched,
-    required TResult Function(RemoteUserJoined value) remoteUserJoined,
-    required TResult Function(RemoteUserLeft value) remoteUserLeft,
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Initializing value) initializing,
+    required TResult Function(_Joining value) joining,
+    required TResult Function(_Joined value) joined,
+    required TResult Function(_Leaving value) leaving,
+    required TResult Function(_Left value) left,
+    required TResult Function(_Error value) error,
+    required TResult Function(_Muted value) muted,
+    required TResult Function(_VideoToggled value) videoToggled,
+    required TResult Function(_SpeakerToggled value) speakerToggled,
+    required TResult Function(_CameraSwitched value) cameraSwitched,
+    required TResult Function(_RemoteUserJoined value) remoteUserJoined,
+    required TResult Function(_RemoteUserLeft value) remoteUserLeft,
   }) {
     return remoteUserLeft(this);
   }
@@ -2512,19 +2510,19 @@ class _$RemoteUserLeftImpl implements RemoteUserLeft {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(Initial value)? initial,
-    TResult? Function(Initializing value)? initializing,
-    TResult? Function(Joining value)? joining,
-    TResult? Function(Joined value)? joined,
-    TResult? Function(Leaving value)? leaving,
-    TResult? Function(Left value)? left,
-    TResult? Function(Error value)? error,
-    TResult? Function(Muted value)? muted,
-    TResult? Function(VideoToggled value)? videoToggled,
-    TResult? Function(SpeakerToggled value)? speakerToggled,
-    TResult? Function(CameraSwitched value)? cameraSwitched,
-    TResult? Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult? Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Initializing value)? initializing,
+    TResult? Function(_Joining value)? joining,
+    TResult? Function(_Joined value)? joined,
+    TResult? Function(_Leaving value)? leaving,
+    TResult? Function(_Left value)? left,
+    TResult? Function(_Error value)? error,
+    TResult? Function(_Muted value)? muted,
+    TResult? Function(_VideoToggled value)? videoToggled,
+    TResult? Function(_SpeakerToggled value)? speakerToggled,
+    TResult? Function(_CameraSwitched value)? cameraSwitched,
+    TResult? Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult? Function(_RemoteUserLeft value)? remoteUserLeft,
   }) {
     return remoteUserLeft?.call(this);
   }
@@ -2532,19 +2530,19 @@ class _$RemoteUserLeftImpl implements RemoteUserLeft {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(Initial value)? initial,
-    TResult Function(Initializing value)? initializing,
-    TResult Function(Joining value)? joining,
-    TResult Function(Joined value)? joined,
-    TResult Function(Leaving value)? leaving,
-    TResult Function(Left value)? left,
-    TResult Function(Error value)? error,
-    TResult Function(Muted value)? muted,
-    TResult Function(VideoToggled value)? videoToggled,
-    TResult Function(SpeakerToggled value)? speakerToggled,
-    TResult Function(CameraSwitched value)? cameraSwitched,
-    TResult Function(RemoteUserJoined value)? remoteUserJoined,
-    TResult Function(RemoteUserLeft value)? remoteUserLeft,
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Initializing value)? initializing,
+    TResult Function(_Joining value)? joining,
+    TResult Function(_Joined value)? joined,
+    TResult Function(_Leaving value)? leaving,
+    TResult Function(_Left value)? left,
+    TResult Function(_Error value)? error,
+    TResult Function(_Muted value)? muted,
+    TResult Function(_VideoToggled value)? videoToggled,
+    TResult Function(_SpeakerToggled value)? speakerToggled,
+    TResult Function(_CameraSwitched value)? cameraSwitched,
+    TResult Function(_RemoteUserJoined value)? remoteUserJoined,
+    TResult Function(_RemoteUserLeft value)? remoteUserLeft,
     required TResult orElse(),
   }) {
     if (remoteUserLeft != null) {
@@ -2554,9 +2552,8 @@ class _$RemoteUserLeftImpl implements RemoteUserLeft {
   }
 }
 
-abstract class RemoteUserLeft implements AgoraCallState {
-  const factory RemoteUserLeft({required final int remoteUid}) =
-      _$RemoteUserLeftImpl;
+abstract class _RemoteUserLeft implements AgoraCallState {
+  const factory _RemoteUserLeft(final int remoteUid) = _$RemoteUserLeftImpl;
 
   int get remoteUid;
   @JsonKey(ignore: true)

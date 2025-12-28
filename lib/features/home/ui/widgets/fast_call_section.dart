@@ -33,99 +33,77 @@ class _FastCallSectionState extends State<FastCallSection> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CallsCubit, calls_state.CallsState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          startCallSuccess: (callSession) {
-            context.pushNamed(
-              videoCallPageRoute,
-              arguments: {
-                'callSession': callSession,
-                'isVideoCall': callSession.type == 'video',
-              },
-            );
-          },
-          startCallError: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
-          },
-          orElse: () {},
-        );
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(bottom: 12.h),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  context.tr.fastCall,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primaryColor,
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.only(bottom: 12.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                context.tr.fastCall,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primaryColor,
                 ),
-                Text(
-                  context.tr.viewAll,
-                  style: CustomTextStyle.k400RegularF12,
-                ),
-              ],
-            ),
+              ),
+              Text(
+                context.tr.viewAll,
+                style: CustomTextStyle.k400RegularF12,
+              ),
+            ],
           ),
-          BlocBuilder<UsersCubit, UsersState>(
-            builder: (context, state) {
-              return state.maybeWhen(
-                loading: () => ListView.separated(
+        ),
+        BlocBuilder<UsersCubit, UsersState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              loading: () => ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 4,
+                separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                itemBuilder: (context, index) => _buildSkeletonItem(),
+              ),
+              loaded: (users) {
+                if (users.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20.h),
+                      child: Text(
+                        "لا توجد مستخدمين",
+                        style: CustomTextStyle.k400RegularF14,
+                      ),
+                    ),
+                  );
+                }
+                final displayUsers = users.take(4).toList();
+                return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
+                  itemCount: displayUsers.length,
                   separatorBuilder: (context, index) => SizedBox(height: 12.h),
-                  itemBuilder: (context, index) => _buildSkeletonItem(),
-                ),
-                loaded: (users) {
-                  if (users.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20.h),
-                        child: Text(
-                          "لا توجد مستخدمين",
-                          style: CustomTextStyle.k400RegularF14,
-                        ),
-                      ),
-                    );
-                  }
-                  final displayUsers = users.take(4).toList();
-                  return ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: displayUsers.length,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 12.h),
-                    itemBuilder: (context, index) {
-                      final user = displayUsers[index];
-                      return _buildUserItem(context, user, index);
-                    },
-                  );
-                },
-                error: (message) => Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 20.h),
-                    child: Text(
-                      message,
-                      style: TextStyle(color: Colors.red, fontSize: 12.sp),
-                    ),
+                  itemBuilder: (context, index) {
+                    final user = displayUsers[index];
+                    return _buildUserItem(context, user, index);
+                  },
+                );
+              },
+              error: (message) => Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20.h),
+                  child: Text(
+                    message,
+                    style: TextStyle(color: Colors.red, fontSize: 12.sp),
                   ),
                 ),
-                orElse: () => const SizedBox.shrink(),
-              );
-            },
-          ),
-        ],
-      ),
+              ),
+              orElse: () => const SizedBox.shrink(),
+            );
+          },
+        ),
+      ],
     );
   }
 

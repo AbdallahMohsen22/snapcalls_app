@@ -15,91 +15,79 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
     as calls_state;
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
+import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 
 class ScheduledCallsList extends StatelessWidget {
   const ScheduledCallsList({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CallsCubit, calls_state.CallsState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          startCallSuccess: (callSession) {
-            context.pushNamed(
-              videoCallPageRoute,
-              arguments: {
-                'callSession': callSession,
-                'isVideoCall': callSession.type == 'video',
-              },
-            );
-          },
-          startCallError: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(message)),
-            );
-          },
-          orElse: () {},
-        );
-      },
-      child: BlocBuilder<ScheduledCubit, ScheduledState>(
-        builder: (context, state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    child: Text(
-                      context.tr.scheduledCalls,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    child: Text(
-                      context.tr.viewAll,
-                      style: CustomTextStyle.k400RegularF12,
-                    ),
-                  ),
-                ],
-              ),
-              state.maybeWhen(
-                loading: () => Skeletonizer(
-                  enabled: true,
-                  child: Column(
-                    children: List.generate(
-                      2,
-                      (index) => Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: _buildScheduledItemPlaceholder(context),
-                      ),
+    return BlocBuilder<ScheduledCubit, ScheduledState>(
+      builder: (context, state) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: 12.h),
+                  child: Text(
+                    context.tr.scheduledCalls,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryColor,
                     ),
                   ),
                 ),
-                loaded: (calls, hasReachedMax, currentPage) {
-                  if (calls.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20.h),
-                        child: Text(
-                          "لا توجد مكالمات مجدولة حالياً",
-                          style: CustomTextStyle.k400RegularF14,
-                        ),
+                Padding(
+                  padding: EdgeInsets.only(bottom: 12.h),
+                  child: Text(
+                    context.tr.viewAll,
+                    style: CustomTextStyle.k400RegularF12,
+                  ),
+                ),
+              ],
+            ),
+            state.maybeWhen(
+              loading: () => Skeletonizer(
+                enabled: true,
+                child: Column(
+                  children: List.generate(
+                    2,
+                    (index) => Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: _buildScheduledItemPlaceholder(context),
+                    ),
+                  ),
+                ),
+              ),
+              loaded: (calls, hasReachedMax, currentPage) {
+                if (calls.isEmpty) {
+                  return Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 20.h),
+                      child: Text(
+                        "لا توجد مكالمات مجدولة حالياً",
+                        style: CustomTextStyle.k400RegularF14,
                       ),
-                    );
-                  }
+                    ),
+                  );
+                }
 
-                  return Column(
-                    children: [
-                      ...calls.map(
-                        (call) => Padding(
-                          padding: EdgeInsets.only(bottom: 10.h),
+                return Column(
+                  children: [
+                    ...calls.map(
+                      (call) => Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: GestureDetector(
+                          onTap: () {
+                            context.pushNamed(
+                              scheduledCallDetailsPageRoute,
+                              arguments: {'callId': call.id},
+                            );
+                          },
                           child: _buildScheduledItem(
                             context,
                             call.receiver?.name ?? "Unknown",
@@ -111,41 +99,42 @@ class ScheduledCallsList extends StatelessWidget {
                                   DateFormatType.shortDateTime,
                                 ) ??
                                 "",
-                            call.receiver?.avatar ?? "https://i.pravatar.cc/150?img=11",
+                            call.receiver?.avatar ??
+                                "https://i.pravatar.cc/150?img=11",
                             call.durationMinutes?.toString() ?? "0",
                             receiverId: call.receiverId,
                             scheduledCallId: call.id,
                           ),
                         ),
                       ),
-                      if (!hasReachedMax)
-                        TextButton(
-                          onPressed: () {
-                            context.read<ScheduledCubit>().getScheduledCalls();
-                          },
-                          child: Text(
-                            context.tr.viewAll,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: AppColors.primaryColor,
-                            ),
+                    ),
+                    if (!hasReachedMax)
+                      TextButton(
+                        onPressed: () {
+                          context.read<ScheduledCubit>().getScheduledCalls();
+                        },
+                        child: Text(
+                          context.tr.viewAll,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: AppColors.primaryColor,
                           ),
                         ),
-                    ],
-                  );
-                },
-                error: (message) => Center(
-                  child: Text(
-                    message,
-                    style: const TextStyle(color: Colors.red),
-                  ),
+                      ),
+                  ],
+                );
+              },
+              error: (message) => Center(
+                child: Text(
+                  message,
+                  style: const TextStyle(color: Colors.red),
                 ),
-                orElse: () => const SizedBox.shrink(),
               ),
-            ],
-          );
-        },
-      ),
+              orElse: () => const SizedBox.shrink(),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -186,10 +175,24 @@ class ScheduledCallsList extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
       child: Row(
         children: [
-          CircleAvatar(
-            backgroundImage: NetworkImage(imgUrl),
-            radius: 20.r,
-            //child: CachedNetworkImageWrapper(imageUrl: imgUrl),
+          Container(
+            width: 40.r,
+            height: 40.r,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.grey.shade100,
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20.r),
+              child: CachedNetworkImageWrapper(
+                imageUrl: imgUrl.startsWith('http')
+                    ? imgUrl
+                    : "https://snapcall.coddiv.com/$imgUrl",
+                height: 40.r,
+                width: 40.r,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
           SizedBox(width: 9.w),
           Column(
