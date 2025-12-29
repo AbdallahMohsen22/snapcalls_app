@@ -7,7 +7,7 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
 
   final AgoraService _agoraService = AgoraService();
 
-  Future<void> initialize() async {
+  Future<void> initialize({bool isVideo = true}) async {
     emit(const AgoraCallState.initializing());
 
     // Set up callbacks
@@ -21,7 +21,7 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
       emit(AgoraCallState.error(message: message));
     };
 
-    final success = await _agoraService.initialize();
+    final success = await _agoraService.initialize(isVideo: isVideo);
     if (!success) {
       emit(const AgoraCallState.error(message: 'Failed to initialize Agora'));
     }

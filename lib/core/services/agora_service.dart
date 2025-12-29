@@ -34,8 +34,14 @@ class AgoraService {
   RtcEngine? get engine => _engine;
 
   /// Initialize Agora RTC Engine
-  Future<bool> initialize() async {
+  Future<bool> initialize({bool isVideo = true}) async {
+    _isVideoEnabled = isVideo;
     if (_isInitialized && _engine != null) {
+      if (isVideo) {
+        await _engine!.enableVideo();
+      } else {
+        await _engine!.disableVideo();
+      }
       return true;
     }
 
@@ -48,8 +54,13 @@ class AgoraService {
         ),
       );
 
-      // Enable video
-      await _engine!.enableVideo();
+      // Enable/Disable video based on call type
+      if (_isVideoEnabled) {
+        await _engine!.enableVideo();
+        await _engine!.startPreview();
+      } else {
+        await _engine!.disableVideo();
+      }
       await _engine!.enableAudio();
 
       // Set up event handlers
@@ -136,15 +147,20 @@ class AgoraService {
       _channelName = channelName;
       _token = token;
 
+      // For video calls, we should start preview before joining
+      if (_isVideoEnabled) {
+        await _engine!.startPreview();
+      }
+
       await _engine!.joinChannel(
         token: token ?? '',
         channelId: channelName,
         uid: uid ?? 0,
-        options: const ChannelMediaOptions(
+        options: ChannelMediaOptions(
           clientRoleType: ClientRoleType.clientRoleBroadcaster,
           channelProfile: ChannelProfileType.channelProfileCommunication,
           publishMicrophoneTrack: true,
-          publishCameraTrack: true,
+          publishCameraTrack: _isVideoEnabled,
           autoSubscribeAudio: true,
           autoSubscribeVideo: true,
         ),

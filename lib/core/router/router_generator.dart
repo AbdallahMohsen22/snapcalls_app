@@ -1,6 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/views/login_view.dart';
 import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/otp_verification.dart';
 import 'package:snapcalls_app/features/auth/register/presentation/views/register_view.dart';
@@ -97,7 +100,10 @@ class AppRouters {
         return _buildRoute(const ScheduledView(), isIOS, settings);
 
       case scheduledCallDetailsPageRoute:
-        return _buildRoute(const ScheduledCallDetailsView(), isIOS, settings);
+        return _buildRoute(
+            BlocProvider(
+            create: (context) => di<ScheduledCubit>(),
+            child: const ScheduledCallDetailsView()), isIOS, settings);
 
       case callsPageRoute:
         return _buildRoute(const CallsView(), isIOS, settings);
