@@ -19,6 +19,7 @@ class AgoraService {
   bool _isSpeakerEnabled = true;
 
   // Callbacks
+  Function(int localUid)? onJoinChannelSuccess;
   Function(int remoteUid)? onRemoteUserJoined;
   Function(int remoteUid)? onRemoteUserLeft;
   Function(String message)? onError;
@@ -36,7 +37,10 @@ class AgoraService {
   /// Initialize Agora RTC Engine
   Future<bool> initialize({bool isVideo = true}) async {
     _isVideoEnabled = isVideo;
+    debugPrint('Initializing AgoraService (isVideo: $isVideo)');
+
     if (_isInitialized && _engine != null) {
+      debugPrint('AgoraService already initialized, updating video mode');
       if (isVideo) {
         await _engine!.enableVideo();
       } else {
@@ -67,10 +71,15 @@ class AgoraService {
       _engine!.registerEventHandler(
         RtcEngineEventHandler(
           onJoinChannelSuccess: (RtcConnection connection, int elapsed) {
+            debugPrint(
+              'Successfully joined channel: ${connection.channelId} with uid: ${connection.localUid}',
+            );
             _isJoined = true;
             _localUid = connection.localUid;
+            onJoinChannelSuccess?.call(connection.localUid!);
           },
           onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
+            debugPrint('Remote user joined: $remoteUid');
             onRemoteUserJoined?.call(remoteUid);
           },
           onUserOffline:
@@ -79,15 +88,34 @@ class AgoraService {
                 int remoteUid,
                 UserOfflineReasonType reason,
               ) {
+                debugPrint('Remote user left: $remoteUid (reason: $reason)');
                 onRemoteUserLeft?.call(remoteUid);
               },
           onLeaveChannel: (RtcConnection connection, RtcStats stats) {
+            debugPrint('Left channel: ${connection.channelId}');
             _isJoined = false;
             _localUid = null;
           },
           onError: (ErrorCodeType err, String msg) {
-            onError?.call(msg);
+            debugPrint('Agora Error: [$err] $msg');
+            onError?.call('Agora Error: [$err] $msg');
           },
+          onTokenPrivilegeWillExpire: (RtcConnection connection, String token) {
+            debugPrint('Agora Token Privilege Will Expire');
+          },
+          onConnectionStateChanged:
+              (
+                RtcConnection connection,
+                ConnectionStateType state,
+                ConnectionChangedReasonType reason,
+              ) {
+                debugPrint(
+                  'Agora Connection State Changed: $state (reason: $reason)',
+                );
+                if (state == ConnectionStateType.connectionStateFailed) {
+                  onError?.call('Connection failed: $reason');
+                }
+              },
         ),
       );
 
@@ -147,6 +175,23 @@ class AgoraService {
       _channelName = channelName;
       _token = token;
 
+      debugPrint('Joining channel: $channelName with uid: ${uid ?? 0}');
+      if (token != null && token.isNotEmpty) {
+        debugPrint('Using token: ${token.substring(0, 10)}...');
+        // Check if token looks like JSON (starts with { or base64 of {)
+        if (token.startsWith('{') || token.startsWith('eyJ')) {
+          debugPrint(
+            'WARNING: The provided token looks like a JSON string or its base64 representation.',
+          );
+          debugPrint(
+            'Agora expects a signed token string (starting with 006 or 007).',
+          );
+          debugPrint('Please verify your backend token generation.');
+        }
+      } else {
+        debugPrint('No token provided');
+      }
+
       // For video calls, we should start preview before joining
       if (_isVideoEnabled) {
         await _engine!.startPreview();
@@ -169,7 +214,7 @@ class AgoraService {
       return true;
     } catch (e) {
       debugPrint('Error joining channel: $e');
-      onError?.call(e.toString());
+      onError?.call('Error joining channel: $e');
       return false;
     }
   }

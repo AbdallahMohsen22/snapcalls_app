@@ -11,6 +11,14 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
     emit(const AgoraCallState.initializing());
 
     // Set up callbacks
+    _agoraService.onJoinChannelSuccess = (localUid) {
+      emit(
+        AgoraCallState.joined(
+          channelName: _agoraService.channelName ?? '',
+          localUid: localUid,
+        ),
+      );
+    };
     _agoraService.onRemoteUserJoined = (remoteUid) {
       onRemoteUserJoined(remoteUid);
     };
@@ -38,14 +46,7 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
       token: token,
       uid: uid,
     );
-    if (success) {
-      emit(
-        AgoraCallState.joined(
-          channelName: channelName,
-          localUid: _agoraService.localUid ?? 0,
-        ),
-      );
-    } else {
+    if (!success) {
       emit(const AgoraCallState.error(message: 'Failed to join channel'));
     }
   }
