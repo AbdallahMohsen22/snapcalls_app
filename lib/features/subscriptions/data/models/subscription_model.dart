@@ -11,10 +11,10 @@ class SubscriptionModel {
   @JsonKey(name: 'plan_id')
   final int planId;
   @JsonKey(name: 'payment_method')
-  final String paymentMethod;
-  @JsonKey(name: 'started_at')
+  final String? paymentMethod;
+  @JsonKey(name: 'start_at')
   final DateTime? startedAt;
-  @JsonKey(name: 'expires_at')
+  @JsonKey(name: 'end_at')
   final DateTime? expiresAt;
   final String status;
   @JsonKey(name: 'created_at')
@@ -27,7 +27,7 @@ class SubscriptionModel {
     required this.id,
     required this.userId,
     required this.planId,
-    required this.paymentMethod,
+    this.paymentMethod,
     this.startedAt,
     this.expiresAt,
     required this.status,
@@ -41,4 +41,3 @@ class SubscriptionModel {
 
   Map<String, dynamic> toJson() => _$SubscriptionModelToJson(this);
 }
-

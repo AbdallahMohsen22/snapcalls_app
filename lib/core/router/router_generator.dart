@@ -27,6 +27,8 @@ import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/subscriptions/ui/views/packages_view.dart';
+import 'package:snapcalls_app/features/notifications/ui/views/notifications_view.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -101,9 +103,13 @@ class AppRouters {
 
       case scheduledCallDetailsPageRoute:
         return _buildRoute(
-            BlocProvider(
+          BlocProvider(
             create: (context) => di<ScheduledCubit>(),
-            child: const ScheduledCallDetailsView()), isIOS, settings);
+            child: const ScheduledCallDetailsView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case callsPageRoute:
         return _buildRoute(const CallsView(), isIOS, settings);
@@ -132,6 +138,12 @@ class AppRouters {
 
       case chatPageRoute:
         return _buildRoute(const ChatView(), isIOS, settings);
+
+      case packagesPageRoute:
+        return _buildRoute(const PackagesView(), isIOS, settings);
+
+      case notificationsPageRoute:
+        return _buildRoute(const NotificationsView(), isIOS, settings);
 
       default:
         return null;

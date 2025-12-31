@@ -26,813 +26,978 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(location) => "${location} بعيد عن موقعك";
 
-  static String m3(phoneNumber) => "تم ارسال رمز OTP الي <a>${phoneNumber}</a>";
+  static String m3(planName) =>
+      "هل أنت متأكد أنك تريد الاشتراك في باقة ${planName}؟";
 
-  static String m4(errCode) => "خطأ: ${errCode}";
+  static String m4(phoneNumber) => "تم ارسال رمز OTP الي <a>${phoneNumber}</a>";
 
-  static String m5(userName) => "مرحبًا\n<a>${userName}</a>";
+  static String m5(errCode) => "خطأ: ${errCode}";
 
-  static String m6(phoneNumber) => "تم ارسال رمز OTP الى <a>${phoneNumber}</a>";
+  static String m6(userName) => "مرحبًا\n<a>${userName}</a>";
 
-  static String m7(price) => "${price} <a>/شهر</a>";
+  static String m7(phoneNumber) => "تم ارسال رمز OTP الى <a>${phoneNumber}</a>";
 
-  static String m8(ratingCount) => "${ratingCount} تقييم";
+  static String m8(price) => "${price} <a>/شهر</a>";
 
-  static String m9(productId) =>
+  static String m9(ratingCount) => "${ratingCount} تقييم";
+
+  static String m10(productId) =>
       "اطلع على هذا الإعلان https://akark.coddiv.com/product/${productId}";
 
-  static String m10(count) =>
+  static String m11(count) =>
       "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', two: 'منذ ثانيتين', other: 'منذ ${count} ثوانٍ')}";
 
-  static String m11(count) =>
+  static String m12(count) =>
       "${Intl.plural(count, one: 'منذ يوم واحد', two: 'منذ يومين', other: 'منذ ${count} أيام')}";
 
-  static String m12(count) =>
+  static String m13(count) =>
       "${Intl.plural(count, one: 'منذ ساعة واحدة', two: 'منذ ساعتين', other: 'منذ ${count} ساعات')}";
 
-  static String m13(count) =>
+  static String m14(count) =>
       "${Intl.plural(count, one: 'منذ دقيقة واحدة', two: 'منذ دقيقتين', other: 'منذ ${count} دقائق')}";
 
-  static String m14(description, price, id) =>
+  static String m15(description, price, id) =>
       "مرحبًا، أنا مهتم بالعقار *${description}* المعروض بسعر *${price} دينار عراقي*. هل يمكنك تقديم المزيد من التفاصيل؟\nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "A_fee_of_SAR_will_be_deducted_from_your_card":
-            MessageLookupByLibrary.simpleMessage(
-                "سيتم خصم مبلغ 3.67 ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ على الفور"),
-        "ErrorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
-            "بيانات غير صالحة، يرجى المحاولة مرة أخرى."),
-        "ErrorHandler_badRequestError": MessageLookupByLibrary.simpleMessage(
-            "طلب خاطئ. حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
-            "خطأ في التخزين المؤقت، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_conflictError": MessageLookupByLibrary.simpleMessage(
-            "تم العثور على تعارض، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_connectionError":
-            MessageLookupByLibrary.simpleMessage("فشل الاتصال بالخادم."),
-        "ErrorHandler_connectionTimeout":
-            MessageLookupByLibrary.simpleMessage("انتهت مهلة الاتصال بالخادم."),
-        "ErrorHandler_connectionToServerFailed":
-            MessageLookupByLibrary.simpleMessage(
-                "فشل الاتصال بالخادم بسبب مشاكل في الشبكة."),
-        "ErrorHandler_defaultError": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_forbiddenError": MessageLookupByLibrary.simpleMessage(
-            "طلب ممنوع. حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_internalServerError":
-            MessageLookupByLibrary.simpleMessage(
-                "حدث خطأ ما، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_methodNotAllowedError":
-            MessageLookupByLibrary.simpleMessage(
-                "غير مدعوم، يرجى المحاولة مرة أخرى لاحقًا."),
-        "ErrorHandler_movedPermanently":
-            MessageLookupByLibrary.simpleMessage("هذا الرابط لم يعد متاحًا."),
-        "ErrorHandler_multipleChoices":
-            MessageLookupByLibrary.simpleMessage("اختر خيارًا للاستمرار."),
-        "ErrorHandler_noContent":
-            MessageLookupByLibrary.simpleMessage("نجاح ولكن لا يوجد محتوى."),
-        "ErrorHandler_noInternetError": MessageLookupByLibrary.simpleMessage(
-            "يرجى التحقق من اتصال الإنترنت لديك."),
-        "ErrorHandler_notFoundError": MessageLookupByLibrary.simpleMessage(
-            "الرابط غير موجود، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_paymentRequired":
-            MessageLookupByLibrary.simpleMessage("الدفع مطلوب."),
-        "ErrorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
-            "إعادة توجيه دائمة، لن يتغير الأسلوب والجسم."),
-        "ErrorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
-            "انتهت مهلة الاستقبال في الاتصال بالخادم."),
-        "ErrorHandler_requestError":
-            MessageLookupByLibrary.simpleMessage("تم إلغاء الطلب إلى الخادم."),
-        "ErrorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
-            "انتهت مهلة الإرسال في الاتصال بالخادم."),
-        "ErrorHandler_serviceUnavailable":
-            MessageLookupByLibrary.simpleMessage("الخادم تحت الصيانة."),
-        "ErrorHandler_somethingWentWrong":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
-        "ErrorHandler_success": MessageLookupByLibrary.simpleMessage("نجاح"),
-        "ErrorHandler_timeoutError": MessageLookupByLibrary.simpleMessage(
-            "انتهت المهلة، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
-            "عدد كبير جدًا من الطلبات. يرجى المحاولة مرة أخرى لاحقًا."),
-        "ErrorHandler_unauthorizedError": MessageLookupByLibrary.simpleMessage(
-            "المستخدم غير مصرح له، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_unavailableForLegalReasons":
-            MessageLookupByLibrary.simpleMessage(
-                "تم حظر الوصول إلى هذا المورد لأسباب قانونية."),
-        "ErrorHandler_unknownError": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما، حاول مرة أخرى لاحقًا."),
-        "ErrorHandler_unknownErrorOccurred":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ غير معروف."),
-        "ErrorHandler_unprocessableContentError":
-            MessageLookupByLibrary.simpleMessage(
-                "بيانات غير قابلة للمعالجة، تحقق منها وحاول مرة أخرى."),
-        "ErrorWidgets_errorCode":
-            MessageLookupByLibrary.simpleMessage("رمز الخطأ"),
-        "ErrorWidgets_errorContext":
-            MessageLookupByLibrary.simpleMessage("سياق الخطأ"),
-        "ErrorWidgets_errorOccurred":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ!"),
-        "ErrorWidgets_errorSummary":
-            MessageLookupByLibrary.simpleMessage("ملخص الخطأ"),
-        "ErrorWidgets_exception":
-            MessageLookupByLibrary.simpleMessage("استثناء"),
-        "GeneralMessages_error": m0,
-        "GeneralMessages_noImageAvailable":
-            MessageLookupByLibrary.simpleMessage("لا توجد صورة متاحة"),
-        "GeneralMessages_stateError": m1,
-        "New": MessageLookupByLibrary.simpleMessage("جديد"),
-        "NoInternetWidget_checkInternetConnection":
-            MessageLookupByLibrary.simpleMessage(
-                "هناك خطأ في الاتصال، يرجى المحاولة مرة أخرى بعد قليل"),
-        "NoInternetWidget_noInternetConnection":
-            MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالإنترنت"),
-        "aboutUs": MessageLookupByLibrary.simpleMessage("من نحن"),
-        "about_app": MessageLookupByLibrary.simpleMessage("عن التطبيق"),
-        "about_app_description": MessageLookupByLibrary.simpleMessage(
-            "\"تاسكورا بروفايدر\" هو تطبيق شامل يربطك بمجموعة واسعة من مزودي الخدمات المنزلية والفنية بكل سهولة واحترافية. سواء كنت بحاجة إلى سباك، فني أجهزة منزلية، مختص في الإلكترونيات، أو أي خدمة أخرى، يوفر لك التطبيق تجربة مرنة وآمنة لحجز الخدمة المناسبة في الوقت الذي تختاره. يهدف \"رغوة بروفايدر\" إلى تسهيل حياتك اليومية من خلال واجهة استخدام بسيطة، وتقييمات شفافة لمزودي الخدمة، وتحديثات لحظية لحالة الطلب."),
-        "account_settings":
-            MessageLookupByLibrary.simpleMessage("إعدادات الحساب"),
-        "ad": MessageLookupByLibrary.simpleMessage("اعلان"),
-        "adDescription": MessageLookupByLibrary.simpleMessage("وصف الاعلان"),
-        "adTitle": MessageLookupByLibrary.simpleMessage("عنوان الاعلان"),
-        "addAnAd": MessageLookupByLibrary.simpleMessage("أضافة اعلان"),
-        "addImages": MessageLookupByLibrary.simpleMessage("اضافة صور"),
-        "addMore": MessageLookupByLibrary.simpleMessage("إضافة المزيد"),
-        "addPhotosOfYourProperty":
-            MessageLookupByLibrary.simpleMessage("أضف <a>صورًا</a> لعقارك"),
-        "addYourReview": MessageLookupByLibrary.simpleMessage("أضف تقييمك"),
-        "add_coupon_code":
-            MessageLookupByLibrary.simpleMessage("اضف رمز القسيمه"),
-        "address": MessageLookupByLibrary.simpleMessage("العنوان"),
-        "agree_terms":
-            MessageLookupByLibrary.simpleMessage("اوافق على الشروط والأحكام"),
-        "airConditioning": MessageLookupByLibrary.simpleMessage("التكييف"),
-        "alerts": MessageLookupByLibrary.simpleMessage("التنبيهات"),
-        "all": MessageLookupByLibrary.simpleMessage("الكل"),
-        "almostDoneContinueFillingOutTheInformation":
-            MessageLookupByLibrary.simpleMessage(
-                "اقتربنا من الانتهاء. تابع ملء المعلومات"),
-        "alreadyHaveAnAccount":
-            MessageLookupByLibrary.simpleMessage("لدي حساب بالفعل,"),
-        "amount_reserved":
-            MessageLookupByLibrary.simpleMessage("حجز المبلغ عبر Xescrow"),
-        "approved": MessageLookupByLibrary.simpleMessage("مقبول"),
-        "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
-            "هل أنت متأكد أنك تريد إغلاق التطبيق؟"),
-        "areYouSureYouWantToDeleteYourAccount":
-            MessageLookupByLibrary.simpleMessage(
-                "هل أنت متأكد أنك تريد حذف حسابك؟"),
-        "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
-            "هل انت متأكد انك تريد الخروج؟"),
-        "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
-        "auctions": MessageLookupByLibrary.simpleMessage("المزادات"),
-        "awayFromYourLocation": m2,
-        "back": MessageLookupByLibrary.simpleMessage("عودة"),
-        "bad": MessageLookupByLibrary.simpleMessage("سيئ"),
-        "balcony": MessageLookupByLibrary.simpleMessage("شرفة"),
-        "balconyTerrace": MessageLookupByLibrary.simpleMessage("شرفة / تراس"),
-        "bank_card_number":
-            MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكية"),
-        "bank_details":
-            MessageLookupByLibrary.simpleMessage("البيانات البنكية"),
-        "bathroom": MessageLookupByLibrary.simpleMessage("حمام"),
-        "bbqArea": MessageLookupByLibrary.simpleMessage("منطقة شواء"),
-        "beTheFirstToReviewThisProperty":
-            MessageLookupByLibrary.simpleMessage("كن أول من يراجع هذا العقار"),
-        "bedroom": MessageLookupByLibrary.simpleMessage("غرفة نوم"),
-        "bestConstructionCompanies":
-            MessageLookupByLibrary.simpleMessage("أفضل شركات البناء"),
-        "betterCallManagement": MessageLookupByLibrary.simpleMessage(
-            "ادارة افضل للمكالمات، انتاجية افضل"),
-        "bikeStorage": MessageLookupByLibrary.simpleMessage("موقف دراجات"),
-        "blog": MessageLookupByLibrary.simpleMessage("المدونة"),
-        "bookmarks": MessageLookupByLibrary.simpleMessage("المفضلة"),
-        "brief": MessageLookupByLibrary.simpleMessage("ملخص"),
-        "buy": MessageLookupByLibrary.simpleMessage("بيع"),
-        "buyer_information":
-            MessageLookupByLibrary.simpleMessage("معلومات المشتري"),
-        "cableTV": MessageLookupByLibrary.simpleMessage("التلفزيون الكابلي"),
-        "cafeteria": MessageLookupByLibrary.simpleMessage("كافتيريا"),
-        "call": MessageLookupByLibrary.simpleMessage("اتصل"),
-        "callNow": MessageLookupByLibrary.simpleMessage("اتصل الآن"),
-        "callNowOnWhatsapp":
-            MessageLookupByLibrary.simpleMessage("اتصل الآن على واتساب"),
-        "calls": MessageLookupByLibrary.simpleMessage("المكالمات"),
-        "cancel": MessageLookupByLibrary.simpleMessage("الغاء"),
-        "carChargingStations": MessageLookupByLibrary.simpleMessage(
-            "محطات شحن السيارات الكهربائية"),
-        "card_number":
-            MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
-        "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
-        "changePassRequestSuccess": MessageLookupByLibrary.simpleMessage(
-            "تم إرسال طلب تغيير كلمة المرور إلى المسؤولين، وسيتواصلون معك قريبًا"),
-        "changePassword":
-            MessageLookupByLibrary.simpleMessage("تعيين كلمة مرور جديدة"),
-        "changeStatus": MessageLookupByLibrary.simpleMessage("تغيير الحالة"),
-        "change_language": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
-        "changedMyMind": MessageLookupByLibrary.simpleMessage("غيرت رأيي"),
-        "chats": MessageLookupByLibrary.simpleMessage("المحادثات"),
-        "checkOutThisAd":
-            MessageLookupByLibrary.simpleMessage("اطلع على هذا الإعلان"),
-        "checkPrivacy": MessageLookupByLibrary.simpleMessage(
-            "من خلال إنشاء حساب، فإنك توافق على جميع شروطنا وأحكامنا"),
-        "clubhouse": MessageLookupByLibrary.simpleMessage("نادي اجتماعي"),
-        "codeResend":
-            MessageLookupByLibrary.simpleMessage("تم ارسال الكود مرة اخرى"),
-        "codeResendError": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ اثناء اعادة ارسال الكود"),
-        "come_back": MessageLookupByLibrary.simpleMessage("عودة"),
-        "comment": MessageLookupByLibrary.simpleMessage("تعليق"),
-        "common_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
-        "common_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
-        "common_error": MessageLookupByLibrary.simpleMessage("خطأ"),
-        "common_next": MessageLookupByLibrary.simpleMessage("التالى"),
-        "common_no": MessageLookupByLibrary.simpleMessage("لا"),
-        "common_ok": MessageLookupByLibrary.simpleMessage("حسنًا"),
-        "common_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما. يرجى إعادة تشغيل التطبيق."),
-        "common_success": MessageLookupByLibrary.simpleMessage("نجاح"),
-        "common_yes": MessageLookupByLibrary.simpleMessage("نعم"),
-        "communityGarden":
-            MessageLookupByLibrary.simpleMessage("حديقة مجتمعية"),
-        "compareBetweenItems":
-            MessageLookupByLibrary.simpleMessage("مقارنة بين المنتجات"),
-        "complete_booking":
-            MessageLookupByLibrary.simpleMessage("اتمام عمليه الحجز"),
-        "conciergeService":
-            MessageLookupByLibrary.simpleMessage("خدمة كونسيرج"),
-        "conferenceRooms": MessageLookupByLibrary.simpleMessage("غرف اجتماعات"),
-        "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
-        "confirmPassword":
-            MessageLookupByLibrary.simpleMessage("تاكيد كلمة المرور"),
-        "confirm_order": MessageLookupByLibrary.simpleMessage("تاكيد الطلب"),
-        "confirm_password":
-            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور الجديدة"),
-        "constructionCompanies":
-            MessageLookupByLibrary.simpleMessage("شركات البناء"),
-        "contactUs": MessageLookupByLibrary.simpleMessage("اتصل بنا"),
-        "continueAsAGuest": MessageLookupByLibrary.simpleMessage("تابع كضيف"),
-        "continueBtn": MessageLookupByLibrary.simpleMessage("متابعة"),
-        "coupon_code": MessageLookupByLibrary.simpleMessage("اضف رمز القسيمة"),
-        "createAd": MessageLookupByLibrary.simpleMessage("اضافة اعلان"),
-        "createAdFormIndividuals":
-            MessageLookupByLibrary.simpleMessage("نموذج اضافة اعلان (افراد)"),
-        "createNewAccount":
-            MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
-        "create_account":
-            MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
-        "current_orders":
-            MessageLookupByLibrary.simpleMessage("الطلبات الحاليه"),
-        "cvv": MessageLookupByLibrary.simpleMessage("CVV رمز"),
-        "cvv_code": MessageLookupByLibrary.simpleMessage("رمز CVV"),
-        "data_review": MessageLookupByLibrary.simpleMessage("مراجعة البيانات"),
-        "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
-        "deleteAd": MessageLookupByLibrary.simpleMessage("حذف الإعلان"),
-        "didntReceiveTheVerificationCoderesendTheVerificationCode":
-            MessageLookupByLibrary.simpleMessage(
-                "لم تستلم رمز التحقق؟ <a>أعد إرسال رمز التحقق</a>"),
-        "displayAd": MessageLookupByLibrary.simpleMessage("عرض الإعلان"),
-        "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
-            "لاتخلي التكلفة توقفك .. مع كارك قسطناهالك"),
-        "doNotShowAgain":
-            MessageLookupByLibrary.simpleMessage("عدم اظهارها مرة اخرى"),
-        "dogPark": MessageLookupByLibrary.simpleMessage("حديقة للكلاب"),
-        "dontHaveAnAccount":
-            MessageLookupByLibrary.simpleMessage("ليس لدي حساب,"),
-        "electricity": MessageLookupByLibrary.simpleMessage("الكهرباء"),
-        "elevator": MessageLookupByLibrary.simpleMessage("مصعد"),
-        "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
-        "email_or_phone": MessageLookupByLibrary.simpleMessage(
-            "البريد الالكتروني أو رقم الجوال"),
-        "emergency_services":
-            MessageLookupByLibrary.simpleMessage("خدمات الطوارئ"),
-        "end_date": MessageLookupByLibrary.simpleMessage("نهايه التاريخ"),
-        "end_time": MessageLookupByLibrary.simpleMessage("نهايه الوقت"),
-        "energyEfficientAppliances":
-            MessageLookupByLibrary.simpleMessage("أجهزة موفرة للطاقة"),
-        "engineeringOffices":
-            MessageLookupByLibrary.simpleMessage("المكاتب الهندسية"),
-        "enterBasicDetails": MessageLookupByLibrary.simpleMessage(
-            "اكتب المنطقة والغرض والنوع والتفاصيل"),
-        "enterConfirmationCode":
-            MessageLookupByLibrary.simpleMessage("أدخل رمز التأكيد"),
-        "enterNewPassword":
-            MessageLookupByLibrary.simpleMessage("ادخل كلمة المرور الجديدة"),
-        "enterOtpCode": MessageLookupByLibrary.simpleMessage("ادخل رمز OTP"),
-        "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
-            "اكتب السعر بالشكل الصحيح (خانة اختيارية)"),
-        "enterThe4NumbersThatWereSentToYourPhone": m3,
-        "enterTheCode": MessageLookupByLibrary.simpleMessage("أدخل الرمز"),
-        "environmentFacilities":
-            MessageLookupByLibrary.simpleMessage("البيئة/المرافق"),
-        "error": MessageLookupByLibrary.simpleMessage("خطأ"),
-        "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
-            "بيانات غير صالحة. يرجى المحاولة مرة أخرى."),
-        "errorHandler_badRequest": MessageLookupByLibrary.simpleMessage(
-            "طلب غير صالح. حاول مرة أخرى لاحقًا."),
-        "errorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
-            "خطأ في ذاكرة التخزين المؤقت. حاول مرة أخرى لاحقًا."),
-        "errorHandler_conflict": MessageLookupByLibrary.simpleMessage(
-            "تم العثور على تعارض. حاول مرة أخرى لاحقًا."),
-        "errorHandler_connectionError":
-            MessageLookupByLibrary.simpleMessage("فشل الاتصال بالخادم."),
-        "errorHandler_connectionTimeout":
-            MessageLookupByLibrary.simpleMessage("انتهت مهلة الاتصال بالخادم."),
-        "errorHandler_forbidden": MessageLookupByLibrary.simpleMessage(
-            "طلب محظور. حاول مرة أخرى لاحقًا."),
-        "errorHandler_genericError": MessageLookupByLibrary.simpleMessage(
-            "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا."),
-        "errorHandler_internalServerError":
-            MessageLookupByLibrary.simpleMessage(
-                "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا."),
-        "errorHandler_methodNotAllowed": MessageLookupByLibrary.simpleMessage(
-            "غير مدعوم. يرجى المحاولة مرة أخرى لاحقًا."),
-        "errorHandler_movedPermanently":
-            MessageLookupByLibrary.simpleMessage("لم يعد هذا الرابط متاحًا."),
-        "errorHandler_multipleChoices":
-            MessageLookupByLibrary.simpleMessage("يرجى اختيار خيار للمتابعة."),
-        "errorHandler_noContent":
-            MessageLookupByLibrary.simpleMessage("تم بنجاح ولكن بدون محتوى."),
-        "errorHandler_noInternet": MessageLookupByLibrary.simpleMessage(
-            "يرجى التحقق من اتصالك بالإنترنت."),
-        "errorHandler_notFound": MessageLookupByLibrary.simpleMessage(
-            "لم يتم العثور على الرابط. حاول مرة أخرى لاحقًا."),
-        "errorHandler_paymentRequired":
-            MessageLookupByLibrary.simpleMessage("يتطلب الدفع."),
-        "errorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
-            "إعادة توجيه دائمة. لن تتغير الطريقة أو المحتوى."),
-        "errorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
-            "انتهت مهلة استقبال البيانات من الخادم."),
-        "errorHandler_requestCancelled":
-            MessageLookupByLibrary.simpleMessage("تم إلغاء الطلب إلى الخادم."),
-        "errorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
-            "انتهت مهلة إرسال البيانات إلى الخادم."),
-        "errorHandler_serviceUnavailable":
-            MessageLookupByLibrary.simpleMessage("الخادم تحت الصيانة."),
-        "errorHandler_somethingWentWrong":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ ما."),
-        "errorHandler_success": MessageLookupByLibrary.simpleMessage("نجاح"),
-        "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
-            "انتهت مهلة الطلب. حاول مرة أخرى لاحقًا."),
-        "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
-            "طلبات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا."),
-        "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
-            "المستخدم غير مصرح له. حاول مرة أخرى لاحقًا."),
-        "errorHandler_unavailableForLegalReasons":
-            MessageLookupByLibrary.simpleMessage(
-                "تم رفض الوصول لأسباب قانونية."),
-        "errorHandler_unknownError":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ غير معروف."),
-        "errorHandler_unprocessableContent":
-            MessageLookupByLibrary.simpleMessage(
-                "بيانات غير قابلة للمعالجة. تحقق وحاول مرة أخرى."),
-        "errorWidgets_errorCode":
-            MessageLookupByLibrary.simpleMessage("رمز الخطأ"),
-        "errorWidgets_errorContext":
-            MessageLookupByLibrary.simpleMessage("تفاصيل الخطأ"),
-        "errorWidgets_errorOccurred":
-            MessageLookupByLibrary.simpleMessage("حدث خطأ!"),
-        "errorWidgets_errorSummary":
-            MessageLookupByLibrary.simpleMessage("ملخص الخطأ"),
-        "errorWidgets_exception":
-            MessageLookupByLibrary.simpleMessage("استثناء"),
-        "evaluations": MessageLookupByLibrary.simpleMessage("التقييمات"),
-        "eventSpaces": MessageLookupByLibrary.simpleMessage("مساحات للفعاليات"),
-        "excellent": MessageLookupByLibrary.simpleMessage("ممتاز"),
-        "expiry_date":
-            MessageLookupByLibrary.simpleMessage("تاريخ انتهاء البطاقة"),
-        "facebook": MessageLookupByLibrary.simpleMessage("فيسبوك"),
-        "failed_to_select_location":
-            MessageLookupByLibrary.simpleMessage("فشل تحديد الموقع"),
-        "fastCall": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
-        "featured": MessageLookupByLibrary.simpleMessage("مميز"),
-        "featuredAd": MessageLookupByLibrary.simpleMessage("إعلان مميز"),
-        "feedback":
-            MessageLookupByLibrary.simpleMessage("كيف كانت تجربتكم معنا"),
-        "fencedYard": MessageLookupByLibrary.simpleMessage("ساحة مسورة"),
-        "findAHomeApartment":
-            MessageLookupByLibrary.simpleMessage("ابحث عن منزل أو شقة"),
-        "finish": MessageLookupByLibrary.simpleMessage("إنهاء"),
-        "fireplace": MessageLookupByLibrary.simpleMessage("مدفأة"),
-        "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
-        "first_step": MessageLookupByLibrary.simpleMessage("خطوه 1"),
-        "forgot": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
-        "forgotPasswordQuestion":
-            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
-        "forgotPasswordWord":
-            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
-        "forgot_password":
-            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
-        "full_name": MessageLookupByLibrary.simpleMessage("الاسم بالكامل"),
-        "fullyFurnished": MessageLookupByLibrary.simpleMessage("مفروش بالكامل"),
-        "gardenYard": MessageLookupByLibrary.simpleMessage("حديقة / ساحة"),
-        "gasSupply": MessageLookupByLibrary.simpleMessage("إمدادات الغاز"),
-        "gatedCommunity": MessageLookupByLibrary.simpleMessage("مجتمع مسور"),
-        "general_error": m4,
-        "good": MessageLookupByLibrary.simpleMessage("جيد"),
-        "grandTotal": MessageLookupByLibrary.simpleMessage("المجموع الكلي"),
-        "grand_total":
-            MessageLookupByLibrary.simpleMessage("الإجمالي (شامل الضريبة)"),
-        "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
-            "شهادة البناء الأخضر (LEED، ENERGY STAR)"),
-        "groups": MessageLookupByLibrary.simpleMessage("المجموعات"),
-        "gymFitnessCenter": MessageLookupByLibrary.simpleMessage(
-            "صالة رياضية / مركز لياقة بدنية"),
-        "heating": MessageLookupByLibrary.simpleMessage("التدفئة"),
-        "hello": m5,
-        "helloFillInTheDetailsOfYourProperty":
-            MessageLookupByLibrary.simpleMessage(
-                "مرحبًا، قم بملء تفاصيل <a>عقارك</a>"),
-        "highSpeedInternet":
-            MessageLookupByLibrary.simpleMessage("إنترنت عالي السرعة"),
-        "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
-        "homeOffice": MessageLookupByLibrary.simpleMessage("مكتب منزلي"),
-        "homeTheater": MessageLookupByLibrary.simpleMessage("سينما منزلية"),
-        "how_was_your_experience_with_us":
-            MessageLookupByLibrary.simpleMessage("كيف كانت تجربتكم معنا؟"),
-        "i_agree_on": MessageLookupByLibrary.simpleMessage("اوافق على"),
-        "ignore": MessageLookupByLibrary.simpleMessage("تجاهل"),
-        "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
-            "ضع صور تخص العقار فقط (خانة اختيارية)"),
-        "indoorPool": MessageLookupByLibrary.simpleMessage("مسبح داخلي"),
-        "instagram": MessageLookupByLibrary.simpleMessage("إنستغرام"),
-        "internetWiFi":
-            MessageLookupByLibrary.simpleMessage("الإنترنت / الواي فاي"),
-        "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
-        "join": MessageLookupByLibrary.simpleMessage("انضمام"),
-        "kitchen": MessageLookupByLibrary.simpleMessage("مطبخ"),
-        "language": MessageLookupByLibrary.simpleMessage("اللغة"),
-        "lastName": MessageLookupByLibrary.simpleMessage("اسم الاخير"),
-        "laundryRoom": MessageLookupByLibrary.simpleMessage("غرفة غسيل"),
-        "leave_your_message":
-            MessageLookupByLibrary.simpleMessage("اترك رسالتك"),
-        "legalDivisions":
-            MessageLookupByLibrary.simpleMessage("الشعب القانونية"),
-        "livingRoom": MessageLookupByLibrary.simpleMessage("غرفة معيشة"),
-        "loading": MessageLookupByLibrary.simpleMessage("جاري التحميل"),
-        "locationAndUtilities":
-            MessageLookupByLibrary.simpleMessage("الموقع والخدمات"),
-        "locationPermissionIsDenied": MessageLookupByLibrary.simpleMessage(
-            "تم رفض إذن الوصول إلى الموقع."),
-        "locationServiceIsDisabled":
-            MessageLookupByLibrary.simpleMessage("خدمة الموقع معطلة."),
-        "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
-        "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
-        "maintenance_services":
-            MessageLookupByLibrary.simpleMessage("خدمات الصيانة"),
-        "meeting_delivery": MessageLookupByLibrary.simpleMessage(
-            "يتم اللقاء بين الطرفين لتسليم المنتج"),
-        "mentionAreaSize":
-            MessageLookupByLibrary.simpleMessage("اذكر تفاصيل مثل المساحة"),
-        "modernKitchen": MessageLookupByLibrary.simpleMessage("مطبخ حديث"),
-        "month": MessageLookupByLibrary.simpleMessage("شهر"),
-        "more": MessageLookupByLibrary.simpleMessage("المزيد"),
-        "myAds": MessageLookupByLibrary.simpleMessage("إعلاناتي"),
-        "name": MessageLookupByLibrary.simpleMessage("الاسم"),
-        "newAds": MessageLookupByLibrary.simpleMessage("الإعلانات الحديثة"),
-        "newPassword":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
-        "newPasswordConfirmation":
-            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور الجديدة"),
-        "new_password":
-            MessageLookupByLibrary.simpleMessage("ادخل كلمة المرور الجديدة"),
-        "next": MessageLookupByLibrary.simpleMessage("التالي"),
-        "no": MessageLookupByLibrary.simpleMessage("لا"),
-        "noReviews": MessageLookupByLibrary.simpleMessage("لا توجد مراجعات"),
-        "noUnitsFound":
-            MessageLookupByLibrary.simpleMessage("لم يتم العثور على وحدات"),
-        "no_account": MessageLookupByLibrary.simpleMessage(
-            "ليس لدي حساب, انشاء حساب جديد"),
-        "noiseReductionFeatures":
-            MessageLookupByLibrary.simpleMessage("ميزات تقليل الضوضاء"),
-        "normalAd": MessageLookupByLibrary.simpleMessage("إعلان عادي"),
-        "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
-        "officeAddress":
-            MessageLookupByLibrary.simpleMessage("عنوان الشركة العقارية"),
-        "officeName":
-            MessageLookupByLibrary.simpleMessage("اسم الشركة العقارية"),
-        "oldPassword":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
-        "on_site_service":
-            MessageLookupByLibrary.simpleMessage("خدمات في موقعك"),
-        "order_accepted":
-            MessageLookupByLibrary.simpleMessage("تم قبول توصيل الطلب"),
-        "order_code": MessageLookupByLibrary.simpleMessage("رقم الطلب"),
-        "order_delivered":
-            MessageLookupByLibrary.simpleMessage("تم توصيل الطلب"),
-        "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
-        "order_pending":
-            MessageLookupByLibrary.simpleMessage("جاري تجهيز الطلب"),
-        "order_ready":
-            MessageLookupByLibrary.simpleMessage("طلبك جاهز للتوصيل"),
-        "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
-        "others": MessageLookupByLibrary.simpleMessage("أخرى"),
-        "otpIsSendTo": m6,
-        "otpMustBe6Digits":
-            MessageLookupByLibrary.simpleMessage("عليك ادخال 6 أرقام"),
-        "otpResentSuccessfully":
-            MessageLookupByLibrary.simpleMessage("تم ارسال الكود مرة أخري"),
-        "otp_enter": MessageLookupByLibrary.simpleMessage("ادخل رمز التحقق"),
-        "outdoorSeating":
-            MessageLookupByLibrary.simpleMessage("منطقة جلوس خارجية"),
-        "packages": MessageLookupByLibrary.simpleMessage("الباقات"),
-        "parking": MessageLookupByLibrary.simpleMessage(
-            "موقف سيارات (مرآب، ممر خاص، مغطى)"),
-        "parkingLot": MessageLookupByLibrary.simpleMessage("موقف سيارات"),
-        "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
-        "passwordConfirmation":
-            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور"),
-        "passwordMustBeAtLeast8Characters":
-            MessageLookupByLibrary.simpleMessage(
-                "يجب أن تكون كلمة المرور مكونة من 8 أحرف على الأقل"),
-        "passwordsDoNotMatch":
-            MessageLookupByLibrary.simpleMessage("كلمات المرور غير متطابقة"),
-        "passwordsDoesNotMatch":
-            MessageLookupByLibrary.simpleMessage("كلمة المرور غير متطابقة"),
-        "passwordsMatch":
-            MessageLookupByLibrary.simpleMessage("كلمات المرور يتطابقان"),
-        "payment_details": MessageLookupByLibrary.simpleMessage("تفاصيل الدفع"),
-        "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
-        "pending": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
-        "perMonth": MessageLookupByLibrary.simpleMessage("شهريًا"),
-        "personalAccount": MessageLookupByLibrary.simpleMessage("الحساب شخصي"),
-        "personal_details":
-            MessageLookupByLibrary.simpleMessage("التفاصيل الشخصية"),
-        "personal_info":
-            MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
-        "petFriendlyFeatures": MessageLookupByLibrary.simpleMessage(
-            "ميزات مناسبة للحيوانات الأليفة"),
-        "phone": MessageLookupByLibrary.simpleMessage("الرقم"),
-        "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
-        "phoneNumberAlreadyRegistered":
-            MessageLookupByLibrary.simpleMessage("رقم الجوال مسجل بالفعل"),
-        "pinIsIncorrect":
-            MessageLookupByLibrary.simpleMessage("الرمز غير صحيح"),
-        "pinterest": MessageLookupByLibrary.simpleMessage("بينترست"),
-        "playground": MessageLookupByLibrary.simpleMessage("ملعب"),
-        "pleaseAcceptTheTermsAndConditions":
-            MessageLookupByLibrary.simpleMessage("الرجاء قبول الشروط والأحكام"),
-        "pleaseConfirmYourNewPassword": MessageLookupByLibrary.simpleMessage(
-            "يرجى تأكيد كلمة المرور الجديدة"),
-        "pleaseConfirmYourPassword":
-            MessageLookupByLibrary.simpleMessage("يرجى تأكيد كلمة المرور"),
-        "pleaseEnterAValidEmail": MessageLookupByLibrary.simpleMessage(
-            "يرجى إدخال بريد إلكتروني صالح"),
-        "pleaseEnterAValidPassword": MessageLookupByLibrary.simpleMessage(
-            "الرجاء ادخال كلمة مرور صحيحة"),
-        "pleaseEnterAValidPhoneNumber":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال رقم هاتف صالح"),
-        "pleaseEnterOtp":
-            MessageLookupByLibrary.simpleMessage("من فضلك ادخل الكود"),
-        "pleaseEnterTheActivationCode":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال رمز التفعيل"),
-        "pleaseEnterYourConfirmPassword": MessageLookupByLibrary.simpleMessage(
-            "الرجاء ادخال تاكيد كلمة المرور"),
-        "pleaseEnterYourEmail":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال بريدك الإلكتروني"),
-        "pleaseEnterYourFirstName":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال اسمك الأول"),
-        "pleaseEnterYourLastName":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال اسم الاخير"),
-        "pleaseEnterYourName":
-            MessageLookupByLibrary.simpleMessage("الرجاء ادخال الاسم"),
-        "pleaseEnterYourNewPassword": MessageLookupByLibrary.simpleMessage(
-            "يرجى إدخال كلمة المرور الجديدة"),
-        "pleaseEnterYourOldPassword": MessageLookupByLibrary.simpleMessage(
-            "الرجاء ادخال كلمة المرور القديمة"),
-        "pleaseEnterYourPassword": MessageLookupByLibrary.simpleMessage(
-            "يرجى إدخال كلمة المرور الخاصة بك"),
-        "pleaseEnterYourPhoneNumber":
-            MessageLookupByLibrary.simpleMessage("يرجى إدخال رقم هاتفك"),
-        "pleaseFillAllFields": MessageLookupByLibrary.simpleMessage(
-            "من فضلك ادخل كل البيانات المطلوبة"),
-        "pleaseSelectAnImage":
-            MessageLookupByLibrary.simpleMessage("يرجي اختيار صورة اولا"),
-        "previous_orders":
-            MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
-        "price": MessageLookupByLibrary.simpleMessage("السعر"),
-        "priceMustBeAdded":
-            MessageLookupByLibrary.simpleMessage("يجب إضافة السعر"),
-        "pricePerMonth": m7,
-        "privacyAndCondition":
-            MessageLookupByLibrary.simpleMessage("سياساتنا وشروطنا"),
-        "privacy_policy":
-            MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
-        "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
-            "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الهاتف، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات."),
-        "privateBeachAccess":
-            MessageLookupByLibrary.simpleMessage("وصول خاص إلى الشاطئ"),
-        "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
-        "propertyDescription":
-            MessageLookupByLibrary.simpleMessage("وصف العقار"),
-        "propertyDescriptionMustBeAdded":
-            MessageLookupByLibrary.simpleMessage("يجب إضافة وصف العقار"),
-        "propertyDetails":
-            MessageLookupByLibrary.simpleMessage("تفاصيل العقار"),
-        "propertyImages": MessageLookupByLibrary.simpleMessage("صور العقار"),
-        "propertyImagesMustBeAdded":
-            MessageLookupByLibrary.simpleMessage("يجب إضافة صور العقار"),
-        "propertyType": MessageLookupByLibrary.simpleMessage("نوع العقار"),
-        "proximityToHospitals":
-            MessageLookupByLibrary.simpleMessage("القرب من المستشفيات"),
-        "proximityToParks":
-            MessageLookupByLibrary.simpleMessage("القرب من الحدائق"),
-        "proximityToPublicTransport":
-            MessageLookupByLibrary.simpleMessage("القرب من وسائل النقل العام"),
-        "proximityToSchools":
-            MessageLookupByLibrary.simpleMessage("القرب من المدارس"),
-        "proximityToShoppingCenters":
-            MessageLookupByLibrary.simpleMessage("القرب من مراكز التسوق"),
-        "publicAuctions":
-            MessageLookupByLibrary.simpleMessage("المزادات العلنية"),
-        "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
-        "quickConnection": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
-        "rating": m8,
-        "ratings": MessageLookupByLibrary.simpleMessage("تقييمات"),
-        "readyToExplore":
-            MessageLookupByLibrary.simpleMessage("هل أنت مستعد للاستكشاف؟"),
-        "realEstateOffices":
-            MessageLookupByLibrary.simpleMessage("مكاتب عقارية"),
-        "realEstates": MessageLookupByLibrary.simpleMessage("العقارات"),
-        "realStateOffices":
-            MessageLookupByLibrary.simpleMessage("المكاتب العقارية"),
-        "receptionArea": MessageLookupByLibrary.simpleMessage("منطقة استقبال"),
-        "recyclingServices":
-            MessageLookupByLibrary.simpleMessage("خدمات إعادة التدوير"),
-        "region": MessageLookupByLibrary.simpleMessage("المنطقة"),
-        "register": MessageLookupByLibrary.simpleMessage("تسجيل"),
-        "registerAsOffice": MessageLookupByLibrary.simpleMessage("شركة عقارية"),
-        "registerAsUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
-        "registrationByPhoneNumber":
-            MessageLookupByLibrary.simpleMessage("التسجيل باستخدام رقم الجوال"),
-        "rejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
-        "rememberMe": MessageLookupByLibrary.simpleMessage("تذكرني"),
-        "remember_me": MessageLookupByLibrary.simpleMessage("تذكرني"),
-        "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
-        "rentalPrice": MessageLookupByLibrary.simpleMessage("سعر الإيجار"),
-        "request": MessageLookupByLibrary.simpleMessage("طلب"),
-        "requestSchedule": MessageLookupByLibrary.simpleMessage("جدوله الطلب"),
-        "request_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
-        "requests": MessageLookupByLibrary.simpleMessage("الطلبات"),
-        "resend": MessageLookupByLibrary.simpleMessage("اعادة الارسال؟"),
-        "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة الارسال؟"),
-        "reset_password":
-            MessageLookupByLibrary.simpleMessage("تعيين كلمة مرور جديدة"),
-        "restrooms": MessageLookupByLibrary.simpleMessage("دورات مياه"),
-        "rooftopDeck": MessageLookupByLibrary.simpleMessage("سطح علوي"),
-        "saled": MessageLookupByLibrary.simpleMessage("تم البيع"),
-        "saunaSteamRoom":
-            MessageLookupByLibrary.simpleMessage("ساونا / غرفة بخار"),
-        "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
-        "scheduledCalls":
-            MessageLookupByLibrary.simpleMessage("المكالمات المجدولة"),
-        "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
-        "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
-        "search": MessageLookupByLibrary.simpleMessage("بحث"),
-        "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن..."),
-        "searchNow": MessageLookupByLibrary.simpleMessage("ابحث الآن"),
-        "search_location": MessageLookupByLibrary.simpleMessage("بحث"),
-        "second_step": MessageLookupByLibrary.simpleMessage("خطوه 2"),
-        "seconds": MessageLookupByLibrary.simpleMessage("ثواني"),
-        "secure_payment": MessageLookupByLibrary.simpleMessage("الدفع الامن"),
-        "security24_7": MessageLookupByLibrary.simpleMessage("أمن 24/7"),
-        "securityServices": MessageLookupByLibrary.simpleMessage("خدمات أمنية"),
-        "securitySystem": MessageLookupByLibrary.simpleMessage("نظام أمني"),
-        "selectAdType":
-            MessageLookupByLibrary.simpleMessage("اختار نوع الاعلان"),
-        "selectArea": MessageLookupByLibrary.simpleMessage("تحديد المنطقة"),
-        "selectDetailsAccurately": MessageLookupByLibrary.simpleMessage(
-            "حدد المنطقة والغرض والنوع والنوع بشكل دقيق"),
-        "selectTheTypeOfAdYouWantToAdd": MessageLookupByLibrary.simpleMessage(
-            "حدد نوع الإعلان الذي تريد إضافته"),
-        "selectType": MessageLookupByLibrary.simpleMessage("اختار النوع"),
-        "select_location": MessageLookupByLibrary.simpleMessage("تحديد الموقع"),
-        "selectedLocation":
-            MessageLookupByLibrary.simpleMessage("الموقع المحدد"),
-        "sell": MessageLookupByLibrary.simpleMessage("بيع"),
-        "seller_phone": MessageLookupByLibrary.simpleMessage("جوال البائع"),
-        "send": MessageLookupByLibrary.simpleMessage("ارسال"),
-        "serviceFee": MessageLookupByLibrary.simpleMessage("رسوم الخدمة"),
-        "service_advantages":
-            MessageLookupByLibrary.simpleMessage("مزايا الخدمة"),
-        "service_description": MessageLookupByLibrary.simpleMessage(
-            "مع كارك، ما عاد تحتاج تشيل هم الإطارات! نوفر لك خدمة تغيير الإطارات وضبط الميزان وترصيص العجلات بجودة عالية وسرعة تنفيذ، سواء في المركز أو في موقعك. تقدر تختار من أفضل الماركات، وفرقنا الفنية تضمن لك تركيب آمن وأداء مثالي لسيارتك، عشان تمشي وانت مطمّن."),
-        "service_details":
-            MessageLookupByLibrary.simpleMessage("تفاصيل الخدمة"),
-        "service_features":
-            MessageLookupByLibrary.simpleMessage("مزايا الخدمة"),
-        "service_fee": MessageLookupByLibrary.simpleMessage("رسوم الخدمة"),
-        "service_price": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
-        "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
-        "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
-        "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
-        "sewageSystem":
-            MessageLookupByLibrary.simpleMessage("نظام الصرف الصحي"),
-        "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
-        "shareLink": m9,
-        "sharedGym": MessageLookupByLibrary.simpleMessage("صالة رياضية مشتركة"),
-        "sharedPool": MessageLookupByLibrary.simpleMessage("مسبح مشترك"),
-        "skip": MessageLookupByLibrary.simpleMessage("تخطى"),
-        "smartHomeFeatures":
-            MessageLookupByLibrary.simpleMessage("ميزات المنزل الذكي"),
-        "snapchat": MessageLookupByLibrary.simpleMessage("سناب شات"),
-        "socialMediaLinks": MessageLookupByLibrary.simpleMessage(
-            "روابط وسائل التواصل الاجتماعي"),
-        "solarPower": MessageLookupByLibrary.simpleMessage("الطاقة الشمسية"),
-        "sold": MessageLookupByLibrary.simpleMessage("مباع"),
-        "spare_parts": MessageLookupByLibrary.simpleMessage("قطع الغيار"),
-        "start": MessageLookupByLibrary.simpleMessage("ابدأ"),
-        "startYourJourney": MessageLookupByLibrary.simpleMessage(
-            "ابدأ رحلتك للتواصل بلا حدود – انضم \nالآن وكن أقرب لمن يهمك"),
-        "start_date": MessageLookupByLibrary.simpleMessage("بدايه التاريخ"),
-        "start_time": MessageLookupByLibrary.simpleMessage("بدايه الوقت"),
-        "status": MessageLookupByLibrary.simpleMessage("الحالة"),
-        "stc_pay": MessageLookupByLibrary.simpleMessage("دفع stc"),
-        "step1": MessageLookupByLibrary.simpleMessage(
-            "الخطوة 1 - اتمام عملية الحجز"),
-        "step2":
-            MessageLookupByLibrary.simpleMessage("الخطوة 2 - تحديد الموقع"),
-        "step3":
-            MessageLookupByLibrary.simpleMessage("الخطوة 3 - مراجعة البيانات"),
-        "storageSpace": MessageLookupByLibrary.simpleMessage("مساحة تخزين"),
-        "store": MessageLookupByLibrary.simpleMessage("المتجر"),
-        "sub_total": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
-        "submit": MessageLookupByLibrary.simpleMessage("ارسال"),
-        "submitReview": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),
-        "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
-        "success": MessageLookupByLibrary.simpleMessage("نجاح"),
-        "support": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
-        "swimmingPool": MessageLookupByLibrary.simpleMessage("مسبح"),
-        "technical_support":
-            MessageLookupByLibrary.simpleMessage("الدعم الفني"),
-        "technician_services":
-            MessageLookupByLibrary.simpleMessage("خدمات الفني"),
-        "tennisBasketballCourt":
-            MessageLookupByLibrary.simpleMessage("ملعب تنس / كرة سلة"),
-        "termsOfAddition": MessageLookupByLibrary.simpleMessage("شروط الإضافة"),
-        "terms_and_conditions":
-            MessageLookupByLibrary.simpleMessage("الشروط والاحكام"),
-        "terms_of_use": MessageLookupByLibrary.simpleMessage("شروط الاستخدام"),
-        "thank_you": MessageLookupByLibrary.simpleMessage("شكرا لوقتكم"),
-        "thanks_for_time": MessageLookupByLibrary.simpleMessage("شكرا لوقتكم"),
-        "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
-        "tiktok": MessageLookupByLibrary.simpleMessage("تيك توك"),
-        "timeAgo": m10,
-        "timeAgoDay": m11,
-        "timeAgoHour": m12,
-        "timeAgoMinute": m13,
-        "tires_and_wheels":
-            MessageLookupByLibrary.simpleMessage("الإطارات والعجلات"),
-        "tires_wheels":
-            MessageLookupByLibrary.simpleMessage("الإطارات والعجلات"),
-        "total": MessageLookupByLibrary.simpleMessage("اجمالى"),
-        "totalCost": MessageLookupByLibrary.simpleMessage("التكلفة الإجمالية"),
-        "totalVat": MessageLookupByLibrary.simpleMessage("الإجمالي (ض.ق.م)"),
-        "total_cost": MessageLookupByLibrary.simpleMessage("اجمالي التكلفة"),
-        "total_service_cost":
-            MessageLookupByLibrary.simpleMessage("اجمال تكلفة الخدمة"),
-        "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
-            "الإجمالي (شامل ضريبة القيمة المضافة)"),
-        "track_order": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
-        "trade": MessageLookupByLibrary.simpleMessage("تبادل"),
-        "trashCollection": MessageLookupByLibrary.simpleMessage("جمع النفايات"),
-        "twitter": MessageLookupByLibrary.simpleMessage("تويتر"),
-        "un_known": MessageLookupByLibrary.simpleMessage("غير معروف"),
-        "updateAd": MessageLookupByLibrary.simpleMessage("تحديث الإعلان"),
-        "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
-        "used": MessageLookupByLibrary.simpleMessage("مستعمل"),
-        "very_good": MessageLookupByLibrary.simpleMessage("جيد جدا"),
-        "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
-        "walkInCloset":
-            MessageLookupByLibrary.simpleMessage("خزانة ملابس واسعة"),
-        "walkingJoggingTrails":
-            MessageLookupByLibrary.simpleMessage("مسارات مشي / جري"),
-        "warning": MessageLookupByLibrary.simpleMessage("تحذير"),
-        "waterEfficientFixtures":
-            MessageLookupByLibrary.simpleMessage("تركيبات موفرة للمياه"),
-        "waterSupply": MessageLookupByLibrary.simpleMessage("إمدادات المياه"),
-        "welcome": MessageLookupByLibrary.simpleMessage("مرحبا،"),
-        "welcomeToCarak":
-            MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
-        "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
-        "whatsappChat": MessageLookupByLibrary.simpleMessage("محادثة واتساب"),
-        "whatsappMessage": m14,
-        "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
-            "إمكانية الوصول للكراسي المتحركة"),
-        "whereIsTheLocation":
-            MessageLookupByLibrary.simpleMessage("أين يقع <a>الموقع</a>؟"),
-        "whyDoYouWantToDeleteThisAd":
-            MessageLookupByLibrary.simpleMessage("لماذا تريد حذف هذا الإعلان؟"),
-        "writeInSimpleArabic": MessageLookupByLibrary.simpleMessage(
-            "يرجى الكتابة بلغة عربية مبسطة وواضحة"),
-        "yes": MessageLookupByLibrary.simpleMessage("نعم"),
-        "youHaveNoNotificationsYet": MessageLookupByLibrary.simpleMessage(
-            "ليس لديك أي إشعارات حتى الآن"),
-        "yourCarBrokeDown": MessageLookupByLibrary.simpleMessage(
-            "سيارتك تعطلت ؟ لاتشيل همها كارك يوصلك"),
-        "yourPropertyHasBeenSuccessfullyAdded":
-            MessageLookupByLibrary.simpleMessage("تمت إضافة عقارك بنجاح"),
-        "youtube": MessageLookupByLibrary.simpleMessage("يوتيوب")
-      };
+    "A_fee_of_SAR_will_be_deducted_from_your_card":
+        MessageLookupByLibrary.simpleMessage(
+          "سيتم خصم مبلغ 3.67 ريال سعودي للتحقق من بطاقتك. سيتم استرداد المبلغ على الفور",
+        ),
+    "ErrorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
+      "بيانات غير صالحة، يرجى المحاولة مرة أخرى.",
+    ),
+    "ErrorHandler_badRequestError": MessageLookupByLibrary.simpleMessage(
+      "طلب خاطئ. حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+      "خطأ في التخزين المؤقت، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_conflictError": MessageLookupByLibrary.simpleMessage(
+      "تم العثور على تعارض، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_connectionError": MessageLookupByLibrary.simpleMessage(
+      "فشل الاتصال بالخادم.",
+    ),
+    "ErrorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الاتصال بالخادم.",
+    ),
+    "ErrorHandler_connectionToServerFailed":
+        MessageLookupByLibrary.simpleMessage(
+          "فشل الاتصال بالخادم بسبب مشاكل في الشبكة.",
+        ),
+    "ErrorHandler_defaultError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_forbiddenError": MessageLookupByLibrary.simpleMessage(
+      "طلب ممنوع. حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_internalServerError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_methodNotAllowedError": MessageLookupByLibrary.simpleMessage(
+      "غير مدعوم، يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+      "هذا الرابط لم يعد متاحًا.",
+    ),
+    "ErrorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+      "اختر خيارًا للاستمرار.",
+    ),
+    "ErrorHandler_noContent": MessageLookupByLibrary.simpleMessage(
+      "نجاح ولكن لا يوجد محتوى.",
+    ),
+    "ErrorHandler_noInternetError": MessageLookupByLibrary.simpleMessage(
+      "يرجى التحقق من اتصال الإنترنت لديك.",
+    ),
+    "ErrorHandler_notFoundError": MessageLookupByLibrary.simpleMessage(
+      "الرابط غير موجود، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_paymentRequired": MessageLookupByLibrary.simpleMessage(
+      "الدفع مطلوب.",
+    ),
+    "ErrorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+      "إعادة توجيه دائمة، لن يتغير الأسلوب والجسم.",
+    ),
+    "ErrorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الاستقبال في الاتصال بالخادم.",
+    ),
+    "ErrorHandler_requestError": MessageLookupByLibrary.simpleMessage(
+      "تم إلغاء الطلب إلى الخادم.",
+    ),
+    "ErrorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الإرسال في الاتصال بالخادم.",
+    ),
+    "ErrorHandler_serviceUnavailable": MessageLookupByLibrary.simpleMessage(
+      "الخادم تحت الصيانة.",
+    ),
+    "ErrorHandler_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما",
+    ),
+    "ErrorHandler_success": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "ErrorHandler_timeoutError": MessageLookupByLibrary.simpleMessage(
+      "انتهت المهلة، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+      "عدد كبير جدًا من الطلبات. يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_unauthorizedError": MessageLookupByLibrary.simpleMessage(
+      "المستخدم غير مصرح له، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_unavailableForLegalReasons":
+        MessageLookupByLibrary.simpleMessage(
+          "تم حظر الوصول إلى هذا المورد لأسباب قانونية.",
+        ),
+    "ErrorHandler_unknownError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما، حاول مرة أخرى لاحقًا.",
+    ),
+    "ErrorHandler_unknownErrorOccurred": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ غير معروف.",
+    ),
+    "ErrorHandler_unprocessableContentError":
+        MessageLookupByLibrary.simpleMessage(
+          "بيانات غير قابلة للمعالجة، تحقق منها وحاول مرة أخرى.",
+        ),
+    "ErrorWidgets_errorCode": MessageLookupByLibrary.simpleMessage("رمز الخطأ"),
+    "ErrorWidgets_errorContext": MessageLookupByLibrary.simpleMessage(
+      "سياق الخطأ",
+    ),
+    "ErrorWidgets_errorOccurred": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ!",
+    ),
+    "ErrorWidgets_errorSummary": MessageLookupByLibrary.simpleMessage(
+      "ملخص الخطأ",
+    ),
+    "ErrorWidgets_exception": MessageLookupByLibrary.simpleMessage("استثناء"),
+    "GeneralMessages_error": m0,
+    "GeneralMessages_noImageAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد صورة متاحة",
+    ),
+    "GeneralMessages_stateError": m1,
+    "New": MessageLookupByLibrary.simpleMessage("جديد"),
+    "NoInternetWidget_checkInternetConnection":
+        MessageLookupByLibrary.simpleMessage(
+          "هناك خطأ في الاتصال، يرجى المحاولة مرة أخرى بعد قليل",
+        ),
+    "NoInternetWidget_noInternetConnection":
+        MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالإنترنت"),
+    "aboutUs": MessageLookupByLibrary.simpleMessage("من نحن"),
+    "about_app": MessageLookupByLibrary.simpleMessage("عن التطبيق"),
+    "about_app_description": MessageLookupByLibrary.simpleMessage(
+      "\"تاسكورا بروفايدر\" هو تطبيق شامل يربطك بمجموعة واسعة من مزودي الخدمات المنزلية والفنية بكل سهولة واحترافية. سواء كنت بحاجة إلى سباك، فني أجهزة منزلية، مختص في الإلكترونيات، أو أي خدمة أخرى، يوفر لك التطبيق تجربة مرنة وآمنة لحجز الخدمة المناسبة في الوقت الذي تختاره. يهدف \"رغوة بروفايدر\" إلى تسهيل حياتك اليومية من خلال واجهة استخدام بسيطة، وتقييمات شفافة لمزودي الخدمة، وتحديثات لحظية لحالة الطلب.",
+    ),
+    "account_settings": MessageLookupByLibrary.simpleMessage("إعدادات الحساب"),
+    "ad": MessageLookupByLibrary.simpleMessage("اعلان"),
+    "adDescription": MessageLookupByLibrary.simpleMessage("وصف الاعلان"),
+    "adTitle": MessageLookupByLibrary.simpleMessage("عنوان الاعلان"),
+    "addAnAd": MessageLookupByLibrary.simpleMessage("أضافة اعلان"),
+    "addImages": MessageLookupByLibrary.simpleMessage("اضافة صور"),
+    "addMore": MessageLookupByLibrary.simpleMessage("إضافة المزيد"),
+    "addPhotosOfYourProperty": MessageLookupByLibrary.simpleMessage(
+      "أضف <a>صورًا</a> لعقارك",
+    ),
+    "addYourReview": MessageLookupByLibrary.simpleMessage("أضف تقييمك"),
+    "add_coupon_code": MessageLookupByLibrary.simpleMessage("اضف رمز القسيمه"),
+    "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "agree_terms": MessageLookupByLibrary.simpleMessage(
+      "اوافق على الشروط والأحكام",
+    ),
+    "airConditioning": MessageLookupByLibrary.simpleMessage("التكييف"),
+    "alerts": MessageLookupByLibrary.simpleMessage("التنبيهات"),
+    "all": MessageLookupByLibrary.simpleMessage("الكل"),
+    "almostDoneContinueFillingOutTheInformation":
+        MessageLookupByLibrary.simpleMessage(
+          "اقتربنا من الانتهاء. تابع ملء المعلومات",
+        ),
+    "alreadyHaveAnAccount": MessageLookupByLibrary.simpleMessage(
+      "لدي حساب بالفعل,",
+    ),
+    "amount_reserved": MessageLookupByLibrary.simpleMessage(
+      "حجز المبلغ عبر Xescrow",
+    ),
+    "approved": MessageLookupByLibrary.simpleMessage("مقبول"),
+    "areYouSureYouWantToCloseTheApp": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد أنك تريد إغلاق التطبيق؟",
+    ),
+    "areYouSureYouWantToDeleteYourAccount":
+        MessageLookupByLibrary.simpleMessage(
+          "هل أنت متأكد أنك تريد حذف حسابك؟",
+        ),
+    "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
+      "هل انت متأكد انك تريد الخروج؟",
+    ),
+    "auction": MessageLookupByLibrary.simpleMessage("مزاد"),
+    "auctions": MessageLookupByLibrary.simpleMessage("المزادات"),
+    "awayFromYourLocation": m2,
+    "back": MessageLookupByLibrary.simpleMessage("عودة"),
+    "bad": MessageLookupByLibrary.simpleMessage("سيئ"),
+    "balcony": MessageLookupByLibrary.simpleMessage("شرفة"),
+    "balconyTerrace": MessageLookupByLibrary.simpleMessage("شرفة / تراس"),
+    "bank_card_number": MessageLookupByLibrary.simpleMessage(
+      "رقم البطاقة البنكية",
+    ),
+    "bank_details": MessageLookupByLibrary.simpleMessage("البيانات البنكية"),
+    "bathroom": MessageLookupByLibrary.simpleMessage("حمام"),
+    "bbqArea": MessageLookupByLibrary.simpleMessage("منطقة شواء"),
+    "beTheFirstToReviewThisProperty": MessageLookupByLibrary.simpleMessage(
+      "كن أول من يراجع هذا العقار",
+    ),
+    "bedroom": MessageLookupByLibrary.simpleMessage("غرفة نوم"),
+    "bestConstructionCompanies": MessageLookupByLibrary.simpleMessage(
+      "أفضل شركات البناء",
+    ),
+    "betterCallManagement": MessageLookupByLibrary.simpleMessage(
+      "ادارة افضل للمكالمات، انتاجية افضل",
+    ),
+    "bikeStorage": MessageLookupByLibrary.simpleMessage("موقف دراجات"),
+    "blog": MessageLookupByLibrary.simpleMessage("المدونة"),
+    "bookmarks": MessageLookupByLibrary.simpleMessage("المفضلة"),
+    "brief": MessageLookupByLibrary.simpleMessage("ملخص"),
+    "buy": MessageLookupByLibrary.simpleMessage("بيع"),
+    "buyer_information": MessageLookupByLibrary.simpleMessage(
+      "معلومات المشتري",
+    ),
+    "cableTV": MessageLookupByLibrary.simpleMessage("التلفزيون الكابلي"),
+    "cafeteria": MessageLookupByLibrary.simpleMessage("كافتيريا"),
+    "call": MessageLookupByLibrary.simpleMessage("اتصل"),
+    "callBalance": MessageLookupByLibrary.simpleMessage("رصيد المكالمات"),
+    "callNow": MessageLookupByLibrary.simpleMessage("اتصل الآن"),
+    "callNowOnWhatsapp": MessageLookupByLibrary.simpleMessage(
+      "اتصل الآن على واتساب",
+    ),
+    "calls": MessageLookupByLibrary.simpleMessage("المكالمات"),
+    "cancel": MessageLookupByLibrary.simpleMessage("الغاء"),
+    "carChargingStations": MessageLookupByLibrary.simpleMessage(
+      "محطات شحن السيارات الكهربائية",
+    ),
+    "card_number": MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
+    "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
+    "changePassRequestSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال طلب تغيير كلمة المرور إلى المسؤولين، وسيتواصلون معك قريبًا",
+    ),
+    "changePassword": MessageLookupByLibrary.simpleMessage(
+      "تعيين كلمة مرور جديدة",
+    ),
+    "changeStatus": MessageLookupByLibrary.simpleMessage("تغيير الحالة"),
+    "change_language": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
+    "changedMyMind": MessageLookupByLibrary.simpleMessage("غيرت رأيي"),
+    "chats": MessageLookupByLibrary.simpleMessage("المحادثات"),
+    "checkOutThisAd": MessageLookupByLibrary.simpleMessage(
+      "اطلع على هذا الإعلان",
+    ),
+    "checkPrivacy": MessageLookupByLibrary.simpleMessage(
+      "من خلال إنشاء حساب، فإنك توافق على جميع شروطنا وأحكامنا",
+    ),
+    "clubhouse": MessageLookupByLibrary.simpleMessage("نادي اجتماعي"),
+    "codeResend": MessageLookupByLibrary.simpleMessage(
+      "تم ارسال الكود مرة اخرى",
+    ),
+    "codeResendError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ اثناء اعادة ارسال الكود",
+    ),
+    "come_back": MessageLookupByLibrary.simpleMessage("عودة"),
+    "comment": MessageLookupByLibrary.simpleMessage("تعليق"),
+    "common_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+    "common_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "common_error": MessageLookupByLibrary.simpleMessage("خطأ"),
+    "common_next": MessageLookupByLibrary.simpleMessage("التالى"),
+    "common_no": MessageLookupByLibrary.simpleMessage("لا"),
+    "common_ok": MessageLookupByLibrary.simpleMessage("حسنًا"),
+    "common_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما. يرجى إعادة تشغيل التطبيق.",
+    ),
+    "common_success": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "common_yes": MessageLookupByLibrary.simpleMessage("نعم"),
+    "communityGarden": MessageLookupByLibrary.simpleMessage("حديقة مجتمعية"),
+    "compareBetweenItems": MessageLookupByLibrary.simpleMessage(
+      "مقارنة بين المنتجات",
+    ),
+    "complete_booking": MessageLookupByLibrary.simpleMessage(
+      "اتمام عمليه الحجز",
+    ),
+    "conciergeService": MessageLookupByLibrary.simpleMessage("خدمة كونسيرج"),
+    "conferenceRooms": MessageLookupByLibrary.simpleMessage("غرف اجتماعات"),
+    "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "confirmPassword": MessageLookupByLibrary.simpleMessage(
+      "تاكيد كلمة المرور",
+    ),
+    "confirmSubscription": MessageLookupByLibrary.simpleMessage(
+      "تأكيد الاشتراك",
+    ),
+    "confirmSubscriptionMessage": m3,
+    "confirm_order": MessageLookupByLibrary.simpleMessage("تاكيد الطلب"),
+    "confirm_password": MessageLookupByLibrary.simpleMessage(
+      "تأكيد كلمة المرور الجديدة",
+    ),
+    "constructionCompanies": MessageLookupByLibrary.simpleMessage(
+      "شركات البناء",
+    ),
+    "contactUs": MessageLookupByLibrary.simpleMessage("اتصل بنا"),
+    "continueAsAGuest": MessageLookupByLibrary.simpleMessage("تابع كضيف"),
+    "continueBtn": MessageLookupByLibrary.simpleMessage("متابعة"),
+    "coupon_code": MessageLookupByLibrary.simpleMessage("اضف رمز القسيمة"),
+    "createAd": MessageLookupByLibrary.simpleMessage("اضافة اعلان"),
+    "createAdFormIndividuals": MessageLookupByLibrary.simpleMessage(
+      "نموذج اضافة اعلان (افراد)",
+    ),
+    "createNewAccount": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
+    "create_account": MessageLookupByLibrary.simpleMessage("انشاء حساب جديد"),
+    "current_orders": MessageLookupByLibrary.simpleMessage("الطلبات الحاليه"),
+    "cvv": MessageLookupByLibrary.simpleMessage("CVV رمز"),
+    "cvv_code": MessageLookupByLibrary.simpleMessage("رمز CVV"),
+    "data_review": MessageLookupByLibrary.simpleMessage("مراجعة البيانات"),
+    "days": MessageLookupByLibrary.simpleMessage("أيام"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+    "deleteAd": MessageLookupByLibrary.simpleMessage("حذف الإعلان"),
+    "didntReceiveTheVerificationCoderesendTheVerificationCode":
+        MessageLookupByLibrary.simpleMessage(
+          "لم تستلم رمز التحقق؟ <a>أعد إرسال رمز التحقق</a>",
+        ),
+    "displayAd": MessageLookupByLibrary.simpleMessage("عرض الإعلان"),
+    "doNotLetTheCostStopYou": MessageLookupByLibrary.simpleMessage(
+      "لاتخلي التكلفة توقفك .. مع كارك قسطناهالك",
+    ),
+    "doNotShowAgain": MessageLookupByLibrary.simpleMessage(
+      "عدم اظهارها مرة اخرى",
+    ),
+    "dogPark": MessageLookupByLibrary.simpleMessage("حديقة للكلاب"),
+    "dontHaveAnAccount": MessageLookupByLibrary.simpleMessage("ليس لدي حساب,"),
+    "duration": MessageLookupByLibrary.simpleMessage("المدة"),
+    "electricity": MessageLookupByLibrary.simpleMessage("الكهرباء"),
+    "elevator": MessageLookupByLibrary.simpleMessage("مصعد"),
+    "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
+    "email_or_phone": MessageLookupByLibrary.simpleMessage(
+      "البريد الالكتروني أو رقم الجوال",
+    ),
+    "emergency_services": MessageLookupByLibrary.simpleMessage("خدمات الطوارئ"),
+    "end_date": MessageLookupByLibrary.simpleMessage("نهايه التاريخ"),
+    "end_time": MessageLookupByLibrary.simpleMessage("نهايه الوقت"),
+    "energyEfficientAppliances": MessageLookupByLibrary.simpleMessage(
+      "أجهزة موفرة للطاقة",
+    ),
+    "engineeringOffices": MessageLookupByLibrary.simpleMessage(
+      "المكاتب الهندسية",
+    ),
+    "enterBasicDetails": MessageLookupByLibrary.simpleMessage(
+      "اكتب المنطقة والغرض والنوع والتفاصيل",
+    ),
+    "enterConfirmationCode": MessageLookupByLibrary.simpleMessage(
+      "أدخل رمز التأكيد",
+    ),
+    "enterNewPassword": MessageLookupByLibrary.simpleMessage(
+      "ادخل كلمة المرور الجديدة",
+    ),
+    "enterOtpCode": MessageLookupByLibrary.simpleMessage("ادخل رمز OTP"),
+    "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
+      "اكتب السعر بالشكل الصحيح (خانة اختيارية)",
+    ),
+    "enterThe4NumbersThatWereSentToYourPhone": m4,
+    "enterTheCode": MessageLookupByLibrary.simpleMessage("أدخل الرمز"),
+    "environmentFacilities": MessageLookupByLibrary.simpleMessage(
+      "البيئة/المرافق",
+    ),
+    "error": MessageLookupByLibrary.simpleMessage("خطأ"),
+    "errorHandler_badGateway": MessageLookupByLibrary.simpleMessage(
+      "بيانات غير صالحة. يرجى المحاولة مرة أخرى.",
+    ),
+    "errorHandler_badRequest": MessageLookupByLibrary.simpleMessage(
+      "طلب غير صالح. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_cacheError": MessageLookupByLibrary.simpleMessage(
+      "خطأ في ذاكرة التخزين المؤقت. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_conflict": MessageLookupByLibrary.simpleMessage(
+      "تم العثور على تعارض. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_connectionError": MessageLookupByLibrary.simpleMessage(
+      "فشل الاتصال بالخادم.",
+    ),
+    "errorHandler_connectionTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الاتصال بالخادم.",
+    ),
+    "errorHandler_forbidden": MessageLookupByLibrary.simpleMessage(
+      "طلب محظور. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_genericError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_internalServerError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما. يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_methodNotAllowed": MessageLookupByLibrary.simpleMessage(
+      "غير مدعوم. يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_movedPermanently": MessageLookupByLibrary.simpleMessage(
+      "لم يعد هذا الرابط متاحًا.",
+    ),
+    "errorHandler_multipleChoices": MessageLookupByLibrary.simpleMessage(
+      "يرجى اختيار خيار للمتابعة.",
+    ),
+    "errorHandler_noContent": MessageLookupByLibrary.simpleMessage(
+      "تم بنجاح ولكن بدون محتوى.",
+    ),
+    "errorHandler_noInternet": MessageLookupByLibrary.simpleMessage(
+      "يرجى التحقق من اتصالك بالإنترنت.",
+    ),
+    "errorHandler_notFound": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على الرابط. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_paymentRequired": MessageLookupByLibrary.simpleMessage(
+      "يتطلب الدفع.",
+    ),
+    "errorHandler_permanentRedirect": MessageLookupByLibrary.simpleMessage(
+      "إعادة توجيه دائمة. لن تتغير الطريقة أو المحتوى.",
+    ),
+    "errorHandler_receiveTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة استقبال البيانات من الخادم.",
+    ),
+    "errorHandler_requestCancelled": MessageLookupByLibrary.simpleMessage(
+      "تم إلغاء الطلب إلى الخادم.",
+    ),
+    "errorHandler_sendTimeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة إرسال البيانات إلى الخادم.",
+    ),
+    "errorHandler_serviceUnavailable": MessageLookupByLibrary.simpleMessage(
+      "الخادم تحت الصيانة.",
+    ),
+    "errorHandler_somethingWentWrong": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ ما.",
+    ),
+    "errorHandler_success": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "errorHandler_timeout": MessageLookupByLibrary.simpleMessage(
+      "انتهت مهلة الطلب. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_tooManyRequests": MessageLookupByLibrary.simpleMessage(
+      "طلبات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_unauthorized": MessageLookupByLibrary.simpleMessage(
+      "المستخدم غير مصرح له. حاول مرة أخرى لاحقًا.",
+    ),
+    "errorHandler_unavailableForLegalReasons":
+        MessageLookupByLibrary.simpleMessage("تم رفض الوصول لأسباب قانونية."),
+    "errorHandler_unknownError": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ غير معروف.",
+    ),
+    "errorHandler_unprocessableContent": MessageLookupByLibrary.simpleMessage(
+      "بيانات غير قابلة للمعالجة. تحقق وحاول مرة أخرى.",
+    ),
+    "errorWidgets_errorCode": MessageLookupByLibrary.simpleMessage("رمز الخطأ"),
+    "errorWidgets_errorContext": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل الخطأ",
+    ),
+    "errorWidgets_errorOccurred": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ!",
+    ),
+    "errorWidgets_errorSummary": MessageLookupByLibrary.simpleMessage(
+      "ملخص الخطأ",
+    ),
+    "errorWidgets_exception": MessageLookupByLibrary.simpleMessage("استثناء"),
+    "evaluations": MessageLookupByLibrary.simpleMessage("التقييمات"),
+    "eventSpaces": MessageLookupByLibrary.simpleMessage("مساحات للفعاليات"),
+    "excellent": MessageLookupByLibrary.simpleMessage("ممتاز"),
+    "expiry_date": MessageLookupByLibrary.simpleMessage("تاريخ انتهاء البطاقة"),
+    "facebook": MessageLookupByLibrary.simpleMessage("فيسبوك"),
+    "failed_to_select_location": MessageLookupByLibrary.simpleMessage(
+      "فشل تحديد الموقع",
+    ),
+    "fastCall": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
+    "featured": MessageLookupByLibrary.simpleMessage("مميز"),
+    "featuredAd": MessageLookupByLibrary.simpleMessage("إعلان مميز"),
+    "feedback": MessageLookupByLibrary.simpleMessage("كيف كانت تجربتكم معنا"),
+    "fencedYard": MessageLookupByLibrary.simpleMessage("ساحة مسورة"),
+    "findAHomeApartment": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن منزل أو شقة",
+    ),
+    "finish": MessageLookupByLibrary.simpleMessage("إنهاء"),
+    "fireplace": MessageLookupByLibrary.simpleMessage("مدفأة"),
+    "firstName": MessageLookupByLibrary.simpleMessage("الاسم الأول"),
+    "first_step": MessageLookupByLibrary.simpleMessage("خطوه 1"),
+    "forgot": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
+    "forgotPasswordQuestion": MessageLookupByLibrary.simpleMessage(
+      "نسيت كلمة المرور؟",
+    ),
+    "forgotPasswordWord": MessageLookupByLibrary.simpleMessage(
+      "نسيت كلمة المرور",
+    ),
+    "forgot_password": MessageLookupByLibrary.simpleMessage(
+      "نسيت كلمة المرور؟",
+    ),
+    "full_name": MessageLookupByLibrary.simpleMessage("الاسم بالكامل"),
+    "fullyFurnished": MessageLookupByLibrary.simpleMessage("مفروش بالكامل"),
+    "gardenYard": MessageLookupByLibrary.simpleMessage("حديقة / ساحة"),
+    "gasSupply": MessageLookupByLibrary.simpleMessage("إمدادات الغاز"),
+    "gatedCommunity": MessageLookupByLibrary.simpleMessage("مجتمع مسور"),
+    "general_error": m5,
+    "good": MessageLookupByLibrary.simpleMessage("جيد"),
+    "grandTotal": MessageLookupByLibrary.simpleMessage("المجموع الكلي"),
+    "grand_total": MessageLookupByLibrary.simpleMessage(
+      "الإجمالي (شامل الضريبة)",
+    ),
+    "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
+      "شهادة البناء الأخضر (LEED، ENERGY STAR)",
+    ),
+    "groupCallBalance": MessageLookupByLibrary.simpleMessage(
+      "رصيد المكالمات الجماعية",
+    ),
+    "groups": MessageLookupByLibrary.simpleMessage("المجموعات"),
+    "gymFitnessCenter": MessageLookupByLibrary.simpleMessage(
+      "صالة رياضية / مركز لياقة بدنية",
+    ),
+    "heating": MessageLookupByLibrary.simpleMessage("التدفئة"),
+    "hello": m6,
+    "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
+      "مرحبًا، قم بملء تفاصيل <a>عقارك</a>",
+    ),
+    "highSpeedInternet": MessageLookupByLibrary.simpleMessage(
+      "إنترنت عالي السرعة",
+    ),
+    "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "homeOffice": MessageLookupByLibrary.simpleMessage("مكتب منزلي"),
+    "homeTheater": MessageLookupByLibrary.simpleMessage("سينما منزلية"),
+    "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
+      "كيف كانت تجربتكم معنا؟",
+    ),
+    "i_agree_on": MessageLookupByLibrary.simpleMessage("اوافق على"),
+    "ignore": MessageLookupByLibrary.simpleMessage("تجاهل"),
+    "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
+      "ضع صور تخص العقار فقط (خانة اختيارية)",
+    ),
+    "indoorPool": MessageLookupByLibrary.simpleMessage("مسبح داخلي"),
+    "instagram": MessageLookupByLibrary.simpleMessage("إنستغرام"),
+    "internetWiFi": MessageLookupByLibrary.simpleMessage(
+      "الإنترنت / الواي فاي",
+    ),
+    "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
+    "join": MessageLookupByLibrary.simpleMessage("انضمام"),
+    "kitchen": MessageLookupByLibrary.simpleMessage("مطبخ"),
+    "language": MessageLookupByLibrary.simpleMessage("اللغة"),
+    "lastName": MessageLookupByLibrary.simpleMessage("اسم الاخير"),
+    "laundryRoom": MessageLookupByLibrary.simpleMessage("غرفة غسيل"),
+    "leave_your_message": MessageLookupByLibrary.simpleMessage("اترك رسالتك"),
+    "legalDivisions": MessageLookupByLibrary.simpleMessage("الشعب القانونية"),
+    "livingRoom": MessageLookupByLibrary.simpleMessage("غرفة معيشة"),
+    "loading": MessageLookupByLibrary.simpleMessage("جاري التحميل"),
+    "locationAndUtilities": MessageLookupByLibrary.simpleMessage(
+      "الموقع والخدمات",
+    ),
+    "locationPermissionIsDenied": MessageLookupByLibrary.simpleMessage(
+      "تم رفض إذن الوصول إلى الموقع.",
+    ),
+    "locationServiceIsDisabled": MessageLookupByLibrary.simpleMessage(
+      "خدمة الموقع معطلة.",
+    ),
+    "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+    "maintenance_services": MessageLookupByLibrary.simpleMessage(
+      "خدمات الصيانة",
+    ),
+    "markAllAsRead": MessageLookupByLibrary.simpleMessage("تحديد الكل كمقروء"),
+    "meeting_delivery": MessageLookupByLibrary.simpleMessage(
+      "يتم اللقاء بين الطرفين لتسليم المنتج",
+    ),
+    "mentionAreaSize": MessageLookupByLibrary.simpleMessage(
+      "اذكر تفاصيل مثل المساحة",
+    ),
+    "modernKitchen": MessageLookupByLibrary.simpleMessage("مطبخ حديث"),
+    "month": MessageLookupByLibrary.simpleMessage("شهر"),
+    "more": MessageLookupByLibrary.simpleMessage("المزيد"),
+    "myAds": MessageLookupByLibrary.simpleMessage("إعلاناتي"),
+    "name": MessageLookupByLibrary.simpleMessage("الاسم"),
+    "newAds": MessageLookupByLibrary.simpleMessage("الإعلانات الحديثة"),
+    "newPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
+    "newPasswordConfirmation": MessageLookupByLibrary.simpleMessage(
+      "تأكيد كلمة المرور الجديدة",
+    ),
+    "new_password": MessageLookupByLibrary.simpleMessage(
+      "ادخل كلمة المرور الجديدة",
+    ),
+    "next": MessageLookupByLibrary.simpleMessage("التالي"),
+    "no": MessageLookupByLibrary.simpleMessage("لا"),
+    "noPlansAvailable": MessageLookupByLibrary.simpleMessage(
+      "لا توجد باقات متاحة",
+    ),
+    "noReviews": MessageLookupByLibrary.simpleMessage("لا توجد مراجعات"),
+    "noUnitsFound": MessageLookupByLibrary.simpleMessage(
+      "لم يتم العثور على وحدات",
+    ),
+    "no_account": MessageLookupByLibrary.simpleMessage(
+      "ليس لدي حساب, انشاء حساب جديد",
+    ),
+    "noiseReductionFeatures": MessageLookupByLibrary.simpleMessage(
+      "ميزات تقليل الضوضاء",
+    ),
+    "normalAd": MessageLookupByLibrary.simpleMessage("إعلان عادي"),
+    "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
+    "officeAddress": MessageLookupByLibrary.simpleMessage(
+      "عنوان الشركة العقارية",
+    ),
+    "officeName": MessageLookupByLibrary.simpleMessage("اسم الشركة العقارية"),
+    "oldPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
+    "on_site_service": MessageLookupByLibrary.simpleMessage("خدمات في موقعك"),
+    "order_accepted": MessageLookupByLibrary.simpleMessage(
+      "تم قبول توصيل الطلب",
+    ),
+    "order_code": MessageLookupByLibrary.simpleMessage("رقم الطلب"),
+    "order_delivered": MessageLookupByLibrary.simpleMessage("تم توصيل الطلب"),
+    "order_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
+    "order_pending": MessageLookupByLibrary.simpleMessage("جاري تجهيز الطلب"),
+    "order_ready": MessageLookupByLibrary.simpleMessage("طلبك جاهز للتوصيل"),
+    "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "others": MessageLookupByLibrary.simpleMessage("أخرى"),
+    "otpIsSendTo": m7,
+    "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
+      "عليك ادخال 6 أرقام",
+    ),
+    "otpResentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم ارسال الكود مرة أخري",
+    ),
+    "otp_enter": MessageLookupByLibrary.simpleMessage("ادخل رمز التحقق"),
+    "outdoorSeating": MessageLookupByLibrary.simpleMessage("منطقة جلوس خارجية"),
+    "packages": MessageLookupByLibrary.simpleMessage("الباقات"),
+    "parking": MessageLookupByLibrary.simpleMessage(
+      "موقف سيارات (مرآب، ممر خاص، مغطى)",
+    ),
+    "parkingLot": MessageLookupByLibrary.simpleMessage("موقف سيارات"),
+    "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+    "passwordConfirmation": MessageLookupByLibrary.simpleMessage(
+      "تأكيد كلمة المرور",
+    ),
+    "passwordMustBeAtLeast8Characters": MessageLookupByLibrary.simpleMessage(
+      "يجب أن تكون كلمة المرور مكونة من 8 أحرف على الأقل",
+    ),
+    "passwordsDoNotMatch": MessageLookupByLibrary.simpleMessage(
+      "كلمات المرور غير متطابقة",
+    ),
+    "passwordsDoesNotMatch": MessageLookupByLibrary.simpleMessage(
+      "كلمة المرور غير متطابقة",
+    ),
+    "passwordsMatch": MessageLookupByLibrary.simpleMessage(
+      "كلمات المرور يتطابقان",
+    ),
+    "payment_details": MessageLookupByLibrary.simpleMessage("تفاصيل الدفع"),
+    "payment_method": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
+    "pending": MessageLookupByLibrary.simpleMessage("قيد المراجعة"),
+    "perMonth": MessageLookupByLibrary.simpleMessage("شهريًا"),
+    "personalAccount": MessageLookupByLibrary.simpleMessage("الحساب شخصي"),
+    "personal_details": MessageLookupByLibrary.simpleMessage(
+      "التفاصيل الشخصية",
+    ),
+    "personal_info": MessageLookupByLibrary.simpleMessage("البيانات الشخصية"),
+    "petFriendlyFeatures": MessageLookupByLibrary.simpleMessage(
+      "ميزات مناسبة للحيوانات الأليفة",
+    ),
+    "phone": MessageLookupByLibrary.simpleMessage("الرقم"),
+    "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
+    "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
+      "رقم الجوال مسجل بالفعل",
+    ),
+    "pinIsIncorrect": MessageLookupByLibrary.simpleMessage("الرمز غير صحيح"),
+    "pinterest": MessageLookupByLibrary.simpleMessage("بينترست"),
+    "playground": MessageLookupByLibrary.simpleMessage("ملعب"),
+    "pleaseAcceptTheTermsAndConditions": MessageLookupByLibrary.simpleMessage(
+      "الرجاء قبول الشروط والأحكام",
+    ),
+    "pleaseConfirmYourNewPassword": MessageLookupByLibrary.simpleMessage(
+      "يرجى تأكيد كلمة المرور الجديدة",
+    ),
+    "pleaseConfirmYourPassword": MessageLookupByLibrary.simpleMessage(
+      "يرجى تأكيد كلمة المرور",
+    ),
+    "pleaseEnterAValidEmail": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال بريد إلكتروني صالح",
+    ),
+    "pleaseEnterAValidPassword": MessageLookupByLibrary.simpleMessage(
+      "الرجاء ادخال كلمة مرور صحيحة",
+    ),
+    "pleaseEnterAValidPhoneNumber": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال رقم هاتف صالح",
+    ),
+    "pleaseEnterOtp": MessageLookupByLibrary.simpleMessage(
+      "من فضلك ادخل الكود",
+    ),
+    "pleaseEnterTheActivationCode": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال رمز التفعيل",
+    ),
+    "pleaseEnterYourConfirmPassword": MessageLookupByLibrary.simpleMessage(
+      "الرجاء ادخال تاكيد كلمة المرور",
+    ),
+    "pleaseEnterYourEmail": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال بريدك الإلكتروني",
+    ),
+    "pleaseEnterYourFirstName": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال اسمك الأول",
+    ),
+    "pleaseEnterYourLastName": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال اسم الاخير",
+    ),
+    "pleaseEnterYourName": MessageLookupByLibrary.simpleMessage(
+      "الرجاء ادخال الاسم",
+    ),
+    "pleaseEnterYourNewPassword": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال كلمة المرور الجديدة",
+    ),
+    "pleaseEnterYourOldPassword": MessageLookupByLibrary.simpleMessage(
+      "الرجاء ادخال كلمة المرور القديمة",
+    ),
+    "pleaseEnterYourPassword": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال كلمة المرور الخاصة بك",
+    ),
+    "pleaseEnterYourPhoneNumber": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال رقم هاتفك",
+    ),
+    "pleaseFillAllFields": MessageLookupByLibrary.simpleMessage(
+      "من فضلك ادخل كل البيانات المطلوبة",
+    ),
+    "pleaseSelectAnImage": MessageLookupByLibrary.simpleMessage(
+      "يرجي اختيار صورة اولا",
+    ),
+    "previous_orders": MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
+    "price": MessageLookupByLibrary.simpleMessage("السعر"),
+    "priceMustBeAdded": MessageLookupByLibrary.simpleMessage("يجب إضافة السعر"),
+    "pricePerMonth": m8,
+    "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
+      "سياساتنا وشروطنا",
+    ),
+    "privacy_policy": MessageLookupByLibrary.simpleMessage("سياسة الخصوصية"),
+    "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
+      "في \"تاسكورا بروفايدر\"، نحترم خصوصيتك ونسعى لحماية جميع بياناتك الشخصية. يتم جمع البيانات الضرورية فقط لتقديم وتحسين تجربة الاستخدام، مثل الاسم، رقم الهاتف، والموقع. لا تتم مشاركة معلوماتك مع أي طرف ثالث خارج نطاق تقديم الخدمة، ويتم تخزينها باستخدام أنظمة أمان متقدمة. باستخدامك للتطبيق، فإنك توافق على سياسة الخصوصية هذه، ونلتزم بإشعارك بأي تغييرات مستقبلية على السياسات.",
+    ),
+    "privateBeachAccess": MessageLookupByLibrary.simpleMessage(
+      "وصول خاص إلى الشاطئ",
+    ),
+    "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "propertyDescription": MessageLookupByLibrary.simpleMessage("وصف العقار"),
+    "propertyDescriptionMustBeAdded": MessageLookupByLibrary.simpleMessage(
+      "يجب إضافة وصف العقار",
+    ),
+    "propertyDetails": MessageLookupByLibrary.simpleMessage("تفاصيل العقار"),
+    "propertyImages": MessageLookupByLibrary.simpleMessage("صور العقار"),
+    "propertyImagesMustBeAdded": MessageLookupByLibrary.simpleMessage(
+      "يجب إضافة صور العقار",
+    ),
+    "propertyType": MessageLookupByLibrary.simpleMessage("نوع العقار"),
+    "proximityToHospitals": MessageLookupByLibrary.simpleMessage(
+      "القرب من المستشفيات",
+    ),
+    "proximityToParks": MessageLookupByLibrary.simpleMessage(
+      "القرب من الحدائق",
+    ),
+    "proximityToPublicTransport": MessageLookupByLibrary.simpleMessage(
+      "القرب من وسائل النقل العام",
+    ),
+    "proximityToSchools": MessageLookupByLibrary.simpleMessage(
+      "القرب من المدارس",
+    ),
+    "proximityToShoppingCenters": MessageLookupByLibrary.simpleMessage(
+      "القرب من مراكز التسوق",
+    ),
+    "publicAuctions": MessageLookupByLibrary.simpleMessage("المزادات العلنية"),
+    "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
+    "quickConnection": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
+    "rating": m9,
+    "ratings": MessageLookupByLibrary.simpleMessage("تقييمات"),
+    "readyToExplore": MessageLookupByLibrary.simpleMessage(
+      "هل أنت مستعد للاستكشاف؟",
+    ),
+    "realEstateOffices": MessageLookupByLibrary.simpleMessage("مكاتب عقارية"),
+    "realEstates": MessageLookupByLibrary.simpleMessage("العقارات"),
+    "realStateOffices": MessageLookupByLibrary.simpleMessage(
+      "المكاتب العقارية",
+    ),
+    "receptionArea": MessageLookupByLibrary.simpleMessage("منطقة استقبال"),
+    "recyclingServices": MessageLookupByLibrary.simpleMessage(
+      "خدمات إعادة التدوير",
+    ),
+    "region": MessageLookupByLibrary.simpleMessage("المنطقة"),
+    "register": MessageLookupByLibrary.simpleMessage("تسجيل"),
+    "registerAsOffice": MessageLookupByLibrary.simpleMessage("شركة عقارية"),
+    "registerAsUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
+    "registrationByPhoneNumber": MessageLookupByLibrary.simpleMessage(
+      "التسجيل باستخدام رقم الجوال",
+    ),
+    "rejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
+    "rememberMe": MessageLookupByLibrary.simpleMessage("تذكرني"),
+    "remember_me": MessageLookupByLibrary.simpleMessage("تذكرني"),
+    "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
+    "rentalPrice": MessageLookupByLibrary.simpleMessage("سعر الإيجار"),
+    "request": MessageLookupByLibrary.simpleMessage("طلب"),
+    "requestSchedule": MessageLookupByLibrary.simpleMessage("جدوله الطلب"),
+    "request_details": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
+    "requests": MessageLookupByLibrary.simpleMessage("الطلبات"),
+    "resend": MessageLookupByLibrary.simpleMessage("اعادة الارسال؟"),
+    "resendOtp": MessageLookupByLibrary.simpleMessage("اعادة الارسال؟"),
+    "reset_password": MessageLookupByLibrary.simpleMessage(
+      "تعيين كلمة مرور جديدة",
+    ),
+    "restrooms": MessageLookupByLibrary.simpleMessage("دورات مياه"),
+    "rooftopDeck": MessageLookupByLibrary.simpleMessage("سطح علوي"),
+    "saled": MessageLookupByLibrary.simpleMessage("تم البيع"),
+    "saunaSteamRoom": MessageLookupByLibrary.simpleMessage("ساونا / غرفة بخار"),
+    "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
+    "scheduledCalls": MessageLookupByLibrary.simpleMessage(
+      "المكالمات المجدولة",
+    ),
+    "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
+    "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
+    "search": MessageLookupByLibrary.simpleMessage("بحث"),
+    "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن..."),
+    "searchNow": MessageLookupByLibrary.simpleMessage("ابحث الآن"),
+    "search_location": MessageLookupByLibrary.simpleMessage("بحث"),
+    "second_step": MessageLookupByLibrary.simpleMessage("خطوه 2"),
+    "seconds": MessageLookupByLibrary.simpleMessage("ثواني"),
+    "secure_payment": MessageLookupByLibrary.simpleMessage("الدفع الامن"),
+    "security24_7": MessageLookupByLibrary.simpleMessage("أمن 24/7"),
+    "securityServices": MessageLookupByLibrary.simpleMessage("خدمات أمنية"),
+    "securitySystem": MessageLookupByLibrary.simpleMessage("نظام أمني"),
+    "selectAdType": MessageLookupByLibrary.simpleMessage("اختار نوع الاعلان"),
+    "selectArea": MessageLookupByLibrary.simpleMessage("تحديد المنطقة"),
+    "selectDetailsAccurately": MessageLookupByLibrary.simpleMessage(
+      "حدد المنطقة والغرض والنوع والنوع بشكل دقيق",
+    ),
+    "selectTheTypeOfAdYouWantToAdd": MessageLookupByLibrary.simpleMessage(
+      "حدد نوع الإعلان الذي تريد إضافته",
+    ),
+    "selectType": MessageLookupByLibrary.simpleMessage("اختار النوع"),
+    "select_location": MessageLookupByLibrary.simpleMessage("تحديد الموقع"),
+    "selectedLocation": MessageLookupByLibrary.simpleMessage("الموقع المحدد"),
+    "sell": MessageLookupByLibrary.simpleMessage("بيع"),
+    "seller_phone": MessageLookupByLibrary.simpleMessage("جوال البائع"),
+    "send": MessageLookupByLibrary.simpleMessage("ارسال"),
+    "serviceFee": MessageLookupByLibrary.simpleMessage("رسوم الخدمة"),
+    "service_advantages": MessageLookupByLibrary.simpleMessage("مزايا الخدمة"),
+    "service_description": MessageLookupByLibrary.simpleMessage(
+      "مع كارك، ما عاد تحتاج تشيل هم الإطارات! نوفر لك خدمة تغيير الإطارات وضبط الميزان وترصيص العجلات بجودة عالية وسرعة تنفيذ، سواء في المركز أو في موقعك. تقدر تختار من أفضل الماركات، وفرقنا الفنية تضمن لك تركيب آمن وأداء مثالي لسيارتك، عشان تمشي وانت مطمّن.",
+    ),
+    "service_details": MessageLookupByLibrary.simpleMessage("تفاصيل الخدمة"),
+    "service_features": MessageLookupByLibrary.simpleMessage("مزايا الخدمة"),
+    "service_fee": MessageLookupByLibrary.simpleMessage("رسوم الخدمة"),
+    "service_price": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
+    "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
+    "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+    "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+    "sewageSystem": MessageLookupByLibrary.simpleMessage("نظام الصرف الصحي"),
+    "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
+    "shareLink": m10,
+    "sharedGym": MessageLookupByLibrary.simpleMessage("صالة رياضية مشتركة"),
+    "sharedPool": MessageLookupByLibrary.simpleMessage("مسبح مشترك"),
+    "skip": MessageLookupByLibrary.simpleMessage("تخطى"),
+    "smartHomeFeatures": MessageLookupByLibrary.simpleMessage(
+      "ميزات المنزل الذكي",
+    ),
+    "snapchat": MessageLookupByLibrary.simpleMessage("سناب شات"),
+    "socialMediaLinks": MessageLookupByLibrary.simpleMessage(
+      "روابط وسائل التواصل الاجتماعي",
+    ),
+    "solarPower": MessageLookupByLibrary.simpleMessage("الطاقة الشمسية"),
+    "sold": MessageLookupByLibrary.simpleMessage("مباع"),
+    "spare_parts": MessageLookupByLibrary.simpleMessage("قطع الغيار"),
+    "start": MessageLookupByLibrary.simpleMessage("ابدأ"),
+    "startYourJourney": MessageLookupByLibrary.simpleMessage(
+      "ابدأ رحلتك للتواصل بلا حدود – انضم \nالآن وكن أقرب لمن يهمك",
+    ),
+    "start_date": MessageLookupByLibrary.simpleMessage("بدايه التاريخ"),
+    "start_time": MessageLookupByLibrary.simpleMessage("بدايه الوقت"),
+    "status": MessageLookupByLibrary.simpleMessage("الحالة"),
+    "stc_pay": MessageLookupByLibrary.simpleMessage("دفع stc"),
+    "step1": MessageLookupByLibrary.simpleMessage(
+      "الخطوة 1 - اتمام عملية الحجز",
+    ),
+    "step2": MessageLookupByLibrary.simpleMessage("الخطوة 2 - تحديد الموقع"),
+    "step3": MessageLookupByLibrary.simpleMessage("الخطوة 3 - مراجعة البيانات"),
+    "storageSpace": MessageLookupByLibrary.simpleMessage("مساحة تخزين"),
+    "store": MessageLookupByLibrary.simpleMessage("المتجر"),
+    "sub_total": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
+    "submit": MessageLookupByLibrary.simpleMessage("ارسال"),
+    "submitReview": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),
+    "subscribeNow": MessageLookupByLibrary.simpleMessage("اشترك الآن"),
+    "subscribeSuccess": MessageLookupByLibrary.simpleMessage(
+      "تم الاشتراك بنجاح",
+    ),
+    "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
+    "success": MessageLookupByLibrary.simpleMessage("نجاح"),
+    "support": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
+    "swimmingPool": MessageLookupByLibrary.simpleMessage("مسبح"),
+    "technical_support": MessageLookupByLibrary.simpleMessage("الدعم الفني"),
+    "technician_services": MessageLookupByLibrary.simpleMessage("خدمات الفني"),
+    "tennisBasketballCourt": MessageLookupByLibrary.simpleMessage(
+      "ملعب تنس / كرة سلة",
+    ),
+    "termsOfAddition": MessageLookupByLibrary.simpleMessage("شروط الإضافة"),
+    "terms_and_conditions": MessageLookupByLibrary.simpleMessage(
+      "الشروط والاحكام",
+    ),
+    "terms_of_use": MessageLookupByLibrary.simpleMessage("شروط الاستخدام"),
+    "thank_you": MessageLookupByLibrary.simpleMessage("شكرا لوقتكم"),
+    "thanks_for_time": MessageLookupByLibrary.simpleMessage("شكرا لوقتكم"),
+    "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
+    "tiktok": MessageLookupByLibrary.simpleMessage("تيك توك"),
+    "timeAgo": m11,
+    "timeAgoDay": m12,
+    "timeAgoHour": m13,
+    "timeAgoMinute": m14,
+    "tires_and_wheels": MessageLookupByLibrary.simpleMessage(
+      "الإطارات والعجلات",
+    ),
+    "tires_wheels": MessageLookupByLibrary.simpleMessage("الإطارات والعجلات"),
+    "total": MessageLookupByLibrary.simpleMessage("اجمالى"),
+    "totalCost": MessageLookupByLibrary.simpleMessage("التكلفة الإجمالية"),
+    "totalVat": MessageLookupByLibrary.simpleMessage("الإجمالي (ض.ق.م)"),
+    "total_cost": MessageLookupByLibrary.simpleMessage("اجمالي التكلفة"),
+    "total_service_cost": MessageLookupByLibrary.simpleMessage(
+      "اجمال تكلفة الخدمة",
+    ),
+    "total_service_cost_with_vat": MessageLookupByLibrary.simpleMessage(
+      "الإجمالي (شامل ضريبة القيمة المضافة)",
+    ),
+    "track_order": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
+    "trade": MessageLookupByLibrary.simpleMessage("تبادل"),
+    "trashCollection": MessageLookupByLibrary.simpleMessage("جمع النفايات"),
+    "twitter": MessageLookupByLibrary.simpleMessage("تويتر"),
+    "un_known": MessageLookupByLibrary.simpleMessage("غير معروف"),
+    "unreadNotifications": MessageLookupByLibrary.simpleMessage(
+      "إشعارات غير مقروءة",
+    ),
+    "updateAd": MessageLookupByLibrary.simpleMessage("تحديث الإعلان"),
+    "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
+    "used": MessageLookupByLibrary.simpleMessage("مستعمل"),
+    "very_good": MessageLookupByLibrary.simpleMessage("جيد جدا"),
+    "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+    "walkInCloset": MessageLookupByLibrary.simpleMessage("خزانة ملابس واسعة"),
+    "walkingJoggingTrails": MessageLookupByLibrary.simpleMessage(
+      "مسارات مشي / جري",
+    ),
+    "warning": MessageLookupByLibrary.simpleMessage("تحذير"),
+    "waterEfficientFixtures": MessageLookupByLibrary.simpleMessage(
+      "تركيبات موفرة للمياه",
+    ),
+    "waterSupply": MessageLookupByLibrary.simpleMessage("إمدادات المياه"),
+    "welcome": MessageLookupByLibrary.simpleMessage("مرحبا،"),
+    "welcomeToCarak": MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
+    "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
+    "whatsappChat": MessageLookupByLibrary.simpleMessage("محادثة واتساب"),
+    "whatsappMessage": m15,
+    "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
+      "إمكانية الوصول للكراسي المتحركة",
+    ),
+    "whereIsTheLocation": MessageLookupByLibrary.simpleMessage(
+      "أين يقع <a>الموقع</a>؟",
+    ),
+    "whyDoYouWantToDeleteThisAd": MessageLookupByLibrary.simpleMessage(
+      "لماذا تريد حذف هذا الإعلان؟",
+    ),
+    "writeInSimpleArabic": MessageLookupByLibrary.simpleMessage(
+      "يرجى الكتابة بلغة عربية مبسطة وواضحة",
+    ),
+    "yes": MessageLookupByLibrary.simpleMessage("نعم"),
+    "youHaveNoNotificationsYet": MessageLookupByLibrary.simpleMessage(
+      "ليس لديك أي إشعارات حتى الآن",
+    ),
+    "yourCarBrokeDown": MessageLookupByLibrary.simpleMessage(
+      "سيارتك تعطلت ؟ لاتشيل همها كارك يوصلك",
+    ),
+    "yourPropertyHasBeenSuccessfullyAdded":
+        MessageLookupByLibrary.simpleMessage("تمت إضافة عقارك بنجاح"),
+    "youtube": MessageLookupByLibrary.simpleMessage("يوتيوب"),
+  };
 }

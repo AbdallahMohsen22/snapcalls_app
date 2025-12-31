@@ -6,14 +6,14 @@ part 'plan_model.g.dart';
 class PlanModel {
   final int id;
   final String name;
-  final String? description;
-  final double price;
+  final String price;
   @JsonKey(name: 'duration_days')
   final int durationDays;
-  @JsonKey(name: 'max_calls')
-  final int? maxCalls;
-  @JsonKey(name: 'max_duration_minutes')
-  final int? maxDurationMinutes;
+  @JsonKey(name: 'call_balance')
+  final int? callBalance;
+  @JsonKey(name: 'group_call_balance')
+  final int? groupCallBalance;
+  final List<String>? features;
   @JsonKey(name: 'created_at')
   final DateTime? createdAt;
   @JsonKey(name: 'updated_at')
@@ -22,11 +22,11 @@ class PlanModel {
   PlanModel({
     required this.id,
     required this.name,
-    this.description,
     required this.price,
     required this.durationDays,
-    this.maxCalls,
-    this.maxDurationMinutes,
+    this.callBalance,
+    this.groupCallBalance,
+    this.features,
     this.createdAt,
     this.updatedAt,
   });
@@ -36,4 +36,3 @@ class PlanModel {
 
   Map<String, dynamic> toJson() => _$PlanModelToJson(this);
 }
-

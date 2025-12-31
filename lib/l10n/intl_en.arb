@@ -724,6 +724,22 @@
   "welcome": "Welcome,",
   "pleaseFillAllFields": "Please fill all fields",
   "quickConnection": "Quick Connection",
-  "pleaseSelectAnImage": "Please select an image"
+  "pleaseSelectAnImage": "Please select an image",
+    "noPlansAvailable": "No Plans Available",
+    "subscribeSuccess": "Subscribe Success",
+    "days": "Days",
+    "duration": "Duration",
+    "callBalance": "Call Balance",
+    "groupCallBalance": "Group call balance",
+    "subscribeNow": "Subscribe now",
+    "confirmSubscription": "Confirm subscription",
+    "confirmSubscriptionMessage": "Are you sure you want to subscribe to the plan {planName}?",
+    "@confirmSubscriptionMessage": {
+      "placeholders": {
+        "planName": {}
+      }
+    },
+    "markAllAsRead": "Mark all as read",
+    "unreadNotifications": "Unread Notifications"
 }
 

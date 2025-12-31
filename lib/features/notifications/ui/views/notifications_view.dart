@@ -1,0 +1,224 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_state.dart';
+import 'package:snapcalls_app/features/notifications/data/models/notification_model.dart';
+import 'package:intl/intl.dart';
+
+class NotificationsView extends StatelessWidget {
+  const NotificationsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => di<NotificationsCubit>()..getAllNotifications(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(context.tr.notifications),
+          centerTitle: true,
+          actions: [
+            Builder(
+              builder: (context) {
+                return TextButton(
+                  onPressed: () {
+                    context.read<NotificationsCubit>().markAllAsRead();
+                  },
+                  child: Text(
+                    context.tr.markAllAsRead,
+                    style: TextStyle(
+                      color: AppColors.primaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+        body: BlocBuilder<NotificationsCubit, NotificationsState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (message) => Center(child: Text(message)),
+              loaded: (notifications, unreadCount, hasReachedMax) {
+                if (notifications.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.notifications_off_outlined,
+                          size: 64.r,
+                          color: Colors.grey,
+                        ),
+                        SizedBox(height: 16.h),
+                        Text(
+                          context.tr.youHaveNoNotificationsYet,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    await context
+                        .read<NotificationsCubit>()
+                        .getAllNotifications(isRefresh: true);
+                  },
+                  child: ListView.separated(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 16.h,
+                    ),
+                    itemCount: notifications.length,
+                    separatorBuilder: (context, index) =>
+                        SizedBox(height: 12.h),
+                    itemBuilder: (context, index) {
+                      final notification = notifications[index];
+                      return _buildNotificationItem(context, notification);
+                    },
+                  ),
+                );
+              },
+              orElse: () => const Center(child: CircularProgressIndicator()),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNotificationItem(
+    BuildContext context,
+    NotificationModel notification,
+  ) {
+    final isRead = notification.readAt != null;
+    return GestureDetector(
+      onTap: () {
+        if (!isRead) {
+          context.read<NotificationsCubit>().markAsRead(notification.id);
+        }
+      },
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: isRead
+              ? Colors.white
+              : AppColors.primaryColor.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isRead
+                ? Colors.grey.shade200
+                : AppColors.primaryColor.withOpacity(0.2),
+          ),
+          boxShadow: [
+            if (!isRead)
+              BoxShadow(
+                color: AppColors.primaryColor.withOpacity(0.05),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: EdgeInsets.all(10.r),
+              decoration: BoxDecoration(
+                color: isRead
+                    ? Colors.grey.shade100
+                    : AppColors.primaryColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.notifications_outlined,
+                color: isRead ? Colors.grey : AppColors.primaryColor,
+                size: 24.r,
+              ),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          notification.title,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: isRead
+                                ? FontWeight.w600
+                                : FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      ),
+                      if (notification.createdAt != null)
+                        Text(
+                          _formatDate(notification.createdAt!),
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: Colors.grey,
+                          ),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    notification.body,
+                    style: TextStyle(
+                      fontSize: 14.sp,
+                      color: isRead ? Colors.grey.shade600 : Colors.black87,
+                      height: 1.4,
+                    ),
+                  ),
+                  if (!isRead) ...[
+                    SizedBox(height: 8.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          width: 8.r,
+                          height: 8.r,
+                          decoration: const BoxDecoration(
+                            color: AppColors.primaryColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _formatDate(DateTime date) {
+    final now = DateTime.now();
+    final difference = now.difference(date);
+
+    if (difference.inDays == 0) {
+      return DateFormat('hh:mm a').format(date);
+    } else if (difference.inDays < 7) {
+      return DateFormat('EEEE').format(date); // Day name
+    } else {
+      return DateFormat('dd/MM/yyyy').format(date);
+    }
+  }
+}

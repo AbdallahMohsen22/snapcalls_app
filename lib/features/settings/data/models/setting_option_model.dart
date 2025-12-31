@@ -23,7 +23,10 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     title: context.tr.account_settings,
     onTap: () {},
   ), // Account Settings
-  //SettingOption(title: "الباقات", onTap: () {}), // Packages
+  SettingOption(
+    title: context.tr.packages,
+    onTap: () => context.pushNamed(packagesPageRoute),
+  ), // Packages
   SettingOption(
     title: context.tr.privacy_policy, // Privacy Policy
     onTap: () => context.pushNamed(privacyPolicyPageRoute),
@@ -43,7 +46,6 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     onTap: () => context.pushNamed(technicalSupportPageRoute),
   ),
   SettingOption(title: context.tr.notifications, onTap: () {}), // Notifications
-
   // SettingOption(title: "التحديثات", onTap: () {}), // Updates
   SettingOption(
     title: context.tr.change_language,

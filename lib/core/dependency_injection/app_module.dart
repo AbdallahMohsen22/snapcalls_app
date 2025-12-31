@@ -19,6 +19,8 @@ import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_rep
 import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
 import 'package:snapcalls_app/features/groups/data/repositories/groups_repository.dart';
 import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart';
+import 'package:snapcalls_app/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,51 +41,65 @@ abstract class AppModule {
 
   /// <!------ Contact Categories Cubit ------->
   @lazySingleton
-  ContactCategoriesCubit getContactCategoriesCubit() => ContactCategoriesCubit();
+  ContactCategoriesCubit getContactCategoriesCubit() =>
+      ContactCategoriesCubit();
 
   /// <!------ Auth Cubits ------->
   LoginCubit getLoginCubit() => LoginCubit();
-  
+
   RegisterCubit getRegisterCubit() => RegisterCubit();
 
   /// <!------ Scheduled Cubit ------->
   ScheduledCubit getScheduledCubit() => ScheduledCubit();
 
   @lazySingleton
-  ScheduledRepository getScheduledRepository(ApiClient apiClient) => ScheduledRepository(apiClient);
+  ScheduledRepository getScheduledRepository(ApiClient apiClient) =>
+      ScheduledRepository(apiClient);
 
   /// <!------ Users Cubit ------->
   UsersCubit getUsersCubit() => UsersCubit();
 
   @lazySingleton
-  UsersRepository getUsersRepository(ApiClient apiClient) => UsersRepository(apiClient);
+  UsersRepository getUsersRepository(ApiClient apiClient) =>
+      UsersRepository(apiClient);
 
   /// <!------ Contacts Cubit ------->
   ContactsCubit getContactsCubit() => ContactsCubit();
 
   @lazySingleton
-  ContactsRepository getContactsRepository(ApiClient apiClient) => ContactsRepository(apiClient);
+  ContactsRepository getContactsRepository(ApiClient apiClient) =>
+      ContactsRepository(apiClient);
 
   /// <!------ Calls Cubit ------->
   CallsCubit getCallsCubit() => CallsCubit();
 
   @lazySingleton
-  CallRepository getCallRepository(ApiClient apiClient) => CallRepository(apiClient);
+  CallRepository getCallRepository(ApiClient apiClient) =>
+      CallRepository(apiClient);
 
   /// <!------ Groups Cubit ------->
   GroupsCubit getGroupsCubit() => GroupsCubit();
 
   @lazySingleton
-  GroupsRepository getGroupsRepository(ApiClient apiClient) => GroupsRepository(apiClient);
+  GroupsRepository getGroupsRepository(ApiClient apiClient) =>
+      GroupsRepository(apiClient);
 
   /// <!------ Subscriptions Cubit ------->
   SubscriptionsCubit getSubscriptionsCubit() => SubscriptionsCubit();
 
   @lazySingleton
-  SubscriptionsRepository getSubscriptionsRepository(ApiClient apiClient) => SubscriptionsRepository(apiClient);
+  SubscriptionsRepository getSubscriptionsRepository(ApiClient apiClient) =>
+      SubscriptionsRepository(apiClient);
 
   /// <!------ Agora Call Cubit ------->
   AgoraCallCubit getAgoraCallCubit() => AgoraCallCubit();
+
+  /// <!------ Notifications Cubit ------->
+  NotificationsCubit getNotificationsCubit() => NotificationsCubit();
+
+  @lazySingleton
+  NotificationsRepository getNotificationsRepository(ApiClient apiClient) =>
+      NotificationsRepository(apiClient);
 
   /// <!------ API CLIENT ------->
   @preResolve

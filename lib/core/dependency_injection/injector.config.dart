@@ -34,6 +34,8 @@ import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart'
     as _i101;
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
     as _i968;
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart'
+    as _i602;
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
     as _i332;
 import 'package:snapcalls_app/cubits/subscriptions_cubit/subscriptions_cubit.dart'
@@ -49,6 +51,8 @@ import 'package:snapcalls_app/features/groups/data/repositories/groups_repositor
     as _i86;
 import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart'
     as _i976;
+import 'package:snapcalls_app/features/notifications/data/repositories/notifications_repository.dart'
+    as _i955;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
     as _i681;
 import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart'
@@ -79,6 +83,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => appModule.getSubscriptionsCubit(),
     );
     gh.factory<_i120.AgoraCallCubit>(() => appModule.getAgoraCallCubit());
+    gh.factory<_i602.NotificationsCubit>(
+      () => appModule.getNotificationsCubit(),
+    );
     gh.lazySingleton<_i132.LocationService>(
       () => appModule.getLocationService(),
     );
@@ -106,6 +113,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i596.SubscriptionsRepository>(
       () => appModule.getSubscriptionsRepository(gh<_i796.ApiClient>()),
+    );
+    gh.lazySingleton<_i955.NotificationsRepository>(
+      () => appModule.getNotificationsRepository(gh<_i796.ApiClient>()),
     );
     gh.lazySingleton<_i975.AuthRepository>(
       () => _i975.AuthRepository(gh<_i796.ApiClient>()),

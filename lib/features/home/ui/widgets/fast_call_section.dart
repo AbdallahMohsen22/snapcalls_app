@@ -11,10 +11,10 @@ import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_state.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
-    as calls_state;
+
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 
 class FastCallSection extends StatefulWidget {
@@ -25,10 +25,23 @@ class FastCallSection extends StatefulWidget {
 }
 
 class _FastCallSectionState extends State<FastCallSection> {
+  int? _currentUserId;
+
   @override
   void initState() {
     super.initState();
+    _fetchCurrentUser();
     context.read<UsersCubit>().getAllUsers();
+  }
+
+  Future<void> _fetchCurrentUser() async {
+    final authRepo = di<AuthRepository>();
+    final user = await authRepo.getUserData();
+    if (mounted) {
+      setState(() {
+        _currentUserId = user?.id;
+      });
+    }
   }
 
   @override
@@ -67,7 +80,11 @@ class _FastCallSectionState extends State<FastCallSection> {
                 itemBuilder: (context, index) => _buildSkeletonItem(),
               ),
               loaded: (users) {
-                if (users.isEmpty) {
+                final filteredUsers = users
+                    .where((user) => user.id != _currentUserId)
+                    .toList();
+
+                if (filteredUsers.isEmpty) {
                   return Center(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 20.h),
@@ -78,7 +95,7 @@ class _FastCallSectionState extends State<FastCallSection> {
                     ),
                   );
                 }
-                final displayUsers = users;
+                final displayUsers = filteredUsers;
                 return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -174,16 +191,17 @@ class _FastCallSectionState extends State<FastCallSection> {
   }
 
   Widget _buildUserItem(BuildContext context, AllUsersModel user, int index) {
-    final userName = user.name ?? "مستخدم";
+    final userName = user.name ?? "ضيف";
     final avatarUrl = user.avatar ?? "https://i.pravatar.cc/150?img=${user.id}";
-    final statuses = [
-      "مكالمة فائتة 06:02 م",
-      "مكالمة صادرة 06:02 م",
-      "مكالمة فائتة",
-      "مكالمة صادرة",
-    ];
-    final status = statuses[index % statuses.length];
-    final isMissedCall = index % 2 == 0;
+
+    // final statuses = [
+    //   "مكالمة فائتة 06:02 م",
+    //   "مكالمة صادرة 06:02 م",
+    //   "مكالمة فائتة",
+    //   "مكالمة صادرة",
+    // ];
+    // final status = statuses[index % statuses.length];
+    // final isMissedCall = index % 2 == 0;
 
     return Container(
       padding: EdgeInsets.all(12.r),
@@ -230,26 +248,26 @@ class _FastCallSectionState extends State<FastCallSection> {
                     color: AppColors.primaryColor,
                   ),
                 ),
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        status,
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12.sp,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    SizedBox(width: 4.w),
-                    Icon(
-                      isMissedCall ? Icons.call_received : Icons.call_made,
-                      size: 14.sp,
-                      color: isMissedCall ? Colors.red : Colors.green,
-                    ),
-                  ],
-                ),
+                // Row(
+                //   children: [
+                //     Flexible(
+                //       child: Text(
+                //         status,
+                //         style: TextStyle(
+                //           color: Colors.grey,
+                //           fontSize: 12.sp,
+                //         ),
+                //         overflow: TextOverflow.ellipsis,
+                //       ),
+                //     ),
+                //     SizedBox(width: 4.w),
+                //     Icon(
+                //       isMissedCall ? Icons.call_received : Icons.call_made,
+                //       size: 14.sp,
+                //       color: isMissedCall ? Colors.red : Colors.green,
+                //     ),
+                //   ],
+                // ),
               ],
             ),
           ),

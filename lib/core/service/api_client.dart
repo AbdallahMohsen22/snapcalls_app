@@ -32,13 +32,15 @@ import 'package:snapcalls_app/features/groups/data/models/add_group_request_body
 import 'package:snapcalls_app/features/groups/data/models/add_group_member_request_body.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/get_all_plans_response_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_response_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_model.dart';
+import 'package:snapcalls_app/features/notifications/data/models/notifications_response_model.dart';
+import 'package:snapcalls_app/features/notifications/data/models/unread_count_response_model.dart';
 
 part 'api_client.g.dart';
-
 
 @RestApi(baseUrl: ApiConstants.apiBaseUrl)
 abstract class ApiClient {
@@ -64,17 +66,13 @@ abstract class ApiClient {
   @GET(ApiConstants.contactCategoriesEndPoint)
   Future<ContactCategoriesResponseModel> getContactCategories();
 
-
   @POST(ApiConstants.contactCategoriesEndPoint)
   Future<AddCategoryResponseModel> addCategories(
-      @Body() AddCategoryRequestBody addCategoryRequestBody,
-      );
-
+    @Body() AddCategoryRequestBody addCategoryRequestBody,
+  );
 
   @GET(ApiConstants.getAllUsersEndPoint)
   Future<GetAllUsersResponseModel> getAllUsers();
-
-
 
   ///Contacts
 
@@ -197,14 +195,31 @@ abstract class ApiClient {
 
   /// Subscriptions
   @GET(ApiConstants.getAllPlansEndPoint)
-  Future<GetAllPlansResponseModel> getAllPlans();
+  Future<List<PlanModel>> getAllPlans();
 
   @GET("plans/{id}")
   Future<PlanModel> getPlan(@Path("id") int id);
 
   @POST(ApiConstants.subscribeEndPoint)
-  Future<SubscriptionModel> subscribe(@Body() SubscribeRequestBody requestBody);
+  Future<SubscribeResponseModel> subscribe(
+    @Body() SubscribeRequestBody requestBody,
+  );
 
   @GET(ApiConstants.myPlanEndPoint)
   Future<SubscriptionModel> getMyPlan();
+
+  /// Notifications
+  @GET("notifications")
+  Future<NotificationsResponseModel> getAllNotifications(
+    @Query("page") int page,
+  );
+
+  @GET("notifications/unread-count")
+  Future<UnreadCountResponseModel> getUnreadNotificationCount();
+
+  @POST("notifications/{id}/read")
+  Future<void> markNotificationAsRead(@Path("id") int id);
+
+  @POST("notifications/all/read")
+  Future<void> markAllNotificationsAsRead();
 }

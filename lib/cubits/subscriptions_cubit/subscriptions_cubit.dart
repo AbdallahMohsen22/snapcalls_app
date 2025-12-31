@@ -7,7 +7,8 @@ import 'package:snapcalls_app/features/subscriptions/data/repositories/subscript
 class SubscriptionsCubit extends Cubit<SubscriptionsState> {
   SubscriptionsCubit() : super(const SubscriptionsState.initial());
 
-  final SubscriptionsRepository _subscriptionsRepository = di<SubscriptionsRepository>();
+  final SubscriptionsRepository _subscriptionsRepository =
+      di<SubscriptionsRepository>();
 
   Future<void> getAllPlans({bool isRefresh = false}) async {
     if (state is Loading) return;
@@ -18,9 +19,10 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
 
     try {
       final response = await _subscriptionsRepository.getAllPlans();
-      emit(SubscriptionsState.loaded(plans: response.data));
+      emit(SubscriptionsState.loaded(plans: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load plans. Please try again.';
       emit(SubscriptionsState.error(message: errorMessage));
@@ -36,7 +38,8 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       final response = await _subscriptionsRepository.getPlan(id);
       emit(SubscriptionsState.getPlanSuccess(plan: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load plan. Please try again.';
       emit(SubscriptionsState.getPlanError(message: errorMessage));
@@ -58,7 +61,8 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       );
       emit(SubscriptionsState.subscribeSuccess(subscription: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to subscribe. Please try again.';
       emit(SubscriptionsState.subscribeError(message: errorMessage));
@@ -74,7 +78,8 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       final response = await _subscriptionsRepository.getMyPlan();
       emit(SubscriptionsState.myPlanSuccess(subscription: response));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load your plan. Please try again.';
       emit(SubscriptionsState.myPlanError(message: errorMessage));
@@ -83,4 +88,3 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
     }
   }
 }
-

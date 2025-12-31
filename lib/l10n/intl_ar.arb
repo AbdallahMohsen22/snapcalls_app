@@ -685,5 +685,21 @@
   "welcome": "مرحبا،",
   "pleaseFillAllFields": "من فضلك ادخل كل البيانات المطلوبة",
   "pleaseSelectAnImage": "يرجي اختيار صورة اولا",
-  "passwordsMatch": "كلمات المرور يتطابقان"
+  "passwordsMatch": "كلمات المرور يتطابقان",
+  "noPlansAvailable": "لا توجد باقات متاحة",
+  "subscribeSuccess": "تم الاشتراك بنجاح",
+  "days": "أيام",
+  "duration": "المدة",
+  "callBalance": "رصيد المكالمات",
+  "groupCallBalance": "رصيد المكالمات الجماعية",
+  "subscribeNow": "اشترك الآن",
+  "confirmSubscription": "تأكيد الاشتراك",
+  "confirmSubscriptionMessage": "هل أنت متأكد أنك تريد الاشتراك في باقة {planName}؟",
+  "@confirmSubscriptionMessage": {
+    "placeholders": {
+      "planName": {}
+    }
+  },
+  "markAllAsRead": "تحديد الكل كمقروء",
+  "unreadNotifications": "إشعارات غير مقروءة"
 }

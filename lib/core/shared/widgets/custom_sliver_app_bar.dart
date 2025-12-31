@@ -3,7 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
-import 'package:snapcalls_app/features/auth/data/models/user_model.dart' as auth;
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/core/router/routes.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_state.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
+    as auth;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 
 class CustomSliverAppBar extends StatefulWidget {
@@ -47,11 +52,15 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
           ),
         ),
         leading: GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: const Icon(Icons.arrow_back_ios, color: AppColors.primaryColor)),
+          onTap: () => Navigator.pop(context),
+          child: const Icon(
+            Icons.arrow_back_ios,
+            color: AppColors.primaryColor,
+          ),
+        ),
       );
     }
-    
+
     return SliverAppBar(
       automaticallyImplyLeading: false,
       expandedHeight: 70.h,
@@ -71,7 +80,9 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                 children: [
                   CircleAvatar(
                     radius: 20.r,
-                    backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
+                    backgroundColor: AppColors.primaryColor.withValues(
+                      alpha: 0.1,
+                    ),
                     //clipBehavior: Clip.antiAlias,
                     child: (avatarUrl != null && avatarUrl.isNotEmpty)
                         ? CachedNetworkImageWrapper(
@@ -100,13 +111,61 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                 ],
               ),
               if (widget.showNotification)
-                 IconButton(
-                  onPressed: () {},
-                  icon: const Icon(Icons.notifications_none_outlined, color: AppColors.primaryColor),
-                  style: IconButton.styleFrom(
-                     backgroundColor: Colors.white,
-                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
-                  ),
+                BlocBuilder<NotificationsCubit, NotificationsState>(
+                  builder: (context, state) {
+                    final count = state.maybeWhen(
+                      loaded: (_, unreadCount, __) => unreadCount,
+                      orElse: () => 0,
+                    );
+                    return Stack(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              notificationsPageRoute,
+                            ).then((_) {
+                              if (context.mounted) {
+                                context
+                                    .read<NotificationsCubit>()
+                                    .getUnreadCount();
+                              }
+                            });
+                          },
+                          icon: const Icon(
+                            Icons.notifications_none_outlined,
+                            color: AppColors.primaryColor,
+                          ),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12.r),
+                            ),
+                          ),
+                        ),
+                        if (count > 0)
+                          Positioned(
+                            right: 8.w,
+                            top: 8.h,
+                            child: Container(
+                              padding: EdgeInsets.all(4.r),
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                count > 99 ? '99+' : '$count',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
             ],
           );

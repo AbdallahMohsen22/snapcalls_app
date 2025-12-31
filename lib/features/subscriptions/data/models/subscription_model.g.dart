@@ -11,13 +11,13 @@ SubscriptionModel _$SubscriptionModelFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       userId: (json['user_id'] as num).toInt(),
       planId: (json['plan_id'] as num).toInt(),
-      paymentMethod: json['payment_method'] as String,
-      startedAt: json['started_at'] == null
+      paymentMethod: json['payment_method'] as String?,
+      startedAt: json['start_at'] == null
           ? null
-          : DateTime.parse(json['started_at'] as String),
-      expiresAt: json['expires_at'] == null
+          : DateTime.parse(json['start_at'] as String),
+      expiresAt: json['end_at'] == null
           ? null
-          : DateTime.parse(json['expires_at'] as String),
+          : DateTime.parse(json['end_at'] as String),
       status: json['status'] as String,
       createdAt: json['created_at'] == null
           ? null
@@ -36,8 +36,8 @@ Map<String, dynamic> _$SubscriptionModelToJson(SubscriptionModel instance) =>
       'user_id': instance.userId,
       'plan_id': instance.planId,
       'payment_method': instance.paymentMethod,
-      'started_at': instance.startedAt?.toIso8601String(),
-      'expires_at': instance.expiresAt?.toIso8601String(),
+      'start_at': instance.startedAt?.toIso8601String(),
+      'end_at': instance.expiresAt?.toIso8601String(),
       'status': instance.status,
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),

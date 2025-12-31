@@ -65,4 +65,13 @@ class ApiConstants {
   static String getPlanEndPoint(int id) => "plans/$id";
   static const subscribeEndPoint = "subscribe";
   static const myPlanEndPoint = "my-plan";
+
+  ///Notifications
+  static const String getAllNotificationsEndPoint = "notifications";
+  static const String getUnreadCountNotificationEndPoint =
+      "notifications/unread-count";
+  static const String markNotificationAsReadEndPoint =
+      "notifications/{id}/read";
+  static const String markAllNotificationAsReadEndPoint =
+      "notifications/all/read";
 }

@@ -1,5 +1,5 @@
 import 'package:snapcalls_app/core/service/api_client.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/get_all_plans_response_model.dart';
+
 import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
@@ -9,7 +9,7 @@ class SubscriptionsRepository {
 
   SubscriptionsRepository(this._apiClient);
 
-  Future<GetAllPlansResponseModel> getAllPlans() async {
+  Future<List<PlanModel>> getAllPlans() async {
     return await _apiClient.getAllPlans();
   }
 
@@ -25,11 +25,11 @@ class SubscriptionsRepository {
       planId: planId,
       paymentMethod: paymentMethod,
     );
-    return await _apiClient.subscribe(requestBody);
+    final response = await _apiClient.subscribe(requestBody);
+    return response.subscription;
   }
 
   Future<SubscriptionModel> getMyPlan() async {
     return await _apiClient.getMyPlan();
   }
 }
-
