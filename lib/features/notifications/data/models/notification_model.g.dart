@@ -12,7 +12,7 @@ NotificationModel _$NotificationModelFromJson(Map<String, dynamic> json) =>
       userId: (json['user_id'] as num).toInt(),
       title: json['title'] as String,
       body: json['body'] as String,
-      data: json['data'] as Map<String, dynamic>?,
+      data: NotificationModel._dataFromJson(json['data']),
       readAt: json['read_at'] == null
           ? null
           : DateTime.parse(json['read_at'] as String),

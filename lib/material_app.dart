@@ -7,6 +7,8 @@ import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -54,6 +56,12 @@ class _MyAppState extends State<MyApp> {
             BlocProvider(create: (_) => di<UsersCubit>()),
             BlocProvider(create: (_) => di<ContactsCubit>()),
             BlocProvider(create: (_) => di<CallsCubit>()),
+            BlocProvider(
+              create: (_) => di<NotificationsCubit>()..getUnreadCount(),
+            ),
+            BlocProvider(
+              create: (_) => di<ScheduledCubit>()..getScheduledCalls(),
+            ),
           ],
           child: BlocBuilder<LanguageCubit, LanguageState>(
             builder: (context, langState) {

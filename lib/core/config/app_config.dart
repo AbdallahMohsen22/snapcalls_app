@@ -52,15 +52,17 @@ class AppConfig extends ApplicationConfig {
           reason: 'UI build error',
         );
 
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          home: Scaffold(
-            body: Center(
-              child: Text(
-                // Fallback non-localized message to avoid accessing S.current
-                'Something went wrong',
-                textAlign: TextAlign.center,
-                style: CustomTextStyle.kTextStyleF18,
+        return Material(
+          color: Colors.white,
+          child: Center(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.all(20.r),
+                child: Text(
+                  'Something went wrong\n${errorDetails.exception}',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14.sp, color: Colors.red),
+                ),
               ),
             ),
           ),

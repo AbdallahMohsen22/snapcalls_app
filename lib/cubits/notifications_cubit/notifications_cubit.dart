@@ -46,15 +46,14 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       final notificationsResponse = results[0] as NotificationsResponseModel;
       final unreadResponse = results[1] as UnreadCountResponseModel;
 
-      // Assuming NotificationsResponseModel matches what we defined
-      final newNotifications = notificationsResponse.data ?? [];
-      final unreadCount = unreadResponse.unreadCount;
+      final newNotifications = notificationsResponse.data?.data ?? [];
+      final unreadCount = unreadResponse.data?.unreadCount ?? 0;
 
       emit(
         NotificationsState.loaded(
           notifications: newNotifications,
           unreadCount: unreadCount,
-          hasReachedMax: notificationsResponse.nextPageUrl == null,
+          hasReachedMax: notificationsResponse.data?.nextPageUrl == null,
         ),
       );
 
@@ -83,7 +82,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
       state.mapOrNull(
         loaded: (loadedState) {
-          emit(loadedState.copyWith(unreadCount: response.unreadCount));
+          emit(
+            loadedState.copyWith(
+              unreadCount: response.data?.unreadCount ?? 0,
+            ),
+          );
         },
       );
     } catch (e) {

@@ -209,17 +209,17 @@ abstract class ApiClient {
   Future<SubscriptionModel> getMyPlan();
 
   /// Notifications
-  @GET("notifications")
+  @GET(ApiConstants.getAllNotificationsEndPoint)
   Future<NotificationsResponseModel> getAllNotifications(
     @Query("page") int page,
   );
 
-  @GET("notifications/unread-count")
+  @GET(ApiConstants.getUnreadCountNotificationEndPoint)
   Future<UnreadCountResponseModel> getUnreadNotificationCount();
 
-  @POST("notifications/{id}/read")
+  @POST(ApiConstants.markNotificationAsReadEndPoint)
   Future<void> markNotificationAsRead(@Path("id") int id);
 
-  @POST("notifications/all/read")
+  @POST(ApiConstants.markAllNotificationAsReadEndPoint)
   Future<void> markAllNotificationsAsRead();
 }

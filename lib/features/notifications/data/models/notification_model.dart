@@ -9,6 +9,7 @@ class NotificationModel {
   final int userId;
   final String title;
   final String body;
+  @JsonKey(fromJson: _dataFromJson)
   final Map<String, dynamic>? data;
   @JsonKey(name: 'read_at')
   final DateTime? readAt;
@@ -27,6 +28,13 @@ class NotificationModel {
     this.createdAt,
     this.updatedAt,
   });
+
+  static Map<String, dynamic>? _dataFromJson(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      return data;
+    }
+    return null;
+  }
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationModelFromJson(json);

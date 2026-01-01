@@ -54,6 +54,7 @@ class ScheduledCallsList extends StatelessWidget {
               loading: () => Skeletonizer(
                 enabled: true,
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: List.generate(
                     2,
                     (index) => Padding(

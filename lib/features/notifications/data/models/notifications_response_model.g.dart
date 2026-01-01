@@ -9,6 +9,21 @@ part of 'notifications_response_model.dart';
 NotificationsResponseModel _$NotificationsResponseModelFromJson(
   Map<String, dynamic> json,
 ) => NotificationsResponseModel(
+  status: json['status'] as String?,
+  data: json['data'] == null
+      ? null
+      : NotificationsPaginationModel.fromJson(
+          json['data'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$NotificationsResponseModelToJson(
+  NotificationsResponseModel instance,
+) => <String, dynamic>{'status': instance.status, 'data': instance.data};
+
+NotificationsPaginationModel _$NotificationsPaginationModelFromJson(
+  Map<String, dynamic> json,
+) => NotificationsPaginationModel(
   currentPage: (json['current_page'] as num?)?.toInt(),
   data: (json['data'] as List<dynamic>?)
       ?.map((e) => NotificationModel.fromJson(e as Map<String, dynamic>))
@@ -23,10 +38,13 @@ NotificationsResponseModel _$NotificationsResponseModelFromJson(
   prevPageUrl: json['prev_page_url'] as String?,
   to: (json['to'] as num?)?.toInt(),
   total: (json['total'] as num?)?.toInt(),
+  links: (json['links'] as List<dynamic>?)
+      ?.map((e) => PaginationLinkModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
-Map<String, dynamic> _$NotificationsResponseModelToJson(
-  NotificationsResponseModel instance,
+Map<String, dynamic> _$NotificationsPaginationModelToJson(
+  NotificationsPaginationModel instance,
 ) => <String, dynamic>{
   'current_page': instance.currentPage,
   'data': instance.data,
@@ -40,4 +58,20 @@ Map<String, dynamic> _$NotificationsResponseModelToJson(
   'prev_page_url': instance.prevPageUrl,
   'to': instance.to,
   'total': instance.total,
+  'links': instance.links,
+};
+
+PaginationLinkModel _$PaginationLinkModelFromJson(Map<String, dynamic> json) =>
+    PaginationLinkModel(
+      url: json['url'] as String?,
+      label: json['label'] as String?,
+      active: json['active'] as bool?,
+    );
+
+Map<String, dynamic> _$PaginationLinkModelToJson(
+  PaginationLinkModel instance,
+) => <String, dynamic>{
+  'url': instance.url,
+  'label': instance.label,
+  'active': instance.active,
 };
