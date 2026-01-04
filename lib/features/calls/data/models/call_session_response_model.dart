@@ -17,6 +17,20 @@ class CallSessionResponseModel {
     this.agoraToken,
   });
 
+  CallSessionResponseModel copyWith({
+    String? role,
+    CallSessionModel? session,
+    String? channel,
+    String? agoraToken,
+  }) {
+    return CallSessionResponseModel(
+      role: role ?? this.role,
+      session: session ?? this.session,
+      channel: channel ?? this.channel,
+      agoraToken: agoraToken ?? this.agoraToken,
+    );
+  }
+
   // Getters for components that still expect the old flat structure
   int get id => session?.id ?? 0;
   int get callerId => session?.callerId ?? 0;
@@ -101,6 +115,48 @@ class CallSessionModel {
     this.caller,
     this.receiver,
   });
+
+  CallSessionModel copyWith({
+    int? id,
+    int? callerId,
+    int? receiverId,
+    int? groupId,
+    int? scheduledCallId,
+    String? type,
+    String? status,
+    DateTime? startTime,
+    DateTime? startedAt,
+    DateTime? endedAt,
+    int? durationSeconds,
+    String? agoraChannel,
+    String? channelName,
+    String? token,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    UserModel? caller,
+    UserModel? receiver,
+  }) {
+    return CallSessionModel(
+      id: id ?? this.id,
+      callerId: callerId ?? this.callerId,
+      receiverId: receiverId ?? this.receiverId,
+      groupId: groupId ?? this.groupId,
+      scheduledCallId: scheduledCallId ?? this.scheduledCallId,
+      type: type ?? this.type,
+      status: status ?? this.status,
+      startTime: startTime ?? this.startTime,
+      startedAt: startedAt ?? this.startedAt,
+      endedAt: endedAt ?? this.endedAt,
+      durationSeconds: durationSeconds ?? this.durationSeconds,
+      agoraChannel: agoraChannel ?? this.agoraChannel,
+      channelName: channelName ?? this.channelName,
+      token: token ?? this.token,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      caller: caller ?? this.caller,
+      receiver: receiver ?? this.receiver,
+    );
+  }
 
   factory CallSessionModel.fromJson(Map<String, dynamic> json) =>
       _$CallSessionModelFromJson(json);

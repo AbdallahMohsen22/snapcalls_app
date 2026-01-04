@@ -33,6 +33,7 @@ class _HomeViewState extends State<HomeView> {
       listener: (context, state) {
         state.maybeWhen(
           startCallSuccess: (callSession) {
+            if (!mounted) return;
             context.pushNamed(
               videoCallPageRoute,
               arguments: {

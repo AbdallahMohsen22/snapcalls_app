@@ -52,7 +52,6 @@ class ScheduledCallsList extends StatelessWidget {
             ),
             state.maybeWhen(
               loading: () => Skeletonizer(
-                enabled: true,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: List.generate(
@@ -100,9 +99,11 @@ class ScheduledCallsList extends StatelessWidget {
                                   DateFormatType.shortDateTime,
                                 ) ??
                                 "",
-                            call.receiver?.avatar ??
-                                "https://i.pravatar.cc/150?img=11",
+                            call.receiver?.avatar ?? "",
                             call.durationMinutes?.toString() ?? "0",
+                            call.reason ?? "",
+                            call.type ?? "",
+                            call.status ?? "",
                             receiverId: call.receiverId,
                             scheduledCallId: call.id,
                           ),
@@ -145,8 +146,11 @@ class ScheduledCallsList extends StatelessWidget {
       "اسم المستخدم",
       "اليوم",
       "00-00-0000 00:00 م",
-      "https://i.pravatar.cc/150?img=1",
-      "0",
+      "",
+      "00",
+      "reason",
+      "type",
+      "status"
     );
   }
 
@@ -156,7 +160,8 @@ class ScheduledCallsList extends StatelessWidget {
     String day,
     String time,
     String imgUrl,
-    String duration, {
+    String duration,
+      String? reason, String? type, String? status,{
     int? receiverId,
     int? scheduledCallId,
   }) {
@@ -196,33 +201,49 @@ class ScheduledCallsList extends StatelessWidget {
             ),
           ),
           SizedBox(width: 9.w),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14.sp,
-                  color: AppColors.primaryColor,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14.sp,
+                    color: AppColors.primaryColor,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              SizedBox(height: 10.h),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    day,
-                    style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+                SizedBox(height: 10.h),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      day,
+                      style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+                    ),
+                    Text(
+                      "$time   ",
+                      style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10.h),
+                Text(
+                  reason ?? "",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14.sp,
+                    color: AppColors.black,
                   ),
-                  Text(
-                    "$time   ",
-                    style: TextStyle(color: Colors.orange, fontSize: 12.sp),
-                  ),
-                ],
-              ),
-            ],
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: 10.h),
+              ],
+            ),
           ),
           SizedBox(width: 12.w),
           const Spacer(),
@@ -278,7 +299,7 @@ class ScheduledCallsList extends StatelessWidget {
                 context.read<CallsCubit>().startCallSession(
                   scheduledCallId: scheduledCallId,
                   receiverId: receiverId,
-                  type: 'audio',
+                  type: type == 'audio' ? 'audio' : 'video',
                 );
               }
             },
@@ -316,8 +337,8 @@ class ScheduledCallsList extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12.r),
               ),
               padding: EdgeInsets.all(8.r),
-              child: const Icon(
-                Icons.call_outlined,
+              child: Icon(
+                type == "video" ? Icons.videocam_outlined : Icons.call_outlined,
                 color: Colors.grey,
               ),
             ),

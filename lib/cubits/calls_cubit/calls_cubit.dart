@@ -22,6 +22,7 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.loaded(calls: response.data));
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to load call history. Please try again.';
@@ -44,10 +45,20 @@ class CallsCubit extends Cubit<CallsState> {
         receiverId: receiverId,
         type: type,
       );
-      emit(CallsState.startCallSuccess(callSession: response));
+
+      // If the backend doesn't return the type in the session object,
+      // we use the type we requested to ensure the UI knows what to show.
+      final updatedResponse = response.copyWith(
+        session: response.session?.copyWith(
+          type: response.session?.type ?? type,
+        ),
+      );
+
+      emit(CallsState.startCallSuccess(callSession: updatedResponse));
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data?['error'] ??
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to start call. Please try again.';
       emit(CallsState.startCallError(message: errorMessage));
@@ -64,6 +75,7 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.endCallSuccess(callSession: response));
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to end call. Please try again.';
@@ -81,6 +93,7 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.callDetailsSuccess(callSession: response));
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to load call details. Please try again.';

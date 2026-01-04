@@ -142,13 +142,14 @@ class AgoraService {
   }
 
   Future<bool> _performRequestPermissions() async {
-    final statuses = await [
-      Permission.camera,
-      Permission.microphone,
-    ].request();
+    final permissions = <Permission>[Permission.microphone];
+    if (_isVideoEnabled) {
+      permissions.add(Permission.camera);
+    }
 
-    return statuses[Permission.camera] == PermissionStatus.granted &&
-        statuses[Permission.microphone] == PermissionStatus.granted;
+    final statuses = await permissions.request();
+
+    return statuses.values.every((status) => status.isGranted);
   }
 
   /// Join a channel

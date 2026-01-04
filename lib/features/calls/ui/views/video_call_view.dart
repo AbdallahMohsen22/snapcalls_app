@@ -4,7 +4,7 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/core.dart' hide UserModel;
 import 'package:snapcalls_app/core/services/agora_service.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_state.dart';
@@ -13,6 +13,7 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
     as calls_state;
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -84,7 +85,24 @@ class _VideoCallViewState extends State<VideoCallView>
     await _agoraCallCubit.leaveChannel();
 
     if (mounted) {
-      context.read<CallsCubit>().endCallSession(widget.callSession.id);
+      // Only the caller is allowed to end the call session on the server.
+      // Receivers will get a 403 error if they try to call this endpoint.
+      final isCaller =
+          widget.callSession.role == 'caller' ||
+          (widget.callSession.role == null &&
+              _myId != null &&
+              _myId == widget.callSession.callerId);
+
+      if (isCaller) {
+        context.read<CallsCubit>().endCallSession(widget.callSession.id);
+      } else {
+        // If receiver, we just navigate back locally.
+        // The server session will be closed by the caller or by timeout.
+        Navigator.of(context).pushNamedAndRemoveUntil(
+          bottomNavBarPageRoute,
+          (route) => false,
+        );
+      }
     }
   }
 
@@ -94,6 +112,15 @@ class _VideoCallViewState extends State<VideoCallView>
     _pulseController.dispose();
     _agoraCallCubit.close();
     super.dispose();
+  }
+
+  UserModel? _getOtherParty() {
+    final isCaller =
+        widget.callSession.role == 'caller' ||
+        (widget.callSession.role == null &&
+            _myId != null &&
+            _myId == widget.callSession.callerId);
+    return isCaller ? widget.callSession.receiver : widget.callSession.caller;
   }
 
   @override
@@ -175,7 +202,8 @@ class _VideoCallViewState extends State<VideoCallView>
   }
 
   Widget _buildBackground() {
-    final avatar = widget.callSession.receiver?.avatar ?? '';
+    final otherParty = _getOtherParty();
+    final avatar = otherParty?.avatar ?? '';
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -270,9 +298,9 @@ class _VideoCallViewState extends State<VideoCallView>
   }
 
   Widget _buildUserInfo() {
-    final receiver = widget.callSession.receiver;
-    final name = receiver?.name ?? 'User';
-    final avatar = receiver?.avatar ?? '';
+    final otherParty = _getOtherParty();
+    final name = otherParty?.name ?? 'User';
+    final avatar = otherParty?.avatar ?? '';
 
     return Column(
       children: [
@@ -361,8 +389,8 @@ class _VideoCallViewState extends State<VideoCallView>
   Widget _buildActionButtons() {
     final agoraService = AgoraService();
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
-      margin: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+      margin: EdgeInsets.symmetric(horizontal: 7.w),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.1),
         borderRadius: BorderRadius.circular(40.r),

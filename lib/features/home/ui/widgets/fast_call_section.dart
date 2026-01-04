@@ -192,7 +192,7 @@ class _FastCallSectionState extends State<FastCallSection> {
 
   Widget _buildUserItem(BuildContext context, AllUsersModel user, int index) {
     final userName = user.name ?? "ضيف";
-    final avatarUrl = user.avatar ?? "https://i.pravatar.cc/150?img=${user.id}";
+    final avatarUrl = user.avatar ?? "";
 
     // final statuses = [
     //   "مكالمة فائتة 06:02 م",
