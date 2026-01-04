@@ -74,4 +74,11 @@ class ApiConstants {
       "notifications/{id}/read";
   static const String markAllNotificationAsReadEndPoint =
       "notifications/all/read";
+
+  /// Pages
+  static const String technicalSupportEndPoint = "settings";
+  static const String aboutUsEndPoint = "about-us";
+  static const String privacyPolicyEndPoint = "privacy-policy";
+  static const String termsConditionsEndPoint = "terms-conditions";
+  static const String contactUsEndPoint = "contact-us";
 }

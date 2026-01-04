@@ -27,8 +27,11 @@ import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/terms_and_conditions_view.dart';
 import 'package:snapcalls_app/features/subscriptions/ui/views/packages_view.dart';
 import 'package:snapcalls_app/features/notifications/ui/views/notifications_view.dart';
+import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart';
+import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -83,9 +86,28 @@ class AppRouters {
       case thirdBookingPageRoute:
         return _buildRoute(const ThirdStepBookingView(), isIOS, settings);
       case technicalSupportPageRoute:
-        return _buildRoute(const TechnicalSupportView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) =>
+                di<TechnicalSupportCubit>()..getTechnicalSupport(),
+            child: const TechnicalSupportView(),
+          ),
+          isIOS,
+          settings,
+        );
       case privacyPolicyPageRoute:
         return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
+
+      case termsConditionsPageRoute:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) =>
+                di<TermsAndConditionsCubit>()..getTermsAndConditions(),
+            child: const TermsAndConditionsView(),
+          ),
+          isIOS,
+          settings,
+        );
       case aboutAppPageRoute:
         return _buildRoute(const AboutAppView(), isIOS, settings);
 

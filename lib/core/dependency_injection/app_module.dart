@@ -20,7 +20,10 @@ import 'package:snapcalls_app/features/calls/data/repositories/call_repository.d
 import 'package:snapcalls_app/features/groups/data/repositories/groups_repository.dart';
 import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart';
 import 'package:snapcalls_app/features/notifications/data/repositories/notifications_repository.dart';
+import 'package:snapcalls_app/features/settings/data/repos/settings_repository.dart';
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
+import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart';
+import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -100,6 +103,18 @@ abstract class AppModule {
   @lazySingleton
   NotificationsRepository getNotificationsRepository(ApiClient apiClient) =>
       NotificationsRepository(apiClient);
+
+  /// <!------ Settings Repository ------->
+  @lazySingleton
+  SettingsRepository getSettingsRepository(ApiClient apiClient) =>
+      SettingsRepository(apiClient);
+
+  /// <!------ Technical Support Cubit ------->
+  TechnicalSupportCubit getTechnicalSupportCubit() => TechnicalSupportCubit();
+
+  /// <!------ Terms And Conditions Cubit ------->
+  TermsAndConditionsCubit getTermsAndConditionsCubit() =>
+      TermsAndConditionsCubit();
 
   /// <!------ API CLIENT ------->
   @preResolve

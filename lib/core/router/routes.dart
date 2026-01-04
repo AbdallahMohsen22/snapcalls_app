@@ -32,6 +32,7 @@ const String secondBookingPageRoute = '/secondBookingView';
 const String thirdBookingPageRoute = '/thirdBookingView';
 const String technicalSupportPageRoute = '/technicalSupportView';
 const String privacyPolicyPageRoute = '/privacyPolicyView';
+const String termsConditionsPageRoute = '/termsConditionsView';
 const String aboutAppPageRoute = '/aboutAppView';
 const String orderDetailsPageRoute = '/orderDetailsView';
 

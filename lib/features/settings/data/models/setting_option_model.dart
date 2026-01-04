@@ -15,10 +15,10 @@ class SettingOption {
 }
 
 List<SettingOption> getSettingsOptions(BuildContext context) => [
-  SettingOption(
-    title: context.tr.personal_details,
-    onTap: () {},
-  ), // Personal Data
+  // SettingOption(
+  //   title: context.tr.personal_details,
+  //   onTap: () {},
+  // ), // Personal Data
   SettingOption(
     title: context.tr.account_settings,
     onTap: () {},
@@ -33,7 +33,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   ),
   SettingOption(
     title: context.tr.terms_and_conditions,
-    onTap: () {},
+    onTap: () => context.pushNamed(termsConditionsPageRoute),
   ), // Terms of Use
   SettingOption(
     title: context.tr.about_app, // About App

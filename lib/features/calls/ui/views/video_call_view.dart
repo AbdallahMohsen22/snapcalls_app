@@ -1,31 +1,30 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart' hide UserModel;
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/services/agora_service.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_state.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
     as calls_state;
-import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
-import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 
 class VideoCallView extends StatefulWidget {
-  final CallSessionResponseModel callSession;
-  final bool isVideoCall;
 
   const VideoCallView({
-    super.key,
-    required this.callSession,
+    required this.callSession, super.key,
     this.isVideoCall = true,
   });
+  final CallSessionResponseModel callSession;
+  final bool isVideoCall;
 
   @override
   State<VideoCallView> createState() => _VideoCallViewState();
@@ -218,7 +217,7 @@ class _VideoCallViewState extends State<VideoCallView>
           Container(color: const Color(0xFF1A1A1A)),
         BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-          child: Container(color: Colors.black.withOpacity(0.5)),
+          child: Container(color: Colors.black.withValues(alpha: 0.5)),
         ),
       ],
     );
@@ -347,8 +346,8 @@ class _VideoCallViewState extends State<VideoCallView>
                   height: 120.r,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.white.withOpacity(
-                      0.15 * (1 - _pulseController.value),
+                    color: Colors.white.withValues(
+                      alpha: 0.15 * (1 - _pulseController.value),
                     ),
                   ),
                 ),
@@ -361,7 +360,7 @@ class _VideoCallViewState extends State<VideoCallView>
                 border: Border.all(color: Colors.white24, width: 2),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
+                    color: Colors.black.withValues(alpha: 0.3),
                     blurRadius: 20,
                     spreadRadius: 5,
                   ),
@@ -392,16 +391,16 @@ class _VideoCallViewState extends State<VideoCallView>
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
       margin: EdgeInsets.symmetric(horizontal: 7.w),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(40.r),
-        border: Border.all(color: Colors.white.withOpacity(0.1), width: 1),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _buildCircleButton(
             icon: agoraService.isMuted ? Icons.mic_off : Icons.mic,
-            onPressed: () => _agoraCallCubit.toggleMute(),
+            onPressed: _agoraCallCubit.toggleMute,
             isActive: !agoraService.isMuted,
           ),
           if (widget.isVideoCall)
@@ -409,19 +408,19 @@ class _VideoCallViewState extends State<VideoCallView>
               icon: agoraService.isVideoEnabled
                   ? Icons.videocam
                   : Icons.videocam_off,
-              onPressed: () => _agoraCallCubit.toggleVideo(),
+              onPressed: _agoraCallCubit.toggleVideo,
               isActive: agoraService.isVideoEnabled,
             ),
           if (widget.isVideoCall)
             _buildCircleButton(
               icon: Icons.flip_camera_ios,
-              onPressed: () => _agoraCallCubit.switchCamera(),
+              onPressed: _agoraCallCubit.switchCamera,
             ),
           _buildCircleButton(
             icon: agoraService.isSpeakerEnabled
                 ? Icons.volume_up
                 : Icons.volume_down,
-            onPressed: () => _agoraCallCubit.toggleSpeaker(),
+            onPressed: _agoraCallCubit.toggleSpeaker,
             isActive: agoraService.isSpeakerEnabled,
           ),
           _buildCircleButton(
@@ -455,8 +454,8 @@ class _VideoCallViewState extends State<VideoCallView>
             color:
                 color ??
                 (isActive
-                    ? Colors.white.withOpacity(0.2)
-                    : Colors.red.withOpacity(0.5)),
+                    ? Colors.white.withValues(alpha: 0.2)
+                    : Colors.red.withValues(alpha: 0.5)),
           ),
           child: Icon(
             icon,

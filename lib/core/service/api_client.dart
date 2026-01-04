@@ -1,44 +1,38 @@
-import 'dart:io';
-import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_request_body.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_response_model.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
-import 'package:snapcalls_app/features/auth/register/data/models/register_request_body.dart';
 import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_history_response_model.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/calls/data/models/start_call_session_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_category_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_category_response_model.dart';
-import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_contact_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/contact_categories_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
-import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_response_model.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart'
-    show ScheduledCallModel;
-import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart'
-    show ContactModel;
-import 'package:snapcalls_app/features/scheduled/data/models/update_scheduled_call_duration_request_body.dart';
-import 'package:snapcalls_app/features/contacts/data/models/update_category_request_body.dart';
-import 'package:snapcalls_app/features/calls/data/models/start_call_session_request_body.dart';
-import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
-import 'package:snapcalls_app/features/calls/data/models/call_history_response_model.dart';
-import 'package:snapcalls_app/features/groups/data/models/get_all_groups_response_model.dart';
-import 'package:snapcalls_app/features/groups/data/models/add_group_request_body.dart';
 import 'package:snapcalls_app/features/groups/data/models/add_group_member_request_body.dart';
+import 'package:snapcalls_app/features/groups/data/models/add_group_request_body.dart';
+import 'package:snapcalls_app/features/groups/data/models/get_all_groups_response_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_model.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/get_all_plans_response_model.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_response_model.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
-import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_model.dart';
+import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 import 'package:snapcalls_app/features/notifications/data/models/notifications_response_model.dart';
 import 'package:snapcalls_app/features/notifications/data/models/unread_count_response_model.dart';
+import 'package:snapcalls_app/features/settings/data/models/about_us_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
+import 'package:snapcalls_app/features/scheduled/data/models/update_scheduled_call_duration_request_body.dart';
+import 'package:snapcalls_app/features/settings/data/models/technical_support_response_model.dart';
+import 'package:snapcalls_app/features/settings/data/models/terms_and_conditions_response_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_response_model.dart';
+import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
 
 part 'api_client.g.dart';
 
@@ -222,4 +216,14 @@ abstract class ApiClient {
 
   @POST(ApiConstants.markAllNotificationAsReadEndPoint)
   Future<void> markAllNotificationsAsRead();
+
+  /// Pages
+  @GET(ApiConstants.aboutUsEndPoint)
+  Future<AboutUsResponseModel> aboutUs();
+
+  @GET(ApiConstants.technicalSupportEndPoint)
+  Future<TechnicalSupportResponseModel> getTechnicalSupport();
+
+  @GET(ApiConstants.termsConditionsEndPoint)
+  Future<TermsAndConditionsResponseModel> getTermsAndConditions();
 }

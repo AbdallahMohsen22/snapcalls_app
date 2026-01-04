@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 extension LocalizationExtension on BuildContext {
   S get tr => S.of(this);
+  bool get isArabic => Localizations.localeOf(this).languageCode == 'ar';
 }
 
 extension HomeTabsTranslationExtension on BuildContext {

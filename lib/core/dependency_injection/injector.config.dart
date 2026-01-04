@@ -40,6 +40,10 @@ import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
     as _i332;
 import 'package:snapcalls_app/cubits/subscriptions_cubit/subscriptions_cubit.dart'
     as _i557;
+import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart'
+    as _i930;
+import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart'
+    as _i1051;
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart' as _i590;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
     as _i975;
@@ -55,6 +59,8 @@ import 'package:snapcalls_app/features/notifications/data/repositories/notificat
     as _i955;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
     as _i681;
+import 'package:snapcalls_app/features/settings/data/repos/settings_repository.dart'
+    as _i245;
 import 'package:snapcalls_app/features/subscriptions/data/repositories/subscriptions_repository.dart'
     as _i596;
 
@@ -86,6 +92,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i602.NotificationsCubit>(
       () => appModule.getNotificationsCubit(),
     );
+    gh.factory<_i930.TechnicalSupportCubit>(
+      () => appModule.getTechnicalSupportCubit(),
+    );
+    gh.factory<_i1051.TermsAndConditionsCubit>(
+      () => appModule.getTermsAndConditionsCubit(),
+    );
     gh.lazySingleton<_i132.LocationService>(
       () => appModule.getLocationService(),
     );
@@ -116,6 +128,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i955.NotificationsRepository>(
       () => appModule.getNotificationsRepository(gh<_i796.ApiClient>()),
+    );
+    gh.lazySingleton<_i245.SettingsRepository>(
+      () => appModule.getSettingsRepository(gh<_i796.ApiClient>()),
     );
     gh.lazySingleton<_i975.AuthRepository>(
       () => _i975.AuthRepository(gh<_i796.ApiClient>()),
