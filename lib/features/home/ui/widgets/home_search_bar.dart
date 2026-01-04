@@ -5,8 +5,38 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 
-class HomeSearchBar extends StatelessWidget {
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/core/resources/api/debouncer.dart';
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
+
+class HomeSearchBar extends StatefulWidget {
   const HomeSearchBar({super.key});
+
+  @override
+  State<HomeSearchBar> createState() => _HomeSearchBarState();
+}
+
+class _HomeSearchBarState extends State<HomeSearchBar> {
+  final Debouncer _debouncer = Debouncer(const Duration(milliseconds: 500));
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _debouncer.reset();
+    super.dispose();
+  }
+
+  void _onSearch(String query) {
+    _debouncer.call(() {
+      if (!mounted) return;
+      context.read<ContactsCubit>().searchContacts(query);
+      context.read<UsersCubit>().searchUsers(query);
+      context.read<ScheduledCubit>().searchScheduledCalls(query);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,21 +46,39 @@ class HomeSearchBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: Colors.grey.shade200),
       ),
-      //padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: TextField(
-        textAlign: TextAlign.right, // Arabic
+        controller: _controller,
+        onChanged: _onSearch,
+        textAlign: context.isArabic ? TextAlign.right : TextAlign.left,
         decoration: InputDecoration(
-          hintText: context.tr.searchFor, // "Search for..."
+          hintText: context.tr.searchFor,
           border: InputBorder.none,
           prefixIcon: Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 10.w),
+            padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: SvgPicture.asset(Assets.svgsSearch),
           ),
           prefixIconConstraints: BoxConstraints(
             minWidth: 20.w,
             minHeight: 20.h,
           ),
-          contentPadding: EdgeInsets.symmetric(vertical: 12.h,),
+          contentPadding: EdgeInsets.symmetric(vertical: 12.h),
+          suffixIcon: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _controller,
+            builder: (context, value, child) {
+              if (value.text.isEmpty) return const SizedBox.shrink();
+              return GestureDetector(
+                onTap: () {
+                  _controller.clear();
+                  _onSearch("");
+                },
+                child: Icon(
+                  Icons.close,
+                  color: AppColors.greyColor,
+                  size: 20.sp,
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

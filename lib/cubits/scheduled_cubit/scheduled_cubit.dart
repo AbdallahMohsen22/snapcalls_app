@@ -10,6 +10,7 @@ class ScheduledCubit extends Cubit<ScheduledState> {
   ScheduledCubit() : super(const ScheduledState.initial());
 
   final ScheduledRepository _scheduledRepository = di<ScheduledRepository>();
+  List<ScheduledCallModel> _allScheduledCalls = [];
 
   Future<void> getScheduledCalls({bool isRefresh = false}) async {
     final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
@@ -37,6 +38,7 @@ class ScheduledCubit extends Cubit<ScheduledState> {
 
       final newData = response.data ?? [];
       final allCalls = isRefresh ? newData : [...currentCalls, ...newData];
+      _allScheduledCalls = allCalls;
 
       emit(
         ScheduledState.loaded(
@@ -48,6 +50,27 @@ class ScheduledCubit extends Cubit<ScheduledState> {
     } catch (e) {
       emit(ScheduledState.error(message: e.toString()));
     }
+  }
+
+  void searchScheduledCalls(String query) {
+    state.maybeMap(
+      loaded: (s) {
+        if (query.isEmpty) {
+          emit(s.copyWith(scheduledCalls: _allScheduledCalls));
+          return;
+        }
+
+        final filtered = _allScheduledCalls.where((call) {
+          final receiverName = call.receiver?.name?.toLowerCase() ?? "";
+          final reason = call.reason?.toLowerCase() ?? "";
+          return receiverName.contains(query.toLowerCase()) ||
+              reason.contains(query.toLowerCase());
+        }).toList();
+
+        emit(s.copyWith(scheduledCalls: filtered));
+      },
+      orElse: () {},
+    );
   }
 
   Future<void> scheduleCall({

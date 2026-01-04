@@ -4,12 +4,14 @@ import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_state.dart';
+import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 import 'package:snapcalls_app/features/home/data/repositories/users_repository.dart';
 
 class UsersCubit extends Cubit<UsersState> {
   UsersCubit() : super(const UsersState.initial());
 
   final UsersRepository _usersRepository = di<UsersRepository>();
+  List<AllUsersModel> _allUsers = [];
 
   Future<void> getAllUsers({bool isRefresh = false}) async {
     if (state is Loading) return;
@@ -20,18 +22,33 @@ class UsersCubit extends Cubit<UsersState> {
 
     try {
       final response = await _usersRepository.getAllUsers();
-      emit(UsersState.loaded(users: response.users));
+      _allUsers = response.users;
+      emit(UsersState.loaded(users: _allUsers));
     } on DioException catch (e) {
-      final errorMessage = e.response?.data?['message'] ??
+      final errorMessage =
+          e.response?.data?['message'] ??
           e.message ??
           'Failed to load users. Please try again.';
       emit(UsersState.error(message: errorMessage));
-    } catch (e,stackTrace) {
+    } catch (e, stackTrace) {
       log(e.toString());
       log(stackTrace.toString());
       emit(UsersState.error(message: e.toString()));
     }
   }
+
+  void searchUsers(String query) {
+    if (query.isEmpty) {
+      emit(UsersState.loaded(users: _allUsers));
+      return;
+    }
+
+    final filtered = _allUsers.where((user) {
+      final name = user.name?.toLowerCase() ?? "";
+      final phone = user.phone ?? "";
+      return name.contains(query.toLowerCase()) || phone.contains(query);
+    }).toList();
+
+    emit(UsersState.loaded(users: filtered));
+  }
 }
-
-
