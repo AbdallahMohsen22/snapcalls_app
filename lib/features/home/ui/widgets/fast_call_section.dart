@@ -299,19 +299,19 @@ class _FastCallSectionState extends State<FastCallSection> {
               }
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-              PopupMenuItem<String>(
-                value: 'instant',
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      Assets.svgsInactiveCall,
-                      height: 20.h,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
-                  ],
-                ),
-              ),
+              // PopupMenuItem<String>(
+              //   value: 'instant',
+              //   child: Row(
+              //     children: [
+              //       SvgPicture.asset(
+              //         Assets.svgsInactiveCall,
+              //         height: 20.h,
+              //       ),
+              //       SizedBox(width: 8.w),
+              //       Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
+              //     ],
+              //   ),
+              // ),
               PopupMenuItem<String>(
                 value: 'schedule',
                 child: Row(
@@ -372,19 +372,19 @@ class _FastCallSectionState extends State<FastCallSection> {
               }
             },
             itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-              PopupMenuItem<String>(
-                value: 'instant',
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      Assets.svgsInactiveCall,
-                      height: 20.h,
-                    ),
-                    SizedBox(width: 8.w),
-                    Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
-                  ],
-                ),
-              ),
+              // PopupMenuItem<String>(
+              //   value: 'instant',
+              //   child: Row(
+              //     children: [
+              //       SvgPicture.asset(
+              //         Assets.svgsInactiveCall,
+              //         height: 20.h,
+              //       ),
+              //       SizedBox(width: 8.w),
+              //       Text('اتصال فوري', style: TextStyle(fontSize: 14.sp)),
+              //     ],
+              //   ),
+              // ),
               PopupMenuItem<String>(
                 value: 'schedule',
                 child: Row(

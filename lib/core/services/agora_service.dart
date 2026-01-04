@@ -52,7 +52,7 @@ class AgoraService {
     try {
       _engine = createAgoraRtcEngine();
       await _engine!.initialize(
-        RtcEngineContext(
+        const RtcEngineContext(
           appId: AgoraConstants.appId,
           channelProfile: ChannelProfileType.channelProfileCommunication,
         ),
