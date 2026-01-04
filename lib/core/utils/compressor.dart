@@ -22,10 +22,15 @@ class Compressor {
   static Future<File> getFileFromAsset(String assetPath) async {
     final byteData = await rootBundle.load(assetPath);
 
-    final tempDir = await getTemporaryDirectory();  // Get a temp directory
-    final tempFile = File('${tempDir.path}/${assetPath.split('/').last}'); // Create a temp file
+    final tempDir = await getTemporaryDirectory(); // Get a temp directory
+    final tempFile = File(
+      '${tempDir.path}/${assetPath.split('/').last}',
+    ); // Create a temp file
 
-    await tempFile.writeAsBytes(byteData.buffer.asUint8List(), flush: true); // Write bytes
+    await tempFile.writeAsBytes(
+      byteData.buffer.asUint8List(),
+      flush: true,
+    ); // Write bytes
 
     return tempFile;
   }
@@ -34,15 +39,19 @@ class Compressor {
     if (asset == null) return null;
 
     final file = await getFileFromAsset(asset);
-    final filePath = file.absolute.path;
+    return compressImagePath(file.absolute.path);
+  }
 
-    final lastIndex = filePath.lastIndexOf(RegExp('.jp'));
-    final split = filePath.substring(0, lastIndex);
-    final outPath = "${split}_out${filePath.substring(lastIndex)}";
+  static Future<XFile?> compressImagePath(String path) async {
+    final lastIndex = path.lastIndexOf(RegExp(r'\.'));
+    final split = path.substring(0, lastIndex);
+    final extension = path.substring(lastIndex);
+    final outPath = "${split}_compressed$extension";
+
     final result = await FlutterImageCompress.compressAndGetFile(
-      file.absolute.path,
+      path,
       outPath,
-      quality: 75,
+      quality: 70,
     );
     return result;
   }

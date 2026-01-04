@@ -19,34 +19,55 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   //   title: context.tr.personal_details,
   //   onTap: () {},
   // ), // Personal Data
+
+
   SettingOption(
     title: context.tr.account_settings,
-    onTap: () {},
+    onTap: () => context.pushNamed(updateProfilePageRoute),
   ), // Account Settings
+
+
   SettingOption(
     title: context.tr.packages,
     onTap: () => context.pushNamed(packagesPageRoute),
   ), // Packages
+
+
   SettingOption(
     title: context.tr.privacy_policy, // Privacy Policy
     onTap: () => context.pushNamed(privacyPolicyPageRoute),
   ),
+
+
   SettingOption(
     title: context.tr.terms_and_conditions,
     onTap: () => context.pushNamed(termsConditionsPageRoute),
   ), // Terms of Use
+
+
   SettingOption(
     title: context.tr.about_app, // About App
     onTap: () => context.pushNamed(aboutAppPageRoute),
   ),
+
+
   SettingOption(
     title: context
         .tr
         .technical_support, // Technical Support (Added based to link to the view)
     onTap: () => context.pushNamed(technicalSupportPageRoute),
   ),
-  SettingOption(title: context.tr.notifications, onTap: () {}), // Notifications
+
+
+  SettingOption(
+    title: context.tr.notifications,
+    onTap: () => context.pushNamed(notificationsPageRoute),
+  ), // Notifications
+
+
   // SettingOption(title: "التحديثات", onTap: () {}), // Updates
+
+
   SettingOption(
     title: context.tr.change_language,
     onTap: () {
@@ -56,6 +77,7 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       );
     },
   ),
+
 
   SettingOption(
     title: context.tr.logout, // Logout

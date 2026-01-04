@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:injectable/injectable.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
@@ -12,12 +11,22 @@ import 'package:snapcalls_app/features/auth/register/data/models/register_reques
 import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
 import 'package:dio/dio.dart';
 import 'dart:convert';
+import 'package:flutter/material.dart';
 
 @lazySingleton
 class AuthRepository {
+  AuthRepository(this._apiClient) {
+    _initUser();
+  }
 
-  AuthRepository(this._apiClient);
   final ApiClient _apiClient;
+  final ValueNotifier<UserModel?> userNotifier = ValueNotifier<UserModel?>(
+    null,
+  );
+
+  Future<void> _initUser() async {
+    userNotifier.value = await getUserData();
+  }
 
   Future<LoginResponseModel> login(LoginRequestBody requestBody) async {
     return _apiClient.login(requestBody);
@@ -36,10 +45,12 @@ class AuthRepository {
     });
 
     if (requestBody.avatar != null && requestBody.avatar!.isNotEmpty) {
-      formData.files.add(MapEntry(
-        'avatar',
-        await MultipartFile.fromFile(requestBody.avatar!),
-      ));
+      formData.files.add(
+        MapEntry(
+          'avatar',
+          await MultipartFile.fromFile(requestBody.avatar!),
+        ),
+      );
     }
 
     return _apiClient.register(formData);
@@ -57,6 +68,9 @@ class AuthRepository {
       CacheConstants.currentUser,
       jsonEncode(user.toJson()),
     );
+
+    // Update notifier
+    userNotifier.value = user;
   }
 
   Future<String?> getToken() async {
@@ -78,6 +92,7 @@ class AuthRepository {
   Future<void> clearUserData() async {
     await CacheHelper.removeSecuredData(CacheConstants.userAccessTokenKey);
     await CacheHelper.removeSecuredData(CacheConstants.currentUser);
+    userNotifier.value = null;
   }
 
   Future<bool> isLoggedIn() async {

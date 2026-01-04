@@ -11,6 +11,7 @@ const String officeRegisterPageRoute = '/officeRegister';
 const String verifyAccountPageRoute = '/verifyAccount';
 const String forgotPassPageRoute = '/forgotPass';
 const String changePassPageRoute = '/changePass';
+const String updateProfilePageRoute = '/updateProfileView';
 
 /// Main Routes
 const String homePageRoute = '/home';

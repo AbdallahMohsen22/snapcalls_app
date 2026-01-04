@@ -18,6 +18,8 @@ import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
 import 'package:snapcalls_app/core/service/fcm_token_service.dart' as _i0;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart'
+    as _i92;
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart'
     as _i120;
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart'
@@ -36,6 +38,8 @@ import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart'
     as _i968;
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart'
     as _i602;
+import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart'
+    as _i829;
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart'
     as _i332;
 import 'package:snapcalls_app/cubits/subscriptions_cubit/subscriptions_cubit.dart'
@@ -44,6 +48,8 @@ import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_c
     as _i930;
 import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart'
     as _i1051;
+import 'package:snapcalls_app/cubits/update_profile_cubit/update_profile_cubit.dart'
+    as _i340;
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart' as _i590;
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart'
     as _i975;
@@ -97,6 +103,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1051.TermsAndConditionsCubit>(
       () => appModule.getTermsAndConditionsCubit(),
+    );
+    gh.factory<_i92.AboutUsCubit>(() => appModule.getAboutUsCubit());
+    gh.factory<_i829.PrivacyPolicyCubit>(
+      () => appModule.getPrivacyPolicyCubit(),
+    );
+    gh.factory<_i340.UpdateProfileCubit>(
+      () => appModule.getUpdateProfileCubit(),
     );
     gh.lazySingleton<_i132.LocationService>(
       () => appModule.getLocationService(),

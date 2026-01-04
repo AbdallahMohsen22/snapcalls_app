@@ -2,6 +2,10 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart';
+import 'package:snapcalls_app/cubits/about_us_cubit/about_us_state.dart';
+import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 
 class AboutAppView extends StatelessWidget {
   const AboutAppView({super.key});
@@ -12,48 +16,81 @@ class AboutAppView extends StatelessWidget {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-             const CustomSliverAppBar(),
-             SliverToBoxAdapter(
-               child: Padding(
-                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                 child: Column(
-                   children: [
-                      SizedBox(height: 20.h),
-                      Text(
-                        "عن التطبيق",
-                        style: TextStyle(
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryColor,
-                        ),
+            const CustomSliverAppBar(),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: BlocBuilder<AboutUsCubit, AboutUsState>(
+                  builder: (context, state) {
+                    return state.maybeWhen(
+                      loading: () => Column(
+                        children: [
+                          SizedBox(height: 100.h),
+                          const Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        ],
                       ),
-                      SizedBox(height: 20.h),
-                      Text(
-                        """
-تطبيق اتصالاتك هو منصة تواصل حديثة تتيح لك إجراء مكالمات صوتية ومرئية عالية الجودة مع أصدقائك وزملائك في أي وقت ومن أي مكان.
-يهدف التطبيق إلى توفير تجربة اتصال آمنة، سلسة، وسريعة، تجمع بين السهولة والاحترافية في واجهة واحدة.
-
-يتيح لك التطبيق:
-• إجراء مكالمات صوتية ومرئية بجودة عالية.
-• إنشاء مجموعات للمكالمات الجماعية بسهولة.
-• مزامنة جهات الاتصال وإدارتها داخل التطبيق.
-• الاستفادة من باقات مجانية ومدفوعة تناسب احتياجاتك.
-• التواصل في حالات الطوارئ عبر زر مخصص للاتصال السريع.
-
-مع اتصالاتك، التواصل أصبح أقرب وأسهل وأكثر أمانًا.
-""",
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: Colors.black87,
-                          height: 1.5,
-                        ),
+                      error: (message) => Column(
+                        children: [
+                          SizedBox(height: 100.h),
+                          Center(
+                            child: Text(
+                              message,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      SizedBox(height: 40.h),
-                   ],
-                 ),
-               ),
-             )
+                      success: (data) {
+                        final lang = context
+                            .read<LanguageCubit>()
+                            .state
+                            .locale
+                            .languageCode;
+                        final String? message = lang == "ar"
+                            ? data.ourMessageAr
+                            : data.ourMessageEn;
+                        final String title = lang == "ar"
+                            ? "عن التطبيق"
+                            : "About App";
+
+                        return Column(
+                          children: [
+                            SizedBox(height: 20.h),
+                            Text(
+                              title,
+                              style: TextStyle(
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                            SizedBox(height: 20.h),
+                            Text(
+                              message ?? "",
+                              textAlign: lang == "ar"
+                                  ? TextAlign.right
+                                  : TextAlign.left,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: Colors.black87,
+                                height: 1.5,
+                              ),
+                            ),
+                            SizedBox(height: 40.h),
+                          ],
+                        );
+                      },
+                      orElse: () => const SizedBox.shrink(),
+                    );
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),

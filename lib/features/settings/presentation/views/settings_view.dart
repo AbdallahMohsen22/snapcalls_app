@@ -25,10 +25,9 @@ class SettingsView extends StatelessWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.p16.w),
-                child: FutureBuilder<UserModel?>(
-                  future: di<AuthRepository>().getUserData(),
-                  builder: (context, snapshot) {
-                    final user = snapshot.data;
+                child: ValueListenableBuilder<UserModel?>(
+                  valueListenable: di<AuthRepository>().userNotifier,
+                  builder: (context, user, child) {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

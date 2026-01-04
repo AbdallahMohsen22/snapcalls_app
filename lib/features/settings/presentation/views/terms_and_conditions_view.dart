@@ -34,32 +34,36 @@ class TermsAndConditionsView extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Column(
+                      child: Row(
                         children: [
-                          SizedBox(height: 20.h),
-                          Text(
-                            context.tr.terms_and_conditions,
-                            style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryColor,
-                            ),
+                          Column(
+                            children: [
+                              SizedBox(height: 20.h),
+                              Text(
+                                context.tr.terms_and_conditions,
+                                style: TextStyle(
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primaryColor,
+                                ),
+                              ),
+                              SizedBox(height: 20.h),
+                              Text(
+                                isArabic
+                                    ? (data?.contentAr ?? "جاري التحميل...")
+                                    : (data?.contentEn ?? "Loading..."),
+                                textAlign: isArabic
+                                    ? TextAlign.right
+                                    : TextAlign.left,
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  color: Colors.black87,
+                                  height: 1.5,
+                                ),
+                              ),
+                              SizedBox(height: 40.h),
+                            ],
                           ),
-                          SizedBox(height: 20.h),
-                          Text(
-                            isArabic
-                                ? (data?.contentAr ?? "جاري التحميل...")
-                                : (data?.contentEn ?? "Loading..."),
-                            textAlign: isArabic
-                                ? TextAlign.right
-                                : TextAlign.left,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: Colors.black87,
-                              height: 1.5,
-                            ),
-                          ),
-                          SizedBox(height: 40.h),
                         ],
                       ),
                     ),

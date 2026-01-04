@@ -701,5 +701,7 @@
     }
   },
   "markAllAsRead": "تحديد الكل كمقروء",
+  "subject": "الموضوع",
+  "updateProfile": "تحديث البروفايل",
   "unreadNotifications": "إشعارات غير مقروءة"
 }

@@ -24,6 +24,9 @@ import 'package:snapcalls_app/features/settings/data/repos/settings_repository.d
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
 import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart';
 import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart';
+import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart';
+import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
+import 'package:snapcalls_app/cubits/update_profile_cubit/update_profile_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -115,6 +118,15 @@ abstract class AppModule {
   /// <!------ Terms And Conditions Cubit ------->
   TermsAndConditionsCubit getTermsAndConditionsCubit() =>
       TermsAndConditionsCubit();
+
+  /// <!------ About Us Cubit ------->
+  AboutUsCubit getAboutUsCubit() => AboutUsCubit();
+
+  /// <!------ Privacy Policy Cubit ------->
+  PrivacyPolicyCubit getPrivacyPolicyCubit() => PrivacyPolicyCubit();
+
+  /// <!------ Update Profile Cubit ------->
+  UpdateProfileCubit getUpdateProfileCubit() => UpdateProfileCubit();
 
   /// <!------ API CLIENT ------->
   @preResolve

@@ -15,6 +15,7 @@ class ApiConstants {
   static const updateFcmTokenEndPoint = "save-fcm";
   static const logoutEndPoint = "logout";
   static const getAllUsersEndPoint = "allUsers";
+  static const updateProfileEndPoint = "profile";
 
   /// Contact Categories
   static const contactCategoriesEndPoint = "contact-categories";

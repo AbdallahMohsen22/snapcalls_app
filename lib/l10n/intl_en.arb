@@ -740,6 +740,8 @@
       }
     },
     "markAllAsRead": "Mark all as read",
+     "subject": "Subject",
+     "updateProfile": "Update profile",
     "unreadNotifications": "Unread Notifications"
 }
 

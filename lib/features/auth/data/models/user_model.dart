@@ -66,4 +66,34 @@ class UserModel {
       updatedAt: loginUser.updatedAt,
     );
   }
+
+  UserModel copyWith({
+    int? id,
+    String? name,
+    String? email,
+    String? phone,
+    String? avatar,
+    String? bio,
+    String? truecallerName,
+    bool? isVerified,
+    String? otpExpiresAt,
+    String? fcmToken,
+    String? createdAt,
+    String? updatedAt,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      avatar: avatar ?? this.avatar,
+      bio: bio ?? this.bio,
+      truecallerName: truecallerName ?? this.truecallerName,
+      isVerified: isVerified ?? this.isVerified,
+      otpExpiresAt: otpExpiresAt ?? this.otpExpiresAt,
+      fcmToken: fcmToken ?? this.fcmToken,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
 }

@@ -27,11 +27,15 @@ import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_r
 import 'package:snapcalls_app/features/scheduled/data/models/calendar_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/update_scheduled_call_duration_request_body.dart';
+import 'package:snapcalls_app/features/settings/data/models/contact_us_request_body.dart';
+import 'package:snapcalls_app/features/settings/data/models/contact_us_response_model.dart';
+import 'package:snapcalls_app/features/settings/data/models/privacy_policy_response_model.dart';
 import 'package:snapcalls_app/features/settings/data/models/technical_support_response_model.dart';
 import 'package:snapcalls_app/features/settings/data/models/terms_and_conditions_response_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/plan_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_request_body.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_response_model.dart';
+import 'package:snapcalls_app/features/settings/data/models/update_profile_response_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
 
 part 'api_client.g.dart';
@@ -226,4 +230,17 @@ abstract class ApiClient {
 
   @GET(ApiConstants.termsConditionsEndPoint)
   Future<TermsAndConditionsResponseModel> getTermsAndConditions();
+
+  @GET(ApiConstants.privacyPolicyEndPoint)
+  Future<PrivacyPolicyResponseModel> getPrivacyPolicy();
+
+  @POST(ApiConstants.contactUsEndPoint)
+  Future<ContactUsResponseModel> contactUs(
+    @Body() ContactUsRequestBody requestBody,
+  );
+
+  @POST(ApiConstants.updateProfileEndPoint)
+  Future<UpdateProfileResponseModel> updateProfile(
+    @Body() FormData formData,
+  );
 }

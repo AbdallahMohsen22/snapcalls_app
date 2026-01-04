@@ -10,4 +10,10 @@ class TechnicalSupportState with _$TechnicalSupportState {
   const factory TechnicalSupportState.success(TechnicalSupportData data) =
       _Success;
   const factory TechnicalSupportState.error(String message) = _Error;
+
+  const factory TechnicalSupportState.contactUsLoading() = _ContactUsLoading;
+  const factory TechnicalSupportState.contactUsSuccess(String message) =
+      _ContactUsSuccess;
+  const factory TechnicalSupportState.contactUsError(String message) =
+      _ContactUsError;
 }

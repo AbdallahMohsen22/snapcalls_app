@@ -4351,6 +4351,21 @@ class S {
     );
   }
 
+  /// `Subject`
+  String get subject {
+    return Intl.message('Subject', name: 'subject', desc: '', args: []);
+  }
+
+  /// `Update profile`
+  String get updateProfile {
+    return Intl.message(
+      'Update profile',
+      name: 'updateProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unread Notifications`
   String get unreadNotifications {
     return Intl.message(

@@ -28,10 +28,14 @@ import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/terms_and_conditions_view.dart';
+import 'package:snapcalls_app/features/settings/presentation/views/update_profile_view.dart';
 import 'package:snapcalls_app/features/subscriptions/ui/views/packages_view.dart';
 import 'package:snapcalls_app/features/notifications/ui/views/notifications_view.dart';
 import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart';
 import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_conditions_cubit.dart';
+import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart';
+import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
+import 'package:snapcalls_app/cubits/update_profile_cubit/update_profile_cubit.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -69,6 +73,16 @@ class AppRouters {
           settings,
         );
 
+      case updateProfilePageRoute:
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<UpdateProfileCubit>(),
+            child: const UpdateProfileView(),
+          ),
+          isIOS,
+          settings,
+        );
+
       case otpPageRoute:
         return _buildRoute(
           const OtpVerification(),
@@ -96,7 +110,14 @@ class AppRouters {
           settings,
         );
       case privacyPolicyPageRoute:
-        return _buildRoute(const PrivacyPolicyView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<PrivacyPolicyCubit>()..getPrivacyPolicy(),
+            child: const PrivacyPolicyView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case termsConditionsPageRoute:
         return _buildRoute(
@@ -109,7 +130,14 @@ class AppRouters {
           settings,
         );
       case aboutAppPageRoute:
-        return _buildRoute(const AboutAppView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<AboutUsCubit>()..getAboutUs(),
+            child: const AboutAppView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case emergencyPageRoute:
         return _buildRoute(const EmergencyView(), isIOS, settings);

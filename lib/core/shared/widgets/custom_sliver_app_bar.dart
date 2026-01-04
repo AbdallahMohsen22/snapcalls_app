@@ -28,12 +28,9 @@ class CustomSliverAppBar extends StatefulWidget {
 }
 
 class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
-  late final Future<auth.UserModel?> _userFuture;
-
   @override
   void initState() {
     super.initState();
-    _userFuture = di<AuthRepository>().getUserData();
   }
 
   @override
@@ -66,10 +63,9 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
       expandedHeight: 70.h,
       backgroundColor: Colors.transparent, // Match design background
       elevation: 0,
-      title: FutureBuilder<auth.UserModel?>(
-        future: _userFuture,
-        builder: (context, snapshot) {
-          final user = snapshot.data;
+      title: ValueListenableBuilder<auth.UserModel?>(
+        valueListenable: di<AuthRepository>().userNotifier,
+        builder: (context, user, child) {
           final userName = user?.name ?? 'User';
           final avatarUrl = user?.avatar;
 

@@ -2,6 +2,10 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
+import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_state.dart';
+import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 
 class PrivacyPolicyView extends StatelessWidget {
   const PrivacyPolicyView({super.key});
@@ -16,49 +20,74 @@ class PrivacyPolicyView extends StatelessWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  children: [
-                    SizedBox(height: 20.h),
-                    Text(
-                      "سياسة الخصوصية",
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primaryColor,
+                child: BlocBuilder<PrivacyPolicyCubit, PrivacyPolicyState>(
+                  builder: (context, state) {
+                    return state.maybeWhen(
+                      loading: () => Column(
+                        children: [
+                          SizedBox(height: 100.h),
+                          const Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        ],
                       ),
-                    ),
-                    SizedBox(height: 20.h),
-                    Text(
-                      """
-نحن نلتزم بحماية خصوصيتك وضمان سرية بياناتك في جميع الأوقات. باستخدامك لتطبيق اتصالاتك، فإنك توافق على البنود التالية:
-
-1. جمع المعلومات:
-نقوم بجمع الحد الأدنى من البيانات اللازمة لتفعيل حسابك (الاسم، رقم الهاتف، البريد الإلكتروني، جهات الاتصال بإذن منك).
-
-2. استخدام البيانات:
-تستخدم المعلومات فقط لتحسين تجربة الاستخدام وتوفير الخدمات المطلوبة (مثل المكالمات، الإشعارات، وإدارة الحساب).
-
-3. حماية البيانات:
-يتم تشفير جميع المكالمات والمراسلات باستخدام تقنيات End-to-End Encryption لضمان سرية المحتوى.
-
-4. مشاركة المعلومات:
-لا نشارك بياناتك مع أي جهة خارجية إلا وفقًا للقانون أو بموافقتك الصريحة.
-
-5. حقوق المستخدم:
-يمكنك في أي وقت تعديل بياناتك أو حذف حسابك نهائيًا من الإعدادات.
-
-6. التحديثات:
-قد نقوم بتحديث سياسة الخصوصية من وقت لآخر، وسيتم إخطارك بأي تغيير عبر التطبيق.
-""",
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: Colors.black87,
-                        height: 1.5,
+                      error: (message) => Column(
+                        children: [
+                          SizedBox(height: 100.h),
+                          Center(
+                            child: Text(
+                              message,
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    SizedBox(height: 40.h),
-                  ],
+                      success: (data) {
+                        final lang = context
+                            .read<LanguageCubit>()
+                            .state
+                            .locale
+                            .languageCode;
+                        final String? content = lang == "ar"
+                            ? data.contentAr
+                            : data.contentEn;
+                        final String title = lang == "ar"
+                            ? "سياسة الخصوصية"
+                            : "Privacy Policy";
+
+                        return Column(
+                          children: [
+                            SizedBox(height: 20.h),
+                            Text(
+                              title,
+                              style: TextStyle(
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                            SizedBox(height: 20.h),
+                            Text(
+                              content ?? "",
+                              textAlign: lang == "ar"
+                                  ? TextAlign.right
+                                  : TextAlign.left,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: Colors.black87,
+                                height: 1.5,
+                              ),
+                            ),
+                            SizedBox(height: 40.h),
+                          ],
+                        );
+                      },
+                      orElse: () => const SizedBox.shrink(),
+                    );
+                  },
                 ),
               ),
             ),

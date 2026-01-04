@@ -724,5 +724,7 @@
   "welcome": "Välkomna,",
   "pleaseFillAllFields": "Fyll i alla fält",
   "quickConnection": "Snabb anslutning",
+   "subject": "Subject",
+   "updateProfile": "Update profile",
   "pleaseSelectAnImage": "Vänligen välj en bild"
 }
