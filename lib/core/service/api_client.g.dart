@@ -723,12 +723,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<GetAllGroupsResponseModel> getAllGroups() async {
+  Future<List<GroupModel>> getAllGroups() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<GetAllGroupsResponseModel>(
+    final _options = _setStreamType<List<GroupModel>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -738,10 +738,12 @@ class _ApiClient implements ApiClient {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GetAllGroupsResponseModel _value;
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<GroupModel> _value;
     try {
-      _value = GetAllGroupsResponseModel.fromJson(_result.data!);
+      _value = _result.data!
+          .map((dynamic i) => GroupModel.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -750,13 +752,15 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<GroupModel> addGroup(AddGroupRequestBody requestBody) async {
+  Future<AddGroupResponseModel> addGroup(
+    AddGroupRequestBody requestBody,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(requestBody.toJson());
-    final _options = _setStreamType<GroupModel>(
+    final _options = _setStreamType<AddGroupResponseModel>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -767,9 +771,9 @@ class _ApiClient implements ApiClient {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GroupModel _value;
+    late AddGroupResponseModel _value;
     try {
-      _value = GroupModel.fromJson(_result.data!);
+      _value = AddGroupResponseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -824,7 +828,7 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<GroupModel> addGroupMember(
+  Future<GroupMemberModel> addGroupMember(
     int id,
     AddGroupMemberRequestBody requestBody,
   ) async {
@@ -833,7 +837,7 @@ class _ApiClient implements ApiClient {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(requestBody.toJson());
-    final _options = _setStreamType<GroupModel>(
+    final _options = _setStreamType<GroupMemberModel>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -844,9 +848,9 @@ class _ApiClient implements ApiClient {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GroupModel _value;
+    late GroupMemberModel _value;
     try {
-      _value = GroupModel.fromJson(_result.data!);
+      _value = GroupMemberModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -874,12 +878,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<CallSessionResponseModel> startGroupCall(int id) async {
+  Future<StartGroupCallResponseModel> startGroupCall(int id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<CallSessionResponseModel>(
+    final _options = _setStreamType<StartGroupCallResponseModel>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -890,9 +894,9 @@ class _ApiClient implements ApiClient {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CallSessionResponseModel _value;
+    late StartGroupCallResponseModel _value;
     try {
-      _value = CallSessionResponseModel.fromJson(_result.data!);
+      _value = StartGroupCallResponseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -901,12 +905,12 @@ class _ApiClient implements ApiClient {
   }
 
   @override
-  Future<CallSessionResponseModel> endGroupCall(int id) async {
+  Future<GroupCallModel> endGroupCall(int id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<CallSessionResponseModel>(
+    final _options = _setStreamType<GroupCallModel>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -917,9 +921,9 @@ class _ApiClient implements ApiClient {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CallSessionResponseModel _value;
+    late GroupCallModel _value;
     try {
-      _value = CallSessionResponseModel.fromJson(_result.data!);
+      _value = GroupCallModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

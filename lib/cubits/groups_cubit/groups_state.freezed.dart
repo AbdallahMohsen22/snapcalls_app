@@ -55,29 +55,35 @@ extension GroupsStatePatterns on GroupsState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Initial value)?  initial,TResult Function( Loading value)?  loading,TResult Function( Loaded value)?  loaded,TResult Function( Error value)?  error,TResult Function( AddGroupLoading value)?  addGroupLoading,TResult Function( AddGroupSuccess value)?  addGroupSuccess,TResult Function( AddGroupError value)?  addGroupError,TResult Function( GetGroupLoading value)?  getGroupLoading,TResult Function( GetGroupSuccess value)?  getGroupSuccess,TResult Function( GetGroupError value)?  getGroupError,TResult Function( DeleteGroupLoading value)?  deleteGroupLoading,TResult Function( DeleteGroupSuccess value)?  deleteGroupSuccess,TResult Function( DeleteGroupError value)?  deleteGroupError,TResult Function( AddMemberLoading value)?  addMemberLoading,TResult Function( AddMemberSuccess value)?  addMemberSuccess,TResult Function( AddMemberError value)?  addMemberError,TResult Function( RemoveMemberLoading value)?  removeMemberLoading,TResult Function( RemoveMemberSuccess value)?  removeMemberSuccess,TResult Function( RemoveMemberError value)?  removeMemberError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( GroupsInitial value)?  initial,TResult Function( GroupsLoading value)?  loading,TResult Function( GroupsLoaded value)?  loaded,TResult Function( GroupsError value)?  error,TResult Function( GroupsAddGroupLoading value)?  addGroupLoading,TResult Function( GroupsAddGroupSuccess value)?  addGroupSuccess,TResult Function( GroupsAddGroupError value)?  addGroupError,TResult Function( GroupsGetGroupLoading value)?  getGroupLoading,TResult Function( GroupsGetGroupSuccess value)?  getGroupSuccess,TResult Function( GroupsGetGroupError value)?  getGroupError,TResult Function( GroupsDeleteGroupLoading value)?  deleteGroupLoading,TResult Function( GroupsDeleteGroupSuccess value)?  deleteGroupSuccess,TResult Function( GroupsDeleteGroupError value)?  deleteGroupError,TResult Function( GroupsAddMemberLoading value)?  addMemberLoading,TResult Function( GroupsAddMemberSuccess value)?  addMemberSuccess,TResult Function( GroupsAddMemberError value)?  addMemberError,TResult Function( GroupsRemoveMemberLoading value)?  removeMemberLoading,TResult Function( GroupsRemoveMemberSuccess value)?  removeMemberSuccess,TResult Function( GroupsRemoveMemberError value)?  removeMemberError,TResult Function( GroupsStartGroupCallLoading value)?  startGroupCallLoading,TResult Function( GroupsStartGroupCallSuccess value)?  startGroupCallSuccess,TResult Function( GroupsStartGroupCallError value)?  startGroupCallError,TResult Function( GroupsEndGroupCallLoading value)?  endGroupCallLoading,TResult Function( GroupsEndGroupCallSuccess value)?  endGroupCallSuccess,TResult Function( GroupsEndGroupCallError value)?  endGroupCallError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case Initial() when initial != null:
-return initial(_that);case Loading() when loading != null:
-return loading(_that);case Loaded() when loaded != null:
-return loaded(_that);case Error() when error != null:
-return error(_that);case AddGroupLoading() when addGroupLoading != null:
-return addGroupLoading(_that);case AddGroupSuccess() when addGroupSuccess != null:
-return addGroupSuccess(_that);case AddGroupError() when addGroupError != null:
-return addGroupError(_that);case GetGroupLoading() when getGroupLoading != null:
-return getGroupLoading(_that);case GetGroupSuccess() when getGroupSuccess != null:
-return getGroupSuccess(_that);case GetGroupError() when getGroupError != null:
-return getGroupError(_that);case DeleteGroupLoading() when deleteGroupLoading != null:
-return deleteGroupLoading(_that);case DeleteGroupSuccess() when deleteGroupSuccess != null:
-return deleteGroupSuccess(_that);case DeleteGroupError() when deleteGroupError != null:
-return deleteGroupError(_that);case AddMemberLoading() when addMemberLoading != null:
-return addMemberLoading(_that);case AddMemberSuccess() when addMemberSuccess != null:
-return addMemberSuccess(_that);case AddMemberError() when addMemberError != null:
-return addMemberError(_that);case RemoveMemberLoading() when removeMemberLoading != null:
-return removeMemberLoading(_that);case RemoveMemberSuccess() when removeMemberSuccess != null:
-return removeMemberSuccess(_that);case RemoveMemberError() when removeMemberError != null:
-return removeMemberError(_that);case _:
+case GroupsInitial() when initial != null:
+return initial(_that);case GroupsLoading() when loading != null:
+return loading(_that);case GroupsLoaded() when loaded != null:
+return loaded(_that);case GroupsError() when error != null:
+return error(_that);case GroupsAddGroupLoading() when addGroupLoading != null:
+return addGroupLoading(_that);case GroupsAddGroupSuccess() when addGroupSuccess != null:
+return addGroupSuccess(_that);case GroupsAddGroupError() when addGroupError != null:
+return addGroupError(_that);case GroupsGetGroupLoading() when getGroupLoading != null:
+return getGroupLoading(_that);case GroupsGetGroupSuccess() when getGroupSuccess != null:
+return getGroupSuccess(_that);case GroupsGetGroupError() when getGroupError != null:
+return getGroupError(_that);case GroupsDeleteGroupLoading() when deleteGroupLoading != null:
+return deleteGroupLoading(_that);case GroupsDeleteGroupSuccess() when deleteGroupSuccess != null:
+return deleteGroupSuccess(_that);case GroupsDeleteGroupError() when deleteGroupError != null:
+return deleteGroupError(_that);case GroupsAddMemberLoading() when addMemberLoading != null:
+return addMemberLoading(_that);case GroupsAddMemberSuccess() when addMemberSuccess != null:
+return addMemberSuccess(_that);case GroupsAddMemberError() when addMemberError != null:
+return addMemberError(_that);case GroupsRemoveMemberLoading() when removeMemberLoading != null:
+return removeMemberLoading(_that);case GroupsRemoveMemberSuccess() when removeMemberSuccess != null:
+return removeMemberSuccess(_that);case GroupsRemoveMemberError() when removeMemberError != null:
+return removeMemberError(_that);case GroupsStartGroupCallLoading() when startGroupCallLoading != null:
+return startGroupCallLoading(_that);case GroupsStartGroupCallSuccess() when startGroupCallSuccess != null:
+return startGroupCallSuccess(_that);case GroupsStartGroupCallError() when startGroupCallError != null:
+return startGroupCallError(_that);case GroupsEndGroupCallLoading() when endGroupCallLoading != null:
+return endGroupCallLoading(_that);case GroupsEndGroupCallSuccess() when endGroupCallSuccess != null:
+return endGroupCallSuccess(_that);case GroupsEndGroupCallError() when endGroupCallError != null:
+return endGroupCallError(_that);case _:
   return orElse();
 
 }
@@ -95,29 +101,35 @@ return removeMemberError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Initial value)  initial,required TResult Function( Loading value)  loading,required TResult Function( Loaded value)  loaded,required TResult Function( Error value)  error,required TResult Function( AddGroupLoading value)  addGroupLoading,required TResult Function( AddGroupSuccess value)  addGroupSuccess,required TResult Function( AddGroupError value)  addGroupError,required TResult Function( GetGroupLoading value)  getGroupLoading,required TResult Function( GetGroupSuccess value)  getGroupSuccess,required TResult Function( GetGroupError value)  getGroupError,required TResult Function( DeleteGroupLoading value)  deleteGroupLoading,required TResult Function( DeleteGroupSuccess value)  deleteGroupSuccess,required TResult Function( DeleteGroupError value)  deleteGroupError,required TResult Function( AddMemberLoading value)  addMemberLoading,required TResult Function( AddMemberSuccess value)  addMemberSuccess,required TResult Function( AddMemberError value)  addMemberError,required TResult Function( RemoveMemberLoading value)  removeMemberLoading,required TResult Function( RemoveMemberSuccess value)  removeMemberSuccess,required TResult Function( RemoveMemberError value)  removeMemberError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( GroupsInitial value)  initial,required TResult Function( GroupsLoading value)  loading,required TResult Function( GroupsLoaded value)  loaded,required TResult Function( GroupsError value)  error,required TResult Function( GroupsAddGroupLoading value)  addGroupLoading,required TResult Function( GroupsAddGroupSuccess value)  addGroupSuccess,required TResult Function( GroupsAddGroupError value)  addGroupError,required TResult Function( GroupsGetGroupLoading value)  getGroupLoading,required TResult Function( GroupsGetGroupSuccess value)  getGroupSuccess,required TResult Function( GroupsGetGroupError value)  getGroupError,required TResult Function( GroupsDeleteGroupLoading value)  deleteGroupLoading,required TResult Function( GroupsDeleteGroupSuccess value)  deleteGroupSuccess,required TResult Function( GroupsDeleteGroupError value)  deleteGroupError,required TResult Function( GroupsAddMemberLoading value)  addMemberLoading,required TResult Function( GroupsAddMemberSuccess value)  addMemberSuccess,required TResult Function( GroupsAddMemberError value)  addMemberError,required TResult Function( GroupsRemoveMemberLoading value)  removeMemberLoading,required TResult Function( GroupsRemoveMemberSuccess value)  removeMemberSuccess,required TResult Function( GroupsRemoveMemberError value)  removeMemberError,required TResult Function( GroupsStartGroupCallLoading value)  startGroupCallLoading,required TResult Function( GroupsStartGroupCallSuccess value)  startGroupCallSuccess,required TResult Function( GroupsStartGroupCallError value)  startGroupCallError,required TResult Function( GroupsEndGroupCallLoading value)  endGroupCallLoading,required TResult Function( GroupsEndGroupCallSuccess value)  endGroupCallSuccess,required TResult Function( GroupsEndGroupCallError value)  endGroupCallError,}){
 final _that = this;
 switch (_that) {
-case Initial():
-return initial(_that);case Loading():
-return loading(_that);case Loaded():
-return loaded(_that);case Error():
-return error(_that);case AddGroupLoading():
-return addGroupLoading(_that);case AddGroupSuccess():
-return addGroupSuccess(_that);case AddGroupError():
-return addGroupError(_that);case GetGroupLoading():
-return getGroupLoading(_that);case GetGroupSuccess():
-return getGroupSuccess(_that);case GetGroupError():
-return getGroupError(_that);case DeleteGroupLoading():
-return deleteGroupLoading(_that);case DeleteGroupSuccess():
-return deleteGroupSuccess(_that);case DeleteGroupError():
-return deleteGroupError(_that);case AddMemberLoading():
-return addMemberLoading(_that);case AddMemberSuccess():
-return addMemberSuccess(_that);case AddMemberError():
-return addMemberError(_that);case RemoveMemberLoading():
-return removeMemberLoading(_that);case RemoveMemberSuccess():
-return removeMemberSuccess(_that);case RemoveMemberError():
-return removeMemberError(_that);case _:
+case GroupsInitial():
+return initial(_that);case GroupsLoading():
+return loading(_that);case GroupsLoaded():
+return loaded(_that);case GroupsError():
+return error(_that);case GroupsAddGroupLoading():
+return addGroupLoading(_that);case GroupsAddGroupSuccess():
+return addGroupSuccess(_that);case GroupsAddGroupError():
+return addGroupError(_that);case GroupsGetGroupLoading():
+return getGroupLoading(_that);case GroupsGetGroupSuccess():
+return getGroupSuccess(_that);case GroupsGetGroupError():
+return getGroupError(_that);case GroupsDeleteGroupLoading():
+return deleteGroupLoading(_that);case GroupsDeleteGroupSuccess():
+return deleteGroupSuccess(_that);case GroupsDeleteGroupError():
+return deleteGroupError(_that);case GroupsAddMemberLoading():
+return addMemberLoading(_that);case GroupsAddMemberSuccess():
+return addMemberSuccess(_that);case GroupsAddMemberError():
+return addMemberError(_that);case GroupsRemoveMemberLoading():
+return removeMemberLoading(_that);case GroupsRemoveMemberSuccess():
+return removeMemberSuccess(_that);case GroupsRemoveMemberError():
+return removeMemberError(_that);case GroupsStartGroupCallLoading():
+return startGroupCallLoading(_that);case GroupsStartGroupCallSuccess():
+return startGroupCallSuccess(_that);case GroupsStartGroupCallError():
+return startGroupCallError(_that);case GroupsEndGroupCallLoading():
+return endGroupCallLoading(_that);case GroupsEndGroupCallSuccess():
+return endGroupCallSuccess(_that);case GroupsEndGroupCallError():
+return endGroupCallError(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -134,29 +146,35 @@ return removeMemberError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Initial value)?  initial,TResult? Function( Loading value)?  loading,TResult? Function( Loaded value)?  loaded,TResult? Function( Error value)?  error,TResult? Function( AddGroupLoading value)?  addGroupLoading,TResult? Function( AddGroupSuccess value)?  addGroupSuccess,TResult? Function( AddGroupError value)?  addGroupError,TResult? Function( GetGroupLoading value)?  getGroupLoading,TResult? Function( GetGroupSuccess value)?  getGroupSuccess,TResult? Function( GetGroupError value)?  getGroupError,TResult? Function( DeleteGroupLoading value)?  deleteGroupLoading,TResult? Function( DeleteGroupSuccess value)?  deleteGroupSuccess,TResult? Function( DeleteGroupError value)?  deleteGroupError,TResult? Function( AddMemberLoading value)?  addMemberLoading,TResult? Function( AddMemberSuccess value)?  addMemberSuccess,TResult? Function( AddMemberError value)?  addMemberError,TResult? Function( RemoveMemberLoading value)?  removeMemberLoading,TResult? Function( RemoveMemberSuccess value)?  removeMemberSuccess,TResult? Function( RemoveMemberError value)?  removeMemberError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( GroupsInitial value)?  initial,TResult? Function( GroupsLoading value)?  loading,TResult? Function( GroupsLoaded value)?  loaded,TResult? Function( GroupsError value)?  error,TResult? Function( GroupsAddGroupLoading value)?  addGroupLoading,TResult? Function( GroupsAddGroupSuccess value)?  addGroupSuccess,TResult? Function( GroupsAddGroupError value)?  addGroupError,TResult? Function( GroupsGetGroupLoading value)?  getGroupLoading,TResult? Function( GroupsGetGroupSuccess value)?  getGroupSuccess,TResult? Function( GroupsGetGroupError value)?  getGroupError,TResult? Function( GroupsDeleteGroupLoading value)?  deleteGroupLoading,TResult? Function( GroupsDeleteGroupSuccess value)?  deleteGroupSuccess,TResult? Function( GroupsDeleteGroupError value)?  deleteGroupError,TResult? Function( GroupsAddMemberLoading value)?  addMemberLoading,TResult? Function( GroupsAddMemberSuccess value)?  addMemberSuccess,TResult? Function( GroupsAddMemberError value)?  addMemberError,TResult? Function( GroupsRemoveMemberLoading value)?  removeMemberLoading,TResult? Function( GroupsRemoveMemberSuccess value)?  removeMemberSuccess,TResult? Function( GroupsRemoveMemberError value)?  removeMemberError,TResult? Function( GroupsStartGroupCallLoading value)?  startGroupCallLoading,TResult? Function( GroupsStartGroupCallSuccess value)?  startGroupCallSuccess,TResult? Function( GroupsStartGroupCallError value)?  startGroupCallError,TResult? Function( GroupsEndGroupCallLoading value)?  endGroupCallLoading,TResult? Function( GroupsEndGroupCallSuccess value)?  endGroupCallSuccess,TResult? Function( GroupsEndGroupCallError value)?  endGroupCallError,}){
 final _that = this;
 switch (_that) {
-case Initial() when initial != null:
-return initial(_that);case Loading() when loading != null:
-return loading(_that);case Loaded() when loaded != null:
-return loaded(_that);case Error() when error != null:
-return error(_that);case AddGroupLoading() when addGroupLoading != null:
-return addGroupLoading(_that);case AddGroupSuccess() when addGroupSuccess != null:
-return addGroupSuccess(_that);case AddGroupError() when addGroupError != null:
-return addGroupError(_that);case GetGroupLoading() when getGroupLoading != null:
-return getGroupLoading(_that);case GetGroupSuccess() when getGroupSuccess != null:
-return getGroupSuccess(_that);case GetGroupError() when getGroupError != null:
-return getGroupError(_that);case DeleteGroupLoading() when deleteGroupLoading != null:
-return deleteGroupLoading(_that);case DeleteGroupSuccess() when deleteGroupSuccess != null:
-return deleteGroupSuccess(_that);case DeleteGroupError() when deleteGroupError != null:
-return deleteGroupError(_that);case AddMemberLoading() when addMemberLoading != null:
-return addMemberLoading(_that);case AddMemberSuccess() when addMemberSuccess != null:
-return addMemberSuccess(_that);case AddMemberError() when addMemberError != null:
-return addMemberError(_that);case RemoveMemberLoading() when removeMemberLoading != null:
-return removeMemberLoading(_that);case RemoveMemberSuccess() when removeMemberSuccess != null:
-return removeMemberSuccess(_that);case RemoveMemberError() when removeMemberError != null:
-return removeMemberError(_that);case _:
+case GroupsInitial() when initial != null:
+return initial(_that);case GroupsLoading() when loading != null:
+return loading(_that);case GroupsLoaded() when loaded != null:
+return loaded(_that);case GroupsError() when error != null:
+return error(_that);case GroupsAddGroupLoading() when addGroupLoading != null:
+return addGroupLoading(_that);case GroupsAddGroupSuccess() when addGroupSuccess != null:
+return addGroupSuccess(_that);case GroupsAddGroupError() when addGroupError != null:
+return addGroupError(_that);case GroupsGetGroupLoading() when getGroupLoading != null:
+return getGroupLoading(_that);case GroupsGetGroupSuccess() when getGroupSuccess != null:
+return getGroupSuccess(_that);case GroupsGetGroupError() when getGroupError != null:
+return getGroupError(_that);case GroupsDeleteGroupLoading() when deleteGroupLoading != null:
+return deleteGroupLoading(_that);case GroupsDeleteGroupSuccess() when deleteGroupSuccess != null:
+return deleteGroupSuccess(_that);case GroupsDeleteGroupError() when deleteGroupError != null:
+return deleteGroupError(_that);case GroupsAddMemberLoading() when addMemberLoading != null:
+return addMemberLoading(_that);case GroupsAddMemberSuccess() when addMemberSuccess != null:
+return addMemberSuccess(_that);case GroupsAddMemberError() when addMemberError != null:
+return addMemberError(_that);case GroupsRemoveMemberLoading() when removeMemberLoading != null:
+return removeMemberLoading(_that);case GroupsRemoveMemberSuccess() when removeMemberSuccess != null:
+return removeMemberSuccess(_that);case GroupsRemoveMemberError() when removeMemberError != null:
+return removeMemberError(_that);case GroupsStartGroupCallLoading() when startGroupCallLoading != null:
+return startGroupCallLoading(_that);case GroupsStartGroupCallSuccess() when startGroupCallSuccess != null:
+return startGroupCallSuccess(_that);case GroupsStartGroupCallError() when startGroupCallError != null:
+return startGroupCallError(_that);case GroupsEndGroupCallLoading() when endGroupCallLoading != null:
+return endGroupCallLoading(_that);case GroupsEndGroupCallSuccess() when endGroupCallSuccess != null:
+return endGroupCallSuccess(_that);case GroupsEndGroupCallError() when endGroupCallError != null:
+return endGroupCallError(_that);case _:
   return null;
 
 }
@@ -173,28 +191,34 @@ return removeMemberError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<GroupModel> groups)?  loaded,TResult Function( String message)?  error,TResult Function()?  addGroupLoading,TResult Function( GroupModel group)?  addGroupSuccess,TResult Function( String message)?  addGroupError,TResult Function()?  getGroupLoading,TResult Function( GroupModel group)?  getGroupSuccess,TResult Function( String message)?  getGroupError,TResult Function()?  deleteGroupLoading,TResult Function()?  deleteGroupSuccess,TResult Function( String message)?  deleteGroupError,TResult Function()?  addMemberLoading,TResult Function( GroupModel group)?  addMemberSuccess,TResult Function( String message)?  addMemberError,TResult Function()?  removeMemberLoading,TResult Function()?  removeMemberSuccess,TResult Function( String message)?  removeMemberError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<GroupModel> groups,  int? currentUserId)?  loaded,TResult Function( String message)?  error,TResult Function()?  addGroupLoading,TResult Function( GroupModel group)?  addGroupSuccess,TResult Function( String message)?  addGroupError,TResult Function()?  getGroupLoading,TResult Function( GroupModel group)?  getGroupSuccess,TResult Function( String message)?  getGroupError,TResult Function()?  deleteGroupLoading,TResult Function()?  deleteGroupSuccess,TResult Function( String message)?  deleteGroupError,TResult Function()?  addMemberLoading,TResult Function( GroupMemberModel member)?  addMemberSuccess,TResult Function( String message)?  addMemberError,TResult Function()?  removeMemberLoading,TResult Function()?  removeMemberSuccess,TResult Function( String message)?  removeMemberError,TResult Function()?  startGroupCallLoading,TResult Function( StartGroupCallResponseModel response)?  startGroupCallSuccess,TResult Function( String message)?  startGroupCallError,TResult Function()?  endGroupCallLoading,TResult Function()?  endGroupCallSuccess,TResult Function( String message)?  endGroupCallError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case Initial() when initial != null:
-return initial();case Loading() when loading != null:
-return loading();case Loaded() when loaded != null:
-return loaded(_that.groups);case Error() when error != null:
-return error(_that.message);case AddGroupLoading() when addGroupLoading != null:
-return addGroupLoading();case AddGroupSuccess() when addGroupSuccess != null:
-return addGroupSuccess(_that.group);case AddGroupError() when addGroupError != null:
-return addGroupError(_that.message);case GetGroupLoading() when getGroupLoading != null:
-return getGroupLoading();case GetGroupSuccess() when getGroupSuccess != null:
-return getGroupSuccess(_that.group);case GetGroupError() when getGroupError != null:
-return getGroupError(_that.message);case DeleteGroupLoading() when deleteGroupLoading != null:
-return deleteGroupLoading();case DeleteGroupSuccess() when deleteGroupSuccess != null:
-return deleteGroupSuccess();case DeleteGroupError() when deleteGroupError != null:
-return deleteGroupError(_that.message);case AddMemberLoading() when addMemberLoading != null:
-return addMemberLoading();case AddMemberSuccess() when addMemberSuccess != null:
-return addMemberSuccess(_that.group);case AddMemberError() when addMemberError != null:
-return addMemberError(_that.message);case RemoveMemberLoading() when removeMemberLoading != null:
-return removeMemberLoading();case RemoveMemberSuccess() when removeMemberSuccess != null:
-return removeMemberSuccess();case RemoveMemberError() when removeMemberError != null:
-return removeMemberError(_that.message);case _:
+case GroupsInitial() when initial != null:
+return initial();case GroupsLoading() when loading != null:
+return loading();case GroupsLoaded() when loaded != null:
+return loaded(_that.groups,_that.currentUserId);case GroupsError() when error != null:
+return error(_that.message);case GroupsAddGroupLoading() when addGroupLoading != null:
+return addGroupLoading();case GroupsAddGroupSuccess() when addGroupSuccess != null:
+return addGroupSuccess(_that.group);case GroupsAddGroupError() when addGroupError != null:
+return addGroupError(_that.message);case GroupsGetGroupLoading() when getGroupLoading != null:
+return getGroupLoading();case GroupsGetGroupSuccess() when getGroupSuccess != null:
+return getGroupSuccess(_that.group);case GroupsGetGroupError() when getGroupError != null:
+return getGroupError(_that.message);case GroupsDeleteGroupLoading() when deleteGroupLoading != null:
+return deleteGroupLoading();case GroupsDeleteGroupSuccess() when deleteGroupSuccess != null:
+return deleteGroupSuccess();case GroupsDeleteGroupError() when deleteGroupError != null:
+return deleteGroupError(_that.message);case GroupsAddMemberLoading() when addMemberLoading != null:
+return addMemberLoading();case GroupsAddMemberSuccess() when addMemberSuccess != null:
+return addMemberSuccess(_that.member);case GroupsAddMemberError() when addMemberError != null:
+return addMemberError(_that.message);case GroupsRemoveMemberLoading() when removeMemberLoading != null:
+return removeMemberLoading();case GroupsRemoveMemberSuccess() when removeMemberSuccess != null:
+return removeMemberSuccess();case GroupsRemoveMemberError() when removeMemberError != null:
+return removeMemberError(_that.message);case GroupsStartGroupCallLoading() when startGroupCallLoading != null:
+return startGroupCallLoading();case GroupsStartGroupCallSuccess() when startGroupCallSuccess != null:
+return startGroupCallSuccess(_that.response);case GroupsStartGroupCallError() when startGroupCallError != null:
+return startGroupCallError(_that.message);case GroupsEndGroupCallLoading() when endGroupCallLoading != null:
+return endGroupCallLoading();case GroupsEndGroupCallSuccess() when endGroupCallSuccess != null:
+return endGroupCallSuccess();case GroupsEndGroupCallError() when endGroupCallError != null:
+return endGroupCallError(_that.message);case _:
   return orElse();
 
 }
@@ -212,28 +236,34 @@ return removeMemberError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<GroupModel> groups)  loaded,required TResult Function( String message)  error,required TResult Function()  addGroupLoading,required TResult Function( GroupModel group)  addGroupSuccess,required TResult Function( String message)  addGroupError,required TResult Function()  getGroupLoading,required TResult Function( GroupModel group)  getGroupSuccess,required TResult Function( String message)  getGroupError,required TResult Function()  deleteGroupLoading,required TResult Function()  deleteGroupSuccess,required TResult Function( String message)  deleteGroupError,required TResult Function()  addMemberLoading,required TResult Function( GroupModel group)  addMemberSuccess,required TResult Function( String message)  addMemberError,required TResult Function()  removeMemberLoading,required TResult Function()  removeMemberSuccess,required TResult Function( String message)  removeMemberError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<GroupModel> groups,  int? currentUserId)  loaded,required TResult Function( String message)  error,required TResult Function()  addGroupLoading,required TResult Function( GroupModel group)  addGroupSuccess,required TResult Function( String message)  addGroupError,required TResult Function()  getGroupLoading,required TResult Function( GroupModel group)  getGroupSuccess,required TResult Function( String message)  getGroupError,required TResult Function()  deleteGroupLoading,required TResult Function()  deleteGroupSuccess,required TResult Function( String message)  deleteGroupError,required TResult Function()  addMemberLoading,required TResult Function( GroupMemberModel member)  addMemberSuccess,required TResult Function( String message)  addMemberError,required TResult Function()  removeMemberLoading,required TResult Function()  removeMemberSuccess,required TResult Function( String message)  removeMemberError,required TResult Function()  startGroupCallLoading,required TResult Function( StartGroupCallResponseModel response)  startGroupCallSuccess,required TResult Function( String message)  startGroupCallError,required TResult Function()  endGroupCallLoading,required TResult Function()  endGroupCallSuccess,required TResult Function( String message)  endGroupCallError,}) {final _that = this;
 switch (_that) {
-case Initial():
-return initial();case Loading():
-return loading();case Loaded():
-return loaded(_that.groups);case Error():
-return error(_that.message);case AddGroupLoading():
-return addGroupLoading();case AddGroupSuccess():
-return addGroupSuccess(_that.group);case AddGroupError():
-return addGroupError(_that.message);case GetGroupLoading():
-return getGroupLoading();case GetGroupSuccess():
-return getGroupSuccess(_that.group);case GetGroupError():
-return getGroupError(_that.message);case DeleteGroupLoading():
-return deleteGroupLoading();case DeleteGroupSuccess():
-return deleteGroupSuccess();case DeleteGroupError():
-return deleteGroupError(_that.message);case AddMemberLoading():
-return addMemberLoading();case AddMemberSuccess():
-return addMemberSuccess(_that.group);case AddMemberError():
-return addMemberError(_that.message);case RemoveMemberLoading():
-return removeMemberLoading();case RemoveMemberSuccess():
-return removeMemberSuccess();case RemoveMemberError():
-return removeMemberError(_that.message);case _:
+case GroupsInitial():
+return initial();case GroupsLoading():
+return loading();case GroupsLoaded():
+return loaded(_that.groups,_that.currentUserId);case GroupsError():
+return error(_that.message);case GroupsAddGroupLoading():
+return addGroupLoading();case GroupsAddGroupSuccess():
+return addGroupSuccess(_that.group);case GroupsAddGroupError():
+return addGroupError(_that.message);case GroupsGetGroupLoading():
+return getGroupLoading();case GroupsGetGroupSuccess():
+return getGroupSuccess(_that.group);case GroupsGetGroupError():
+return getGroupError(_that.message);case GroupsDeleteGroupLoading():
+return deleteGroupLoading();case GroupsDeleteGroupSuccess():
+return deleteGroupSuccess();case GroupsDeleteGroupError():
+return deleteGroupError(_that.message);case GroupsAddMemberLoading():
+return addMemberLoading();case GroupsAddMemberSuccess():
+return addMemberSuccess(_that.member);case GroupsAddMemberError():
+return addMemberError(_that.message);case GroupsRemoveMemberLoading():
+return removeMemberLoading();case GroupsRemoveMemberSuccess():
+return removeMemberSuccess();case GroupsRemoveMemberError():
+return removeMemberError(_that.message);case GroupsStartGroupCallLoading():
+return startGroupCallLoading();case GroupsStartGroupCallSuccess():
+return startGroupCallSuccess(_that.response);case GroupsStartGroupCallError():
+return startGroupCallError(_that.message);case GroupsEndGroupCallLoading():
+return endGroupCallLoading();case GroupsEndGroupCallSuccess():
+return endGroupCallSuccess();case GroupsEndGroupCallError():
+return endGroupCallError(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -250,28 +280,34 @@ return removeMemberError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<GroupModel> groups)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  addGroupLoading,TResult? Function( GroupModel group)?  addGroupSuccess,TResult? Function( String message)?  addGroupError,TResult? Function()?  getGroupLoading,TResult? Function( GroupModel group)?  getGroupSuccess,TResult? Function( String message)?  getGroupError,TResult? Function()?  deleteGroupLoading,TResult? Function()?  deleteGroupSuccess,TResult? Function( String message)?  deleteGroupError,TResult? Function()?  addMemberLoading,TResult? Function( GroupModel group)?  addMemberSuccess,TResult? Function( String message)?  addMemberError,TResult? Function()?  removeMemberLoading,TResult? Function()?  removeMemberSuccess,TResult? Function( String message)?  removeMemberError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<GroupModel> groups,  int? currentUserId)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  addGroupLoading,TResult? Function( GroupModel group)?  addGroupSuccess,TResult? Function( String message)?  addGroupError,TResult? Function()?  getGroupLoading,TResult? Function( GroupModel group)?  getGroupSuccess,TResult? Function( String message)?  getGroupError,TResult? Function()?  deleteGroupLoading,TResult? Function()?  deleteGroupSuccess,TResult? Function( String message)?  deleteGroupError,TResult? Function()?  addMemberLoading,TResult? Function( GroupMemberModel member)?  addMemberSuccess,TResult? Function( String message)?  addMemberError,TResult? Function()?  removeMemberLoading,TResult? Function()?  removeMemberSuccess,TResult? Function( String message)?  removeMemberError,TResult? Function()?  startGroupCallLoading,TResult? Function( StartGroupCallResponseModel response)?  startGroupCallSuccess,TResult? Function( String message)?  startGroupCallError,TResult? Function()?  endGroupCallLoading,TResult? Function()?  endGroupCallSuccess,TResult? Function( String message)?  endGroupCallError,}) {final _that = this;
 switch (_that) {
-case Initial() when initial != null:
-return initial();case Loading() when loading != null:
-return loading();case Loaded() when loaded != null:
-return loaded(_that.groups);case Error() when error != null:
-return error(_that.message);case AddGroupLoading() when addGroupLoading != null:
-return addGroupLoading();case AddGroupSuccess() when addGroupSuccess != null:
-return addGroupSuccess(_that.group);case AddGroupError() when addGroupError != null:
-return addGroupError(_that.message);case GetGroupLoading() when getGroupLoading != null:
-return getGroupLoading();case GetGroupSuccess() when getGroupSuccess != null:
-return getGroupSuccess(_that.group);case GetGroupError() when getGroupError != null:
-return getGroupError(_that.message);case DeleteGroupLoading() when deleteGroupLoading != null:
-return deleteGroupLoading();case DeleteGroupSuccess() when deleteGroupSuccess != null:
-return deleteGroupSuccess();case DeleteGroupError() when deleteGroupError != null:
-return deleteGroupError(_that.message);case AddMemberLoading() when addMemberLoading != null:
-return addMemberLoading();case AddMemberSuccess() when addMemberSuccess != null:
-return addMemberSuccess(_that.group);case AddMemberError() when addMemberError != null:
-return addMemberError(_that.message);case RemoveMemberLoading() when removeMemberLoading != null:
-return removeMemberLoading();case RemoveMemberSuccess() when removeMemberSuccess != null:
-return removeMemberSuccess();case RemoveMemberError() when removeMemberError != null:
-return removeMemberError(_that.message);case _:
+case GroupsInitial() when initial != null:
+return initial();case GroupsLoading() when loading != null:
+return loading();case GroupsLoaded() when loaded != null:
+return loaded(_that.groups,_that.currentUserId);case GroupsError() when error != null:
+return error(_that.message);case GroupsAddGroupLoading() when addGroupLoading != null:
+return addGroupLoading();case GroupsAddGroupSuccess() when addGroupSuccess != null:
+return addGroupSuccess(_that.group);case GroupsAddGroupError() when addGroupError != null:
+return addGroupError(_that.message);case GroupsGetGroupLoading() when getGroupLoading != null:
+return getGroupLoading();case GroupsGetGroupSuccess() when getGroupSuccess != null:
+return getGroupSuccess(_that.group);case GroupsGetGroupError() when getGroupError != null:
+return getGroupError(_that.message);case GroupsDeleteGroupLoading() when deleteGroupLoading != null:
+return deleteGroupLoading();case GroupsDeleteGroupSuccess() when deleteGroupSuccess != null:
+return deleteGroupSuccess();case GroupsDeleteGroupError() when deleteGroupError != null:
+return deleteGroupError(_that.message);case GroupsAddMemberLoading() when addMemberLoading != null:
+return addMemberLoading();case GroupsAddMemberSuccess() when addMemberSuccess != null:
+return addMemberSuccess(_that.member);case GroupsAddMemberError() when addMemberError != null:
+return addMemberError(_that.message);case GroupsRemoveMemberLoading() when removeMemberLoading != null:
+return removeMemberLoading();case GroupsRemoveMemberSuccess() when removeMemberSuccess != null:
+return removeMemberSuccess();case GroupsRemoveMemberError() when removeMemberError != null:
+return removeMemberError(_that.message);case GroupsStartGroupCallLoading() when startGroupCallLoading != null:
+return startGroupCallLoading();case GroupsStartGroupCallSuccess() when startGroupCallSuccess != null:
+return startGroupCallSuccess(_that.response);case GroupsStartGroupCallError() when startGroupCallError != null:
+return startGroupCallError(_that.message);case GroupsEndGroupCallLoading() when endGroupCallLoading != null:
+return endGroupCallLoading();case GroupsEndGroupCallSuccess() when endGroupCallSuccess != null:
+return endGroupCallSuccess();case GroupsEndGroupCallError() when endGroupCallError != null:
+return endGroupCallError(_that.message);case _:
   return null;
 
 }
@@ -282,8 +318,8 @@ return removeMemberError(_that.message);case _:
 /// @nodoc
 
 
-class Initial implements GroupsState {
-  const Initial();
+class GroupsInitial implements GroupsState {
+  const GroupsInitial();
   
 
 
@@ -293,7 +329,7 @@ class Initial implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Initial);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsInitial);
 }
 
 
@@ -314,8 +350,8 @@ String toString() {
 /// @nodoc
 
 
-class Loading implements GroupsState {
-  const Loading();
+class GroupsLoading implements GroupsState {
+  const GroupsLoading();
   
 
 
@@ -325,7 +361,7 @@ class Loading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Loading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsLoading);
 }
 
 
@@ -346,8 +382,8 @@ String toString() {
 /// @nodoc
 
 
-class Loaded implements GroupsState {
-  const Loaded({required final  List<GroupModel> groups}): _groups = groups;
+class GroupsLoaded implements GroupsState {
+  const GroupsLoaded({required final  List<GroupModel> groups, this.currentUserId}): _groups = groups;
   
 
  final  List<GroupModel> _groups;
@@ -357,38 +393,39 @@ class Loaded implements GroupsState {
   return EqualUnmodifiableListView(_groups);
 }
 
+ final  int? currentUserId;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$LoadedCopyWith<Loaded> get copyWith => _$LoadedCopyWithImpl<Loaded>(this, _$identity);
+$GroupsLoadedCopyWith<GroupsLoaded> get copyWith => _$GroupsLoadedCopyWithImpl<GroupsLoaded>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Loaded&&const DeepCollectionEquality().equals(other._groups, _groups));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsLoaded&&const DeepCollectionEquality().equals(other._groups, _groups)&&(identical(other.currentUserId, currentUserId) || other.currentUserId == currentUserId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_groups));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_groups),currentUserId);
 
 @override
 String toString() {
-  return 'GroupsState.loaded(groups: $groups)';
+  return 'GroupsState.loaded(groups: $groups, currentUserId: $currentUserId)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $LoadedCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $LoadedCopyWith(Loaded value, $Res Function(Loaded) _then) = _$LoadedCopyWithImpl;
+abstract mixin class $GroupsLoadedCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsLoadedCopyWith(GroupsLoaded value, $Res Function(GroupsLoaded) _then) = _$GroupsLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<GroupModel> groups
+ List<GroupModel> groups, int? currentUserId
 });
 
 
@@ -396,19 +433,20 @@ $Res call({
 
 }
 /// @nodoc
-class _$LoadedCopyWithImpl<$Res>
-    implements $LoadedCopyWith<$Res> {
-  _$LoadedCopyWithImpl(this._self, this._then);
+class _$GroupsLoadedCopyWithImpl<$Res>
+    implements $GroupsLoadedCopyWith<$Res> {
+  _$GroupsLoadedCopyWithImpl(this._self, this._then);
 
-  final Loaded _self;
-  final $Res Function(Loaded) _then;
+  final GroupsLoaded _self;
+  final $Res Function(GroupsLoaded) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? groups = null,}) {
-  return _then(Loaded(
+@pragma('vm:prefer-inline') $Res call({Object? groups = null,Object? currentUserId = freezed,}) {
+  return _then(GroupsLoaded(
 groups: null == groups ? _self._groups : groups // ignore: cast_nullable_to_non_nullable
-as List<GroupModel>,
+as List<GroupModel>,currentUserId: freezed == currentUserId ? _self.currentUserId : currentUserId // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -418,8 +456,8 @@ as List<GroupModel>,
 /// @nodoc
 
 
-class Error implements GroupsState {
-  const Error({required this.message});
+class GroupsError implements GroupsState {
+  const GroupsError({required this.message});
   
 
  final  String message;
@@ -428,13 +466,13 @@ class Error implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$ErrorCopyWith<Error> get copyWith => _$ErrorCopyWithImpl<Error>(this, _$identity);
+$GroupsErrorCopyWith<GroupsError> get copyWith => _$GroupsErrorCopyWithImpl<GroupsError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Error&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -450,8 +488,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $ErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $ErrorCopyWith(Error value, $Res Function(Error) _then) = _$ErrorCopyWithImpl;
+abstract mixin class $GroupsErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsErrorCopyWith(GroupsError value, $Res Function(GroupsError) _then) = _$GroupsErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -462,17 +500,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$ErrorCopyWithImpl<$Res>
-    implements $ErrorCopyWith<$Res> {
-  _$ErrorCopyWithImpl(this._self, this._then);
+class _$GroupsErrorCopyWithImpl<$Res>
+    implements $GroupsErrorCopyWith<$Res> {
+  _$GroupsErrorCopyWithImpl(this._self, this._then);
 
-  final Error _self;
-  final $Res Function(Error) _then;
+  final GroupsError _self;
+  final $Res Function(GroupsError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(Error(
+  return _then(GroupsError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -484,8 +522,8 @@ as String,
 /// @nodoc
 
 
-class AddGroupLoading implements GroupsState {
-  const AddGroupLoading();
+class GroupsAddGroupLoading implements GroupsState {
+  const GroupsAddGroupLoading();
   
 
 
@@ -495,7 +533,7 @@ class AddGroupLoading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddGroupLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddGroupLoading);
 }
 
 
@@ -516,8 +554,8 @@ String toString() {
 /// @nodoc
 
 
-class AddGroupSuccess implements GroupsState {
-  const AddGroupSuccess({required this.group});
+class GroupsAddGroupSuccess implements GroupsState {
+  const GroupsAddGroupSuccess({required this.group});
   
 
  final  GroupModel group;
@@ -526,13 +564,13 @@ class AddGroupSuccess implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AddGroupSuccessCopyWith<AddGroupSuccess> get copyWith => _$AddGroupSuccessCopyWithImpl<AddGroupSuccess>(this, _$identity);
+$GroupsAddGroupSuccessCopyWith<GroupsAddGroupSuccess> get copyWith => _$GroupsAddGroupSuccessCopyWithImpl<GroupsAddGroupSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddGroupSuccess&&(identical(other.group, group) || other.group == group));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddGroupSuccess&&(identical(other.group, group) || other.group == group));
 }
 
 
@@ -548,8 +586,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $AddGroupSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $AddGroupSuccessCopyWith(AddGroupSuccess value, $Res Function(AddGroupSuccess) _then) = _$AddGroupSuccessCopyWithImpl;
+abstract mixin class $GroupsAddGroupSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsAddGroupSuccessCopyWith(GroupsAddGroupSuccess value, $Res Function(GroupsAddGroupSuccess) _then) = _$GroupsAddGroupSuccessCopyWithImpl;
 @useResult
 $Res call({
  GroupModel group
@@ -560,17 +598,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$AddGroupSuccessCopyWithImpl<$Res>
-    implements $AddGroupSuccessCopyWith<$Res> {
-  _$AddGroupSuccessCopyWithImpl(this._self, this._then);
+class _$GroupsAddGroupSuccessCopyWithImpl<$Res>
+    implements $GroupsAddGroupSuccessCopyWith<$Res> {
+  _$GroupsAddGroupSuccessCopyWithImpl(this._self, this._then);
 
-  final AddGroupSuccess _self;
-  final $Res Function(AddGroupSuccess) _then;
+  final GroupsAddGroupSuccess _self;
+  final $Res Function(GroupsAddGroupSuccess) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? group = null,}) {
-  return _then(AddGroupSuccess(
+  return _then(GroupsAddGroupSuccess(
 group: null == group ? _self.group : group // ignore: cast_nullable_to_non_nullable
 as GroupModel,
   ));
@@ -582,8 +620,8 @@ as GroupModel,
 /// @nodoc
 
 
-class AddGroupError implements GroupsState {
-  const AddGroupError({required this.message});
+class GroupsAddGroupError implements GroupsState {
+  const GroupsAddGroupError({required this.message});
   
 
  final  String message;
@@ -592,13 +630,13 @@ class AddGroupError implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AddGroupErrorCopyWith<AddGroupError> get copyWith => _$AddGroupErrorCopyWithImpl<AddGroupError>(this, _$identity);
+$GroupsAddGroupErrorCopyWith<GroupsAddGroupError> get copyWith => _$GroupsAddGroupErrorCopyWithImpl<GroupsAddGroupError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddGroupError&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddGroupError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -614,8 +652,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $AddGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $AddGroupErrorCopyWith(AddGroupError value, $Res Function(AddGroupError) _then) = _$AddGroupErrorCopyWithImpl;
+abstract mixin class $GroupsAddGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsAddGroupErrorCopyWith(GroupsAddGroupError value, $Res Function(GroupsAddGroupError) _then) = _$GroupsAddGroupErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -626,17 +664,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$AddGroupErrorCopyWithImpl<$Res>
-    implements $AddGroupErrorCopyWith<$Res> {
-  _$AddGroupErrorCopyWithImpl(this._self, this._then);
+class _$GroupsAddGroupErrorCopyWithImpl<$Res>
+    implements $GroupsAddGroupErrorCopyWith<$Res> {
+  _$GroupsAddGroupErrorCopyWithImpl(this._self, this._then);
 
-  final AddGroupError _self;
-  final $Res Function(AddGroupError) _then;
+  final GroupsAddGroupError _self;
+  final $Res Function(GroupsAddGroupError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(AddGroupError(
+  return _then(GroupsAddGroupError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -648,8 +686,8 @@ as String,
 /// @nodoc
 
 
-class GetGroupLoading implements GroupsState {
-  const GetGroupLoading();
+class GroupsGetGroupLoading implements GroupsState {
+  const GroupsGetGroupLoading();
   
 
 
@@ -659,7 +697,7 @@ class GetGroupLoading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetGroupLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsGetGroupLoading);
 }
 
 
@@ -680,8 +718,8 @@ String toString() {
 /// @nodoc
 
 
-class GetGroupSuccess implements GroupsState {
-  const GetGroupSuccess({required this.group});
+class GroupsGetGroupSuccess implements GroupsState {
+  const GroupsGetGroupSuccess({required this.group});
   
 
  final  GroupModel group;
@@ -690,13 +728,13 @@ class GetGroupSuccess implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$GetGroupSuccessCopyWith<GetGroupSuccess> get copyWith => _$GetGroupSuccessCopyWithImpl<GetGroupSuccess>(this, _$identity);
+$GroupsGetGroupSuccessCopyWith<GroupsGetGroupSuccess> get copyWith => _$GroupsGetGroupSuccessCopyWithImpl<GroupsGetGroupSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetGroupSuccess&&(identical(other.group, group) || other.group == group));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsGetGroupSuccess&&(identical(other.group, group) || other.group == group));
 }
 
 
@@ -712,8 +750,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $GetGroupSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $GetGroupSuccessCopyWith(GetGroupSuccess value, $Res Function(GetGroupSuccess) _then) = _$GetGroupSuccessCopyWithImpl;
+abstract mixin class $GroupsGetGroupSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsGetGroupSuccessCopyWith(GroupsGetGroupSuccess value, $Res Function(GroupsGetGroupSuccess) _then) = _$GroupsGetGroupSuccessCopyWithImpl;
 @useResult
 $Res call({
  GroupModel group
@@ -724,17 +762,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$GetGroupSuccessCopyWithImpl<$Res>
-    implements $GetGroupSuccessCopyWith<$Res> {
-  _$GetGroupSuccessCopyWithImpl(this._self, this._then);
+class _$GroupsGetGroupSuccessCopyWithImpl<$Res>
+    implements $GroupsGetGroupSuccessCopyWith<$Res> {
+  _$GroupsGetGroupSuccessCopyWithImpl(this._self, this._then);
 
-  final GetGroupSuccess _self;
-  final $Res Function(GetGroupSuccess) _then;
+  final GroupsGetGroupSuccess _self;
+  final $Res Function(GroupsGetGroupSuccess) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? group = null,}) {
-  return _then(GetGroupSuccess(
+  return _then(GroupsGetGroupSuccess(
 group: null == group ? _self.group : group // ignore: cast_nullable_to_non_nullable
 as GroupModel,
   ));
@@ -746,8 +784,8 @@ as GroupModel,
 /// @nodoc
 
 
-class GetGroupError implements GroupsState {
-  const GetGroupError({required this.message});
+class GroupsGetGroupError implements GroupsState {
+  const GroupsGetGroupError({required this.message});
   
 
  final  String message;
@@ -756,13 +794,13 @@ class GetGroupError implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$GetGroupErrorCopyWith<GetGroupError> get copyWith => _$GetGroupErrorCopyWithImpl<GetGroupError>(this, _$identity);
+$GroupsGetGroupErrorCopyWith<GroupsGetGroupError> get copyWith => _$GroupsGetGroupErrorCopyWithImpl<GroupsGetGroupError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetGroupError&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsGetGroupError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -778,8 +816,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $GetGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $GetGroupErrorCopyWith(GetGroupError value, $Res Function(GetGroupError) _then) = _$GetGroupErrorCopyWithImpl;
+abstract mixin class $GroupsGetGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsGetGroupErrorCopyWith(GroupsGetGroupError value, $Res Function(GroupsGetGroupError) _then) = _$GroupsGetGroupErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -790,17 +828,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$GetGroupErrorCopyWithImpl<$Res>
-    implements $GetGroupErrorCopyWith<$Res> {
-  _$GetGroupErrorCopyWithImpl(this._self, this._then);
+class _$GroupsGetGroupErrorCopyWithImpl<$Res>
+    implements $GroupsGetGroupErrorCopyWith<$Res> {
+  _$GroupsGetGroupErrorCopyWithImpl(this._self, this._then);
 
-  final GetGroupError _self;
-  final $Res Function(GetGroupError) _then;
+  final GroupsGetGroupError _self;
+  final $Res Function(GroupsGetGroupError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(GetGroupError(
+  return _then(GroupsGetGroupError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -812,8 +850,8 @@ as String,
 /// @nodoc
 
 
-class DeleteGroupLoading implements GroupsState {
-  const DeleteGroupLoading();
+class GroupsDeleteGroupLoading implements GroupsState {
+  const GroupsDeleteGroupLoading();
   
 
 
@@ -823,7 +861,7 @@ class DeleteGroupLoading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeleteGroupLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsDeleteGroupLoading);
 }
 
 
@@ -844,8 +882,8 @@ String toString() {
 /// @nodoc
 
 
-class DeleteGroupSuccess implements GroupsState {
-  const DeleteGroupSuccess();
+class GroupsDeleteGroupSuccess implements GroupsState {
+  const GroupsDeleteGroupSuccess();
   
 
 
@@ -855,7 +893,7 @@ class DeleteGroupSuccess implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeleteGroupSuccess);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsDeleteGroupSuccess);
 }
 
 
@@ -876,8 +914,8 @@ String toString() {
 /// @nodoc
 
 
-class DeleteGroupError implements GroupsState {
-  const DeleteGroupError({required this.message});
+class GroupsDeleteGroupError implements GroupsState {
+  const GroupsDeleteGroupError({required this.message});
   
 
  final  String message;
@@ -886,13 +924,13 @@ class DeleteGroupError implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$DeleteGroupErrorCopyWith<DeleteGroupError> get copyWith => _$DeleteGroupErrorCopyWithImpl<DeleteGroupError>(this, _$identity);
+$GroupsDeleteGroupErrorCopyWith<GroupsDeleteGroupError> get copyWith => _$GroupsDeleteGroupErrorCopyWithImpl<GroupsDeleteGroupError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeleteGroupError&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsDeleteGroupError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -908,8 +946,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $DeleteGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $DeleteGroupErrorCopyWith(DeleteGroupError value, $Res Function(DeleteGroupError) _then) = _$DeleteGroupErrorCopyWithImpl;
+abstract mixin class $GroupsDeleteGroupErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsDeleteGroupErrorCopyWith(GroupsDeleteGroupError value, $Res Function(GroupsDeleteGroupError) _then) = _$GroupsDeleteGroupErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -920,17 +958,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$DeleteGroupErrorCopyWithImpl<$Res>
-    implements $DeleteGroupErrorCopyWith<$Res> {
-  _$DeleteGroupErrorCopyWithImpl(this._self, this._then);
+class _$GroupsDeleteGroupErrorCopyWithImpl<$Res>
+    implements $GroupsDeleteGroupErrorCopyWith<$Res> {
+  _$GroupsDeleteGroupErrorCopyWithImpl(this._self, this._then);
 
-  final DeleteGroupError _self;
-  final $Res Function(DeleteGroupError) _then;
+  final GroupsDeleteGroupError _self;
+  final $Res Function(GroupsDeleteGroupError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(DeleteGroupError(
+  return _then(GroupsDeleteGroupError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -942,8 +980,8 @@ as String,
 /// @nodoc
 
 
-class AddMemberLoading implements GroupsState {
-  const AddMemberLoading();
+class GroupsAddMemberLoading implements GroupsState {
+  const GroupsAddMemberLoading();
   
 
 
@@ -953,7 +991,7 @@ class AddMemberLoading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddMemberLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddMemberLoading);
 }
 
 
@@ -974,43 +1012,43 @@ String toString() {
 /// @nodoc
 
 
-class AddMemberSuccess implements GroupsState {
-  const AddMemberSuccess({required this.group});
+class GroupsAddMemberSuccess implements GroupsState {
+  const GroupsAddMemberSuccess({required this.member});
   
 
- final  GroupModel group;
+ final  GroupMemberModel member;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AddMemberSuccessCopyWith<AddMemberSuccess> get copyWith => _$AddMemberSuccessCopyWithImpl<AddMemberSuccess>(this, _$identity);
+$GroupsAddMemberSuccessCopyWith<GroupsAddMemberSuccess> get copyWith => _$GroupsAddMemberSuccessCopyWithImpl<GroupsAddMemberSuccess>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddMemberSuccess&&(identical(other.group, group) || other.group == group));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddMemberSuccess&&(identical(other.member, member) || other.member == member));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,group);
+int get hashCode => Object.hash(runtimeType,member);
 
 @override
 String toString() {
-  return 'GroupsState.addMemberSuccess(group: $group)';
+  return 'GroupsState.addMemberSuccess(member: $member)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $AddMemberSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $AddMemberSuccessCopyWith(AddMemberSuccess value, $Res Function(AddMemberSuccess) _then) = _$AddMemberSuccessCopyWithImpl;
+abstract mixin class $GroupsAddMemberSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsAddMemberSuccessCopyWith(GroupsAddMemberSuccess value, $Res Function(GroupsAddMemberSuccess) _then) = _$GroupsAddMemberSuccessCopyWithImpl;
 @useResult
 $Res call({
- GroupModel group
+ GroupMemberModel member
 });
 
 
@@ -1018,19 +1056,19 @@ $Res call({
 
 }
 /// @nodoc
-class _$AddMemberSuccessCopyWithImpl<$Res>
-    implements $AddMemberSuccessCopyWith<$Res> {
-  _$AddMemberSuccessCopyWithImpl(this._self, this._then);
+class _$GroupsAddMemberSuccessCopyWithImpl<$Res>
+    implements $GroupsAddMemberSuccessCopyWith<$Res> {
+  _$GroupsAddMemberSuccessCopyWithImpl(this._self, this._then);
 
-  final AddMemberSuccess _self;
-  final $Res Function(AddMemberSuccess) _then;
+  final GroupsAddMemberSuccess _self;
+  final $Res Function(GroupsAddMemberSuccess) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? group = null,}) {
-  return _then(AddMemberSuccess(
-group: null == group ? _self.group : group // ignore: cast_nullable_to_non_nullable
-as GroupModel,
+@pragma('vm:prefer-inline') $Res call({Object? member = null,}) {
+  return _then(GroupsAddMemberSuccess(
+member: null == member ? _self.member : member // ignore: cast_nullable_to_non_nullable
+as GroupMemberModel,
   ));
 }
 
@@ -1040,8 +1078,8 @@ as GroupModel,
 /// @nodoc
 
 
-class AddMemberError implements GroupsState {
-  const AddMemberError({required this.message});
+class GroupsAddMemberError implements GroupsState {
+  const GroupsAddMemberError({required this.message});
   
 
  final  String message;
@@ -1050,13 +1088,13 @@ class AddMemberError implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AddMemberErrorCopyWith<AddMemberError> get copyWith => _$AddMemberErrorCopyWithImpl<AddMemberError>(this, _$identity);
+$GroupsAddMemberErrorCopyWith<GroupsAddMemberError> get copyWith => _$GroupsAddMemberErrorCopyWithImpl<GroupsAddMemberError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddMemberError&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsAddMemberError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -1072,8 +1110,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $AddMemberErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $AddMemberErrorCopyWith(AddMemberError value, $Res Function(AddMemberError) _then) = _$AddMemberErrorCopyWithImpl;
+abstract mixin class $GroupsAddMemberErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsAddMemberErrorCopyWith(GroupsAddMemberError value, $Res Function(GroupsAddMemberError) _then) = _$GroupsAddMemberErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -1084,17 +1122,17 @@ $Res call({
 
 }
 /// @nodoc
-class _$AddMemberErrorCopyWithImpl<$Res>
-    implements $AddMemberErrorCopyWith<$Res> {
-  _$AddMemberErrorCopyWithImpl(this._self, this._then);
+class _$GroupsAddMemberErrorCopyWithImpl<$Res>
+    implements $GroupsAddMemberErrorCopyWith<$Res> {
+  _$GroupsAddMemberErrorCopyWithImpl(this._self, this._then);
 
-  final AddMemberError _self;
-  final $Res Function(AddMemberError) _then;
+  final GroupsAddMemberError _self;
+  final $Res Function(GroupsAddMemberError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(AddMemberError(
+  return _then(GroupsAddMemberError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1106,8 +1144,8 @@ as String,
 /// @nodoc
 
 
-class RemoveMemberLoading implements GroupsState {
-  const RemoveMemberLoading();
+class GroupsRemoveMemberLoading implements GroupsState {
+  const GroupsRemoveMemberLoading();
   
 
 
@@ -1117,7 +1155,7 @@ class RemoveMemberLoading implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveMemberLoading);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsRemoveMemberLoading);
 }
 
 
@@ -1138,8 +1176,8 @@ String toString() {
 /// @nodoc
 
 
-class RemoveMemberSuccess implements GroupsState {
-  const RemoveMemberSuccess();
+class GroupsRemoveMemberSuccess implements GroupsState {
+  const GroupsRemoveMemberSuccess();
   
 
 
@@ -1149,7 +1187,7 @@ class RemoveMemberSuccess implements GroupsState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveMemberSuccess);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsRemoveMemberSuccess);
 }
 
 
@@ -1170,8 +1208,8 @@ String toString() {
 /// @nodoc
 
 
-class RemoveMemberError implements GroupsState {
-  const RemoveMemberError({required this.message});
+class GroupsRemoveMemberError implements GroupsState {
+  const GroupsRemoveMemberError({required this.message});
   
 
  final  String message;
@@ -1180,13 +1218,13 @@ class RemoveMemberError implements GroupsState {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$RemoveMemberErrorCopyWith<RemoveMemberError> get copyWith => _$RemoveMemberErrorCopyWithImpl<RemoveMemberError>(this, _$identity);
+$GroupsRemoveMemberErrorCopyWith<GroupsRemoveMemberError> get copyWith => _$GroupsRemoveMemberErrorCopyWithImpl<GroupsRemoveMemberError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RemoveMemberError&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsRemoveMemberError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -1202,8 +1240,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class $RemoveMemberErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
-  factory $RemoveMemberErrorCopyWith(RemoveMemberError value, $Res Function(RemoveMemberError) _then) = _$RemoveMemberErrorCopyWithImpl;
+abstract mixin class $GroupsRemoveMemberErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsRemoveMemberErrorCopyWith(GroupsRemoveMemberError value, $Res Function(GroupsRemoveMemberError) _then) = _$GroupsRemoveMemberErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -1214,17 +1252,311 @@ $Res call({
 
 }
 /// @nodoc
-class _$RemoveMemberErrorCopyWithImpl<$Res>
-    implements $RemoveMemberErrorCopyWith<$Res> {
-  _$RemoveMemberErrorCopyWithImpl(this._self, this._then);
+class _$GroupsRemoveMemberErrorCopyWithImpl<$Res>
+    implements $GroupsRemoveMemberErrorCopyWith<$Res> {
+  _$GroupsRemoveMemberErrorCopyWithImpl(this._self, this._then);
 
-  final RemoveMemberError _self;
-  final $Res Function(RemoveMemberError) _then;
+  final GroupsRemoveMemberError _self;
+  final $Res Function(GroupsRemoveMemberError) _then;
 
 /// Create a copy of GroupsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(RemoveMemberError(
+  return _then(GroupsRemoveMemberError(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class GroupsStartGroupCallLoading implements GroupsState {
+  const GroupsStartGroupCallLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsStartGroupCallLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'GroupsState.startGroupCallLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class GroupsStartGroupCallSuccess implements GroupsState {
+  const GroupsStartGroupCallSuccess({required this.response});
+  
+
+ final  StartGroupCallResponseModel response;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GroupsStartGroupCallSuccessCopyWith<GroupsStartGroupCallSuccess> get copyWith => _$GroupsStartGroupCallSuccessCopyWithImpl<GroupsStartGroupCallSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsStartGroupCallSuccess&&(identical(other.response, response) || other.response == response));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,response);
+
+@override
+String toString() {
+  return 'GroupsState.startGroupCallSuccess(response: $response)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GroupsStartGroupCallSuccessCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsStartGroupCallSuccessCopyWith(GroupsStartGroupCallSuccess value, $Res Function(GroupsStartGroupCallSuccess) _then) = _$GroupsStartGroupCallSuccessCopyWithImpl;
+@useResult
+$Res call({
+ StartGroupCallResponseModel response
+});
+
+
+
+
+}
+/// @nodoc
+class _$GroupsStartGroupCallSuccessCopyWithImpl<$Res>
+    implements $GroupsStartGroupCallSuccessCopyWith<$Res> {
+  _$GroupsStartGroupCallSuccessCopyWithImpl(this._self, this._then);
+
+  final GroupsStartGroupCallSuccess _self;
+  final $Res Function(GroupsStartGroupCallSuccess) _then;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? response = null,}) {
+  return _then(GroupsStartGroupCallSuccess(
+response: null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as StartGroupCallResponseModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class GroupsStartGroupCallError implements GroupsState {
+  const GroupsStartGroupCallError({required this.message});
+  
+
+ final  String message;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GroupsStartGroupCallErrorCopyWith<GroupsStartGroupCallError> get copyWith => _$GroupsStartGroupCallErrorCopyWithImpl<GroupsStartGroupCallError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsStartGroupCallError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'GroupsState.startGroupCallError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GroupsStartGroupCallErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsStartGroupCallErrorCopyWith(GroupsStartGroupCallError value, $Res Function(GroupsStartGroupCallError) _then) = _$GroupsStartGroupCallErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class _$GroupsStartGroupCallErrorCopyWithImpl<$Res>
+    implements $GroupsStartGroupCallErrorCopyWith<$Res> {
+  _$GroupsStartGroupCallErrorCopyWithImpl(this._self, this._then);
+
+  final GroupsStartGroupCallError _self;
+  final $Res Function(GroupsStartGroupCallError) _then;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(GroupsStartGroupCallError(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class GroupsEndGroupCallLoading implements GroupsState {
+  const GroupsEndGroupCallLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsEndGroupCallLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'GroupsState.endGroupCallLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class GroupsEndGroupCallSuccess implements GroupsState {
+  const GroupsEndGroupCallSuccess();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsEndGroupCallSuccess);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'GroupsState.endGroupCallSuccess()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class GroupsEndGroupCallError implements GroupsState {
+  const GroupsEndGroupCallError({required this.message});
+  
+
+ final  String message;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GroupsEndGroupCallErrorCopyWith<GroupsEndGroupCallError> get copyWith => _$GroupsEndGroupCallErrorCopyWithImpl<GroupsEndGroupCallError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GroupsEndGroupCallError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'GroupsState.endGroupCallError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GroupsEndGroupCallErrorCopyWith<$Res> implements $GroupsStateCopyWith<$Res> {
+  factory $GroupsEndGroupCallErrorCopyWith(GroupsEndGroupCallError value, $Res Function(GroupsEndGroupCallError) _then) = _$GroupsEndGroupCallErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class _$GroupsEndGroupCallErrorCopyWithImpl<$Res>
+    implements $GroupsEndGroupCallErrorCopyWith<$Res> {
+  _$GroupsEndGroupCallErrorCopyWithImpl(this._self, this._then);
+
+  final GroupsEndGroupCallError _self;
+  final $Res Function(GroupsEndGroupCallError) _then;
+
+/// Create a copy of GroupsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(GroupsEndGroupCallError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

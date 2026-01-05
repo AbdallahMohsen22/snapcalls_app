@@ -46,6 +46,7 @@ const String scheduledCallDetailsPageRoute = '/scheduledCallDetails';
 const String callsPageRoute = '/calls';
 const String activeCallPageRoute = '/activeCall';
 const String videoCallPageRoute = '/videoCall';
+const String groupCallPageRoute = '/groupCall';
 const String userProfilePageRoute = '/userProfile';
 const String chatPageRoute = '/chat';
 const String groupsPageRoute = '/groups';

@@ -28,6 +28,7 @@ class CallsView extends StatelessWidget {
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     const CustomSliverAppBar(),
+
                     SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -47,13 +48,13 @@ class CallsView extends StatelessWidget {
                                     color: AppColors.primaryColor,
                                   ),
                                 ),
-                                Text(
-                                  context.tr.viewAll,
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 12.sp,
-                                  ),
-                                ),
+                                // Text(
+                                //   context.tr.viewAll,
+                                //   style: TextStyle(
+                                //     color: Colors.grey,
+                                //     fontSize: 12.sp,
+                                //   ),
+                                // ),
                               ],
                             ),
                             SizedBox(height: 12.h),
@@ -61,6 +62,7 @@ class CallsView extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     BlocBuilder<CallsCubit, CallsState>(
                       builder: (context, state) {
                         return state.maybeWhen(
@@ -88,61 +90,130 @@ class CallsView extends StatelessWidget {
                                   final call = calls[index];
                                   final isMissed = call.status == 'missed';
                                   final isVideo = call.type == 'video';
+                                  final startTime = call.session?.startTime
+                                      ?.toLocal();
+                                  final timeStr = startTime != null
+                                      ? "${startTime.hour.toString().padLeft(2, '0')}:${startTime.minute.toString().padLeft(2, '0')}"
+                                      : '';
+                                  final dateStr = startTime != null
+                                      ? "${startTime.day}/${startTime.month}/${startTime.year}"
+                                      : '';
 
                                   return Container(
-                                    padding: EdgeInsets.all(12.r),
+                                    padding: EdgeInsets.all(16.r),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
-                                      borderRadius: BorderRadius.circular(16.r),
+                                      borderRadius: BorderRadius.circular(20.r),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.05),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 4),
+                                        ),
+                                      ],
                                       border: Border.all(
-                                        color: Colors.blue.withOpacity(0.3),
+                                        color: isMissed
+                                            ? Colors.red.withOpacity(0.1)
+                                            : Colors.blue.withOpacity(0.1),
                                       ),
                                     ),
-                                    child: Row(
+                                    child: Column(
                                       children: [
-                                        Container(
-                                          padding: EdgeInsets.all(8.r),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              12.r,
-                                            ),
-                                            border: Border.all(
-                                              color: Colors.grey.shade300,
-                                            ),
-                                          ),
-                                          child: Icon(
-                                            isVideo
-                                                ? Icons.videocam_outlined
-                                                : Icons.call_outlined,
-                                            color: Colors.grey,
-                                          ),
-                                        ),
-                                        SizedBox(width: 8.w),
-                                        const Spacer(),
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
+                                        Row(
                                           children: [
-                                            Text(
-                                              call.receiver?.name ??
-                                                  call.caller?.name ??
-                                                  "مستخدم",
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 14.sp,
-                                                color: AppColors.primaryColor,
+                                            _buildUserAvatar(
+                                              call.caller?.name ?? "Caller",
+                                              call.caller?.avatar,
+                                            ),
+                                            SizedBox(width: 8.w),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    call.caller?.name ??
+                                                        "Unknown Caller",
+                                                    style: TextStyle(
+                                                      fontSize: 13.sp,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.black87,
+                                                    ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                  Text(
+                                                    "Caller",
+                                                    style: TextStyle(
+                                                      fontSize: 10.sp,
+                                                      color: Colors.grey,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 8.w,
+                                              ),
+                                              child: Icon(
+                                                isVideo
+                                                    ? Icons.videocam
+                                                    : Icons.call,
+                                                size: 20.sp,
+                                                color: isMissed
+                                                    ? Colors.red
+                                                    : AppColors.primaryColor,
+                                              ),
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.end,
+                                                children: [
+                                                  Text(
+                                                    call.receiver?.name ??
+                                                        "Unknown Receiver",
+                                                    style: TextStyle(
+                                                      fontSize: 13.sp,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.black87,
+                                                    ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    textAlign: TextAlign.end,
+                                                  ),
+                                                  Text(
+                                                    "Receiver",
+                                                    style: TextStyle(
+                                                      fontSize: 10.sp,
+                                                      color: Colors.grey,
+                                                    ),
+                                                    textAlign: TextAlign.end,
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            SizedBox(width: 8.w),
+                                            _buildUserAvatar(
+                                              call.receiver?.name ?? "Receiver",
+                                              call.receiver?.avatar,
+                                            ),
+                                          ],
+                                        ),
+                                        SizedBox(height: 12.h),
+                                        const Divider(height: 1),
+                                        SizedBox(height: 12.h),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
                                             Row(
                                               children: [
-                                                Text(
-                                                  "${call.status} ${call.session?.startTime?.toLocal().toString().substring(11, 16) ?? ''}",
-                                                  style: TextStyle(
-                                                    color: Colors.grey,
-                                                    fontSize: 12.sp,
-                                                  ),
-                                                ),
-                                                SizedBox(width: 4.w),
                                                 Icon(
                                                   isMissed
                                                       ? Icons.call_missed
@@ -150,32 +221,29 @@ class CallsView extends StatelessWidget {
                                                   color: isMissed
                                                       ? Colors.red
                                                       : Colors.green,
-                                                  size: 14.sp,
+                                                  size: 16.sp,
+                                                ),
+                                                SizedBox(width: 4.w),
+                                                Text(
+                                                  call.status.toUpperCase(),
+                                                  style: TextStyle(
+                                                    fontSize: 11.sp,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: isMissed
+                                                        ? Colors.red
+                                                        : Colors.green,
+                                                  ),
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
-                                        SizedBox(width: 12.w),
-                                        GestureDetector(
-                                          onTap: () {
-                                            context.pushNamed(
-                                              userProfilePageRoute,
-                                              arguments: {
-                                                'userId':
-                                                    call.receiverId ??
-                                                    call.callerId,
-                                                'callId': call.id,
-                                              },
-                                            );
-                                          },
-                                          child: CircleAvatar(
-                                            backgroundImage: NetworkImage(
-                                              call.receiver?.avatar ??
-                                                  call.caller?.avatar ??
-                                                  "https://i.pravatar.cc/150?u=${call.id}",
+                                            Text(
+                                              "$dateStr  |  $timeStr",
+                                              style: TextStyle(
+                                                fontSize: 11.sp,
+                                                color: Colors.grey[600],
+                                              ),
                                             ),
-                                          ),
+                                          ],
                                         ),
                                       ],
                                     ),
@@ -196,18 +264,49 @@ class CallsView extends StatelessWidget {
             },
           ),
         ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) => const DialPad(),
-            );
-          },
-          backgroundColor: AppColors.primaryColor,
-          child: const Icon(Icons.dialpad, color: Colors.white),
-        ),
+        // floatingActionButton: FloatingActionButton(
+        //   onPressed: () {
+        //     showModalBottomSheet(
+        //       context: context,
+        //       isScrollControlled: true,
+        //       backgroundColor: Colors.transparent,
+        //       builder: (context) => const DialPad(),
+        //     );
+        //   },
+        //   backgroundColor: AppColors.primaryColor,
+        //   child: const Icon(Icons.dialpad, color: Colors.white),
+        // ),
+      ),
+    );
+  }
+
+  Widget _buildUserAvatar(String name, String? avatar) {
+    return Container(
+      width: 40.r,
+      height: 40.r,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.shade200, width: 2),
+      ),
+      child: ClipOval(
+        child: avatar != null && avatar.isNotEmpty
+            ? CachedNetworkImageWrapper(
+                imageUrl: avatar.startsWith('http')
+                    ? avatar
+                    : "https://snapcall.coddiv.com/$avatar",
+                fit: BoxFit.cover,
+                useAvatarPlaceholder: true,
+              )
+            : Container(
+                color: Colors.grey.shade100,
+                child: Center(
+                  child: Icon(
+                    Icons.person,
+                    color: Colors.grey.shade400,
+                    size: 24.sp,
+                  ),
+                ),
+              ),
       ),
     );
   }

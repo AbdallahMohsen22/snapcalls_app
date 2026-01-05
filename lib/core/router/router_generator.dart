@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/cubits/groups_cubit/groups_cubit.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/views/login_view.dart';
 import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/otp_verification.dart';
 import 'package:snapcalls_app/features/auth/register/presentation/views/register_view.dart';
@@ -25,8 +26,10 @@ import 'package:snapcalls_app/features/settings/presentation/views/technical_sup
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
+import 'package:snapcalls_app/features/groups/ui/views/group_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/start_group_call_response_model.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/terms_and_conditions_view.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/update_profile_view.dart';
 import 'package:snapcalls_app/features/subscriptions/ui/views/packages_view.dart';
@@ -175,6 +178,22 @@ class AppRouters {
           VideoCallView(
             callSession: callSession,
             isVideoCall: isVideoCall,
+          ),
+          isIOS,
+          settings,
+        );
+
+      case groupCallPageRoute:
+        final args = settings.arguments as Map<String, dynamic>;
+        final callResponse =
+            args['callResponse'] as StartGroupCallResponseModel;
+        final groupsCubit = args['cubit'] as GroupsCubit;
+        return _buildRoute(
+          BlocProvider.value(
+            value: groupsCubit,
+            child: GroupCallView(
+              callResponse: callResponse,
+            ),
           ),
           isIOS,
           settings,

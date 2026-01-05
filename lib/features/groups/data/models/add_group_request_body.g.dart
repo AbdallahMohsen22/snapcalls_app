@@ -9,7 +9,7 @@ part of 'add_group_request_body.dart';
 AddGroupRequestBody _$AddGroupRequestBodyFromJson(Map<String, dynamic> json) =>
     AddGroupRequestBody(
       name: json['name'] as String,
-      description: json['description'] as String?,
+      description: json['description'] as String,
     );
 
 Map<String, dynamic> _$AddGroupRequestBodyToJson(

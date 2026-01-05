@@ -16,8 +16,12 @@ import 'package:snapcalls_app/features/contacts/data/models/contact_categories_r
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/add_group_member_request_body.dart';
 import 'package:snapcalls_app/features/groups/data/models/add_group_request_body.dart';
+import 'package:snapcalls_app/features/groups/data/models/add_group_response_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/get_all_groups_response_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/group_member_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/group_call_model.dart';
+import 'package:snapcalls_app/features/groups/data/models/start_group_call_response_model.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 import 'package:snapcalls_app/features/notifications/data/models/notifications_response_model.dart';
 import 'package:snapcalls_app/features/notifications/data/models/unread_count_response_model.dart';
@@ -159,10 +163,12 @@ abstract class ApiClient {
 
   /// Groups
   @GET(ApiConstants.getAllGroupsEndPoint)
-  Future<GetAllGroupsResponseModel> getAllGroups();
+  Future<List<GroupModel>> getAllGroups();
 
   @POST(ApiConstants.addGroupEndPoint)
-  Future<GroupModel> addGroup(@Body() AddGroupRequestBody requestBody);
+  Future<AddGroupResponseModel> addGroup(
+    @Body() AddGroupRequestBody requestBody,
+  );
 
   @GET("groups/{id}")
   Future<GroupModel> getGroup(@Path("id") int id);
@@ -171,7 +177,7 @@ abstract class ApiClient {
   Future<void> deleteGroup(@Path("id") int id);
 
   @POST("groups/{id}/members")
-  Future<GroupModel> addGroupMember(
+  Future<GroupMemberModel> addGroupMember(
     @Path("id") int id,
     @Body() AddGroupMemberRequestBody requestBody,
   );
@@ -183,10 +189,10 @@ abstract class ApiClient {
   );
 
   @POST("groups/{id}/call/start")
-  Future<CallSessionResponseModel> startGroupCall(@Path("id") int id);
+  Future<StartGroupCallResponseModel> startGroupCall(@Path("id") int id);
 
   @POST("groups/call/{id}/end")
-  Future<CallSessionResponseModel> endGroupCall(@Path("id") int id);
+  Future<GroupCallModel> endGroupCall(@Path("id") int id);
 
   @GET(ApiConstants.getAllGroupCallsEndPoint)
   Future<CallHistoryResponseModel> getAllGroupCalls();

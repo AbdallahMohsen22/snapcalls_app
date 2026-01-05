@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -9,12 +10,14 @@ class CachedNetworkImageWrapper extends StatelessWidget {
     this.height,
     this.width,
     this.fit,
+    this.useAvatarPlaceholder = false,
   });
 
   final String imageUrl;
   final double? height;
   final double? width;
   final BoxFit? fit;
+  final bool useAvatarPlaceholder;
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +26,19 @@ class CachedNetworkImageWrapper extends StatelessWidget {
       height: height,
       width: width,
       fit: fit,
-      /*progressIndicatorBuilder: (_, __, downloadProgress) => Skeletonizer(
-        child: Image.network(imageUrl),
-      ),*/
-      errorWidget: (_, __, ___) => Image.asset(
-        AppImages.images.placeholder.path,
-        fit: BoxFit.cover,
-      ),
+      errorWidget: (_, __, ___) => useAvatarPlaceholder
+          ? Container(
+              color: Colors.grey.shade200,
+              child: Icon(
+                Icons.person,
+                size: (height ?? 24.r) * 0.7,
+                color: Colors.grey.shade400,
+              ),
+            )
+          : Image.asset(
+              AppImages.images.placeholder.path,
+              fit: BoxFit.cover,
+            ),
     );
   }
 }

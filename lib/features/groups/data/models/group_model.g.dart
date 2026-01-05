@@ -10,7 +10,8 @@ GroupModel _$GroupModelFromJson(Map<String, dynamic> json) => GroupModel(
   id: (json['id'] as num).toInt(),
   name: json['name'] as String,
   description: json['description'] as String?,
-  createdBy: (json['created_by'] as num).toInt(),
+  ownerId: (json['owner_id'] as num).toInt(),
+  createdBy: (json['created_by'] as num?)?.toInt(),
   createdAt: json['created_at'] == null
       ? null
       : DateTime.parse(json['created_at'] as String),
@@ -18,7 +19,7 @@ GroupModel _$GroupModelFromJson(Map<String, dynamic> json) => GroupModel(
       ? null
       : DateTime.parse(json['updated_at'] as String),
   members: (json['members'] as List<dynamic>?)
-      ?.map((e) => UserModel.fromJson(e as Map<String, dynamic>))
+      ?.map((e) => GroupMemberModel.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -27,6 +28,7 @@ Map<String, dynamic> _$GroupModelToJson(GroupModel instance) =>
       'id': instance.id,
       'name': instance.name,
       'description': instance.description,
+      'owner_id': instance.ownerId,
       'created_by': instance.createdBy,
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),

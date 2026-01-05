@@ -5,11 +5,11 @@ part 'add_group_request_body.g.dart';
 @JsonSerializable()
 class AddGroupRequestBody {
   final String name;
-  final String? description;
+  final String description;
 
   AddGroupRequestBody({
     required this.name,
-    this.description,
+    required this.description,
   });
 
   factory AddGroupRequestBody.fromJson(Map<String, dynamic> json) =>
