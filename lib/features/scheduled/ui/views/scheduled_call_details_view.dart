@@ -2,13 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:intl/intl.dart';
 
-class ScheduledCallDetailsView extends StatelessWidget {
+class ScheduledCallDetailsView extends StatefulWidget {
   const ScheduledCallDetailsView({super.key});
+
+  @override
+  State<ScheduledCallDetailsView> createState() =>
+      _ScheduledCallDetailsViewState();
+}
+
+class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
+  int? _currentUserId;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchCurrentUser();
+  }
+
+  Future<void> _fetchCurrentUser() async {
+    final authRepo = di<AuthRepository>();
+    final user = await authRepo.getUserData();
+    if (mounted) {
+      setState(() {
+        _currentUserId = user?.id;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +50,7 @@ class ScheduledCallDetailsView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("تفاصيل الموعد"),
+        title: Text("تفاصيل المكالمة",style: CustomTextStyle.kTextStyleF20.copyWith()),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
@@ -72,10 +98,24 @@ class ScheduledCallDetailsView extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 35.r,
-                    backgroundImage: NetworkImage(
-                      call.receiver?.avatar ??
-                          "https://i.pravatar.cc/150?u=${call.receiverId}",
+                    backgroundColor: AppColors.primaryColor.withValues(
+                      alpha: 0.1,
                     ),
+                    child:
+                        call.receiver?.avatar != null &&
+                            call.receiver!.avatar!.isNotEmpty
+                        ? CachedNetworkImageWrapper(
+                            imageUrl:
+                                "https://snapcall.coddiv.com/${call.receiver?.avatar}",
+                            height: 40.r,
+                            width: 40.r,
+                            fit: BoxFit.cover,
+                          )
+                        : Icon(
+                            Icons.person,
+                            color: AppColors.primaryColor,
+                            size: 24.sp,
+                          ),
                   ),
                   SizedBox(width: 16.w),
                   Expanded(
@@ -141,7 +181,7 @@ class ScheduledCallDetailsView extends StatelessWidget {
           SizedBox(height: 30.h),
 
           // Action Buttons
-          if (call.status == 'pending')
+          if (call.status == 'pending' && call.receiverId == _currentUserId)
             Row(
               children: [
                 Expanded(
@@ -239,6 +279,7 @@ class ScheduledCallDetailsView extends StatelessWidget {
         ),
         SizedBox(height: 10.h),
         Container(
+          width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
             color: Colors.grey[100],
@@ -277,19 +318,19 @@ class ScheduledCallDetailsView extends StatelessWidget {
     Color color;
     String text;
     switch (status) {
-      case 'accepted':
+      case 'completed':
         color = Colors.green;
-        text = "مقبول";
+        text = "اكتملت";
         break;
-      case 'rejected':
+      case 'ended':
         color = Colors.red;
-        text = "مرفوض";
+        text = "انتهت";
         break;
       case 'cancelled':
         color = Colors.grey;
         text = "ملغي";
         break;
-      default:
+      default: //pending
         color = Colors.orange;
         text = "قيد الانتظار";
     }

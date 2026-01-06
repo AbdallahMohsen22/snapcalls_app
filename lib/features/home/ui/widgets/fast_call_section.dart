@@ -214,7 +214,10 @@ class _FastCallSectionState extends State<FastCallSection> {
         children: [
           GestureDetector(
             onTap: () {
-              context.pushNamed(userProfilePageRoute);
+              context.pushNamed(
+                userProfilePageRoute,
+                arguments: {'user': user},
+              );
             },
             child: CircleAvatar(
               radius: 20.r,

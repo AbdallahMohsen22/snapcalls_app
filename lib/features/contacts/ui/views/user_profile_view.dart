@@ -17,6 +17,7 @@ class UserProfileView extends StatelessWidget {
     final args =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     final int? callId = args?['callId'];
+    final dynamic passedUser = args?['user'];
 
     return BlocProvider(
       create: (context) {
@@ -34,8 +35,8 @@ class UserProfileView extends StatelessWidget {
                   const Center(child: CircularProgressIndicator()),
               callDetailsError: (message) => Center(child: Text(message)),
               callDetailsSuccess: (callSession) =>
-                  _buildProfileBody(context, callSession),
-              orElse: () => _buildProfileBody(context, null),
+                  _buildProfileBody(context, callSession, passedUser),
+              orElse: () => _buildProfileBody(context, null, passedUser),
             );
           },
         ),
@@ -43,8 +44,12 @@ class UserProfileView extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileBody(BuildContext context, dynamic callSession) {
-    final user = callSession?.receiver ?? callSession?.caller;
+  Widget _buildProfileBody(
+    BuildContext context,
+    dynamic callSession,
+    dynamic passedUser,
+  ) {
+    final user = callSession?.receiver ?? callSession?.caller ?? passedUser;
 
     return SingleChildScrollView(
       child: Column(
@@ -77,12 +82,32 @@ class UserProfileView extends StatelessWidget {
                     child: SvgPicture.asset(Assets.svgsLeftShape),
                   ),
                 ),
+
+                Positioned(
+                  bottom: 90.h,
+                  right: -70.w,
+                  child: CircleAvatar(
+                    radius: 80.r,
+                    backgroundColor: Colors.white.withOpacity(0.1),
+                    child: SvgPicture.asset(Assets.svgsLeftShape),
+                  ),
+                ),
+
+                Positioned(
+                  bottom: 210,
+                  child: CircleAvatar(
+                    radius: 80.r,
+                    backgroundColor: Colors.white.withOpacity(0.1),
+                    child: SvgPicture.asset(Assets.svgsLeftShape),
+                  ),
+                ),
+
                 Positioned(
                   top: 50.h,
                   right: 16.w,
                   child: IconButton(
                     icon: const Icon(
-                      Icons.arrow_forward_ios,
+                      Icons.arrow_back_ios,
                       color: Colors.white,
                     ),
                     onPressed: () => Navigator.pop(context),
@@ -100,12 +125,19 @@ class UserProfileView extends StatelessWidget {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20.r),
-                      child: Image.network(
-                        user?.avatar ??
-                            "https://i.pravatar.cc/150?u=${user?.id ?? 0}",
-                        width: 120.w,
-                        height: 120.h,
-                        fit: BoxFit.cover,
+                      child: user?.avatar != null && user!.avatar!.isNotEmpty
+                          ? CachedNetworkImageWrapper(
+                              imageUrl: user!.avatar!.startsWith('http')
+                                  ? user!.avatar!
+                                  : "https://snapcall.coddiv.com/${user!.avatar!}",
+                              width: 120.w,
+                              height: 120.h,
+                              fit: BoxFit.cover,
+                            )
+                          : Icon(
+                        Icons.person,
+                        color: AppColors.primaryColor,
+                        size: 24.sp,
                       ),
                     ),
                   ),
@@ -202,7 +234,7 @@ class UserProfileView extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     "نبذة",
@@ -214,14 +246,14 @@ class UserProfileView extends StatelessWidget {
                   ),
                   SizedBox(height: 10.h),
                   Container(
+                    width: double.infinity,
                     padding: EdgeInsets.all(16.r),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF0F6FA),
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                     child: Text(
-                      user?.bio ??
-                          "مصمم UI/UX يرى أن الجمال الحقيقي في التفاصيل الصغيرة، وأن التصميم ليس ما تراه فقط بل ما تشعر به حين تستخدمه.",
+                      user?.bio ?? "لا يوجد نبذة لهذا المستخدم",
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         height: 1.5,
@@ -234,6 +266,44 @@ class UserProfileView extends StatelessWidget {
               ),
             ),
           ],
+
+          SizedBox(height: 30.h),
+          // Contact Info Section
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "معلومات التواصل",
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+                SizedBox(height: 10.h),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF0F6FA),
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      _buildDetailRow(
+                        "البريد الإلكتروني",
+                        user?.email ?? "غير متوفر",
+                      ),
+                      _buildDetailRow("رقم الهاتف", user?.phone ?? "غير متوفر"),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
 
           SizedBox(height: 30.h),
           // Schedule Call Button
@@ -273,10 +343,7 @@ class UserProfileView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            value,
-            style: TextStyle(fontSize: 14.sp, color: Colors.black),
-          ),
+
           Text(
             "$label:",
             style: TextStyle(
@@ -284,6 +351,10 @@ class UserProfileView extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: AppColors.primaryColor,
             ),
+          ),
+          Text(
+            value,
+            style: TextStyle(fontSize: 14.sp, color: Colors.black),
           ),
         ],
       ),
