@@ -181,7 +181,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  "جدولة مكالمة",
+                  S.of(context).scheduleCall,
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,

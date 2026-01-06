@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -10,6 +13,7 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
 import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
 import 'package:snapcalls_app/cubits/chat_cubit/chat_state.dart';
+import 'package:snapcalls_app/generated/l10n.dart';
 
 class UserProfileView extends StatelessWidget {
   const UserProfileView({super.key});
@@ -130,8 +134,11 @@ class UserProfileView extends StatelessWidget {
                   top: 50.h,
                   right: 16.w,
                   child: IconButton(
-                    icon: const Icon(
-                      Icons.arrow_back_ios,
+                    icon: Icon(
+                      (Intl.getCurrentLocale() == "sv" ||
+                              Intl.getCurrentLocale() == "en")
+                          ? Icons.arrow_forward_ios
+                          : Icons.arrow_back_ios,
                       color: Colors.white,
                     ),
                     onPressed: () => Navigator.pop(context),
@@ -194,7 +201,7 @@ class UserProfileView extends StatelessWidget {
               children: [
                 _buildActionButton(
                   Icons.chat_bubble_outline,
-                  "محادثة",
+                  S.of(context).chat,
                   onTap: () {
                     if (user?.id != null) {
                       context.read<ChatCubit>().createChat(
@@ -204,10 +211,10 @@ class UserProfileView extends StatelessWidget {
                     }
                   },
                 ),
-                SizedBox(width: 10.w),
-                _buildActionButton(Icons.videocam_outlined, "فيديو"),
-                SizedBox(width: 10.w),
-                _buildActionButton(Icons.call_outlined, "اتصال"),
+                // SizedBox(width: 10.w),
+                // _buildActionButton(Icons.videocam_outlined, "فيديو"),
+                // SizedBox(width: 10.w),
+                // _buildActionButton(Icons.call_outlined, "اتصال"),
               ],
             ),
           ),
@@ -268,7 +275,7 @@ class UserProfileView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "نبذة",
+                    S.of(context).bio,
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
@@ -284,7 +291,7 @@ class UserProfileView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16.r),
                     ),
                     child: Text(
-                      user?.bio ?? "لا يوجد نبذة لهذا المستخدم",
+                      user?.bio ?? S.of(context).noBioAvailable,
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         height: 1.5,
@@ -306,7 +313,7 @@ class UserProfileView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "معلومات التواصل",
+                  S.of(context).contactInformation,
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
@@ -325,10 +332,13 @@ class UserProfileView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       _buildDetailRow(
-                        "البريد الإلكتروني",
-                        user?.email ?? "غير متوفر",
+                        S.of(context).email,
+                        user?.email ?? S.of(context).notAvailable,
                       ),
-                      _buildDetailRow("رقم الهاتف", user?.phone ?? "غير متوفر"),
+                      _buildDetailRow(
+                        S.of(context).phoneNumber,
+                        user?.phone ?? S.of(context).notAvailable,
+                      ),
                     ],
                   ),
                 ),
@@ -342,12 +352,25 @@ class UserProfileView extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 16.w),
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: () {},
+              onPressed: () async {
+                final result = await showDialog(
+                  context: context,
+                  builder: (dialogContext) => BlocProvider(
+                    create: (context) => di<ScheduledCubit>(),
+                    child: ScheduleCallDialog(receiverId: user.id),
+                  ),
+                );
+                if (result == true && context.mounted) {
+                  context.read<ScheduledCubit>().getScheduledCalls(
+                    isRefresh: true,
+                  );
+                }
+              },
               icon: SvgPicture.asset(
                 Assets.svgsActiveScheduled,
                 height: 20.h,
               ),
-              label: const Text("جدولة مكالمة"),
+              label: Text(S.of(context).scheduleCall),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primaryColor,
                 side: const BorderSide(color: AppColors.primaryColor),

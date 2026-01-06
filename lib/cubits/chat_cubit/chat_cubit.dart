@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/features/chat/data/repositories/chat_repository.dart';
 import 'package:snapcalls_app/features/chat/data/models/message_model.dart';
@@ -97,6 +98,39 @@ class ChatCubit extends Cubit<ChatState> {
         emit(
           ChatState.sendMessageError(
             message: response.message ?? 'Failed to send message',
+          ),
+        );
+      }
+    } catch (e) {
+      emit(ChatState.sendMessageError(message: e.toString()));
+    }
+  }
+
+  Future<void> sendFileMessage({
+    required int chatId,
+    required File file,
+    required String type,
+  }) async {
+    emit(const ChatState.sendMessageLoading());
+    try {
+      final response = await _chatRepository.sendFileMessage(
+        chatId: chatId,
+        file: file,
+        type: type,
+      );
+      if (response.status == 'success' && response.data != null) {
+        _allMessages.insert(0, response.data!);
+        emit(ChatState.sendMessageSuccess(message: response.data!));
+        emit(
+          ChatState.getMessagesSuccess(
+            messages: List.from(_allMessages),
+            hasReachedMax: _hasReachedMax,
+          ),
+        );
+      } else {
+        emit(
+          ChatState.sendMessageError(
+            message: response.message ?? 'Failed to send file',
           ),
         );
       }

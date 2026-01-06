@@ -248,12 +248,12 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                   ),
 
                   SizedBox(height: 16.h),
-                  _buildLabel("رقم الجوال"),
+                  _buildLabel(S.of(context).phoneNumber),
                   SizedBox(height: 8.h),
                   _buildPhoneField(),
 
                   SizedBox(height: 16.h),
-                  _buildLabel("البريد الإلكتروني"),
+                  _buildLabel(S.of(context).email),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _emailController,
@@ -261,7 +261,7 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                     keyboardType: TextInputType.emailAddress,
                     fillColor: Colors.white,
                     borderColor: Colors.grey.shade300,
-                    validator: (value) => value == null || value.isEmpty ? "يرجى إدخال البريد الإلكتروني" : null,
+                    validator: (value) => value == null || value.isEmpty ? S.of(context).pleaseEnterYourEmail : null,
                   ),
 
                   SizedBox(height: 16.h),
@@ -338,7 +338,7 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "يرجى إدخال رقم الجوال";
+          return S.of(context).pleaseEnterYourPhoneNumber;
         }
         return null;
       },

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:snapcalls_app/core/constants/api_constants.dart';
@@ -270,5 +271,13 @@ abstract class ApiClient {
   Future<SendMessageResponseModel> sendMessage(
     @Path("chatId") int chatId,
     @Body() SendMessageRequestBody requestBody,
+  );
+
+  @POST("chats/{chatId}/send-message")
+  @MultiPart()
+  Future<SendMessageResponseModel> sendFileMessage(
+    @Path("chatId") int chatId,
+    @Part(name: "file") File file,
+    @Part(name: "type") String type, // "image" or "file"
   );
 }

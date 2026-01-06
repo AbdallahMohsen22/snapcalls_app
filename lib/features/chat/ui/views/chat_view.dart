@@ -10,6 +10,10 @@ import 'package:snapcalls_app/features/chat/data/models/chat_model.dart';
 import 'package:snapcalls_app/features/chat/data/models/message_model.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
     as auth;
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:intl/intl.dart';
 
 class ChatView extends StatefulWidget {
@@ -42,6 +46,68 @@ class _ChatViewState extends State<ChatView> {
       currentUser = user;
       currentUserId = user?.id;
     });
+  }
+
+  Future<void> _pickImage(ImageSource source) async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: source);
+
+    if (image != null && mounted) {
+      await context.read<ChatCubit>().sendFileMessage(
+        chatId: chat.id,
+        file: File(image.path),
+        type: 'image',
+      );
+    }
+  }
+
+  Future<void> _pickFile() async {
+    final FilePickerResult? result = await FilePicker.platform.pickFiles();
+
+    if (result != null && result.files.single.path != null && mounted) {
+      await context.read<ChatCubit>().sendFileMessage(
+        chatId: chat.id,
+        file: File(result.files.single.path!),
+        type: 'file',
+      );
+    }
+  }
+
+  void _showAttachmentOptions() {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      builder: (context) => Container(
+        padding: EdgeInsets.all(20.r),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: Icon(
+                Icons.insert_drive_file,
+                color: Colors.blue,
+                size: 28.sp,
+              ),
+              title: Text("مستند", style: TextStyle(fontSize: 16.sp)),
+              onTap: () {
+                Navigator.pop(context);
+                _pickFile();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.image, color: Colors.green, size: 28.sp),
+              title: Text("معرض الصور", style: TextStyle(fontSize: 16.sp)),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.gallery);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -154,18 +220,18 @@ class _ChatViewState extends State<ChatView> {
                                     context,
                                     message.message,
                                     _formatTime(message.createdAt),
-                                    currentUser?.avatar != null
-                                        ? "https://snapcall.coddiv.com/${currentUser!.avatar!}"
-                                        : "https://i.pravatar.cc/150?img=3",
+                                    currentUser?.avatar ?? "",
+                                    type: message.type,
+                                    filePath: message.filePath,
                                   )
                                 : _buildOpponentMessage(
                                     context,
                                     message.sender?.name ?? "مستخدم",
                                     message.message,
                                     _formatTime(message.createdAt),
-                                    message.sender?.avatar != null
-                                        ? "https://snapcall.coddiv.com/${message.sender!.avatar!}"
-                                        : "https://i.pravatar.cc/150?img=12",
+                                    message.sender?.avatar ?? "",
+                                    type: message.type,
+                                    filePath: message.filePath,
                                   );
                           },
                         );
@@ -192,24 +258,30 @@ class _ChatViewState extends State<ChatView> {
                       ),
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.link,
-                            color: Colors.grey.shade400,
-                            size: 24.sp,
+                          GestureDetector(
+                            onTap: _showAttachmentOptions,
+                            child: Icon(
+                              Icons.link,
+                              color: Colors.grey.shade400,
+                              size: 24.sp,
+                            ),
                           ),
                           SizedBox(width: 8.w),
-                          Icon(
-                            Icons.camera_alt_outlined,
-                            color: Colors.grey.shade400,
-                            size: 22.sp,
+                          GestureDetector(
+                            onTap: () => _pickImage(ImageSource.camera),
+                            child: Icon(
+                              Icons.camera_alt_outlined,
+                              color: Colors.grey.shade400,
+                              size: 22.sp,
+                            ),
                           ),
                           Expanded(
                             child: TextField(
                               controller: _messageController,
                               textAlign: TextAlign.right,
-                              onSubmitted: (value) {
+                              onSubmitted: (value) async {
                                 if (value.isNotEmpty) {
-                                  context.read<ChatCubit>().sendMessage(
+                                  await context.read<ChatCubit>().sendMessage(
                                     chat.id,
                                     value,
                                   );
@@ -241,14 +313,15 @@ class _ChatViewState extends State<ChatView> {
                   ),
                   SizedBox(width: 12.w),
                   GestureDetector(
-                    onTap: () {
-                      // Support voice call/send toggle if needed
+                    onTap: () async {
                       if (_messageController.text.isNotEmpty) {
-                        context.read<ChatCubit>().sendMessage(
+                        await context.read<ChatCubit>().sendMessage(
                           chat.id,
                           _messageController.text,
                         );
                         _messageController.clear();
+                      } else {
+                        // TODO: Implement voice recording
                       }
                     },
                     child: Container(
@@ -258,7 +331,9 @@ class _ChatViewState extends State<ChatView> {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.send_rounded,
+                        _messageController.text.isNotEmpty
+                            ? Icons.send_rounded
+                            : Icons.mic_none_outlined,
                         color: Colors.white,
                         size: 24.sp,
                       ),
@@ -271,6 +346,29 @@ class _ChatViewState extends State<ChatView> {
         ),
       ),
     );
+  }
+
+  String _getFileUrl(String? filePath) {
+    if (filePath == null || filePath.isEmpty) return "";
+    if (filePath.startsWith('http')) return filePath;
+
+    String sanitizedPath = filePath;
+    // Standard Laravel storage link mapping
+    if (sanitizedPath.startsWith('storage/app/public/')) {
+      sanitizedPath = sanitizedPath.replaceFirst(
+        'storage/app/public/',
+        'storage/',
+      );
+    } else if (sanitizedPath.startsWith('public/')) {
+      // Sometimes paths might start with public/ which is usually root
+      sanitizedPath = sanitizedPath.replaceFirst('public/', '');
+    }
+
+    if (sanitizedPath.startsWith('/')) {
+      sanitizedPath = sanitizedPath.substring(1);
+    }
+
+    return "https://snapcall.coddiv.com/$sanitizedPath";
   }
 
   String _formatTime(String? createdAt) {
@@ -287,8 +385,10 @@ class _ChatViewState extends State<ChatView> {
     BuildContext context,
     String message,
     String time,
-    String avatarUrl,
-  ) {
+    String avatarUrl, {
+    String? type,
+    String? filePath,
+  }) {
     return Align(
       alignment: Alignment.centerRight,
       child: Padding(
@@ -316,21 +416,104 @@ class _ChatViewState extends State<ChatView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: Colors.black87,
-                        height: 1.4,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        if (type == 'image' && filePath != null)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8.r),
+                              child: Image.network(
+                                _getFileUrl(filePath),
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Container(
+                                        color: Colors.grey.shade200,
+                                        height: 150.h,
+                                        width: 200.w,
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            value:
+                                                loadingProgress
+                                                        .expectedTotalBytes !=
+                                                    null
+                                                ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: Colors.grey.shade200,
+                                      height: 150.h,
+                                      width: 200.w,
+                                      child: const Icon(
+                                        Icons.broken_image,
+                                        size: 40,
+                                      ),
+                                    ),
+                              ),
+                            ),
+                          )
+                        else if (type == 'file' && filePath != null)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: Container(
+                              padding: EdgeInsets.all(8.r),
+                              decoration: BoxDecoration(
+                                color: Colors.blue.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.insert_drive_file,
+                                    color: Colors.blue,
+                                    size: 24.sp,
+                                  ),
+                                  SizedBox(width: 8.w),
+                                  Flexible(
+                                    child: Text(
+                                      filePath.split('/').last,
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        color: Colors.blue,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        if (message.isNotEmpty)
+                          Text(
+                            message,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              color: Colors.black87,
+                              height: 1.4,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   SizedBox(width: 12.w),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
                     child: Image.network(
-                      avatarUrl,
+                      _getFileUrl(avatarUrl),
                       width: 35.r,
                       height: 35.r,
                       fit: BoxFit.cover,
@@ -371,8 +554,10 @@ class _ChatViewState extends State<ChatView> {
     String name,
     String message,
     String time,
-    String imageUrl,
-  ) {
+    String imageUrl, {
+    String? type,
+    String? filePath,
+  }) {
     return Align(
       alignment: Alignment.centerLeft,
       child: Padding(
@@ -403,7 +588,7 @@ class _ChatViewState extends State<ChatView> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
                     child: Image.network(
-                      imageUrl,
+                      _getFileUrl(imageUrl),
                       width: 35.r,
                       height: 35.r,
                       fit: BoxFit.cover,
@@ -413,14 +598,97 @@ class _ChatViewState extends State<ChatView> {
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.right,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        color: Colors.black87,
-                        height: 1.4,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (type == 'image' && filePath != null)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8.r),
+                              child: Image.network(
+                                _getFileUrl(filePath),
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                      if (loadingProgress == null) return child;
+                                      return Container(
+                                        color: Colors.grey.shade200,
+                                        height: 150.h,
+                                        width: 200.w,
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            value:
+                                                loadingProgress
+                                                        .expectedTotalBytes !=
+                                                    null
+                                                ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: Colors.grey.shade200,
+                                      height: 150.h,
+                                      width: 200.w,
+                                      child: const Icon(
+                                        Icons.broken_image,
+                                        size: 40,
+                                      ),
+                                    ),
+                              ),
+                            ),
+                          )
+                        else if (type == 'file' && filePath != null)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: Container(
+                              padding: EdgeInsets.all(8.r),
+                              decoration: BoxDecoration(
+                                color: Colors.blue.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.insert_drive_file,
+                                    color: Colors.blue,
+                                    size: 24.sp,
+                                  ),
+                                  SizedBox(width: 8.w),
+                                  Flexible(
+                                    child: Text(
+                                      filePath.split('/').last,
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        color: Colors.blue,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        if (message.isNotEmpty)
+                          Text(
+                            message,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              color: Colors.black87,
+                              height: 1.4,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ],

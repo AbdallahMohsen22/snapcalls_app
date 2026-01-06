@@ -3051,9 +3051,9 @@ class S {
     return Intl.message('Select Type', name: 'selectType', desc: '', args: []);
   }
 
-  /// `cancel`
+  /// `Cancel`
   String get cancel {
-    return Intl.message('cancel', name: 'cancel', desc: '', args: []);
+    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
   }
 
   /// `Create new account`
@@ -4366,6 +4366,11 @@ class S {
     );
   }
 
+  /// `Chat`
+  String get chat {
+    return Intl.message('Chat', name: 'chat', desc: '', args: []);
+  }
+
   /// `Unread Notifications`
   String get unreadNotifications {
     return Intl.message(
@@ -4374,6 +4379,186 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Bio`
+  String get bio {
+    return Intl.message('Bio', name: 'bio', desc: '', args: []);
+  }
+
+  /// `No bio available for this user`
+  String get noBioAvailable {
+    return Intl.message(
+      'No bio available for this user',
+      name: 'noBioAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Information`
+  String get contactInformation {
+    return Intl.message(
+      'Contact Information',
+      name: 'contactInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not available`
+  String get notAvailable {
+    return Intl.message(
+      'Not available',
+      name: 'notAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule Call`
+  String get scheduleCall {
+    return Intl.message(
+      'Schedule Call',
+      name: 'scheduleCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add New Category`
+  String get addNewCategory {
+    return Intl.message(
+      'Add New Category',
+      name: 'addNewCategory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get save {
+    return Intl.message('Save', name: 'save', desc: '', args: []);
+  }
+
+  /// `Category Name`
+  String get categoryName {
+    return Intl.message(
+      'Category Name',
+      name: 'categoryName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g. Work, Family...`
+  String get categoryNameHint {
+    return Intl.message(
+      'e.g. Work, Family...',
+      name: 'categoryNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Video`
+  String get video {
+    return Intl.message('Video', name: 'video', desc: '', args: []);
+  }
+
+  /// `Voice Call`
+  String get voiceCall {
+    return Intl.message('Voice Call', name: 'voiceCall', desc: '', args: []);
+  }
+
+  /// `Time`
+  String get time {
+    return Intl.message('Time', name: 'time', desc: '', args: []);
+  }
+
+  /// `Date`
+  String get date {
+    return Intl.message('Date', name: 'date', desc: '', args: []);
+  }
+
+  /// `Call Duration`
+  String get callDuration {
+    return Intl.message(
+      'Call Duration',
+      name: 'callDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Reason`
+  String get reasonForCall {
+    return Intl.message(
+      'Call Reason',
+      name: 'reasonForCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a section`
+  String get pleaseSelectSection {
+    return Intl.message(
+      'Please select a section',
+      name: 'pleaseSelectSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact added successfully`
+  String get contactAddedSuccessfully {
+    return Intl.message(
+      'Contact added successfully',
+      name: 'contactAddedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add to your contacts`
+  String get addToContacts {
+    return Intl.message(
+      'Add to your contacts',
+      name: 'addToContacts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Section`
+  String get section {
+    return Intl.message('Section', name: 'section', desc: '', args: []);
+  }
+
+  /// `Choose Section`
+  String get chooseSection {
+    return Intl.message(
+      'Choose Section',
+      name: 'chooseSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load sections`
+  String get failedToLoadSections {
+    return Intl.message(
+      'Failed to load sections',
+      name: 'failedToLoadSections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notes`
+  String get notes {
+    return Intl.message('Notes', name: 'notes', desc: '', args: []);
   }
 }
 

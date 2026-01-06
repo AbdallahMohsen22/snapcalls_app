@@ -35,8 +35,20 @@ class _PackagesViewState extends State<PackagesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr.packages),
+        title: Text(context.tr.packages,style: TextStyle(
+          fontSize: 18.sp,
+          fontWeight: FontWeight.bold,
+          color: Colors.black,
+        ),),
         centerTitle: true,
+        leading: GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: Icon(
+            Icons.arrow_back_ios_new,
+            size: 18.sp,
+            color: Colors.black,
+          ),
+        ),
       ),
       body: BlocProvider(
         create: (context) => di<SubscriptionsCubit>()..getAllPlans(),

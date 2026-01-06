@@ -83,7 +83,7 @@ class _ContactsSectionState extends State<ContactsSection> {
   Widget _buildContactItem(BuildContext context, ContactModel contact) {
     return GestureDetector(
       onTapDown: (details) {
-        _showContactMenu(context, contact, details.globalPosition);
+        //_showContactMenu(context, contact, details.globalPosition);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,

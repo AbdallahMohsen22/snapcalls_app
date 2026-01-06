@@ -93,6 +93,7 @@ dependencies:
   flutter_phoenix: ^1.1.1
   mocktail: ^1.0.4
   image_picker: ^1.1.2
+  file_picker: ^8.1.7
   pdf: ^3.11.3
   printing: ^5.14.2
 
