@@ -236,26 +236,26 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
               ],
             ),
 
-          if (call.status == 'accepted')
-            ElevatedButton(
-              onPressed: () {
-                // Implement start call logic if needed
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                padding: EdgeInsets.symmetric(vertical: 14.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-              child: const Text(
-                "بدء المكالمة الآن",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+          // if (call.status == 'accepted')
+          //   ElevatedButton(
+          //     onPressed: () {
+          //       // Implement start call logic if needed
+          //     },
+          //     style: ElevatedButton.styleFrom(
+          //       backgroundColor: AppColors.primaryColor,
+          //       padding: EdgeInsets.symmetric(vertical: 14.h),
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(12.r),
+          //       ),
+          //     ),
+          //     child: const Text(
+          //       "بدء المكالمة الآن",
+          //       style: TextStyle(
+          //         color: Colors.white,
+          //         fontWeight: FontWeight.bold,
+          //       ),
+          //     ),
+          //   ),
         ],
       ),
     );
@@ -329,6 +329,10 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
       case 'cancelled':
         color = Colors.grey;
         text = "ملغي";
+        break;
+      case 'accepted':
+        color = Colors.greenAccent;
+        text = "مقبولة";
         break;
       default: //pending
         color = Colors.orange;
