@@ -37,7 +37,7 @@ class AppConfig extends ApplicationConfig {
       await ScreenUtil.ensureScreenSize();
 
       // Configure dependencies
-      configureDependencies();
+      await configureDependencies();
 
       // Set error widget builder
       //

@@ -30,6 +30,12 @@ class UserModel {
   @JsonKey(name: 'updated_at')
   final String? updatedAt;
 
+  @JsonKey(name: 'call_balance')
+  final int? callBalance;
+
+  @JsonKey(name: 'group_call_balance')
+  final int? groupCallBalance;
+
   const UserModel({
     required this.id,
     required this.name,
@@ -43,6 +49,8 @@ class UserModel {
     this.fcmToken,
     this.createdAt,
     this.updatedAt,
+    this.callBalance,
+    this.groupCallBalance,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -64,6 +72,8 @@ class UserModel {
       fcmToken: loginUser.fcmToken,
       createdAt: loginUser.createdAt,
       updatedAt: loginUser.updatedAt,
+      callBalance: null, // LoginUserModel might not have these
+      groupCallBalance: null,
     );
   }
 
@@ -80,6 +90,8 @@ class UserModel {
     String? fcmToken,
     String? createdAt,
     String? updatedAt,
+    int? callBalance,
+    int? groupCallBalance,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -94,6 +106,8 @@ class UserModel {
       fcmToken: fcmToken ?? this.fcmToken,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      callBalance: callBalance ?? this.callBalance,
+      groupCallBalance: groupCallBalance ?? this.groupCallBalance,
     );
   }
 }

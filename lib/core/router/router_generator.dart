@@ -39,6 +39,7 @@ import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_condit
 import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart';
 import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
 import 'package:snapcalls_app/cubits/update_profile_cubit/update_profile_cubit.dart';
+import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -206,7 +207,14 @@ class AppRouters {
         return _buildRoute(const UserProfileView(), isIOS, settings);
 
       case chatPageRoute:
-        return _buildRoute(const ChatView(), isIOS, settings);
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<ChatCubit>(),
+            child: const ChatView(),
+          ),
+          isIOS,
+          settings,
+        );
 
       case packagesPageRoute:
         return _buildRoute(const PackagesView(), isIOS, settings);

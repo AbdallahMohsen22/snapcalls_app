@@ -17,7 +17,6 @@ import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_res
 import 'package:snapcalls_app/features/groups/data/models/add_group_member_request_body.dart';
 import 'package:snapcalls_app/features/groups/data/models/add_group_request_body.dart';
 import 'package:snapcalls_app/features/groups/data/models/add_group_response_model.dart';
-import 'package:snapcalls_app/features/groups/data/models/get_all_groups_response_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_member_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/group_call_model.dart';
@@ -41,6 +40,11 @@ import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_reque
 import 'package:snapcalls_app/features/subscriptions/data/models/subscribe_response_model.dart';
 import 'package:snapcalls_app/features/settings/data/models/update_profile_response_model.dart';
 import 'package:snapcalls_app/features/subscriptions/data/models/subscription_model.dart';
+import 'package:snapcalls_app/features/chat/data/models/chat_response_model.dart';
+import 'package:snapcalls_app/features/chat/data/models/messages_response_model.dart';
+import 'package:snapcalls_app/features/chat/data/models/send_message_response_model.dart';
+import 'package:snapcalls_app/features/chat/data/models/create_chat_request_body.dart';
+import 'package:snapcalls_app/features/chat/data/models/send_message_request_body.dart';
 
 part 'api_client.g.dart';
 
@@ -248,5 +252,23 @@ abstract class ApiClient {
   @POST(ApiConstants.updateProfileEndPoint)
   Future<UpdateProfileResponseModel> updateProfile(
     @Body() FormData formData,
+  );
+
+  /// Chat
+  @POST(ApiConstants.chatsEndPoint)
+  Future<ChatResponseModel> createChat(
+    @Body() CreateChatRequestBody requestBody,
+  );
+
+  @GET("chats/{chatId}/messages")
+  Future<MessagesResponseModel> getChatMessages(
+    @Path("chatId") int chatId,
+    @Query("page") int page,
+  );
+
+  @POST("chats/{chatId}/send-message")
+  Future<SendMessageResponseModel> sendMessage(
+    @Path("chatId") int chatId,
+    @Body() SendMessageRequestBody requestBody,
   );
 }

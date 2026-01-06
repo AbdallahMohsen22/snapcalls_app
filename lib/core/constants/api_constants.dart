@@ -82,4 +82,9 @@ class ApiConstants {
   static const String privacyPolicyEndPoint = "privacy-policy";
   static const String termsConditionsEndPoint = "terms-conditions";
   static const String contactUsEndPoint = "contact-us";
+
+  ///Chat
+  static const String chatsEndPoint = "chats";
+  static String getMessagesEndPoint(int chatId) => "chats/$chatId/messages";
+  static String sendMessageEndPoint(int chatId) => "chats/$chatId/send-message";
 }

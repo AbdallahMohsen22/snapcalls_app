@@ -19,6 +19,8 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   fcmToken: json['fcm_token'] as String?,
   createdAt: json['created_at'] as String?,
   updatedAt: json['updated_at'] as String?,
+  callBalance: (json['call_balance'] as num?)?.toInt(),
+  groupCallBalance: (json['group_call_balance'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
@@ -34,4 +36,6 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'fcm_token': instance.fcmToken,
   'created_at': instance.createdAt,
   'updated_at': instance.updatedAt,
+  'call_balance': instance.callBalance,
+  'group_call_balance': instance.groupCallBalance,
 };

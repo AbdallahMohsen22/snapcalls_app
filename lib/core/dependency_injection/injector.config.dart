@@ -27,6 +27,7 @@ import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart'
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart'
     as _i599;
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart' as _i900;
+import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart' as _i950;
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart'
     as _i307;
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart'
@@ -55,6 +56,8 @@ import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.da
     as _i975;
 import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart'
     as _i914;
+import 'package:snapcalls_app/features/chat/data/repositories/chat_repository.dart'
+    as _i536;
 import 'package:snapcalls_app/features/contacts/data/repos/contacts_repository.dart'
     as _i484;
 import 'package:snapcalls_app/features/groups/data/repositories/groups_repository.dart'
@@ -145,11 +148,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i245.SettingsRepository>(
       () => appModule.getSettingsRepository(gh<_i796.ApiClient>()),
     );
+    gh.lazySingleton<_i536.ChatRepository>(
+      () => appModule.getChatRepository(gh<_i796.ApiClient>()),
+    );
     gh.lazySingleton<_i975.AuthRepository>(
       () => _i975.AuthRepository(gh<_i796.ApiClient>()),
     );
     gh.lazySingleton<_i0.FcmTokenService>(
       () => _i0.FcmTokenService(gh<_i975.AuthRepository>()),
+    );
+    gh.factory<_i950.ChatCubit>(
+      () => appModule.getChatCubit(gh<_i536.ChatRepository>()),
     );
     return this;
   }

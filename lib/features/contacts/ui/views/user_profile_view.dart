@@ -8,6 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
+import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
+import 'package:snapcalls_app/cubits/chat_cubit/chat_state.dart';
 
 class UserProfileView extends StatelessWidget {
   const UserProfileView({super.key});
@@ -19,26 +21,48 @@ class UserProfileView extends StatelessWidget {
     final int? callId = args?['callId'];
     final dynamic passedUser = args?['user'];
 
-    return BlocProvider(
-      create: (context) {
-        final cubit = di<CallsCubit>();
-        if (callId != null) {
-          cubit.getCallDetails(callId);
-        }
-        return cubit;
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) {
+            final cubit = di<CallsCubit>();
+            if (callId != null) {
+              cubit.getCallDetails(callId);
+            }
+            return cubit;
+          },
+        ),
+        BlocProvider(
+          create: (context) => di<ChatCubit>(),
+        ),
+      ],
       child: Scaffold(
-        body: BlocBuilder<CallsCubit, CallsState>(
-          builder: (context, state) {
-            return state.maybeWhen(
-              callDetailsLoading: () =>
-                  const Center(child: CircularProgressIndicator()),
-              callDetailsError: (message) => Center(child: Text(message)),
-              callDetailsSuccess: (callSession) =>
-                  _buildProfileBody(context, callSession, passedUser),
-              orElse: () => _buildProfileBody(context, null, passedUser),
+        body: BlocListener<ChatCubit, ChatState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              createChatSuccess: (chat) {
+                context.pushNamed(chatPageRoute, arguments: {'chat': chat});
+              },
+              createChatError: (message) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(message)),
+                );
+              },
+              orElse: () {},
             );
           },
+          child: BlocBuilder<CallsCubit, CallsState>(
+            builder: (context, state) {
+              return state.maybeWhen(
+                callDetailsLoading: () =>
+                    const Center(child: CircularProgressIndicator()),
+                callDetailsError: (message) => Center(child: Text(message)),
+                callDetailsSuccess: (callSession) =>
+                    _buildProfileBody(context, callSession, passedUser),
+                orElse: () => _buildProfileBody(context, null, passedUser),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -135,10 +159,10 @@ class UserProfileView extends StatelessWidget {
                               fit: BoxFit.cover,
                             )
                           : Icon(
-                        Icons.person,
-                        color: AppColors.primaryColor,
-                        size: 24.sp,
-                      ),
+                              Icons.person,
+                              color: AppColors.primaryColor,
+                              size: 24.sp,
+                            ),
                     ),
                   ),
                 ),
@@ -171,7 +195,14 @@ class UserProfileView extends StatelessWidget {
                 _buildActionButton(
                   Icons.chat_bubble_outline,
                   "محادثة",
-                  onTap: () => context.pushNamed(chatPageRoute),
+                  onTap: () {
+                    if (user?.id != null) {
+                      context.read<ChatCubit>().createChat(
+                        participantIds: [user!.id],
+                        description: "شات خاص",
+                      );
+                    }
+                  },
                 ),
                 SizedBox(width: 10.w),
                 _buildActionButton(Icons.videocam_outlined, "فيديو"),
@@ -343,7 +374,6 @@ class UserProfileView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-
           Text(
             "$label:",
             style: TextStyle(

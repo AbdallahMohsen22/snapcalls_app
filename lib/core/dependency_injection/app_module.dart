@@ -27,6 +27,8 @@ import 'package:snapcalls_app/cubits/terms_and_conditions_cubit/terms_and_condit
 import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart';
 import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
 import 'package:snapcalls_app/cubits/update_profile_cubit/update_profile_cubit.dart';
+import 'package:snapcalls_app/features/chat/data/repositories/chat_repository.dart';
+import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,6 +129,14 @@ abstract class AppModule {
 
   /// <!------ Update Profile Cubit ------->
   UpdateProfileCubit getUpdateProfileCubit() => UpdateProfileCubit();
+
+  /// <!------ Chat Cubit ------->
+  ChatCubit getChatCubit(ChatRepository chatRepository) =>
+      ChatCubit(chatRepository);
+
+  @lazySingleton
+  ChatRepository getChatRepository(ApiClient apiClient) =>
+      ChatRepository(apiClient);
 
   /// <!------ API CLIENT ------->
   @preResolve
