@@ -110,11 +110,14 @@ class _GroupsViewState extends State<GroupsView> {
       child: Builder(
         builder: (context) {
           return Scaffold(
-            floatingActionButton: FloatingActionButton(
-              heroTag: 'groups_fab',
-              onPressed: () =>
-                  _showAddGroupDialog(context, context.read<GroupsCubit>()),
-              child: const Icon(Icons.add),
+            floatingActionButton: Tooltip(
+              message: 'Add New Group',
+              child: FloatingActionButton(
+                heroTag: 'groups_fab',
+                onPressed: () =>
+                    _showAddGroupDialog(context, context.read<GroupsCubit>()),
+                child: const Icon(Icons.add),
+              ),
             ),
             body: SafeArea(
               child: BlocListener<GroupsCubit, GroupsState>(
@@ -253,6 +256,11 @@ class _GroupsViewState extends State<GroupsView> {
                           vertical: 16.h,
                         ),
                         sliver: BlocBuilder<GroupsCubit, GroupsState>(
+                          buildWhen: (previous, current) =>
+                              current is GroupsInitial ||
+                              current is GroupsLoading ||
+                              current is GroupsLoaded ||
+                              current is GroupsError,
                           builder: (context, state) {
                             return state.maybeWhen(
                               loading: () => const SliverFillRemaining(

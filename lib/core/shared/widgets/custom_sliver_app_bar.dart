@@ -74,11 +74,11 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
             children: [
               Row(
                 children: [
-                  CircleAvatar(
-                    radius: 20.r,
-                    backgroundColor: AppColors.primaryColor.withValues(
-                      alpha: 0.1,
-                    ),
+                  ClipOval(
+                    //radius: 20.r,
+                    //backgroundColor: AppColors.primaryColor.withValues(
+                    //  alpha: 0.1,
+                    //),
                     //clipBehavior: Clip.antiAlias,
                     child: (avatarUrl != null && avatarUrl.isNotEmpty)
                         ? CachedNetworkImageWrapper(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/add_category_dialog.dart';
@@ -29,8 +30,8 @@ class _CategoriesContactListState extends State<CategoriesContactList> {
   Widget build(BuildContext context) {
     return BlocBuilder<ContactCategoriesCubit, ContactCategoriesState>(
       builder: (context, state) {
-        // Build categories list with "الكل" (All) as first item
-        final List<String> categories = ['الكل'];
+        // Build categories list with the localized "All" label as first item
+        final List<String> categories = [context.tr.all];
 
         state.maybeWhen(
           loaded: (apiCategories) {
@@ -52,27 +53,30 @@ class _CategoriesContactListState extends State<CategoriesContactList> {
             separatorBuilder: (context, index) => SizedBox(width: 8.w),
             itemBuilder: (context, index) {
               if (index == categories.length) {
-                return GestureDetector(
-                  onTap: () async {
-                    final result = await showDialog(
-                      context: context,
-                      builder: (context) => const AddCategoryDialog(),
-                    );
-                    if (result == true && mounted) {
-                      context
-                          .read<ContactCategoriesCubit>()
-                          .getContactCategories(
-                            isRefresh: true,
-                          );
-                    }
-                  },
-                  child: Container(
-                    width: 40.w,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primaryColor),
-                      borderRadius: BorderRadius.circular(8.r),
+                return Tooltip(
+                  message: context.tr.addNewCategory,
+                  child: GestureDetector(
+                    onTap: () async {
+                      final result = await showDialog(
+                        context: context,
+                        builder: (context) => const AddCategoryDialog(),
+                      );
+                      if (result == true && mounted) {
+                        context
+                            .read<ContactCategoriesCubit>()
+                            .getContactCategories(
+                              isRefresh: true,
+                            );
+                      }
+                    },
+                    child: Container(
+                      width: 40.w,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.primaryColor),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: const Icon(Icons.add, color: AppColors.primaryColor),
                     ),
-                    child: const Icon(Icons.add, color: AppColors.primaryColor),
                   ),
                 );
               }

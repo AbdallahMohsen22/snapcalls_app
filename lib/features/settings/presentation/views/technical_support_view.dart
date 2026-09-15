@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
-import 'package:snapcalls_app/core/shared/widgets/gaps.dart';
-import 'package:snapcalls_app/core/theme/app_colors.dart';
-import 'package:snapcalls_app/core/theme/app_text_styles.dart';
-import 'package:snapcalls_app/core/utils/dimensions.dart';
-import 'package:snapcalls_app/generated/assets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_cubit.dart';
 import 'package:snapcalls_app/cubits/technical_support_cubit/technical_support_state.dart';
-import 'package:snapcalls_app/features/settings/data/models/technical_support_response_model.dart';
 import 'package:snapcalls_app/features/settings/data/models/contact_us_request_body.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:snapcalls_app/features/settings/data/models/technical_support_response_model.dart';
+import 'package:snapcalls_app/generated/assets.dart';
 
 class TechnicalSupportView extends StatefulWidget {
   const TechnicalSupportView({super.key});
@@ -108,35 +104,43 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                               ),
                             ),
                             hGap35,
-                            Row(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 10.w,
-                                    vertical: 10.h,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      color: AppColors.primaryColor,
+                            GestureDetector(
+                              onTap: () {
+                                if (data?.supportPhone != null &&
+                                    data!.supportPhone!.isNotEmpty) {
+                                  IntentUtils.makePhoneCall(data.supportPhone!);
+                                }
+                              },
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 10.w,
+                                      vertical: 10.h,
                                     ),
-                                    borderRadius: BorderRadius.circular(5.r),
-                                  ),
-                                  child: SvgPicture.asset(
-                                    Assets.svgsPhone2,
-                                    height: 16.h,
-                                    width: 16.w,
-                                    colorFilter: const ColorFilter.mode(
-                                      AppColors.primaryColor,
-                                      BlendMode.srcIn,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: AppColors.primaryColor,
+                                      ),
+                                      borderRadius: BorderRadius.circular(5.r),
+                                    ),
+                                    child: SvgPicture.asset(
+                                      Assets.svgsPhone2,
+                                      height: 16.h,
+                                      width: 16.w,
+                                      colorFilter: const ColorFilter.mode(
+                                        AppColors.primaryColor,
+                                        BlendMode.srcIn,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                wGap15,
-                                Text(
-                                  data?.supportPhone ?? '',
-                                  style: CustomTextStyle.kTextStyleF14,
-                                ),
-                              ],
+                                  wGap15,
+                                  Text(
+                                    data?.supportPhone ?? '',
+                                    style: CustomTextStyle.kTextStyleF14,
+                                  ),
+                                ],
+                              ),
                             ),
                             hGap15,
                             Row(
@@ -282,9 +286,9 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                       ScaffoldMessenger.of(
                                         context,
                                       ).showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text(
-                                            "Please fill all fields",
+                                            context.tr.pleaseFillAllFields,
                                           ),
                                           backgroundColor: Colors.red,
                                         ),
@@ -313,7 +317,9 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                       strokeWidth: 2,
                                     ),
                                   ),
-                                  orElse: () =>  Text(context.tr.send,),
+                                  orElse: () => Text(
+                                    context.tr.send,
+                                  ),
                                 ),
                               ),
                             ),

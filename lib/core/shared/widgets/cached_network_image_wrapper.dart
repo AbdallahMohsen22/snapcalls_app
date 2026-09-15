@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/theme/app_colors.dart';
 import 'package:snapcalls_app/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -35,9 +36,10 @@ class CachedNetworkImageWrapper extends StatelessWidget {
                 color: Colors.grey.shade400,
               ),
             )
-          : Image.asset(
-              AppImages.images.placeholder.path,
-              fit: BoxFit.cover,
+          : Icon(
+              Icons.person,
+              color: AppColors.primaryColor,
+              size: 24.sp,
             ),
     );
   }

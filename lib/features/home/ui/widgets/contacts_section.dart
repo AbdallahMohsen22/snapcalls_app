@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
@@ -50,6 +51,7 @@ class _ContactsSectionState extends State<ContactsSection> {
             ),
           ),
           loaded: (contacts) {
+            if (contacts.isEmpty) return const SizedBox.shrink();
             return Container(
               height: 95.h,
               alignment: Alignment.centerRight,
@@ -82,8 +84,11 @@ class _ContactsSectionState extends State<ContactsSection> {
 
   Widget _buildContactItem(BuildContext context, ContactModel contact) {
     return GestureDetector(
-      onTapDown: (details) {
-        //_showContactMenu(context, contact, details.globalPosition);
+      onTap: () {
+        context.pushNamed(contactDetailsPageRoute, arguments: contact);
+      },
+      onLongPressStart: (details) {
+        _showContactMenu(context, contact, details.globalPosition);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -167,7 +172,7 @@ class _ContactsSectionState extends State<ContactsSection> {
             children: [
               const Icon(Icons.videocam_outlined),
               SizedBox(width: 8.w),
-              const Text('اتصال فيديو فوري'),
+              Text(context.tr.instantVideoCall),
             ],
           ),
         ),
@@ -177,7 +182,7 @@ class _ContactsSectionState extends State<ContactsSection> {
             children: [
               const Icon(Icons.call_outlined),
               SizedBox(width: 8.w),
-              const Text('اتصال صوتي فوري'),
+              Text(context.tr.instantAudioCall),
             ],
           ),
         ),
@@ -187,7 +192,7 @@ class _ContactsSectionState extends State<ContactsSection> {
             children: [
               SvgPicture.asset(Assets.svgsInactiveScheduled, height: 20.h),
               SizedBox(width: 8.w),
-              const Text('جدولة مكالمة'),
+              Text(context.tr.scheduleCall),
             ],
           ),
         ),
@@ -208,6 +213,8 @@ class _ContactsSectionState extends State<ContactsSection> {
       } else {
         context.read<CallsCubit>().startCallSession(
           receiverId: contact.userId,
+          receiverName: contact.name,
+          receiverAvatar: contact.avatar,
           type: value == 'video' ? 'video' : 'audio',
         );
       }

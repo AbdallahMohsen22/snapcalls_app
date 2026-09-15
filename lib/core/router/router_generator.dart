@@ -12,13 +12,17 @@ import 'package:snapcalls_app/features/booking/ui/views/first_booking_view.dart'
 import 'package:snapcalls_app/features/booking/ui/views/second_step_booking_view.dart';
 import 'package:snapcalls_app/features/booking/ui/views/third_step_booking_view.dart';
 import 'package:snapcalls_app/features/emergency/ui/views/emergency_view.dart';
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
 import 'package:snapcalls_app/features/contacts/ui/views/add_contact_view.dart';
+import 'package:snapcalls_app/features/contacts/ui/views/contact_details_view.dart';
 import 'package:snapcalls_app/features/contacts/ui/views/user_profile_view.dart';
 import 'package:snapcalls_app/features/contacts/ui/views/merge_contact_view.dart';
 import 'package:snapcalls_app/features/chat/ui/views/chat_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/active_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/all_scheduled_calls_view.dart';
+import 'package:snapcalls_app/features/home/ui/views/all_users_view.dart';
 import 'package:snapcalls_app/features/groups/ui/views/groups_view.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/about_app_view.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/privacy_policy_view.dart';
@@ -28,6 +32,7 @@ import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
 import 'package:snapcalls_app/features/groups/ui/views/group_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/call_details_view.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:snapcalls_app/features/groups/data/models/start_group_call_response_model.dart';
 import 'package:snapcalls_app/features/settings/presentation/views/terms_and_conditions_view.dart';
@@ -155,12 +160,26 @@ class AppRouters {
       case scheduledPageRoute:
         return _buildRoute(const ScheduledView(), isIOS, settings);
 
+      case allScheduledCallsPageRoute:
+        return _buildRoute(const AllScheduledCallsView(), isIOS, settings);
+
+      case allUsersPageRoute:
+        return _buildRoute(const AllUsersView(), isIOS, settings);
+
       case scheduledCallDetailsPageRoute:
         return _buildRoute(
           BlocProvider(
             create: (context) => di<ScheduledCubit>(),
             child: const ScheduledCallDetailsView(),
           ),
+          isIOS,
+          settings,
+        );
+
+      case callDetailsPageRoute:
+        final call = settings.arguments as CallSessionResponseModel;
+        return _buildRoute(
+          CallDetailsView(call: call),
           isIOS,
           settings,
         );
@@ -205,6 +224,14 @@ class AppRouters {
 
       case userProfilePageRoute:
         return _buildRoute(const UserProfileView(), isIOS, settings);
+
+      case contactDetailsPageRoute:
+        final contact = settings.arguments as ContactModel;
+        return _buildRoute(
+          ContactDetailsView(contact: contact),
+          isIOS,
+          settings,
+        );
 
       case chatPageRoute:
         return _buildRoute(

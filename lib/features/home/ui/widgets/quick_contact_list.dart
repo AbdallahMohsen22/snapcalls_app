@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
@@ -53,25 +54,28 @@ class _QuickContactListState extends State<QuickContactList> {
             separatorBuilder: (context, index) => SizedBox(width: 8.w),
             itemBuilder: (context, index) {
               if (index == categories.length) {
-                return GestureDetector(
-                  onTap: () async {
-                    final result = await showDialog(
-                      context: context,
-                      builder: (context) => const AddSimpleContactDialog(),
-                    );
-                    if (result == true && mounted) {
-                      context.read<ContactsCubit>().getAllContacts(
-                        isRefresh: true,
+                return Tooltip(
+                  message: context.tr.addToContacts,
+                  child: GestureDetector(
+                    onTap: () async {
+                      final result = await showDialog(
+                        context: context,
+                        builder: (context) => const AddSimpleContactDialog(),
                       );
-                    }
-                  },
-                  child: Container(
-                    width: 40.w,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primaryColor),
-                      borderRadius: BorderRadius.circular(8.r),
+                      if (result == true && mounted) {
+                        context.read<ContactsCubit>().getAllContacts(
+                          isRefresh: true,
+                        );
+                      }
+                    },
+                    child: Container(
+                      width: 40.w,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.primaryColor),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: const Icon(Icons.add, color: AppColors.primaryColor),
                     ),
-                    child: const Icon(Icons.add, color: AppColors.primaryColor),
                   ),
                 );
               }

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart' hide UserModel;
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/services/agora_service.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_state.dart';
@@ -190,6 +191,7 @@ class _VideoCallViewState extends State<VideoCallView>
                 children: [
                   _buildBackground(),
                   _buildVideoViews(),
+                  _buildScrimGradients(),
                   _buildOverlayControls(),
                 ],
               );
@@ -223,6 +225,44 @@ class _VideoCallViewState extends State<VideoCallView>
     );
   }
 
+  /// Soft top/bottom gradients so the name, timer and control bar stay
+  /// legible over any video feed or background photo.
+  Widget _buildScrimGradients() {
+    return IgnorePointer(
+      child: Column(
+        children: [
+          Container(
+            height: 180.h,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withValues(alpha: 0.55),
+                  Colors.black.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+          const Spacer(),
+          Container(
+            height: 220.h,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  Colors.black.withValues(alpha: 0.55),
+                  Colors.black.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildVideoViews() {
     final agoraService = AgoraService();
     if (!widget.isVideoCall) return const SizedBox.shrink();
@@ -230,13 +270,10 @@ class _VideoCallViewState extends State<VideoCallView>
     return Stack(
       fit: StackFit.expand,
       children: [
-        // Remote video (full screen)
-        if (_remoteUids.isNotEmpty)
-          _buildRemoteVideo(_remoteUids.first)
-        else
-          const Center(
-            child: CircularProgressIndicator(color: Colors.white),
-          ),
+        // Remote video (full screen). While no one has joined yet, the
+        // pulsing avatar overlay already communicates "connecting" — no
+        // need for a second, competing spinner here.
+        if (_remoteUids.isNotEmpty) _buildRemoteVideo(_remoteUids.first),
 
         // Local video (small overlay)
         if (agoraService.isVideoEnabled)
@@ -244,12 +281,19 @@ class _VideoCallViewState extends State<VideoCallView>
             top: 50.h,
             right: 20.w,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(18.r),
               child: Container(
                 width: 100.w,
                 height: 150.h,
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white24, width: 1),
+                  border: Border.all(color: Colors.white24, width: 1.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
                 child: _buildLocalVideo(),
               ),
@@ -298,34 +342,49 @@ class _VideoCallViewState extends State<VideoCallView>
 
   Widget _buildUserInfo() {
     final otherParty = _getOtherParty();
-    final name = otherParty?.name ?? 'User';
+    final name = otherParty?.name.trim();
     final avatar = otherParty?.avatar ?? '';
+    final isConnecting = _remoteUids.isEmpty;
 
     return Column(
       children: [
-        if (!widget.isVideoCall || _remoteUids.isEmpty) ...[
+        if (!widget.isVideoCall || isConnecting) ...[
           _buildPulseAvatar(avatar),
           SizedBox(height: 24.h),
         ],
         Text(
-          name,
+          (name == null || name.isEmpty) ? context.tr.defaultUserName : name,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: Colors.white,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
+            fontSize: 26.sp,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.3,
           ),
         ),
         SizedBox(height: 8.h),
-        Text(
-          _remoteUids.isEmpty
-              ? 'Connecting...'
-              : _formatDuration(_callDuration),
-          style: TextStyle(
-            color: Colors.white70,
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w400,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (!isConnecting) ...[
+              Icon(
+                widget.isVideoCall ? Icons.videocam_rounded : Icons.call_rounded,
+                color: Colors.white70,
+                size: 14.sp,
+              ),
+              SizedBox(width: 6.w),
+            ],
+            Text(
+              isConnecting ? context.tr.connecting : _formatDuration(_callDuration),
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -388,79 +447,99 @@ class _VideoCallViewState extends State<VideoCallView>
   Widget _buildActionButtons() {
     final agoraService = AgoraService();
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
       margin: EdgeInsets.symmetric(horizontal: 7.w),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(40.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _buildCircleButton(
-            icon: agoraService.isMuted ? Icons.mic_off : Icons.mic,
+            icon: agoraService.isMuted
+                ? Icons.mic_off_rounded
+                : Icons.mic_rounded,
             onPressed: _agoraCallCubit.toggleMute,
-            isActive: !agoraService.isMuted,
+            isToggledOn: agoraService.isMuted,
+            tooltip: agoraService.isMuted ? context.tr.unmuteAudio : context.tr.muteAudio,
           ),
           if (widget.isVideoCall)
             _buildCircleButton(
               icon: agoraService.isVideoEnabled
-                  ? Icons.videocam
-                  : Icons.videocam_off,
+                  ? Icons.videocam_rounded
+                  : Icons.videocam_off_rounded,
               onPressed: _agoraCallCubit.toggleVideo,
-              isActive: agoraService.isVideoEnabled,
+              isToggledOn: !agoraService.isVideoEnabled,
+              tooltip: agoraService.isVideoEnabled
+                  ? context.tr.turnOffCamera
+                  : context.tr.turnOnCamera,
             ),
           if (widget.isVideoCall)
             _buildCircleButton(
-              icon: Icons.flip_camera_ios,
+              icon: Icons.flip_camera_ios_rounded,
               onPressed: _agoraCallCubit.switchCamera,
+              tooltip: context.tr.switchCameraTooltip,
             ),
           _buildCircleButton(
             icon: agoraService.isSpeakerEnabled
-                ? Icons.volume_up
-                : Icons.volume_down,
+                ? Icons.volume_up_rounded
+                : Icons.volume_down_rounded,
             onPressed: _agoraCallCubit.toggleSpeaker,
-            isActive: agoraService.isSpeakerEnabled,
+            tooltip: agoraService.isSpeakerEnabled
+                ? context.tr.turnOffSpeaker
+                : context.tr.turnOnSpeaker,
           ),
           _buildCircleButton(
-            icon: Icons.call_end,
+            icon: Icons.call_end_rounded,
             onPressed: _endCall,
-            color: Colors.redAccent,
-            isEndCall: true,
+            color: AppColors.errorColor,
+            size: 62.r,
+            tooltip: context.tr.endCallTooltip,
           ),
         ],
       ),
     );
   }
 
+  /// [isToggledOn] flips the button to a filled white "on" look — the same
+  /// pattern used by most call apps for mic/camera mute state — instead of
+  /// tinting it red, which reads as an error rather than a neutral toggle.
   Widget _buildCircleButton({
     required IconData icon,
     required VoidCallback onPressed,
-    bool isActive = true,
+    required String tooltip,
+    bool isToggledOn = false,
     Color? color,
-    bool isEndCall = false,
+    double? size,
   }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(30.r),
-        child: Container(
-          width: 56.r,
-          height: 56.r,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color:
-                color ??
-                (isActive
-                    ? Colors.white.withValues(alpha: 0.2)
-                    : Colors.red.withValues(alpha: 0.5)),
-          ),
-          child: Icon(
-            icon,
-            color: Colors.white,
-            size: 26.r,
+    final diameter = size ?? 54.r;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(diameter),
+          child: Container(
+            width: diameter,
+            height: diameter,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color:
+                  color ??
+                  (isToggledOn
+                      ? Colors.white
+                      : Colors.white.withValues(alpha: 0.18)),
+            ),
+            child: Icon(
+              icon,
+              color: (color == null && isToggledOn)
+                  ? Colors.black87
+                  : Colors.white,
+              size: 26.r,
+            ),
           ),
         ),
       ),

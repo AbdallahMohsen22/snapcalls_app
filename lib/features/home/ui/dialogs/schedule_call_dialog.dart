@@ -3,15 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
-import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
 class ScheduleCallDialog extends StatefulWidget {
-
   const ScheduleCallDialog({
-    required this.receiverId, super.key,
+    required this.receiverId,
+    super.key,
   });
   final int receiverId;
 
@@ -86,8 +86,8 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
         _durationController.text.isEmpty ||
         _reasonController.text.isEmpty) {
       context.defaultSnackBar(
-        title: S.of(context).error,
-        description: S.of(context).pleaseFillAllFields,
+        title: context.tr.error,
+        description: context.tr.pleaseFillAllFields,
         type: ToastificationType.error,
       );
       return;
@@ -96,8 +96,8 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
     final callDateTime = _formatDateTimeForServer();
     if (callDateTime.isEmpty) {
       context.defaultSnackBar(
-        title: S.of(context).error,
-        description: 'Please select both date and time',
+        title: context.tr.error,
+        description: context.tr.pleaseFillAllFields,
         type: ToastificationType.error,
       );
       return;
@@ -106,8 +106,8 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
     final durationMinutes = int.tryParse(_durationController.text);
     if (durationMinutes == null || durationMinutes <= 0) {
       context.defaultSnackBar(
-        title: S.of(context).error,
-        description: 'Please enter a valid duration',
+        title: context.tr.error,
+        description: context.tr.pleaseFillAllFields,
         type: ToastificationType.error,
       );
       return;
@@ -128,240 +128,139 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
   Widget build(BuildContext context) {
     return BlocListener<ScheduledCubit, ScheduledState>(
       listener: (context, state) {
-        state.when(
-          initial: () {},
-          loading: () {},
-          loaded: (scheduledCalls, hasReachedMax, currentPage) {},
-          error: (message) {},
-          addScheduleInitial: () {},
-          addScheduleLoading: () {},
+        state.maybeWhen(
           addScheduleSuccess: (response) {
             context.defaultSnackBar(
-              title: S.of(context).ErrorHandler_success,
-              description: 'Call scheduled successfully',
+              title: context.tr.ErrorHandler_success,
+              description: context.tr.scheduleCall,
               type: ToastificationType.success,
             );
             Navigator.pop(context, true);
           },
           addScheduleError: (message) {
             context.defaultSnackBar(
-              title: S.of(context).error,
+              title: context.tr.error,
               description: message,
               type: ToastificationType.error,
             );
           },
-          acceptCallLoading: () {},
-          acceptCallSuccess: () {},
-          acceptCallError: (message) {},
-          rejectCallLoading: () {},
-          rejectCallSuccess: () {},
-          rejectCallError: (message) {},
-          updateDurationLoading: () {},
-          updateDurationSuccess: () {},
-          updateDurationError: (message) {},
-          cancelCallLoading: () {},
-          cancelCallSuccess: () {},
-          cancelCallError: (message) {},
-          getCallDetailsLoading: () {},
-          getCallDetailsSuccess: (call) {},
-          getCallDetailsError: (message) {},
-          calendarLoading: () {},
-          calendarSuccess: (calendar) {},
-          calendarError: (message) {},
+          orElse: () {},
         );
       },
-      child: Dialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
-        child: Padding(
-          padding: EdgeInsets.all(20.r),
-          child: SingleChildScrollView(
+      child: BlocBuilder<ScheduledCubit, ScheduledState>(
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            addScheduleLoading: () => true,
+            orElse: () => false,
+          );
+
+          return AppDialog(
+            title: context.tr.scheduleCall,
+            icon: Icon(Icons.event_available_outlined, color: AppColors.primaryColor, size: 20.r),
+            actions: AppDialogActions(
+              confirmLabel: context.tr.confirm,
+              onConfirm: isLoading ? null : _scheduleCall,
+              cancelLabel: context.tr.cancel,
+              onCancel: isLoading ? null : () => Navigator.pop(context),
+              isLoading: isLoading,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  S.of(context).scheduleCall,
-                  style: TextStyle(
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primaryColor,
-                  ),
-                ),
-                SizedBox(height: 20.h),
-
-                // Toggle Buttons
+                // Call type toggle
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildTypeButton("فيديو", 2),
+                    Expanded(child: _buildTypeButton(context.tr.voiceCall, 1)),
                     SizedBox(width: 8.w),
-                    _buildTypeButton("مكالمة صوتية", 1),
+                    Expanded(child: _buildTypeButton(context.tr.video, 2)),
                   ],
                 ),
-                SizedBox(height: 20.h),
+                SizedBox(height: 16.h),
 
-                // Time Field
-                GestureDetector(
-                  onTap: _pickTime,
-                  child: AbsorbPointer(
-                    child: CustomFormField(
-                      controller: _timeController,
-                      hintText: "الوقت",
-                      fillColor: Colors.white,
-                      borderColor: Colors.grey.shade400,
-                      suffixIcon: const Icon(Icons.access_time, color: Colors.grey),
-                      stream: const Stream.empty(),
-                      onChanged: (v) {},
+                Tooltip(
+                  message: context.tr.time,
+                  child: GestureDetector(
+                    onTap: _pickTime,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        controller: _timeController,
+                        hintText: context.tr.time,
+                        suffixIcon: Icon(Icons.access_time, color: AppColors.grey.shade400),
+                        stream: const Stream.empty(),
+                        onChanged: (v) {},
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(height: 12.h),
 
-                // Date Field
-                GestureDetector(
-                  onTap: _pickDate,
-                  child: AbsorbPointer(
-                    child: CustomFormField(
-                      controller: _dateController,
-                      hintText: "التاريخ",
-                      fillColor: Colors.white,
-                      borderColor: Colors.grey.shade400,
-                      suffixIcon: const Icon(Icons.calendar_today_outlined, color: Colors.grey),
-                      stream: const Stream.empty(),
-                      onChanged: (v) {},
+                Tooltip(
+                  message: context.tr.date,
+                  child: GestureDetector(
+                    onTap: _pickDate,
+                    child: AbsorbPointer(
+                      child: CustomFormField(
+                        controller: _dateController,
+                        hintText: context.tr.date,
+                        suffixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.grey.shade400),
+                        stream: const Stream.empty(),
+                        onChanged: (v) {},
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(height: 12.h),
 
-                // Duration Field
                 CustomFormField(
                   controller: _durationController,
-                  hintText: "مدة المكالمة",
-                  fillColor: Colors.white,
-                  borderColor: Colors.grey.shade400,
-                  suffixIcon: const Icon(Icons.timer_outlined, color: Colors.grey),
+                  hintText: context.tr.callDuration,
+                  suffixIcon: Icon(Icons.timer_outlined, color: AppColors.grey.shade400),
                   keyboardType: TextInputType.number,
                   stream: const Stream.empty(),
                   onChanged: (v) {},
                 ),
                 SizedBox(height: 12.h),
 
-                // Reason Field
-                Container(
-                  height: 120.h,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey.shade400),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: TextField(
-                    controller: _reasonController,
-                    textAlign: TextAlign.right,
-                    maxLines: 5,
-                    decoration: InputDecoration(
-                      hintText: "سبب الاتصال",
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                      hintStyle: TextStyle(color: Colors.grey.shade300),
-                    ),
-                  ),
-                ),
-
-                SizedBox(height: 20.h),
-                BlocBuilder<ScheduledCubit, ScheduledState>(
-                  builder: (context, state) {
-                    final isLoading = state.maybeWhen(
-                      addScheduleLoading: () => true,
-                      orElse: () => false,
-                    );
-
-                    return Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: isLoading ? null : _scheduleCall,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primaryColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              padding: EdgeInsets.symmetric(vertical: 12.h),
-                            ),
-                            child: isLoading
-                                ? SizedBox(
-                                    height: 20.h,
-                                    width: 20.w,
-                                    child: const CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(
-                                    "تأكيد",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                          ),
-                        ),
-                        SizedBox(width: 12.w),
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: isLoading
-                                ? null
-                                : () => Navigator.pop(context),
-                            style: OutlinedButton.styleFrom(
-                              side: BorderSide(color: Colors.grey.shade300),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              padding: EdgeInsets.symmetric(vertical: 12.h),
-                            ),
-                            child: Text(
-                              "الغاء",
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 14.sp,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                CustomFormField(
+                  controller: _reasonController,
+                  hintText: context.tr.reasonForCall,
+                  maxLines: 4,
+                  stream: const Stream.empty(),
+                  onChanged: (v) {},
                 ),
               ],
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 
   Widget _buildTypeButton(String label, int index) {
     final isSelected = selectedType == index;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedType = index;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryColor : Colors.white,
-          border: Border.all(color: AppColors.primaryColor),
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? Colors.white : AppColors.primaryColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 12.sp,
+    return Tooltip(
+      message: label,
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            selectedType = index;
+          });
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.primaryColor : AppColors.primaryWhite,
+            border: Border.all(color: isSelected ? AppColors.primaryColor : AppColors.grey.shade300),
+            borderRadius: BorderRadius.circular(Dimensions.r12),
+          ),
+          child: Text(
+            label,
+            style: CustomTextStyle.kTextStyleF13.copyWith(
+              color: isSelected ? AppColors.primaryWhite : AppColors.primaryColor,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),

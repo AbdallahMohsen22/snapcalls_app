@@ -1,88 +1,52 @@
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/extensions/localization_extension.dart';
-import 'package:snapcalls_app/core/helpers/spacing.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 
-class ServiceNotesDialog extends StatelessWidget {
+class ServiceNotesDialog extends StatefulWidget {
   const ServiceNotesDialog({super.key});
 
   @override
+  State<ServiceNotesDialog> createState() => _ServiceNotesDialogState();
+}
+
+class _ServiceNotesDialogState extends State<ServiceNotesDialog> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
+    return AppDialog(
+      title: 'حدد بيانات مركبتك',
+      icon: Icon(Icons.directions_car_filled_outlined, color: AppColors.primaryColor, size: 20.r),
+      actions: AppDialogActions(
+        confirmLabel: context.tr.confirm,
+        onConfirm: () => Navigator.pop(context, _controller.text.trim()),
+        cancelLabel: context.tr.cancel,
+        onCancel: () => Navigator.pop(context),
       ),
-      backgroundColor: Colors.white,
-      child: Padding(
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Title
-            Text(
-              'حدد بيانات مركبتك',
-              textAlign: TextAlign.center,
-              style: CustomTextStyle.kTextStyleF14.copyWith(
-                color: AppColors.primaryColor,
-                fontWeight: FontWeight.w700,
-                fontSize: Dimensions.f16,
-              ),
-            ),
-            hGap15,
-
-            // Subtitle
-            Text(
-              'اكتب الخدمة المطلوبة',
-              style: CustomTextStyle.kTextStyleF14.copyWith(
-                color: AppColors.greyColor,
-              ),
-            ),
-            hGap10,
-
-            // Large Text Input Field
-            CustomFormField(
-              maxLines: 5,
-              stream: const Stream.empty(),
-              onChanged: (name) {},
-              label: '-',
-              keyboardType: TextInputType.name,
-              nextAction: TextInputAction.next,
-            ),
-            hGap30,
-
-            // Action Buttons Row
-            Row(
-              children: [
-                Expanded(
-                  child: CustomBtn(
-                    label: 'تأكيد',
-                    textStyle: CustomTextStyle.kTextStyleF14.copyWith(
-                      color: AppColors.primaryWhite,
-                    ),
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                ),
-
-                horizontalSpace(16),
-                Expanded(
-                  child: CustomButton(
-                    stream: const Stream.empty(),
-                    condition: true,
-                    label: 'الغاء',
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            'اكتب الخدمة المطلوبة',
+            style: CustomTextStyle.kTextStyleF14.copyWith(color: AppColors.grey.shade400),
+          ),
+          SizedBox(height: 10.h),
+          CustomFormField(
+            controller: _controller,
+            maxLines: 5,
+            hintText: context.tr.notes,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+          ),
+        ],
       ),
     );
   }

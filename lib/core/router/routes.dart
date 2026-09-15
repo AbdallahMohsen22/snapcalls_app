@@ -43,13 +43,17 @@ const String addContactPageRoute = '/addContact';
 const String mergeContactPageRoute = '/mergeContact';
 const String scheduledPageRoute = '/scheduled';
 const String scheduledCallDetailsPageRoute = '/scheduledCallDetails';
+const String allScheduledCallsPageRoute = '/allScheduledCalls';
+const String allUsersPageRoute = '/allUsers';
 const String callsPageRoute = '/calls';
 const String activeCallPageRoute = '/activeCall';
 const String videoCallPageRoute = '/videoCall';
 const String groupCallPageRoute = '/groupCall';
 const String userProfilePageRoute = '/userProfile';
+const String contactDetailsPageRoute = '/contactDetails';
 const String chatPageRoute = '/chat';
 const String groupsPageRoute = '/groups';
+const String callDetailsPageRoute = '/callDetails';
 
 /// Category Products Routes
 const String categoriesPageRoute = '/categoriesView';

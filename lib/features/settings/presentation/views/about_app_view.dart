@@ -1,4 +1,5 @@
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,9 +55,7 @@ class AboutAppView extends StatelessWidget {
                         final String? message = lang == "ar"
                             ? data.ourMessageAr
                             : data.ourMessageEn;
-                        final String title = lang == "ar"
-                            ? "عن التطبيق"
-                            : "About App";
+                        final String title = context.tr.about_app;
 
                         return Column(
                           children: [

@@ -30,6 +30,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       );
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to load groups. Please try again.';
@@ -70,6 +71,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to add group. Please try again.';
@@ -87,6 +89,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       emit(GroupsState.getGroupSuccess(group: response));
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to load group. Please try again.';
@@ -104,6 +107,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       emit(const GroupsState.deleteGroupSuccess());
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to delete group. Please try again.';
@@ -129,6 +133,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to add member. Please try again.';
@@ -152,6 +157,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       emit(const GroupsState.removeMemberSuccess());
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to remove member. Please try again.';
@@ -169,12 +175,15 @@ class GroupsCubit extends Cubit<GroupsState> {
       emit(GroupsState.startGroupCallSuccess(response: response));
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to start call. Please try again.';
       emit(GroupsState.startGroupCallError(message: errorMessage));
+      await getAllGroups(isRefresh: true);
     } catch (e) {
       emit(GroupsState.startGroupCallError(message: e.toString()));
+      await getAllGroups(isRefresh: true);
     }
   }
 
@@ -187,6 +196,7 @@ class GroupsCubit extends Cubit<GroupsState> {
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
       final errorMessage =
+          e.response?.data?['error'] ??
           e.response?.data?['message'] ??
           e.message ??
           'Failed to end call. Please try again.';

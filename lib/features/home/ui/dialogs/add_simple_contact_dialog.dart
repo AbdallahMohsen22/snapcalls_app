@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
     as contacts_state;
@@ -49,15 +50,15 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
         state.maybeWhen(
           addContactSuccess: (response) {
             context.defaultSnackBar(
-              title: "نجاح",
-              description: "تم إضافة جهة الاتصال بنجاح",
+              title: context.tr.ErrorHandler_success,
+              description: context.tr.contactAddedSuccessfully,
               type: ToastificationType.success,
             );
             Navigator.pop(context, true);
           },
           addContactError: (message) {
             context.defaultSnackBar(
-              title: "خطأ",
+              title: context.tr.error,
               description: message,
               type: ToastificationType.error,
             );
@@ -65,101 +66,46 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
           orElse: () {},
         );
       },
-      child: Dialog(
-        backgroundColor: Colors.white,
-        insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
-        ),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(20.r),
+      child: BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            addContactLoading: () => true,
+            orElse: () => false,
+          );
+
+          return AppDialog(
+            title: context.tr.addToContacts,
+            icon: Icon(Icons.person_add_alt_1, color: AppColors.primaryColor, size: 20.r),
+            actions: AppDialogActions(
+              confirmLabel: context.tr.save,
+              onConfirm: isLoading ? null : _saveContact,
+              cancelLabel: context.tr.cancel,
+              onCancel: isLoading ? null : () => Navigator.pop(context),
+              isLoading: isLoading,
+            ),
             child: Form(
               key: _formKey,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "اضف الى جهات اتصالك",
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                      BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
-                        builder: (context, state) {
-                          final isLoading = state.maybeWhen(
-                            addContactLoading: () => true,
-                            orElse: () => false,
-                          );
-                          return ElevatedButton(
-                            onPressed: isLoading ? null : _saveContact,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primaryColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8.r),
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 24.w,
-                                vertical: 8.h,
-                              ),
-                              minimumSize: Size(50.w, 36.h),
-                            ),
-                            child: isLoading
-                                ? SizedBox(
-                                    width: 20.w,
-                                    height: 20.w,
-                                    child: const CircularProgressIndicator(
-                                      color: Colors.white,
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(
-                                    "حفظ",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 30.h),
-                  _buildLabel("الاسم الاول"),
+                  AppFieldLabel(context.tr.firstName),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _firstNameController,
-                    hintText: "الاسم الاول",
-                    fillColor: Colors.white,
-                    borderColor: Colors.grey.shade300,
-                    validator: (v) => v!.isEmpty ? "مطلوب" : null,
+                    hintText: context.tr.firstName,
+                    validator: (v) => v!.isEmpty ? context.tr.firstName : null,
                   ),
                   SizedBox(height: 16.h),
-                  _buildLabel("الاسم الاخير"),
+                  AppFieldLabel(context.tr.lastName),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _lastNameController,
-                    hintText: "الاسم الاخير",
-                    fillColor: Colors.white,
-                    borderColor: Colors.grey.shade300,
-                    validator: (v) => v!.isEmpty ? "مطلوب" : null,
+                    hintText: context.tr.lastName,
+                    validator: (v) => v!.isEmpty ? context.tr.lastName : null,
                   ),
-                  Text(
-                    "رقم الجوال",
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w400,
-                      color: const Color.fromARGB(255, 176, 176, 176),
-                    ),
-                  ),
+                  SizedBox(height: 16.h),
+                  AppFieldLabel(context.tr.phoneNumber),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _phoneController,
@@ -173,68 +119,17 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
                       },
                       textStyle: CustomTextStyle.kTextStyleF12,
                     ),
-                    validator: (v) => v!.isEmpty ? "مطلوب" : null,
+                    validator: (v) => v!.isEmpty ? context.tr.phoneNumber : null,
                   ),
-                  SizedBox(height: 20.h),
+                  SizedBox(height: 16.h),
                   Row(
                     children: [
-                      const Icon(Icons.keyboard_arrow_up, color: Colors.grey),
-                      CircleAvatar(
-                        backgroundImage: const NetworkImage(
-                          "https://i.pravatar.cc/150?img=12",
-                        ),
-                        radius: 16.r,
-                      ),
-                      SizedBox(width: 12.w),
-                      Text(
-                        "حفظ الى الجهاز و حساب جوجل",
-                        style: TextStyle(color: Colors.grey, fontSize: 14.sp),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 30.h),
-                  Row(
-                    children: [
+                      Icon(Icons.info_outline, size: 16.r, color: AppColors.grey.shade400),
+                      SizedBox(width: 8.w),
                       Expanded(
-                        flex: 2,
-                        child: OutlinedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primaryColor,
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                          ),
-                          child: Text(
-                            "دمج مع اتصال سابق",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14.sp,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () {},
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            side: BorderSide(color: Colors.grey.shade400),
-                          ),
-                          child: Text(
-                            "المزيد",
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14.sp,
-                            ),
-                          ),
+                        child: Text(
+                          context.tr.contactInformation,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.grey.shade400),
                         ),
                       ),
                     ],
@@ -242,18 +137,8 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
                 ],
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLabel(String text) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Text(
-        text,
-        style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+          );
+        },
       ),
     );
   }

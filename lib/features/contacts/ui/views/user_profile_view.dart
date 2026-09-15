@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/router/routes.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
@@ -179,7 +180,7 @@ class UserProfileView extends StatelessWidget {
 
           SizedBox(height: 60.h),
           Text(
-            user?.name ?? "اسم المستخدم",
+            user?.name ?? context.tr.userNamePlaceholder,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
@@ -187,7 +188,7 @@ class UserProfileView extends StatelessWidget {
             ),
           ),
           Text(
-            user?.bio ?? "لا يوجد وصف",
+            user?.bio ?? context.tr.noBioAvailable,
             style: TextStyle(fontSize: 14.sp, color: Colors.grey),
           ),
 
@@ -206,7 +207,7 @@ class UserProfileView extends StatelessWidget {
                     if (user?.id != null) {
                       context.read<ChatCubit>().createChat(
                         participantIds: [user!.id],
-                        description: "شات خاص",
+                        description: context.tr.privateChatDescription,
                       );
                     }
                   },
@@ -227,7 +228,7 @@ class UserProfileView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    "تفاصيل المكالمة",
+                    context.tr.callDetails,
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
@@ -245,20 +246,20 @@ class UserProfileView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        _buildDetailRow("الحالة", callSession.status),
+                        _buildDetailRow(context.tr.statusLabel, callSession.status),
                         _buildDetailRow(
-                          "وقت البدء",
+                          context.tr.startTime,
                           callSession.session?.startTime?.toString() ??
-                              "غير معروف",
+                              context.tr.unknownValue,
                         ),
                         _buildDetailRow(
-                          "وقت الانتهاء",
+                          context.tr.endTime,
                           callSession.session?.endedAt?.toString() ??
-                              "غير معروف",
+                              context.tr.unknownValue,
                         ),
                         _buildDetailRow(
-                          "المدة",
-                          "${callSession.durationSeconds ?? 0} ثانية",
+                          context.tr.callDuration,
+                          "${callSession.durationSeconds ?? 0} ${context.tr.secondsUnit}",
                         ),
                       ],
                     ),

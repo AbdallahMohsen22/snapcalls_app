@@ -184,6 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "about_app_description": MessageLookupByLibrary.simpleMessage(
       "\"Taskora Provider\" är en omfattande app som kopplar dig med ett brett utbud av professionella hem- och tekniska tjänsteleverantörer, allt med lätthet och bekvämlighet. Oavsett om du behöver en rörmokare, en apparattekniker, en elektronikexpert eller någon annan tjänst, erbjuder appen ett flexibelt och säkert sätt att boka rätt tjänst vid din önskade tid. Ragha Provider syftar till att förenkla ditt dagliga liv med sitt användarvänliga gränssnitt, transparenta leverantörsbetyg och uppdateringar av orderstatus i realtid.",
     ),
+    "accept": MessageLookupByLibrary.simpleMessage("Acceptera"),
     "account_settings": MessageLookupByLibrary.simpleMessage(
       "Kontoinställningar",
     ),
@@ -217,6 +218,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "alerts": MessageLookupByLibrary.simpleMessage("Varningar"),
     "all": MessageLookupByLibrary.simpleMessage("Alla"),
+    "allScheduledCalls": MessageLookupByLibrary.simpleMessage(
+      "Alla schemalagda samtal",
+    ),
+    "allUsers": MessageLookupByLibrary.simpleMessage("Alla Användare"),
     "almostDoneContinueFillingOutTheInformation":
         MessageLookupByLibrary.simpleMessage(
           "Nästan klart. Fortsätt fylla i informationen",
@@ -238,8 +243,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "are_you_sure_exit": MessageLookupByLibrary.simpleMessage(
       "Är du säker på att du vill avsluta?",
     ),
+    "attachDocument": MessageLookupByLibrary.simpleMessage("Dokument"),
+    "attachFile": MessageLookupByLibrary.simpleMessage("Bifoga fil"),
     "auction": MessageLookupByLibrary.simpleMessage("Auktion"),
     "auctions": MessageLookupByLibrary.simpleMessage("Auktioner"),
+    "audioType": MessageLookupByLibrary.simpleMessage("Ljud"),
     "awayFromYourLocation": m2,
     "back": MessageLookupByLibrary.simpleMessage("Tillbaka"),
     "bad": MessageLookupByLibrary.simpleMessage("Dålig"),
@@ -274,11 +282,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "cableTV": MessageLookupByLibrary.simpleMessage("Kabel-TV"),
     "cafeteria": MessageLookupByLibrary.simpleMessage("Kafeteria"),
     "call": MessageLookupByLibrary.simpleMessage("Ring"),
+    "callDetails": MessageLookupByLibrary.simpleMessage("Samtalsdetaljer"),
     "callDuration": MessageLookupByLibrary.simpleMessage("Samtalslängd"),
+    "callErrorMissingId": MessageLookupByLibrary.simpleMessage(
+      "Fel: inget samtals-id angavs",
+    ),
+    "callInformation": MessageLookupByLibrary.simpleMessage(
+      "Samtalsinformation",
+    ),
+    "callNotAnswered": MessageLookupByLibrary.simpleMessage("Inget svar"),
     "callNow": MessageLookupByLibrary.simpleMessage("Ring nu"),
     "callNowOnWhatsapp": MessageLookupByLibrary.simpleMessage(
       "Ring nu på Whatsapp",
     ),
+    "callReasonNotSpecified": MessageLookupByLibrary.simpleMessage(
+      "Ingen anledning angiven",
+    ),
+    "callStatusAccepted": MessageLookupByLibrary.simpleMessage("Accepterad"),
+    "callStatusCancelled": MessageLookupByLibrary.simpleMessage("Avbruten"),
+    "callStatusCompleted": MessageLookupByLibrary.simpleMessage("Slutförd"),
+    "callStatusEnded": MessageLookupByLibrary.simpleMessage("Avslutad"),
+    "callStatusPending": MessageLookupByLibrary.simpleMessage("Väntande"),
+    "callStatusRejected": MessageLookupByLibrary.simpleMessage("Avvisad"),
+    "callTypeLabel": MessageLookupByLibrary.simpleMessage("Samtalstyp"),
+    "callerLabel": MessageLookupByLibrary.simpleMessage("Uppringare"),
     "calls": MessageLookupByLibrary.simpleMessage("Samtal"),
     "cancel": MessageLookupByLibrary.simpleMessage("Avbryt"),
     "carChargingStations": MessageLookupByLibrary.simpleMessage(
@@ -344,11 +371,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Bekräfta nytt lösenord",
     ),
+    "connecting": MessageLookupByLibrary.simpleMessage("Ansluter..."),
     "constructionCompanies": MessageLookupByLibrary.simpleMessage(
       "Byggföretag",
     ),
     "contactAddedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Kontakten lades till framgångsrikt",
+    ),
+    "contactDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Kontaktdetaljer",
     ),
     "contactInformation": MessageLookupByLibrary.simpleMessage(
       "Kontaktinformation",
@@ -358,6 +389,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fortsätt som gäst",
     ),
     "continueBtn": MessageLookupByLibrary.simpleMessage("Fortsätt"),
+    "couldNotLoadImage": MessageLookupByLibrary.simpleMessage(
+      "Kunde inte läsa in bilden",
+    ),
     "coupon_code": MessageLookupByLibrary.simpleMessage("Lägg till kupongkod"),
     "createAd": MessageLookupByLibrary.simpleMessage("Skapa annons"),
     "createAdFormIndividuals": MessageLookupByLibrary.simpleMessage(
@@ -372,6 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cvv_code": MessageLookupByLibrary.simpleMessage("CVV-kod"),
     "data_review": MessageLookupByLibrary.simpleMessage("Dataöversyn"),
     "date": MessageLookupByLibrary.simpleMessage("Datum"),
+    "defaultUserName": MessageLookupByLibrary.simpleMessage("Användare"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Ta bort konto"),
     "deleteAd": MessageLookupByLibrary.simpleMessage("Ta bort annons"),
     "didntReceiveTheVerificationCoderesendTheVerificationCode":
@@ -394,6 +429,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "E-post eller mobilnummer",
     ),
     "emergency_services": MessageLookupByLibrary.simpleMessage("Akutservice"),
+    "emojis": MessageLookupByLibrary.simpleMessage("Emojier"),
+    "endCallTooltip": MessageLookupByLibrary.simpleMessage("Avsluta samtal"),
+    "endTime": MessageLookupByLibrary.simpleMessage("Sluttid"),
     "end_date": MessageLookupByLibrary.simpleMessage("Slutdatum"),
     "end_time": MessageLookupByLibrary.simpleMessage("Sluttid"),
     "energyEfficientAppliances": MessageLookupByLibrary.simpleMessage(
@@ -566,6 +604,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Grön byggcertifiering (LEED, ENERGY STAR)",
     ),
     "groups": MessageLookupByLibrary.simpleMessage("Grupper"),
+    "guestLabel": MessageLookupByLibrary.simpleMessage("Gäst"),
     "gymFitnessCenter": MessageLookupByLibrary.simpleMessage(
       "Gym/Fitnesscenter",
     ),
@@ -590,6 +629,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "indoorPool": MessageLookupByLibrary.simpleMessage("Inomhuspool"),
     "instagram": MessageLookupByLibrary.simpleMessage("Instagram"),
+    "instantAudioCall": MessageLookupByLibrary.simpleMessage(
+      "Direkt röstsamtal",
+    ),
+    "instantCallLabel": MessageLookupByLibrary.simpleMessage("Direktsamtal"),
+    "instantVideoCall": MessageLookupByLibrary.simpleMessage(
+      "Direkt videosamtal",
+    ),
     "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
     "join": MessageLookupByLibrary.simpleMessage("Gå med"),
@@ -623,12 +669,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "mentionAreaSize": MessageLookupByLibrary.simpleMessage(
       "Nämn detaljer som område/storlek",
     ),
+    "minutesUnit": MessageLookupByLibrary.simpleMessage("min"),
     "modernKitchen": MessageLookupByLibrary.simpleMessage("Modert kök"),
     "month": MessageLookupByLibrary.simpleMessage("Månad"),
     "more": MessageLookupByLibrary.simpleMessage("Mer"),
+    "muteAudio": MessageLookupByLibrary.simpleMessage("Stäng av mikrofon"),
     "myAds": MessageLookupByLibrary.simpleMessage("Mina annonser"),
     "name": MessageLookupByLibrary.simpleMessage("Namn"),
     "newAds": MessageLookupByLibrary.simpleMessage("Nya annonser"),
+    "newNotification": MessageLookupByLibrary.simpleMessage("Ny avisering"),
     "newPassword": MessageLookupByLibrary.simpleMessage("Nytt lösenord"),
     "newPasswordConfirmation": MessageLookupByLibrary.simpleMessage(
       "Bekräfta nytt lösenord",
@@ -639,9 +688,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "noBioAvailable": MessageLookupByLibrary.simpleMessage(
       "Ingen biografi tillgänglig för denna användare",
     ),
+    "noCallsYet": MessageLookupByLibrary.simpleMessage("Inga samtal än"),
+    "noMessagesYetStartConversation": MessageLookupByLibrary.simpleMessage(
+      "Inga meddelanden än, starta konversationen",
+    ),
     "noReviews": MessageLookupByLibrary.simpleMessage("Inga recensioner"),
+    "noScheduledCallsYet": MessageLookupByLibrary.simpleMessage(
+      "Inga schemalagda samtal än",
+    ),
+    "noSearchResults": MessageLookupByLibrary.simpleMessage(
+      "Inga resultat hittades",
+    ),
     "noUnitsFound": MessageLookupByLibrary.simpleMessage(
       "Inga enheter hittades",
+    ),
+    "noUsersFound": MessageLookupByLibrary.simpleMessage(
+      "Inga användare hittades",
     ),
     "no_account": MessageLookupByLibrary.simpleMessage(
       "Jag har inget konto, skapa ett",
@@ -724,6 +786,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
       "Telefonnummer redan registrerat",
     ),
+    "photoGallery": MessageLookupByLibrary.simpleMessage("Bildgalleri"),
     "pinIsIncorrect": MessageLookupByLibrary.simpleMessage(
       "PIN-koden är felaktig",
     ),
@@ -803,6 +866,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "privateBeachAccess": MessageLookupByLibrary.simpleMessage(
       "Privat strandtillgång",
     ),
+    "privateChatDescription": MessageLookupByLibrary.simpleMessage(
+      "Privat chatt",
+    ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
     "propertyDescription": MessageLookupByLibrary.simpleMessage(
       "Fastighetsbeskrivning",
@@ -851,7 +917,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Fastighetskontor",
     ),
     "reasonForCall": MessageLookupByLibrary.simpleMessage("Samtalsorsak"),
+    "receiverLabel": MessageLookupByLibrary.simpleMessage("Mottagare"),
     "receptionArea": MessageLookupByLibrary.simpleMessage("Reception"),
+    "recordVoice": MessageLookupByLibrary.simpleMessage("Spela in röst"),
     "recyclingServices": MessageLookupByLibrary.simpleMessage(
       "Återvinningsservice",
     ),
@@ -864,6 +932,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "registrationByPhoneNumber": MessageLookupByLibrary.simpleMessage(
       "Registrering via telefonnummer",
     ),
+    "reject": MessageLookupByLibrary.simpleMessage("Avvisa"),
     "rejected": MessageLookupByLibrary.simpleMessage("Avvisad"),
     "rememberMe": MessageLookupByLibrary.simpleMessage("Kom ihåg mig"),
     "remember_me": MessageLookupByLibrary.simpleMessage("Kom ihåg mig"),
@@ -885,7 +954,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saled": MessageLookupByLibrary.simpleMessage("Såld"),
     "saunaSteamRoom": MessageLookupByLibrary.simpleMessage("Bastu/Ångrum"),
     "save": MessageLookupByLibrary.simpleMessage("Spara"),
+    "scheduleAgain": MessageLookupByLibrary.simpleMessage("Schemalägg igen"),
     "scheduleCall": MessageLookupByLibrary.simpleMessage("Schemalägg samtal"),
+    "scheduleShort": MessageLookupByLibrary.simpleMessage("Schemalägg"),
     "schedule_order": MessageLookupByLibrary.simpleMessage("Schemalägg order"),
     "scheduledCalls": MessageLookupByLibrary.simpleMessage(
       "Schemalagda samtal",
@@ -895,9 +966,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "search": MessageLookupByLibrary.simpleMessage("Sök"),
     "searchFor": MessageLookupByLibrary.simpleMessage("Sök efter..."),
     "searchNow": MessageLookupByLibrary.simpleMessage("Sök nu"),
+    "searchUsersHint": MessageLookupByLibrary.simpleMessage(
+      "Sök efter namn eller telefon...",
+    ),
     "search_location": MessageLookupByLibrary.simpleMessage("Sök"),
     "second_step": MessageLookupByLibrary.simpleMessage("Andra steget"),
     "seconds": MessageLookupByLibrary.simpleMessage("sekunder"),
+    "secondsUnit": MessageLookupByLibrary.simpleMessage("sek"),
     "section": MessageLookupByLibrary.simpleMessage("Sektion"),
     "secure_payment": MessageLookupByLibrary.simpleMessage("Säker betalning"),
     "security24_7": MessageLookupByLibrary.simpleMessage("24/7 Säkerhet"),
@@ -934,6 +1009,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_price": MessageLookupByLibrary.simpleMessage("Tjänstpris"),
     "service_review": MessageLookupByLibrary.simpleMessage("Tjänstgranskning"),
     "services": MessageLookupByLibrary.simpleMessage("Tjänster"),
+    "sessionInformation": MessageLookupByLibrary.simpleMessage(
+      "Sessionsinformation",
+    ),
     "settings": MessageLookupByLibrary.simpleMessage("Inställningar"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Avloppssystem"),
     "share": MessageLookupByLibrary.simpleMessage("Dela"),
@@ -952,12 +1030,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "sold": MessageLookupByLibrary.simpleMessage("Såld"),
     "spare_parts": MessageLookupByLibrary.simpleMessage("Reservdelar"),
     "start": MessageLookupByLibrary.simpleMessage("Starta"),
+    "startTime": MessageLookupByLibrary.simpleMessage("Starttid"),
     "startYourJourney": MessageLookupByLibrary.simpleMessage(
       "Börja din resa för att ansluta utan \ngränser – gå med nu och kom närmare dem som betyder mest.",
     ),
     "start_date": MessageLookupByLibrary.simpleMessage("Startdatum"),
     "start_time": MessageLookupByLibrary.simpleMessage("Starttid"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
+    "statusLabel": MessageLookupByLibrary.simpleMessage("Status"),
     "stc_pay": MessageLookupByLibrary.simpleMessage("STC Pay"),
     "step1": MessageLookupByLibrary.simpleMessage("Steg 1 - Slutför bokning"),
     "step2": MessageLookupByLibrary.simpleMessage("Steg 2 - Välj plats"),
@@ -974,6 +1054,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "success": MessageLookupByLibrary.simpleMessage("Framgång"),
     "support": MessageLookupByLibrary.simpleMessage("Teknisk support"),
     "swimmingPool": MessageLookupByLibrary.simpleMessage("Simbassäng"),
+    "switchCameraTooltip": MessageLookupByLibrary.simpleMessage("Byt kamera"),
+    "takePhoto": MessageLookupByLibrary.simpleMessage("Ta foto"),
     "technical_support": MessageLookupByLibrary.simpleMessage(
       "Teknisk support",
     ),
@@ -1012,12 +1094,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "track_order": MessageLookupByLibrary.simpleMessage("Spåra order"),
     "trade": MessageLookupByLibrary.simpleMessage("Handel"),
     "trashCollection": MessageLookupByLibrary.simpleMessage("Soporhämtning"),
+    "turnOffCamera": MessageLookupByLibrary.simpleMessage("Stäng av kamera"),
+    "turnOffSpeaker": MessageLookupByLibrary.simpleMessage(
+      "Stäng av högtalare",
+    ),
+    "turnOnCamera": MessageLookupByLibrary.simpleMessage("Sätt på kamera"),
+    "turnOnSpeaker": MessageLookupByLibrary.simpleMessage("Sätt på högtalare"),
     "twitter": MessageLookupByLibrary.simpleMessage("Twitter"),
+    "typeAMessage": MessageLookupByLibrary.simpleMessage(
+      "Skriv ett meddelande...",
+    ),
     "un_known": MessageLookupByLibrary.simpleMessage("Okänd"),
+    "unknownName": MessageLookupByLibrary.simpleMessage("Okänt namn"),
+    "unknownValue": MessageLookupByLibrary.simpleMessage("Okänt"),
+    "unmuteAudio": MessageLookupByLibrary.simpleMessage("Slå på mikrofon"),
     "updateAd": MessageLookupByLibrary.simpleMessage("Uppdatera annons"),
     "updateProfile": MessageLookupByLibrary.simpleMessage("Update profile"),
     "updates": MessageLookupByLibrary.simpleMessage("Uppdateringar"),
     "used": MessageLookupByLibrary.simpleMessage("Begagnad"),
+    "userNamePlaceholder": MessageLookupByLibrary.simpleMessage("Användarnamn"),
     "very_good": MessageLookupByLibrary.simpleMessage("Mycket bra"),
     "video": MessageLookupByLibrary.simpleMessage("Video"),
     "viewAll": MessageLookupByLibrary.simpleMessage("Visa alla"),
@@ -1051,6 +1146,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Skriv på enkelt och tydligt arabiska",
     ),
     "yes": MessageLookupByLibrary.simpleMessage("Ja"),
+    "youHaveANewNotification": MessageLookupByLibrary.simpleMessage(
+      "Du har en ny avisering",
+    ),
     "youHaveNoNotificationsYet": MessageLookupByLibrary.simpleMessage(
       "Du har inga notifikationer ännu",
     ),

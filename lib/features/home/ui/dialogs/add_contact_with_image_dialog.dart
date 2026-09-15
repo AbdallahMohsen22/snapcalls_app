@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
@@ -7,13 +6,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart' as categories;
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart' as contacts_state;
-import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
 import 'package:snapcalls_app/generated/assets.dart';
-import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:toastification/toastification.dart';
 
 class AddContactWithImageDialog extends StatefulWidget {
@@ -30,11 +28,10 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
   final _notesController = TextEditingController();
-  
+
   String? _selectedCategoryId;
   File? _selectedImage;
   String _selectedCountryCode = '+966';
-  bool isEmergency = false;
 
   @override
   void dispose() {
@@ -56,28 +53,26 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
     }
   }
 
-  Future<void> _saveContact() async {
-    if (_formKey.currentState!.validate()) {
-      if (_selectedCategoryId == null) {
-        context.defaultSnackBar(
-          title: "خطأ",
-          description: "يرجى اختيار القسم",
-          type: ToastificationType.error,
-        );
-        return;
-      }
+  void _saveContact() {
+    if (!_formKey.currentState!.validate()) return;
 
-      if (mounted) {
-        context.read<ContactsCubit>().addContact(
-          name: "${_firstNameController.text}${_lastNameController.text}".trim(),
-          categoryId: _selectedCategoryId!,
-          phone: "$_selectedCountryCode${_phoneController.text}",
-          email: _emailController.text,
-          notes: _notesController.text,
-          avatar: _selectedImage,
-        );
-      }
+    if (_selectedCategoryId == null) {
+      context.defaultSnackBar(
+        title: context.tr.error,
+        description: context.tr.pleaseSelectSection,
+        type: ToastificationType.error,
+      );
+      return;
     }
+
+    context.read<ContactsCubit>().addContact(
+      name: "${_firstNameController.text}${_lastNameController.text}".trim(),
+      categoryId: _selectedCategoryId!,
+      phone: "$_selectedCountryCode${_phoneController.text}",
+      email: _emailController.text,
+      notes: _notesController.text,
+      avatar: _selectedImage,
+    );
   }
 
   @override
@@ -87,15 +82,15 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
         state.maybeWhen(
           addContactSuccess: (response) {
             context.defaultSnackBar(
-              title: "نجاح",
-              description: "تم إضافة جهة الاتصال بنجاح",
+              title: context.tr.ErrorHandler_success,
+              description: context.tr.contactAddedSuccessfully,
               type: ToastificationType.success,
             );
             Navigator.pop(context, true);
           },
           addContactError: (message) {
             context.defaultSnackBar(
-              title: "خطأ",
+              title: context.tr.error,
               description: message,
               type: ToastificationType.error,
             );
@@ -103,112 +98,86 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
           orElse: () {},
         );
       },
-      child: Dialog(
-        backgroundColor: Colors.white,
-        insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(20.r),
+      child: BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
+        builder: (context, state) {
+          final isLoading = state.maybeWhen(
+            addContactLoading: () => true,
+            orElse: () => false,
+          );
+
+          return AppDialog(
+            title: context.tr.addToContacts,
+            icon: Icon(Icons.person_add_alt_1, color: AppColors.primaryColor, size: 20.r),
+            actions: AppDialogActions(
+              confirmLabel: context.tr.save,
+              onConfirm: isLoading ? null : _saveContact,
+              cancelLabel: context.tr.cancel,
+              onCancel: isLoading ? null : () => Navigator.pop(context),
+              isLoading: isLoading,
+            ),
             child: Form(
               key: _formKey,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text("اضف الى جهات اتصالك", 
-                        style: TextStyle(
-                          fontSize: 16.sp, 
-                          fontWeight: FontWeight.bold, 
-                          color: AppColors.primaryColor
-                        )
-                      ),
-                      BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
-                        builder: (context, state) {
-                          final isLoading = state.maybeWhen(
-                            addContactLoading: () => true,
-                            orElse: () => false,
-                          );
-                          return ElevatedButton(
-                            onPressed: isLoading ? null : _saveContact,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primaryColor,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
-                              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-                              minimumSize: Size(50.w, 36.h),
-                            ),
-                            child: isLoading 
-                              ? SizedBox(
-                                  width: 20.w,
-                                  height: 20.w,
-                                  child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                                )
-                              : Text("حفظ", 
-                                  style: TextStyle(
-                                    color: Colors.white, 
-                                    fontWeight: FontWeight.bold, 
-                                    fontSize: 14.sp
-                                  )
-                                ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20.h),
-
-                  // Image Picker
+                  // Avatar picker
                   Center(
-                    child: GestureDetector(
-                      onTap: _pickImage,
-                      child: Container(
-                        width: 100.w,
-                        height: 100.w,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade100,
-                          borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(color: Colors.grey.shade300),
-                          image: _selectedImage != null 
-                            ? DecorationImage(image: FileImage(_selectedImage!), fit: BoxFit.cover)
-                            : null,
+                    child: Tooltip(
+                      message: context.tr.addImages,
+                      child: GestureDetector(
+                        onTap: _pickImage,
+                        child: Container(
+                          width: 92.w,
+                          height: 92.w,
+                          decoration: BoxDecoration(
+                            color: AppColors.grey.shade50,
+                            borderRadius: BorderRadius.circular(Dimensions.r20),
+                            border: Border.all(color: AppColors.grey.shade200),
+                            image: _selectedImage != null
+                                ? DecorationImage(image: FileImage(_selectedImage!), fit: BoxFit.cover)
+                                : null,
+                          ),
+                          child: _selectedImage == null
+                              ? Icon(Icons.add_a_photo_outlined, size: 32.r, color: AppColors.grey.shade400)
+                              : null,
                         ),
-                        child: _selectedImage == null 
-                          ? Icon(Icons.add_a_photo_outlined, size: 40.r, color: Colors.grey.shade400)
-                          : null,
                       ),
                     ),
                   ),
-
                   SizedBox(height: 20.h),
-                  _buildLabel("القسم"),
+
+                  AppFieldLabel(context.tr.section),
                   SizedBox(height: 8.h),
                   BlocBuilder<ContactCategoriesCubit, categories.ContactCategoriesState>(
                     builder: (context, state) {
                       return state.maybeWhen(
                         loaded: (categoriesList) {
                           return DropdownButtonFormField<String>(
-                            value: _selectedCategoryId,
-                            hint: Text("اختر القسم", style: TextStyle(fontSize: 12.sp)),
+                            initialValue: _selectedCategoryId,
+                            hint: Text(context.tr.chooseSection, style: CustomTextStyle.kFormFieldTextStyle),
+                            style: CustomTextStyle.k400RegularF14,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.primaryWhite,
                               contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                                borderSide: BorderSide(color: Colors.grey.shade300),
+                                borderRadius: BorderRadius.circular(Dimensions.r12),
+                                borderSide: BorderSide(color: AppColors.grey.shade300),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(12.r),
-                                borderSide: BorderSide(color: Colors.grey.shade300),
+                                borderRadius: BorderRadius.circular(Dimensions.r12),
+                                borderSide: BorderSide(color: AppColors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(Dimensions.r12),
+                                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
                               ),
                             ),
                             items: categoriesList.map((category) {
                               return DropdownMenuItem<String>(
                                 value: category.id.toString(),
-                                child: Text(category.name ?? "", style: TextStyle(fontSize: 14.sp)),
+                                child: Text(category.name ?? "", style: CustomTextStyle.k400RegularF14),
                               );
                             }).toList(),
                             onChanged: (value) {
@@ -216,106 +185,73 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                                 _selectedCategoryId = value;
                               });
                             },
-                            validator: (value) => value == null ? "يرجى اختيار القسم" : null,
+                            validator: (value) => value == null ? context.tr.pleaseSelectSection : null,
                           );
                         },
-                        loading: () => const Center(child: CircularProgressIndicator()),
-                        orElse: () => Text("فشل تحميل الأقسام", style: TextStyle(color: Colors.red, fontSize: 12.sp)),
+                        loading: () => Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                        ),
+                        orElse: () => Text(
+                          context.tr.failedToLoadSections,
+                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.errorColor),
+                        ),
                       );
                     },
                   ),
 
                   SizedBox(height: 16.h),
-                  _buildLabel("الاسم الاول"),
+                  AppFieldLabel(context.tr.firstName),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _firstNameController,
-                    hintText: "الالسم الاول", 
-                    fillColor: Colors.white, 
-                    borderColor: Colors.grey.shade300,
-                    validator: (value) => value == null || value.isEmpty ? "يرجى إدخال الاسم الأول" : null,
+                    hintText: context.tr.firstName,
+                    validator: (value) => value == null || value.isEmpty ? context.tr.firstName : null,
                   ),
 
                   SizedBox(height: 16.h),
-                  _buildLabel("الاسم الاخير"),
+                  AppFieldLabel(context.tr.lastName),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _lastNameController,
-                    hintText: "الالسم الاخير", 
-                    fillColor: Colors.white, 
-                    borderColor: Colors.grey.shade300,
-                    validator: (value) => value == null || value.isEmpty ? "يرجى إدخال الاسم الأخير" : null,
+                    hintText: context.tr.lastName,
+                    validator: (value) => value == null || value.isEmpty ? context.tr.lastName : null,
                   ),
 
                   SizedBox(height: 16.h),
-                  _buildLabel(S.of(context).phoneNumber),
+                  AppFieldLabel(context.tr.phoneNumber),
                   SizedBox(height: 8.h),
-                  _buildPhoneField(),
+                  _buildPhoneField(context),
 
                   SizedBox(height: 16.h),
-                  _buildLabel(S.of(context).email),
+                  AppFieldLabel(context.tr.email),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _emailController,
                     hintText: "example@mail.com",
                     keyboardType: TextInputType.emailAddress,
-                    fillColor: Colors.white,
-                    borderColor: Colors.grey.shade300,
-                    validator: (value) => value == null || value.isEmpty ? S.of(context).pleaseEnterYourEmail : null,
+                    validator: (value) =>
+                        value == null || value.isEmpty ? context.tr.pleaseEnterYourEmail : null,
                   ),
 
                   SizedBox(height: 16.h),
-                  _buildLabel("ملاحظات"),
+                  AppFieldLabel(context.tr.notes),
                   SizedBox(height: 8.h),
                   CustomFormField(
                     controller: _notesController,
-                    hintText: "ملاحظات",
+                    hintText: context.tr.notes,
                     maxLines: 3,
-                    fillColor: Colors.white,
-                    borderColor: Colors.grey.shade300
                   ),
-
-                  SizedBox(height: 20.h),
-                  // Row(
-                  //   children: [
-                  //     Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.normal, fontSize: 12.sp)),
-                  //     SizedBox(width: 12.w),
-                  //     GestureDetector(
-                  //       onTap: () {
-                  //         setState(() {
-                  //           isEmergency = !isEmergency;
-                  //         });
-                  //       },
-                  //       child: Container(
-                  //         width: 20.w, height: 20.w,
-                  //         decoration: BoxDecoration(
-                  //           border: Border.all(color: Colors.red, width: 2),
-                  //           borderRadius: BorderRadius.circular(6.r),
-                  //           color: isEmergency ? Colors.red : Colors.transparent,
-                  //         ),
-                  //         child: isEmergency ? Icon(Icons.check, size: 16.sp, color: Colors.white) : null,
-                  //       ),
-                  //     )
-                  //   ],
-                  // ),
-                  SizedBox(height: 10.h),
                 ],
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
 
-  Widget _buildLabel(String text) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Text(text, style: TextStyle(color: Colors.grey, fontSize: 13.sp)),
-    );
-  }
-
-  Widget _buildPhoneField() {
+  Widget _buildPhoneField(BuildContext context) {
     return CustomFormField(
       controller: _phoneController,
       nextAction: TextInputAction.next,
@@ -334,16 +270,14 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
         onChanged: (code) {
           _selectedCountryCode = code.dialCode ?? '+966';
         },
-        textStyle: TextStyle(fontSize: 12.sp),
+        textStyle: CustomTextStyle.k400RegularF14,
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return S.of(context).pleaseEnterYourPhoneNumber;
+          return context.tr.pleaseEnterYourPhoneNumber;
         }
         return null;
       },
-      fillColor: Colors.white,
-      borderColor: Colors.grey.shade300,
     );
   }
 }

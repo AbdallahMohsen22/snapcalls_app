@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
@@ -43,14 +44,14 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
     final int? callId = args?['callId'];
 
     if (callId == null) {
-      return const Scaffold(
-        body: Center(child: Text("خطأ: لم يتم توفير معرف المكالمة")),
+      return Scaffold(
+        body: Center(child: Text(context.tr.callErrorMissingId)),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("تفاصيل المكالمة",style: CustomTextStyle.kTextStyleF20.copyWith()),
+        title: Text(context.tr.callDetails, style: CustomTextStyle.kTextStyleF20.copyWith()),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
@@ -123,7 +124,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          call.receiver?.name ?? "اسم غير معروف",
+                          call.receiver?.name ?? context.tr.unknownName,
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
@@ -149,19 +150,19 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
 
           // Call Details Section
           _buildInfoSection(
-            title: "معلومات المكالمة",
+            title: context.tr.callInformation,
             items: [
-              _buildInfoRow(Icons.calendar_today, "التاريخ", formattedDate),
-              _buildInfoRow(Icons.access_time, "الوقت", formattedTime),
+              _buildInfoRow(Icons.calendar_today, context.tr.date, formattedDate),
+              _buildInfoRow(Icons.access_time, context.tr.time, formattedTime),
               _buildInfoRow(
                 Icons.timer_outlined,
-                "المدة",
-                "${call.durationMinutes} دقيقة",
+                context.tr.callDuration,
+                "${call.durationMinutes} ${context.tr.minutesUnit}",
               ),
               _buildInfoRow(
                 call.type == 'video' ? Icons.videocam : Icons.call,
-                "نوع المكالمة",
-                call.type == 'video' ? "فيديو" : "صوتية",
+                context.tr.callTypeLabel,
+                call.type == 'video' ? context.tr.video : context.tr.audioType,
               ),
             ],
           ),
@@ -169,11 +170,11 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
 
           // Reason Section
           _buildInfoSection(
-            title: "سبب المكالمة",
+            title: context.tr.reasonForCall,
             content: Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
               child: Text(
-                call.reason ?? "لا يوجد سبب محدد",
+                call.reason ?? context.tr.callReasonNotSpecified,
                 style: TextStyle(fontSize: 15.sp, height: 1.5),
               ),
             ),
@@ -199,8 +200,8 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
-                    child: const Text(
-                      "قبول",
+                    child: Text(
+                      context.tr.accept,
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -224,8 +225,8 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
-                    child: const Text(
-                      "رفض",
+                    child: Text(
+                      context.tr.reject,
                       style: TextStyle(
                         color: Colors.red,
                         fontWeight: FontWeight.bold,
@@ -320,23 +321,23 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
     switch (status) {
       case 'completed':
         color = Colors.green;
-        text = "اكتملت";
+        text = context.tr.callStatusCompleted;
         break;
       case 'ended':
         color = Colors.red;
-        text = "انتهت";
+        text = context.tr.callStatusEnded;
         break;
       case 'cancelled':
         color = Colors.grey;
-        text = "ملغي";
+        text = context.tr.callStatusCancelled;
         break;
       case 'accepted':
         color = Colors.greenAccent;
-        text = "مقبولة";
+        text = context.tr.callStatusAccepted;
         break;
       default: //pending
         color = Colors.orange;
-        text = "قيد الانتظار";
+        text = context.tr.callStatusPending;
     }
 
     return Container(

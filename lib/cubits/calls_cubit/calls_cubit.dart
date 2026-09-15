@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
 
 class CallsCubit extends Cubit<CallsState> {
@@ -35,6 +36,8 @@ class CallsCubit extends Cubit<CallsState> {
   Future<void> startCallSession({
     int? scheduledCallId,
     int? receiverId,
+    String? receiverName,
+    String? receiverAvatar,
     required String type, // 'video' or 'audio'
   }) async {
     emit(const CallsState.startCallLoading());
@@ -46,11 +49,30 @@ class CallsCubit extends Cubit<CallsState> {
         type: type,
       );
 
+      final session = response.session;
+      // The backend doesn't always eager-load the receiver relation, which
+      // left the call screen showing a generic "User" placeholder. We already
+      // know who we're calling client-side, so fill the gap with that.
+      final missingReceiver =
+          session?.receiver == null || session!.receiver!.name.isEmpty;
+      final fallbackReceiver =
+          missingReceiver && receiverName != null && receiverName.isNotEmpty
+          ? UserModel(
+              id: session?.receiverId ?? receiverId ?? 0,
+              name: receiverName,
+              email: '',
+              phone: '',
+              isVerified: true,
+              avatar: receiverAvatar,
+            )
+          : session?.receiver;
+
       // If the backend doesn't return the type in the session object,
       // we use the type we requested to ensure the UI knows what to show.
       final updatedResponse = response.copyWith(
-        session: response.session?.copyWith(
-          type: response.session?.type ?? type,
+        session: session?.copyWith(
+          type: session.type ?? type,
+          receiver: fallbackReceiver,
         ),
       );
 

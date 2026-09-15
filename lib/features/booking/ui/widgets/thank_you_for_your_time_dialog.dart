@@ -10,54 +10,49 @@ class ThanksForYourTimeDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = ScreenUtil().screenHeight;
-    return Dialog(
-      insetPadding: EdgeInsets.symmetric(
-        horizontal: 10.w,
-        vertical: screenHeight / 7,
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.primaryWhite,
-          borderRadius: BorderRadius.circular(10.r),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(16.r),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.tr.thanks_for_time,
-                style: CustomTextStyle.kTextStyleF16.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryColor,
-                ),
+    return AppDialog(
+      title: context.tr.thanks_for_time,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: CircleAvatar(
+              backgroundColor: AppColors.grey.shade50,
+              radius: 80.r,
+              child: Padding(
+                padding: EdgeInsets.all(24.r),
+                child: SvgPicture.asset(Assets.svgsCelebrate),
               ),
-              hGap20,
-              Center(
-                child: CircleAvatar(
-                  backgroundColor: AppColors.grey.shade50,
-                  radius: 100.r,
-                  child: Padding(
-                    padding: EdgeInsets.all(30.r),
-                    child: SvgPicture.asset(
-                      Assets.svgsCelebrate,
-                    ),
-                  ),
-                ),
-              ),
-              hGap30,
-              ElevatedButton(
-                onPressed: () => context.pushNamedAndRemoveUntil(
-                  bottomNavBarPageRoute,
-                  predicate: (route) => false,
-                ),
-                child: Text(context.tr.come_back),
-              ),
-            ],
+            ),
           ),
-        ),
+          SizedBox(height: 24.h),
+          Tooltip(
+            message: context.tr.come_back,
+            child: ElevatedButton(
+              onPressed: () => context.pushNamedAndRemoveUntil(
+                bottomNavBarPageRoute,
+                predicate: (route) => false,
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryColor,
+                foregroundColor: AppColors.primaryWhite,
+                elevation: 0,
+                padding: EdgeInsets.symmetric(vertical: 13.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Dimensions.r12),
+                ),
+              ),
+              child: Text(
+                context.tr.come_back,
+                style: CustomTextStyle.kTextStyleF14.copyWith(
+                  color: AppColors.primaryWhite,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

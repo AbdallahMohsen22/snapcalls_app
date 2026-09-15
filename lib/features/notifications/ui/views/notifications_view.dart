@@ -2,96 +2,98 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_state.dart';
 import 'package:snapcalls_app/features/notifications/data/models/notification_model.dart';
 import 'package:intl/intl.dart';
 
-class NotificationsView extends StatelessWidget {
+class NotificationsView extends StatefulWidget {
   const NotificationsView({super.key});
 
   @override
+  State<NotificationsView> createState() => _NotificationsViewState();
+}
+
+class _NotificationsViewState extends State<NotificationsView> {
+  @override
+  void initState() {
+    super.initState();
+    // Reuse the app-wide NotificationsCubit (the same instance that backs
+    // the unread badge in CustomSliverAppBar) so marking items as read here
+    // updates the badge immediately, instead of a disconnected instance.
+    context.read<NotificationsCubit>().getAllNotifications(isRefresh: true);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di<NotificationsCubit>()..getAllNotifications(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(context.tr.notifications),
-          centerTitle: true,
-          actions: [
-            Builder(
-              builder: (context) {
-                return TextButton(
-                  onPressed: () {
-                    context.read<NotificationsCubit>().markAllAsRead();
-                  },
-                  child: Text(
-                    context.tr.markAllAsRead,
-                    style: TextStyle(
-                      color: AppColors.primaryColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                );
-              },
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.tr.notifications),
+        centerTitle: true,
+        actions: [
+          TextButton(
+            onPressed: () {
+              context.read<NotificationsCubit>().markAllAsRead();
+            },
+            child: Text(
+              context.tr.markAllAsRead,
+              style: TextStyle(
+                color: AppColors.primaryColor,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ],
-        ),
-        body: BlocBuilder<NotificationsCubit, NotificationsState>(
-          builder: (context, state) {
-            return state.maybeWhen(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (message) => Center(child: Text(message)),
-              loaded: (notifications, unreadCount, hasReachedMax) {
-                if (notifications.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.notifications_off_outlined,
-                          size: 64.r,
-                          color: Colors.grey,
-                        ),
-                        SizedBox(height: 16.h),
-                        Text(
-                          context.tr.youHaveNoNotificationsYet,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                return RefreshIndicator(
-                  onRefresh: () async {
-                    await context
-                        .read<NotificationsCubit>()
-                        .getAllNotifications(isRefresh: true);
-                  },
-                  child: ListView.separated(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 16.h,
-                    ),
-                    itemCount: notifications.length,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 12.h),
-                    itemBuilder: (context, index) {
-                      final notification = notifications[index];
-                      return _buildNotificationItem(context, notification);
-                    },
+          ),
+        ],
+      ),
+      body: BlocBuilder<NotificationsCubit, NotificationsState>(
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (message) => Center(child: Text(message)),
+            loaded: (notifications, unreadCount, hasReachedMax) {
+              if (notifications.isEmpty) {
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.notifications_off_outlined,
+                        size: 64.r,
+                        color: Colors.grey,
+                      ),
+                      SizedBox(height: 16.h),
+                      Text(
+                        context.tr.youHaveNoNotificationsYet,
+                        style: TextStyle(fontSize: 16.sp, color: Colors.grey),
+                      ),
+                    ],
                   ),
                 );
-              },
-              orElse: () => const Center(child: CircularProgressIndicator()),
-            );
-          },
-        ),
+              }
+              return RefreshIndicator(
+                onRefresh: () async {
+                  await context.read<NotificationsCubit>().getAllNotifications(
+                    isRefresh: true,
+                  );
+                },
+                child: ListView.separated(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: 16.h,
+                  ),
+                  itemCount: notifications.length,
+                  separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                  itemBuilder: (context, index) {
+                    final notification = notifications[index];
+                    return _buildNotificationItem(context, notification);
+                  },
+                ),
+              );
+            },
+            orElse: () => const Center(child: CircularProgressIndicator()),
+          );
+        },
       ),
     );
   }

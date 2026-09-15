@@ -41,6 +41,7 @@ export 'shared/enums.dart';
 export 'shared/models/reviews/reviews_model.dart';
 export 'shared/models/token_model.dart';
 export 'shared/models/units/unit_model.dart';
+export 'shared/widgets/app_dialog.dart';
 export 'shared/widgets/cached_network_image_wrapper.dart';
 export 'shared/widgets/custom_app_bar.dart';
 export 'shared/widgets/custom_button.dart';

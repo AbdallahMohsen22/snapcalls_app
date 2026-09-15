@@ -1,4 +1,5 @@
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,9 +55,7 @@ class PrivacyPolicyView extends StatelessWidget {
                         final String? content = lang == "ar"
                             ? data.contentAr
                             : data.contentEn;
-                        final String title = lang == "ar"
-                            ? "سياسة الخصوصية"
-                            : "Privacy Policy";
+                        final String title = context.tr.privacy_policy;
 
                         return Column(
                           children: [

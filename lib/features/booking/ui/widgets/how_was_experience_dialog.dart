@@ -16,151 +16,102 @@ class HowWasExperienceDialog extends StatefulWidget {
 
 class _HowWasExperienceDialogState extends State<HowWasExperienceDialog> {
   String? selectedOption;
+  final _commentController = TextEditingController();
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    context.pop();
+    showDialog(
+      context: context,
+      builder: (context) => const ThanksForYourTimeDialog(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = ScreenUtil().screenHeight;
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
-        child: Dialog(
-          insetPadding: EdgeInsets.symmetric(
-            horizontal: 10.w,
-            vertical: screenHeight / 7,
-          ),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.primaryWhite,
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(16.r),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    context.tr.how_was_your_experience_with_us,
-                    style: CustomTextStyle.kTextStyleF16.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                  hGap25,
-                  Center(
-                    child: RatingBar.builder(
-                      itemSize: 30.sp,
-                      minRating: 1,
-                      itemBuilder: (context, _) => const Icon(
-                        Icons.star,
-                        color: AppColors.secondaryGold,
-                      ),
-                      onRatingUpdate: (value) {},
-                    ),
-                  ),
-                  hGap25,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ExperienceOption(
-                          label: context.tr.very_good,
-                          icon: FontAwesomeIcons.handsClapping,
-                          isSelected: selectedOption == "very_good",
-                          onTap: () => setState(() {
-                            selectedOption = "very_good";
-                          }),
-                        ),
-                      ),
-                      wGap10,
-                      Expanded(
-                        child: ExperienceOption(
-                          label: context.tr.excellent,
-                          icon: FontAwesomeIcons.faceGrinHearts,
-                          isSelected: selectedOption == "excellent",
-                          onTap: () => setState(() {
-                            selectedOption = "excellent";
-                          }),
-                        ),
-                      ),
-                    ],
-                  ),
-                  hGap15,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ExperienceOption(
-                          label: context.tr.good,
-                          icon: FontAwesomeIcons.faceSmile,
-                          isSelected: selectedOption == "good",
-                          onTap: () => setState(() {
-                            selectedOption = "good";
-                          }),
-                        ),
-                      ),
-                      wGap10,
-                      Expanded(
-                        child: ExperienceOption(
-                          label: context.tr.bad,
-                          icon: FontAwesomeIcons.faceSadCry,
-                          isSelected: selectedOption == "bad",
-                          onTap: () => setState(() {
-                            selectedOption = "bad";
-                          }),
-                        ),
-                      ),
-                    ],
-                  ),
-                  hGap25,
-                  CustomFormField(
-                    stream: const Stream.empty(),
-                    hint: context.tr.comment,
-                    maxLines: 4,
-                    keyboardType: TextInputType.multiline,
-                    onChanged: (value) {},
-                  ),
-                  hGap25,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.pop();
-                            showDialog(
-                              context: context,
-                              builder: (context) =>
-                                  const ThanksForYourTimeDialog(),
-                            );
-                          },
-                          child: Text(context.tr.submit),
-                        ),
-                      ),
-                      wGap10,
-                      Expanded(
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            elevation: 0,
-                            side: BorderSide(color: AppColors.grey.shade200),
-                            backgroundColor: AppColors.grey.shade50,
-                            foregroundColor: AppColors.grey,
-                          ),
-                          onPressed: () {
-                            context.pushNamedAndRemoveUntil(
-                              bottomNavBarPageRoute,
-                              predicate: (route) => false,
-                            );
-                          },
-                          child: Text(context.tr.cancel),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+    return AppDialog(
+      title: context.tr.how_was_your_experience_with_us,
+      actions: AppDialogActions(
+        confirmLabel: context.tr.submit,
+        onConfirm: _submit,
+        cancelLabel: context.tr.cancel,
+        onCancel: () => Navigator.pop(context),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: RatingBar.builder(
+              itemSize: 30.sp,
+              minRating: 1,
+              itemBuilder: (context, _) => const Icon(
+                Icons.star,
+                color: AppColors.secondaryGold,
               ),
+              onRatingUpdate: (value) {},
             ),
           ),
-        ),
+          SizedBox(height: 20.h),
+          Row(
+            children: [
+              Expanded(
+                child: ExperienceOption(
+                  label: context.tr.very_good,
+                  icon: FontAwesomeIcons.handsClapping,
+                  isSelected: selectedOption == "very_good",
+                  onTap: () => setState(() => selectedOption = "very_good"),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: ExperienceOption(
+                  label: context.tr.excellent,
+                  icon: FontAwesomeIcons.faceGrinHearts,
+                  isSelected: selectedOption == "excellent",
+                  onTap: () => setState(() => selectedOption = "excellent"),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          Row(
+            children: [
+              Expanded(
+                child: ExperienceOption(
+                  label: context.tr.good,
+                  icon: FontAwesomeIcons.faceSmile,
+                  isSelected: selectedOption == "good",
+                  onTap: () => setState(() => selectedOption = "good"),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: ExperienceOption(
+                  label: context.tr.bad,
+                  icon: FontAwesomeIcons.faceSadCry,
+                  isSelected: selectedOption == "bad",
+                  onTap: () => setState(() => selectedOption = "bad"),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          AppFieldLabel(context.tr.comment),
+          SizedBox(height: 8.h),
+          CustomFormField(
+            controller: _commentController,
+            hintText: context.tr.comment,
+            maxLines: 4,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+          ),
+        ],
       ),
     );
   }

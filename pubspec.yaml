@@ -26,7 +26,7 @@ dependencies:
 
   # HTTP & Networking
   dio: ^5.7.0
-  retrofit: 4.4.2
+  retrofit: ^4.10.0
   dio_cookie_manager: ^3.1.1
   cookie_jar: ^4.0.8
   dio_http2_adapter: ^2.5.3
@@ -121,7 +121,7 @@ dependencies:
   asset_showcase: ^1.0.4
   high_q_notifications: ^2.0.0
   syncfusion_flutter_sliders: ^30.2.6
-  font_awesome_flutter: ^10.9.1
+  font_awesome_flutter: ^11.0.0
   location: ^8.0.1
   geocoding: ^3.0.0
   flutter_local_notifications: ^19.4.1
@@ -148,13 +148,13 @@ dev_dependencies:
   # Code Generators
   build_runner: ^2.4.13
   # intl_translation: ^0.20.1
-  bloc_test: any
+  bloc_test: ^10.0.0
   envied_generator: any
   freezed: any
   json_serializable: ^6.9.0
   hive_ce_generator: ^1.9.2
   injectable_generator: ^2.6.2
-  retrofit_generator: ^9.1.9
+  retrofit_generator: ^10.2.9
 
   # Web Support
   build_web_compilers: ^4.0.11 # Wraps dart2js and DDC compilers
@@ -175,3 +175,7 @@ flutter_intl:
   main_locale: en
   arb_dir: lib/l10n
   output_dir: lib/generated
+
+# flutter_launcher_icons and flutter_native_splash are configured in their
+# own standalone flutter_launcher_icons.yaml / flutter_native_splash.yaml
+# files at the project root - those take priority over any config here.

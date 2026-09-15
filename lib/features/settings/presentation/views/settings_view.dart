@@ -31,7 +31,7 @@ class SettingsView extends StatelessWidget {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
+                        /*Text(
                           user?.name ?? "اسم المستخدم",
                           style: CustomTextStyle.kTextStyleF20.copyWith(
                             fontWeight: FontWeight.bold,
@@ -47,10 +47,13 @@ class SettingsView extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                        hGap35,
+                        hGap35,*/
+                        hGap15,
                         ...options.map(
                           (e) => SettingsItem(
                             title: e.title,
+                            icon: e.icon,
+                            isDestructive: e.isDestructive,
                             onTap: e.onTap,
                           ),
                         ),

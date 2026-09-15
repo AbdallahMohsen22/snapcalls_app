@@ -74,9 +74,9 @@ class CallsView extends StatelessWidget {
                           ),
                           loaded: (calls) {
                             if (calls.isEmpty) {
-                              return const SliverFillRemaining(
+                              return SliverFillRemaining(
                                 child: Center(
-                                  child: Text("لا توجد مكالمات بعد"),
+                                  child: Text(context.tr.noCallsYet),
                                 ),
                               );
                             }
@@ -99,153 +99,161 @@ class CallsView extends StatelessWidget {
                                       ? "${startTime.day}/${startTime.month}/${startTime.year}"
                                       : '';
 
-                                  return Container(
-                                    padding: EdgeInsets.all(16.r),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(20.r),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.05),
-                                          blurRadius: 10,
-                                          offset: const Offset(0, 4),
+                                  return GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                        callDetailsPageRoute,
+                                        arguments: call,
+                                      );
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(16.r),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(20.r),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.05),
+                                            blurRadius: 10,
+                                            offset: const Offset(0, 4),
+                                          ),
+                                        ],
+                                        border: Border.all(
+                                          color: isMissed
+                                              ? Colors.red.withOpacity(0.1)
+                                              : Colors.blue.withOpacity(0.1),
                                         ),
-                                      ],
-                                      border: Border.all(
-                                        color: isMissed
-                                            ? Colors.red.withOpacity(0.1)
-                                            : Colors.blue.withOpacity(0.1),
                                       ),
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Row(
-                                          children: [
-                                            _buildUserAvatar(
-                                              call.caller?.name ?? "Caller",
-                                              call.caller?.avatar,
-                                            ),
-                                            SizedBox(width: 8.w),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    call.caller?.name ??
-                                                        "Unknown Caller",
-                                                    style: TextStyle(
-                                                      fontSize: 13.sp,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Colors.black87,
-                                                    ),
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                  Text(
-                                                    "Caller",
-                                                    style: TextStyle(
-                                                      fontSize: 10.sp,
-                                                      color: Colors.grey,
-                                                    ),
-                                                  ),
-                                                ],
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              _buildUserAvatar(
+                                                call.caller?.name ?? context.tr.callerLabel,
+                                                call.caller?.avatar,
                                               ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                horizontal: 8.w,
-                                              ),
-                                              child: Icon(
-                                                isVideo
-                                                    ? Icons.videocam
-                                                    : Icons.call,
-                                                size: 20.sp,
-                                                color: isMissed
-                                                    ? Colors.red
-                                                    : AppColors.primaryColor,
-                                              ),
-                                            ),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    call.receiver?.name ??
-                                                        "Unknown Receiver",
-                                                    style: TextStyle(
-                                                      fontSize: 13.sp,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Colors.black87,
+                                              SizedBox(width: 8.w),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      call.caller?.name ??
+                                                          context.tr.unknownName,
+                                                      style: TextStyle(
+                                                        fontSize: 13.sp,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black87,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    textAlign: TextAlign.end,
-                                                  ),
-                                                  Text(
-                                                    "Receiver",
-                                                    style: TextStyle(
-                                                      fontSize: 10.sp,
-                                                      color: Colors.grey,
+                                                    Text(
+                                                      context.tr.callerLabel,
+                                                      style: TextStyle(
+                                                        fontSize: 10.sp,
+                                                        color: Colors.grey,
+                                                      ),
                                                     ),
-                                                    textAlign: TextAlign.end,
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                            SizedBox(width: 8.w),
-                                            _buildUserAvatar(
-                                              call.receiver?.name ?? "Receiver",
-                                              call.receiver?.avatar,
-                                            ),
-                                          ],
-                                        ),
-                                        SizedBox(height: 12.h),
-                                        const Divider(height: 1),
-                                        SizedBox(height: 12.h),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Icon(
-                                                  isMissed
-                                                      ? Icons.call_missed
-                                                      : Icons.call_made,
+                                              Padding(
+                                                padding: EdgeInsets.symmetric(
+                                                  horizontal: 8.w,
+                                                ),
+                                                child: Icon(
+                                                  isVideo
+                                                      ? Icons.videocam
+                                                      : Icons.call,
+                                                  size: 20.sp,
                                                   color: isMissed
                                                       ? Colors.red
-                                                      : Colors.green,
-                                                  size: 16.sp,
+                                                      : AppColors.primaryColor,
                                                 ),
-                                                SizedBox(width: 4.w),
-                                                Text(
-                                                  call.status.toUpperCase(),
-                                                  style: TextStyle(
-                                                    fontSize: 11.sp,
-                                                    fontWeight: FontWeight.w600,
+                                              ),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text(
+                                                      call.receiver?.name ??
+                                                          context.tr.unknownName,
+                                                      style: TextStyle(
+                                                        fontSize: 13.sp,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black87,
+                                                      ),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      textAlign: TextAlign.end,
+                                                    ),
+                                                    Text(
+                                                      context.tr.receiverLabel,
+                                                      style: TextStyle(
+                                                        fontSize: 10.sp,
+                                                        color: Colors.grey,
+                                                      ),
+                                                      textAlign: TextAlign.end,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              SizedBox(width: 8.w),
+                                              _buildUserAvatar(
+                                                call.receiver?.name ?? context.tr.receiverLabel,
+                                                call.receiver?.avatar,
+                                              ),
+                                            ],
+                                          ),
+                                          SizedBox(height: 12.h),
+                                          const Divider(height: 1),
+                                          SizedBox(height: 12.h),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Icon(
+                                                    isMissed
+                                                        ? Icons.call_missed
+                                                        : Icons.call_made,
                                                     color: isMissed
                                                         ? Colors.red
                                                         : Colors.green,
+                                                    size: 16.sp,
                                                   ),
-                                                ),
-                                              ],
-                                            ),
-                                            Text(
-                                              "$dateStr  |  $timeStr",
-                                              style: TextStyle(
-                                                fontSize: 11.sp,
-                                                color: Colors.grey[600],
+                                                  SizedBox(width: 4.w),
+                                                  Text(
+                                                    _statusLabel(context, call.status),
+                                                    style: TextStyle(
+                                                      fontSize: 11.sp,
+                                                      fontWeight: FontWeight.w600,
+                                                      color: isMissed
+                                                          ? Colors.red
+                                                          : Colors.green,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
+                                              Text(
+                                                "$dateStr  |  $timeStr",
+                                                style: TextStyle(
+                                                  fontSize: 11.sp,
+                                                  color: Colors.grey[600],
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   );
                                 },
@@ -278,6 +286,26 @@ class CallsView extends StatelessWidget {
         // ),
       ),
     );
+  }
+
+  String _statusLabel(BuildContext context, String status) {
+    switch (status.toLowerCase()) {
+      case 'missed':
+        return context.tr.callNotAnswered;
+      case 'completed':
+        return context.tr.callStatusCompleted;
+      case 'accepted':
+        return context.tr.callStatusAccepted;
+      case 'pending':
+        return context.tr.callStatusPending;
+      case 'ended':
+        return context.tr.callStatusEnded;
+      case 'cancelled':
+      case 'rejected':
+        return context.tr.callStatusCancelled;
+      default:
+        return status.toUpperCase();
+    }
   }
 
   Widget _buildUserAvatar(String name, String? avatar) {

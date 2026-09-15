@@ -16,12 +16,16 @@ class ScheduledCubit extends Cubit<ScheduledState> {
     final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
     if (isLoading) return;
 
+    final alreadyMaxed =
+        state.mapOrNull(loaded: (s) => s.hasReachedMax && !isRefresh) ??
+        false;
+    if (alreadyMaxed) return;
+
     int pageToFetch = 1;
     List<ScheduledCallModel> currentCalls = [];
 
     state.mapOrNull(
       loaded: (s) {
-        if (s.hasReachedMax && !isRefresh) return;
         pageToFetch = isRefresh ? 1 : s.currentPage + 1;
         currentCalls = s.scheduledCalls;
       },

@@ -4,6 +4,7 @@ import 'package:snapcalls_app/core/config/app_navigator.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -294,14 +295,16 @@ class FcmService {
 
   /// Extract title from message
   static String _extractTitle(RemoteMessage message) =>
-      message.data['title'] ?? message.notification?.title ?? 'إشعار جديد';
+      message.data['title'] ??
+      message.notification?.title ??
+      S.current.newNotification;
 
   /// Extract body from message
   static String _extractBody(RemoteMessage message) =>
       message.data['message'] ??
       message.data['body'] ??
       message.notification?.body ??
-      'لديك إشعار جديد';
+      S.current.youHaveANewNotification;
 
   /// Extract and parse order ID
   static int? _extractOrderId(dynamic rawOrderId) {

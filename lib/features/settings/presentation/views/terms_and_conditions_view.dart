@@ -50,8 +50,8 @@ class TermsAndConditionsView extends StatelessWidget {
                               SizedBox(height: 20.h),
                               Text(
                                 isArabic
-                                    ? (data?.contentAr ?? "جاري التحميل...")
-                                    : (data?.contentEn ?? "Loading..."),
+                                    ? (data?.contentAr ?? context.tr.loading)
+                                    : (data?.contentEn ?? context.tr.loading),
                                 textAlign: isArabic
                                     ? TextAlign.right
                                     : TextAlign.left,

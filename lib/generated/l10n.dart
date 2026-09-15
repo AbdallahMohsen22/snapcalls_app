@@ -4231,6 +4231,11 @@ class S {
     return Intl.message('Fast call', name: 'fastCall', desc: '', args: []);
   }
 
+  /// `All Users`
+  String get allUsers {
+    return Intl.message('All Users', name: 'allUsers', desc: '', args: []);
+  }
+
   /// `Please fill all fields`
   String get pleaseFillAllFields {
     return Intl.message(
@@ -4559,6 +4564,496 @@ class S {
   /// `Notes`
   String get notes {
     return Intl.message('Notes', name: 'notes', desc: '', args: []);
+  }
+
+  /// `Document`
+  String get attachDocument {
+    return Intl.message('Document', name: 'attachDocument', desc: '', args: []);
+  }
+
+  /// `Photo Gallery`
+  String get photoGallery {
+    return Intl.message(
+      'Photo Gallery',
+      name: 'photoGallery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No messages yet, start the conversation`
+  String get noMessagesYetStartConversation {
+    return Intl.message(
+      'No messages yet, start the conversation',
+      name: 'noMessagesYetStartConversation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User`
+  String get defaultUserName {
+    return Intl.message('User', name: 'defaultUserName', desc: '', args: []);
+  }
+
+  /// `User Name`
+  String get userNamePlaceholder {
+    return Intl.message(
+      'User Name',
+      name: 'userNamePlaceholder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Attach file`
+  String get attachFile {
+    return Intl.message('Attach file', name: 'attachFile', desc: '', args: []);
+  }
+
+  /// `Type a message...`
+  String get typeAMessage {
+    return Intl.message(
+      'Type a message...',
+      name: 'typeAMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Emojis`
+  String get emojis {
+    return Intl.message('Emojis', name: 'emojis', desc: '', args: []);
+  }
+
+  /// `Take photo`
+  String get takePhoto {
+    return Intl.message('Take photo', name: 'takePhoto', desc: '', args: []);
+  }
+
+  /// `Record voice`
+  String get recordVoice {
+    return Intl.message(
+      'Record voice',
+      name: 'recordVoice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load image`
+  String get couldNotLoadImage {
+    return Intl.message(
+      'Couldn\'t load image',
+      name: 'couldNotLoadImage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pending`
+  String get callStatusPending {
+    return Intl.message(
+      'Pending',
+      name: 'callStatusPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accepted`
+  String get callStatusAccepted {
+    return Intl.message(
+      'Accepted',
+      name: 'callStatusAccepted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get callStatusCompleted {
+    return Intl.message(
+      'Completed',
+      name: 'callStatusCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get callStatusCancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'callStatusCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ended`
+  String get callStatusEnded {
+    return Intl.message('Ended', name: 'callStatusEnded', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get callStatusRejected {
+    return Intl.message(
+      'Rejected',
+      name: 'callStatusRejected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not answered`
+  String get callNotAnswered {
+    return Intl.message(
+      'Not answered',
+      name: 'callNotAnswered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule again`
+  String get scheduleAgain {
+    return Intl.message(
+      'Schedule again',
+      name: 'scheduleAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All Scheduled Calls`
+  String get allScheduledCalls {
+    return Intl.message(
+      'All Scheduled Calls',
+      name: 'allScheduledCalls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No scheduled calls yet`
+  String get noScheduledCallsYet {
+    return Intl.message(
+      'No scheduled calls yet',
+      name: 'noScheduledCallsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session Information`
+  String get sessionInformation {
+    return Intl.message(
+      'Session Information',
+      name: 'sessionInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Information`
+  String get callInformation {
+    return Intl.message(
+      'Call Information',
+      name: 'callInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Time`
+  String get startTime {
+    return Intl.message('Start Time', name: 'startTime', desc: '', args: []);
+  }
+
+  /// `End Time`
+  String get endTime {
+    return Intl.message('End Time', name: 'endTime', desc: '', args: []);
+  }
+
+  /// `Call Type`
+  String get callTypeLabel {
+    return Intl.message('Call Type', name: 'callTypeLabel', desc: '', args: []);
+  }
+
+  /// `Audio`
+  String get audioType {
+    return Intl.message('Audio', name: 'audioType', desc: '', args: []);
+  }
+
+  /// `No reason specified`
+  String get callReasonNotSpecified {
+    return Intl.message(
+      'No reason specified',
+      name: 'callReasonNotSpecified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept`
+  String get accept {
+    return Intl.message('Accept', name: 'accept', desc: '', args: []);
+  }
+
+  /// `Reject`
+  String get reject {
+    return Intl.message('Reject', name: 'reject', desc: '', args: []);
+  }
+
+  /// `Caller`
+  String get callerLabel {
+    return Intl.message('Caller', name: 'callerLabel', desc: '', args: []);
+  }
+
+  /// `Receiver`
+  String get receiverLabel {
+    return Intl.message('Receiver', name: 'receiverLabel', desc: '', args: []);
+  }
+
+  /// `Error: call ID not provided`
+  String get callErrorMissingId {
+    return Intl.message(
+      'Error: call ID not provided',
+      name: 'callErrorMissingId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Details`
+  String get callDetails {
+    return Intl.message(
+      'Call Details',
+      name: 'callDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown name`
+  String get unknownName {
+    return Intl.message(
+      'Unknown name',
+      name: 'unknownName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unknown`
+  String get unknownValue {
+    return Intl.message('Unknown', name: 'unknownValue', desc: '', args: []);
+  }
+
+  /// `Status`
+  String get statusLabel {
+    return Intl.message('Status', name: 'statusLabel', desc: '', args: []);
+  }
+
+  /// `min`
+  String get minutesUnit {
+    return Intl.message('min', name: 'minutesUnit', desc: '', args: []);
+  }
+
+  /// `sec`
+  String get secondsUnit {
+    return Intl.message('sec', name: 'secondsUnit', desc: '', args: []);
+  }
+
+  /// `Instant video call`
+  String get instantVideoCall {
+    return Intl.message(
+      'Instant video call',
+      name: 'instantVideoCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Instant audio call`
+  String get instantAudioCall {
+    return Intl.message(
+      'Instant audio call',
+      name: 'instantAudioCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guest`
+  String get guestLabel {
+    return Intl.message('Guest', name: 'guestLabel', desc: '', args: []);
+  }
+
+  /// `Instant call`
+  String get instantCallLabel {
+    return Intl.message(
+      'Instant call',
+      name: 'instantCallLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Schedule`
+  String get scheduleShort {
+    return Intl.message('Schedule', name: 'scheduleShort', desc: '', args: []);
+  }
+
+  /// `Contact Details`
+  String get contactDetailsTitle {
+    return Intl.message(
+      'Contact Details',
+      name: 'contactDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Private chat`
+  String get privateChatDescription {
+    return Intl.message(
+      'Private chat',
+      name: 'privateChatDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No users found`
+  String get noUsersFound {
+    return Intl.message(
+      'No users found',
+      name: 'noUsersFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No results found`
+  String get noSearchResults {
+    return Intl.message(
+      'No results found',
+      name: 'noSearchResults',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search by name or phone...`
+  String get searchUsersHint {
+    return Intl.message(
+      'Search by name or phone...',
+      name: 'searchUsersHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting...`
+  String get connecting {
+    return Intl.message(
+      'Connecting...',
+      name: 'connecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mute`
+  String get muteAudio {
+    return Intl.message('Mute', name: 'muteAudio', desc: '', args: []);
+  }
+
+  /// `Unmute`
+  String get unmuteAudio {
+    return Intl.message('Unmute', name: 'unmuteAudio', desc: '', args: []);
+  }
+
+  /// `Turn off camera`
+  String get turnOffCamera {
+    return Intl.message(
+      'Turn off camera',
+      name: 'turnOffCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on camera`
+  String get turnOnCamera {
+    return Intl.message(
+      'Turn on camera',
+      name: 'turnOnCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Switch camera`
+  String get switchCameraTooltip {
+    return Intl.message(
+      'Switch camera',
+      name: 'switchCameraTooltip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off speaker`
+  String get turnOffSpeaker {
+    return Intl.message(
+      'Turn off speaker',
+      name: 'turnOffSpeaker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on speaker`
+  String get turnOnSpeaker {
+    return Intl.message(
+      'Turn on speaker',
+      name: 'turnOnSpeaker',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End call`
+  String get endCallTooltip {
+    return Intl.message('End call', name: 'endCallTooltip', desc: '', args: []);
+  }
+
+  /// `No calls yet`
+  String get noCallsYet {
+    return Intl.message('No calls yet', name: 'noCallsYet', desc: '', args: []);
+  }
+
+  /// `New notification`
+  String get newNotification {
+    return Intl.message(
+      'New notification',
+      name: 'newNotification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have a new notification`
+  String get youHaveANewNotification {
+    return Intl.message(
+      'You have a new notification',
+      name: 'youHaveANewNotification',
+      desc: '',
+      args: [],
+    );
   }
 }
 

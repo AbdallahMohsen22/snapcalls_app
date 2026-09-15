@@ -77,20 +77,25 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     try {
       final response = await _notificationsRepository
           .getUnreadNotificationCount();
-      // If we are in loaded state, update key, else ignore or just emit loaded with empty list?
-      // Ideally we should emit a state that only updates count or re-emits loaded with same data + new count.
+      final unreadCount = response.data?.unreadCount ?? 0;
 
-      state.mapOrNull(
+      state.maybeMap(
         loaded: (loadedState) {
+          emit(loadedState.copyWith(unreadCount: unreadCount));
+        },
+        orElse: () {
+          // No notifications fetched yet (e.g. app just started) - still
+          // surface the badge count instead of silently doing nothing.
           emit(
-            loadedState.copyWith(
-              unreadCount: response.data?.unreadCount ?? 0,
+            NotificationsState.loaded(
+              notifications: const [],
+              unreadCount: unreadCount,
             ),
           );
         },
       );
     } catch (e) {
-      // Ignore error for count generic update specifically? or log it.
+      // Ignore error for the badge count fetch - don't disrupt the UI.
     }
   }
 
