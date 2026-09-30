@@ -10,6 +10,8 @@ class ContactsState with _$ContactsState {
   const factory ContactsState.loading() = Loading;
   const factory ContactsState.loaded({
     required List<ContactModel> contacts,
+    @Default(false) bool hasMore,
+    @Default(false) bool isLoadingMore,
   }) = Loaded;
   const factory ContactsState.error({required String message}) = Error;
 

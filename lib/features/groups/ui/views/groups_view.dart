@@ -124,40 +124,20 @@ class _GroupsViewState extends State<GroupsView> {
                 listener: (context, state) {
                   state.maybeWhen(
                     addGroupSuccess: (group) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Group added successfully',
-                          ),
-                          backgroundColor: Colors.green,
-                        ),
-                      );
+                      context.showSuccessSnackBar('Group added successfully');
                       _nameController.clear();
                       _descriptionController.clear();
                     },
                     addGroupError: (message) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(message),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      context.showErrorSnackBar(message);
                     },
                     addMemberSuccess: (member) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Member added successfully'),
-                          backgroundColor: Colors.green,
-                        ),
+                      context.showSuccessSnackBar(
+                        'Member added successfully',
                       );
                     },
                     addMemberError: (message) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(message),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      context.showErrorSnackBar(message);
                     },
                     startGroupCallSuccess: (response) {
                       if (response.groupCall != null) {
@@ -165,12 +145,7 @@ class _GroupsViewState extends State<GroupsView> {
                           _activeCalls[response.groupCall!.groupId] =
                               response.groupCall!.id;
                         });
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Group Call Started'),
-                            backgroundColor: Colors.green,
-                          ),
-                        );
+                        context.showSuccessSnackBar('Group Call Started');
                         // Navigate to GroupCallView
                         Navigator.pushNamed(
                           context,
@@ -183,28 +158,13 @@ class _GroupsViewState extends State<GroupsView> {
                       }
                     },
                     startGroupCallError: (message) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(message),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      context.showErrorSnackBar(message);
                     },
                     endGroupCallSuccess: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Group Call Ended'),
-                          backgroundColor: Colors.orange,
-                        ),
-                      );
+                      context.showWarningSnackBar('Group Call Ended');
                     },
                     endGroupCallError: (message) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(message),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      context.showErrorSnackBar(message);
                     },
                     orElse: () {},
                   );

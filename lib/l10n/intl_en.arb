@@ -829,6 +829,46 @@
     "endCallTooltip": "End call",
     "noCallsYet": "No calls yet",
     "newNotification": "New notification",
-    "youHaveANewNotification": "You have a new notification"
+    "youHaveANewNotification": "You have a new notification",
+    "waitingForAnswer": "Waiting for answer",
+    "cancelCall": "Cancel call",
+    "durationShort": "Duration",
+    "callEndedWithDuration": "Call ended. Duration: {duration}",
+    "@callEndedWithDuration": {
+      "placeholders": {
+        "duration": {}
+      }
+    },
+    "incomingCallNotificationTitle": "Incoming call",
+    "incomingCallNotificationBody": "{name} is calling you",
+    "@incomingCallNotificationBody": {
+      "placeholders": {
+        "name": {}
+      }
+    },
+    "contactNotRegisteredTitle": "Hasn't joined Snap Calls yet",
+    "contactNotRegisteredMessage": "Invite them to download the app and sign up so you can chat and call each other.",
+    "sendInvitation": "Send Invitation",
+    "inviteMessage": "Hi {name}! I'm using Snap Calls to chat and call - join me here: {link}",
+    "@inviteMessage": {
+      "placeholders": {
+        "name": {},
+        "link": {}
+      }
+    },
+    "contactStatusCheckFailed": "Couldn't check if this contact has joined yet.",
+    "retryLabel": "Retry",
+    "cannotCallYourself": "You can't call yourself.",
+    "startCall": "Start Call",
+    "openEndedCall": "Open",
+    "customDuration": "Custom",
+    "enterDurationMinutes": "Enter minutes",
+    "enterValidDuration": "Enter a valid duration in minutes.",
+    "callWithName": "Call {name}",
+    "@callWithName": {
+      "placeholders": {
+        "name": {}
+      }
+    }
 }
 

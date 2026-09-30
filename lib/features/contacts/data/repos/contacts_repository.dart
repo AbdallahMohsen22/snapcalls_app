@@ -11,8 +11,8 @@ class ContactsRepository {
 
   ContactsRepository(this._apiClient);
 
-  Future<GetAllContactsResponseModel> getAllContacts() async {
-    return await _apiClient.getAllContacts();
+  Future<GetAllContactsResponseModel> getAllContacts({int page = 1}) async {
+    return await _apiClient.getAllContacts(page);
   }
 
   Future<AddContactResponseModel> addContact({

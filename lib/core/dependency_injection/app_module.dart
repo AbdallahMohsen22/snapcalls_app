@@ -79,6 +79,10 @@ abstract class AppModule {
       ContactsRepository(apiClient);
 
   /// <!------ Calls Cubit ------->
+  // Singleton: the FCM service (no BuildContext available) needs to reach
+  // the exact same instance the app-root listener/UI reads from in order to
+  // surface incoming-call pushes regardless of which screen is on top.
+  @lazySingleton
   CallsCubit getCallsCubit() => CallsCubit();
 
   @lazySingleton

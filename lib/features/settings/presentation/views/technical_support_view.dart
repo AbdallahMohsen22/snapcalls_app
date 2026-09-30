@@ -42,12 +42,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
       listener: (context, state) {
         state.maybeWhen(
           contactUsSuccess: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                backgroundColor: Colors.green,
-              ),
-            );
+            context.showSuccessSnackBar(message);
             _nameController.clear();
             _emailController.clear();
             _phoneController.clear();
@@ -55,12 +50,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
             _messageController.clear();
           },
           contactUsError: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                backgroundColor: Colors.red,
-              ),
-            );
+            context.showErrorSnackBar(message);
           },
           orElse: () {},
         );

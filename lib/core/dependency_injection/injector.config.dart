@@ -1,5 +1,5 @@
-// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -18,6 +19,7 @@ import 'package:snapcalls_app/core/dependency_injection/app_module.dart'
 import 'package:snapcalls_app/core/service/api_client.dart' as _i796;
 import 'package:snapcalls_app/core/service/fcm_token_service.dart' as _i0;
 import 'package:snapcalls_app/core/service/location_service.dart' as _i132;
+import 'package:snapcalls_app/core/service/voip_token_service.dart' as _i815;
 import 'package:snapcalls_app/cubits/about_us_cubit/about_us_cubit.dart'
     as _i92;
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_cubit.dart'
@@ -92,7 +94,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i332.ScheduledCubit>(() => appModule.getScheduledCubit());
     gh.factory<_i590.UsersCubit>(() => appModule.getUsersCubit());
     gh.factory<_i408.ContactsCubit>(() => appModule.getContactsCubit());
-    gh.factory<_i900.CallsCubit>(() => appModule.getCallsCubit());
     gh.factory<_i833.GroupsCubit>(() => appModule.getGroupsCubit());
     gh.factory<_i557.SubscriptionsCubit>(
       () => appModule.getSubscriptionsCubit(),
@@ -121,8 +122,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i307.ContactCategoriesCubit>(
       () => appModule.getContactCategoriesCubit(),
     );
+    gh.lazySingleton<_i900.CallsCubit>(() => appModule.getCallsCubit());
     gh.lazySingleton<_i796.ApiClient>(
       () => appModule.getApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i975.AuthRepository>(
+      () => _i975.AuthRepository(gh<_i796.ApiClient>()),
     );
     gh.lazySingleton<_i681.ScheduledRepository>(
       () => appModule.getScheduledRepository(gh<_i796.ApiClient>()),
@@ -151,11 +156,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i536.ChatRepository>(
       () => appModule.getChatRepository(gh<_i796.ApiClient>()),
     );
-    gh.lazySingleton<_i975.AuthRepository>(
-      () => _i975.AuthRepository(gh<_i796.ApiClient>()),
-    );
     gh.lazySingleton<_i0.FcmTokenService>(
       () => _i0.FcmTokenService(gh<_i975.AuthRepository>()),
+    );
+    gh.lazySingleton<_i815.VoipTokenService>(
+      () => _i815.VoipTokenService(gh<_i975.AuthRepository>()),
     );
     gh.factory<_i950.ChatCubit>(
       () => appModule.getChatCubit(gh<_i536.ChatRepository>()),

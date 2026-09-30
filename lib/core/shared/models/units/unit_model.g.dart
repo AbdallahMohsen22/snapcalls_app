@@ -16,7 +16,7 @@ UnitModel _$UnitModelFromJson(Map<String, dynamic> json) => UnitModel(
 
 Map<String, dynamic> _$UnitModelToJson(UnitModel instance) => <String, dynamic>{
   'page': instance.page,
-  if (instance.productTypeId case final value?) 'product_type_id': value,
+  'product_type_id': ?instance.productTypeId,
   'category_id': instance.categoryId,
 };
 

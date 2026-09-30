@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
@@ -8,16 +9,38 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
     as calls_state;
 import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
-import 'package:snapcalls_app/cubits/chat_cubit/chat_state.dart'
-    as chat_state;
-import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/cubits/chat_cubit/chat_state.dart' as chat_state;
+import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
+import 'package:snapcalls_app/cubits/users_cubit/users_state.dart'
+    as users_state;
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
+import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 
-class ContactDetailsView extends StatelessWidget {
+class ContactDetailsView extends StatefulWidget {
   const ContactDetailsView({required this.contact, super.key});
 
   final ContactModel contact;
+
+  @override
+  State<ContactDetailsView> createState() => _ContactDetailsViewState();
+}
+
+class _ContactDetailsViewState extends State<ContactDetailsView> {
+  ContactModel get contact => widget.contact;
+
+  @override
+  void initState() {
+    super.initState();
+    final usersState = context.read<UsersCubit>().state;
+    final alreadyResolved = usersState.maybeMap(
+      loaded: (_) => true,
+      orElse: () => false,
+    );
+    if (!alreadyResolved) {
+      context.read<UsersCubit>().getAllUsers();
+    }
+  }
 
   String _avatarUrl() {
     final avatar = contact.avatar;
@@ -28,31 +51,76 @@ class ContactDetailsView extends StatelessWidget {
   }
 
   void _showError(BuildContext context, String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: AppColors.errorColor),
+    context.showErrorSnackBar(message);
+  }
+
+  /// The contacts API returns [ContactModel.userId] as the *owner* of this
+  /// contact-book entry (i.e. the current logged-in user), not the account
+  /// id of the person the contact refers to - using it as a receiver/
+  /// participant id was causing "cannot call yourself" / participant-count
+  /// errors for every contact. The only reliable way to find their real
+  /// SnapCalls account is to match this contact's phone number against the
+  /// registered-users directory.
+  static String _normalizedPhone(String raw) =>
+      raw.replaceAll(RegExp(r'\D'), '');
+
+  AllUsersModel? _findRegisteredUser(List<AllUsersModel> users) {
+    final target = _normalizedPhone(contact.phone);
+    if (target.length < 6) return null;
+
+    for (final user in users) {
+      final candidate = _normalizedPhone(user.phone ?? '');
+      if (candidate.length < 6) continue;
+      if (candidate == target) return user;
+
+      // Tolerates leading '+' / '00' / country-code formatting differences
+      // by comparing the trailing subscriber-number digits.
+      if (candidate.length >= 9 &&
+          target.length >= 9 &&
+          candidate.substring(candidate.length - 9) ==
+              target.substring(target.length - 9)) {
+        return user;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _startCall(
+    BuildContext context,
+    int receiverId,
+    String initialType,
+  ) async {
+    final options = await CallStartOptionsDialog.show(
+      context,
+      receiverName: contact.name,
+      initialType: initialType,
+    );
+    if (options == null || !context.mounted) return;
+    context.read<CallsCubit>().startCallSession(
+      receiverId: receiverId,
+      receiverName: contact.name,
+      receiverAvatar: contact.avatar,
+      type: options.type,
+      duration: options.duration,
     );
   }
 
-  Future<void> _openScheduleDialog(BuildContext context) async {
-    final result = await showDialog(
-      context: context,
-      builder: (dialogContext) => BlocProvider(
-        create: (context) => di<ScheduledCubit>(),
-        child: ScheduleCallDialog(receiverId: contact.userId),
+  Future<void> _sendInvitation(BuildContext context) async {
+    final name = contact.name.trim().isEmpty
+        ? context.tr.defaultUserName
+        : contact.name.trim();
+    await SharePlus.instance.share(
+      ShareParams(
+        text: context.tr.inviteMessage(name, UiConstants.inviteDownloadUrl),
+        subject: context.tr.sendInvitation,
       ),
     );
-    if (result == true && context.mounted) {
-      context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => di<CallsCubit>()),
-        BlocProvider(create: (context) => di<ChatCubit>()),
-      ],
+    return BlocProvider(
+      create: (context) => di<ChatCubit>(),
       child: Scaffold(
         backgroundColor: AppColors.grey.shade50,
         appBar: AppBar(
@@ -76,40 +144,16 @@ class ContactDetailsView extends StatelessWidget {
             ),
           ),
         ),
-        body: MultiBlocListener(
-          listeners: [
-            BlocListener<CallsCubit, calls_state.CallsState>(
-              listener: (context, state) {
-                state.maybeWhen(
-                  startCallSuccess: (callSession) {
-                    context.pushNamed(
-                      videoCallPageRoute,
-                      arguments: {
-                        'callSession': callSession,
-                        'isVideoCall': callSession.type == 'video',
-                      },
-                    );
-                  },
-                  startCallError: (message) => _showError(context, message),
-                  orElse: () {},
-                );
+        body: BlocListener<ChatCubit, chat_state.ChatState>(
+          listener: (context, state) {
+            state.maybeWhen(
+              createChatSuccess: (chat) {
+                context.pushNamed(chatPageRoute, arguments: {'chat': chat});
               },
-            ),
-            BlocListener<ChatCubit, chat_state.ChatState>(
-              listener: (context, state) {
-                state.maybeWhen(
-                  createChatSuccess: (chat) {
-                    context.pushNamed(
-                      chatPageRoute,
-                      arguments: {'chat': chat},
-                    );
-                  },
-                  createChatError: (message) => _showError(context, message),
-                  orElse: () {},
-                );
-              },
-            ),
-          ],
+              createChatError: (message) => _showError(context, message),
+              orElse: () {},
+            );
+          },
           child: BlocBuilder<CallsCubit, calls_state.CallsState>(
             builder: (context, callsState) {
               final isCalling = callsState.maybeMap(
@@ -247,6 +291,33 @@ class ContactDetailsView extends StatelessWidget {
   }
 
   Widget _buildActionsRow(BuildContext context, {required bool isBusy}) {
+    return BlocBuilder<UsersCubit, users_state.UsersState>(
+      builder: (context, state) {
+        return state.when(
+          initial: _buildResolvingCard,
+          loading: _buildResolvingCard,
+          error: (_) => _buildResolutionErrorCard(context),
+          loaded: (users) {
+            final registeredUser = _findRegisteredUser(users);
+            if (registeredUser == null) {
+              return _buildInviteCard(context);
+            }
+            return _buildCallActionsCard(
+              context,
+              receiverId: registeredUser.id,
+              isBusy: isBusy,
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildCallActionsCard(
+    BuildContext context, {
+    required int receiverId,
+    required bool isBusy,
+  }) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
       decoration: BoxDecoration(
@@ -271,7 +342,7 @@ class ContactDetailsView extends StatelessWidget {
                 ? null
                 : () {
                     context.read<ChatCubit>().createChat(
-                      participantIds: [contact.userId],
+                      participantIds: [receiverId],
                       description: context.tr.privateChatDescription,
                     );
                   },
@@ -282,14 +353,7 @@ class ContactDetailsView extends StatelessWidget {
             color: AppColors.accentGreen,
             onTap: isBusy
                 ? null
-                : () {
-                    context.read<CallsCubit>().startCallSession(
-                      receiverId: contact.userId,
-                      receiverName: contact.name,
-                      receiverAvatar: contact.avatar,
-                      type: 'audio',
-                    );
-                  },
+                : () => _startCall(context, receiverId, 'audio'),
           ),
           _ContactAction(
             icon: Icons.videocam_rounded,
@@ -297,20 +361,115 @@ class ContactDetailsView extends StatelessWidget {
             color: AppColors.infoColor,
             onTap: isBusy
                 ? null
-                : () {
-                    context.read<CallsCubit>().startCallSession(
-                      receiverId: contact.userId,
-                      receiverName: contact.name,
-                      receiverAvatar: contact.avatar,
-                      type: 'video',
-                    );
-                  },
+                : () => _startCall(context, receiverId, 'video'),
           ),
-          _ContactAction(
-            icon: Icons.event_available_rounded,
-            label: context.tr.scheduleShort,
+        ],
+      ),
+    );
+  }
+
+  /// Shown while the registered-users directory (used to resolve this
+  /// contact's real account id) is being fetched.
+  Widget _buildResolvingCard() {
+    return Container(
+      height: 86.h,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.primaryWhite,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: SizedBox(
+        width: 22.r,
+        height: 22.r,
+        child: const CircularProgressIndicator(
+          strokeWidth: 2.5,
+          color: AppColors.primaryColor,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildResolutionErrorCard(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.primaryWhite,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            color: AppColors.grey.shade400,
+            size: 20.sp,
+          ),
+          SizedBox(width: 10.w),
+          Expanded(
+            child: Text(
+              context.tr.contactStatusCheckFailed,
+              style: TextStyle(fontSize: 12.5.sp, color: AppColors.grey.shade600),
+            ),
+          ),
+          TextButton(
+            onPressed: () =>
+                context.read<UsersCubit>().getAllUsers(isRefresh: true),
+            child: Text(context.tr.retryLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Shown when this contact's phone number doesn't match any registered
+  /// SnapCalls account - chat/call can't work until they join, so we offer
+  /// an invite instead of a doomed API call.
+  Widget _buildInviteCard(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.warningColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.warningColor.withValues(alpha: 0.3)),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.person_add_alt_1_rounded,
             color: AppColors.warningColor,
-            onTap: isBusy ? null : () => _openScheduleDialog(context),
+            size: 26.sp,
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            context.tr.contactNotRegisteredTitle,
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w700,
+              color: AppColors.black,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            context.tr.contactNotRegisteredMessage,
+            style: TextStyle(fontSize: 12.sp, color: AppColors.grey.shade500),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 14.h),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: () => _sendInvitation(context),
+              icon: const Icon(Icons.ios_share_rounded, size: 18),
+              label: Text(context.tr.sendInvitation),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primaryColor,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 12.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -343,7 +502,11 @@ class ContactDetailsView extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _buildInfoRow(Icons.phone_rounded, context.tr.phone, contact.phone),
+              _buildInfoRow(
+                Icons.phone_rounded,
+                context.tr.phone,
+                contact.phone,
+              ),
               if (hasEmail) ...[
                 Divider(height: 24.h, color: AppColors.grey.shade100),
                 _buildInfoRow(
@@ -378,16 +541,14 @@ class ContactDetailsView extends StatelessWidget {
           style: TextStyle(fontSize: 13.sp, color: AppColors.grey.shade500),
         ),
         const Spacer(),
-        Flexible(
-          child: Text(
-            value,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.w600,
-              color: AppColors.black,
-            ),
-            textAlign: TextAlign.end,
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.black,
           ),
+          textAlign: TextAlign.end,
         ),
       ],
     );

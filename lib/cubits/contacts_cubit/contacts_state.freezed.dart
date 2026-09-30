@@ -167,12 +167,12 @@ return deleteContactError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<ContactModel> contacts)?  loaded,TResult Function( String message)?  error,TResult Function()?  addContactInitial,TResult Function()?  addContactLoading,TResult Function( AddContactResponseModel response)?  addContactSuccess,TResult Function( String message)?  addContactError,TResult Function()?  updateContactLoading,TResult Function( AddContactResponseModel response)?  updateContactSuccess,TResult Function( String message)?  updateContactError,TResult Function()?  getContactLoading,TResult Function( ContactModel contact)?  getContactSuccess,TResult Function( String message)?  getContactError,TResult Function()?  deleteContactLoading,TResult Function()?  deleteContactSuccess,TResult Function( String message)?  deleteContactError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<ContactModel> contacts,  bool hasMore,  bool isLoadingMore)?  loaded,TResult Function( String message)?  error,TResult Function()?  addContactInitial,TResult Function()?  addContactLoading,TResult Function( AddContactResponseModel response)?  addContactSuccess,TResult Function( String message)?  addContactError,TResult Function()?  updateContactLoading,TResult Function( AddContactResponseModel response)?  updateContactSuccess,TResult Function( String message)?  updateContactError,TResult Function()?  getContactLoading,TResult Function( ContactModel contact)?  getContactSuccess,TResult Function( String message)?  getContactError,TResult Function()?  deleteContactLoading,TResult Function()?  deleteContactSuccess,TResult Function( String message)?  deleteContactError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial();case Loading() when loading != null:
 return loading();case Loaded() when loaded != null:
-return loaded(_that.contacts);case Error() when error != null:
+return loaded(_that.contacts,_that.hasMore,_that.isLoadingMore);case Error() when error != null:
 return error(_that.message);case _AddContactInitialState() when addContactInitial != null:
 return addContactInitial();case _AddContactLoadingState() when addContactLoading != null:
 return addContactLoading();case _AddContactSuccessState() when addContactSuccess != null:
@@ -204,12 +204,12 @@ return deleteContactError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<ContactModel> contacts)  loaded,required TResult Function( String message)  error,required TResult Function()  addContactInitial,required TResult Function()  addContactLoading,required TResult Function( AddContactResponseModel response)  addContactSuccess,required TResult Function( String message)  addContactError,required TResult Function()  updateContactLoading,required TResult Function( AddContactResponseModel response)  updateContactSuccess,required TResult Function( String message)  updateContactError,required TResult Function()  getContactLoading,required TResult Function( ContactModel contact)  getContactSuccess,required TResult Function( String message)  getContactError,required TResult Function()  deleteContactLoading,required TResult Function()  deleteContactSuccess,required TResult Function( String message)  deleteContactError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<ContactModel> contacts,  bool hasMore,  bool isLoadingMore)  loaded,required TResult Function( String message)  error,required TResult Function()  addContactInitial,required TResult Function()  addContactLoading,required TResult Function( AddContactResponseModel response)  addContactSuccess,required TResult Function( String message)  addContactError,required TResult Function()  updateContactLoading,required TResult Function( AddContactResponseModel response)  updateContactSuccess,required TResult Function( String message)  updateContactError,required TResult Function()  getContactLoading,required TResult Function( ContactModel contact)  getContactSuccess,required TResult Function( String message)  getContactError,required TResult Function()  deleteContactLoading,required TResult Function()  deleteContactSuccess,required TResult Function( String message)  deleteContactError,}) {final _that = this;
 switch (_that) {
 case Initial():
 return initial();case Loading():
 return loading();case Loaded():
-return loaded(_that.contacts);case Error():
+return loaded(_that.contacts,_that.hasMore,_that.isLoadingMore);case Error():
 return error(_that.message);case _AddContactInitialState():
 return addContactInitial();case _AddContactLoadingState():
 return addContactLoading();case _AddContactSuccessState():
@@ -240,12 +240,12 @@ return deleteContactError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<ContactModel> contacts)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  addContactInitial,TResult? Function()?  addContactLoading,TResult? Function( AddContactResponseModel response)?  addContactSuccess,TResult? Function( String message)?  addContactError,TResult? Function()?  updateContactLoading,TResult? Function( AddContactResponseModel response)?  updateContactSuccess,TResult? Function( String message)?  updateContactError,TResult? Function()?  getContactLoading,TResult? Function( ContactModel contact)?  getContactSuccess,TResult? Function( String message)?  getContactError,TResult? Function()?  deleteContactLoading,TResult? Function()?  deleteContactSuccess,TResult? Function( String message)?  deleteContactError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<ContactModel> contacts,  bool hasMore,  bool isLoadingMore)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  addContactInitial,TResult? Function()?  addContactLoading,TResult? Function( AddContactResponseModel response)?  addContactSuccess,TResult? Function( String message)?  addContactError,TResult? Function()?  updateContactLoading,TResult? Function( AddContactResponseModel response)?  updateContactSuccess,TResult? Function( String message)?  updateContactError,TResult? Function()?  getContactLoading,TResult? Function( ContactModel contact)?  getContactSuccess,TResult? Function( String message)?  getContactError,TResult? Function()?  deleteContactLoading,TResult? Function()?  deleteContactSuccess,TResult? Function( String message)?  deleteContactError,}) {final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial();case Loading() when loading != null:
 return loading();case Loaded() when loaded != null:
-return loaded(_that.contacts);case Error() when error != null:
+return loaded(_that.contacts,_that.hasMore,_that.isLoadingMore);case Error() when error != null:
 return error(_that.message);case _AddContactInitialState() when addContactInitial != null:
 return addContactInitial();case _AddContactLoadingState() when addContactLoading != null:
 return addContactLoading();case _AddContactSuccessState() when addContactSuccess != null:
@@ -335,7 +335,7 @@ String toString() {
 
 
 class Loaded implements ContactsState {
-  const Loaded({required final  List<ContactModel> contacts}): _contacts = contacts;
+  const Loaded({required final  List<ContactModel> contacts, this.hasMore = false, this.isLoadingMore = false}): _contacts = contacts;
   
 
  final  List<ContactModel> _contacts;
@@ -345,6 +345,8 @@ class Loaded implements ContactsState {
   return EqualUnmodifiableListView(_contacts);
 }
 
+@JsonKey() final  bool hasMore;
+@JsonKey() final  bool isLoadingMore;
 
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
@@ -356,16 +358,16 @@ $LoadedCopyWith<Loaded> get copyWith => _$LoadedCopyWithImpl<Loaded>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Loaded&&const DeepCollectionEquality().equals(other._contacts, _contacts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Loaded&&const DeepCollectionEquality().equals(other._contacts, _contacts)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_contacts));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_contacts),hasMore,isLoadingMore);
 
 @override
 String toString() {
-  return 'ContactsState.loaded(contacts: $contacts)';
+  return 'ContactsState.loaded(contacts: $contacts, hasMore: $hasMore, isLoadingMore: $isLoadingMore)';
 }
 
 
@@ -376,7 +378,7 @@ abstract mixin class $LoadedCopyWith<$Res> implements $ContactsStateCopyWith<$Re
   factory $LoadedCopyWith(Loaded value, $Res Function(Loaded) _then) = _$LoadedCopyWithImpl;
 @useResult
 $Res call({
- List<ContactModel> contacts
+ List<ContactModel> contacts, bool hasMore, bool isLoadingMore
 });
 
 
@@ -393,10 +395,12 @@ class _$LoadedCopyWithImpl<$Res>
 
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? contacts = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? contacts = null,Object? hasMore = null,Object? isLoadingMore = null,}) {
   return _then(Loaded(
 contacts: null == contacts ? _self._contacts : contacts // ignore: cast_nullable_to_non_nullable
-as List<ContactModel>,
+as List<ContactModel>,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

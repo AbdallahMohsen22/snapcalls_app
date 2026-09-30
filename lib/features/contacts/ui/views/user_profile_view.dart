@@ -16,31 +16,42 @@ import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
 import 'package:snapcalls_app/cubits/chat_cubit/chat_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 
-class UserProfileView extends StatelessWidget {
+class UserProfileView extends StatefulWidget {
   const UserProfileView({super.key});
+
+  @override
+  State<UserProfileView> createState() => _UserProfileViewState();
+}
+
+class _UserProfileViewState extends State<UserProfileView> {
+  bool _didFetchCallDetails = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // CallsCubit is a shared, app-wide singleton (provided once at the app
+    // root) - a local BlocProvider here would close that shared instance
+    // the moment this screen is popped, breaking calling from every other
+    // screen. Just trigger the one-off fetch on the ambient instance,
+    // guarded so it only runs once per screen instance.
+    if (_didFetchCallDetails) return;
+    _didFetchCallDetails = true;
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final callId = args?['callId'] as int?;
+    if (callId != null) {
+      context.read<CallsCubit>().getCallDetails(callId);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final args =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-    final int? callId = args?['callId'];
     final dynamic passedUser = args?['user'];
 
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) {
-            final cubit = di<CallsCubit>();
-            if (callId != null) {
-              cubit.getCallDetails(callId);
-            }
-            return cubit;
-          },
-        ),
-        BlocProvider(
-          create: (context) => di<ChatCubit>(),
-        ),
-      ],
+    return BlocProvider(
+      create: (context) => di<ChatCubit>(),
       child: Scaffold(
         body: BlocListener<ChatCubit, ChatState>(
           listener: (context, state) {
@@ -49,9 +60,7 @@ class UserProfileView extends StatelessWidget {
                 context.pushNamed(chatPageRoute, arguments: {'chat': chat});
               },
               createChatError: (message) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(message)),
-                );
+                context.showErrorSnackBar(message);
               },
               orElse: () {},
             );

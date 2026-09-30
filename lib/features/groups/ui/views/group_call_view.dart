@@ -114,9 +114,7 @@ class _GroupCallViewState extends State<GroupCallView>
               listener: (context, state) {
                 state.whenOrNull(
                   error: (message) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(message)),
-                    );
+                    context.showErrorSnackBar(message);
                   },
                   remoteUserJoined: (remoteUid) {
                     if (mounted) {

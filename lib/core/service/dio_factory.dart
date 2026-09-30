@@ -1,8 +1,5 @@
 import 'dart:io';
 
-import 'package:snapcalls_app/core/constants/cache_constants.dart';
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cookie_manager/dio_cookie_manager.dart';
@@ -10,6 +7,9 @@ import 'package:dio_http2_adapter/dio_http2_adapter.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:snapcalls_app/core/constants/cache_constants.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 // Define a singleton class for DioFactory to manage Dio instances
@@ -111,6 +111,11 @@ class DioFactory {
           settings: const TalkerDioLoggerSettings(
             printResponseHeaders: true,
             printRequestHeaders: true,
+            printRequestData: true,
+            printResponseData: true,
+            printResponseMessage: true,
+            printErrorData: true,
+            printErrorMessage: true,
           ),
         ),
       );

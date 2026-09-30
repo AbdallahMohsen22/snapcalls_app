@@ -17,6 +17,12 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_action_button.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_avatar_ring.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_duration_ring.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_reason_card.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_theme.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/snap_calls_brand_header.dart';
 
 class VideoCallView extends StatefulWidget {
 
@@ -85,25 +91,24 @@ class _VideoCallViewState extends State<VideoCallView>
     await _agoraCallCubit.leaveChannel();
 
     if (mounted) {
-      // Only the caller is allowed to end the call session on the server.
-      // Receivers will get a 403 error if they try to call this endpoint.
-      final isCaller =
-          widget.callSession.role == 'caller' ||
-          (widget.callSession.role == null &&
-              _myId != null &&
-              _myId == widget.callSession.callerId);
-
-      if (isCaller) {
-        context.read<CallsCubit>().endCallSession(widget.callSession.id);
-      } else {
-        // If receiver, we just navigate back locally.
-        // The server session will be closed by the caller or by timeout.
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          bottomNavBarPageRoute,
-          (route) => false,
-        );
-      }
+      // The end-call endpoint now allows either party to hang up/decline.
+      context.read<CallsCubit>().endCallSession(widget.callSession.id);
     }
+  }
+
+  /// The other party ended the call server-side (FCM `call_end` push) - we
+  /// just need to leave the Agora channel and back out locally, without
+  /// re-POSTing `call/{id}/end` ourselves.
+  Future<void> _leaveLocallyAfterRemoteEnd() async {
+    _callTimer?.cancel();
+    await _agoraCallCubit.leaveChannel();
+    if (!mounted) return;
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(bottomNavBarPageRoute, (route) => false);
+    context.showSuccessSnackBar(
+      context.tr.callEndedWithDuration(_formatDuration(_callDuration)),
+    );
   }
 
   @override
@@ -114,21 +119,23 @@ class _VideoCallViewState extends State<VideoCallView>
     super.dispose();
   }
 
-  UserModel? _getOtherParty() {
-    final isCaller =
-        widget.callSession.role == 'caller' ||
-        (widget.callSession.role == null &&
-            _myId != null &&
-            _myId == widget.callSession.callerId);
-    return isCaller ? widget.callSession.receiver : widget.callSession.caller;
-  }
+  bool get _isCaller =>
+      widget.callSession.role == 'caller' ||
+      (widget.callSession.role == null &&
+          _myId != null &&
+          _myId == widget.callSession.callerId);
+
+  UserModel? _getOtherParty() =>
+      _isCaller ? widget.callSession.receiver : widget.callSession.caller;
 
   @override
   Widget build(BuildContext context) {
+    final showWaitingLayout = _remoteUids.isEmpty && _isCaller;
+
     return BlocProvider.value(
       value: _agoraCallCubit,
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: showWaitingLayout ? CallTheme.background : Colors.black,
         body: MultiBlocListener(
           listeners: [
             BlocListener<AgoraCallCubit, AgoraCallState>(
@@ -171,12 +178,21 @@ class _VideoCallViewState extends State<VideoCallView>
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            "Call ended. Duration: ${_formatDuration(callSession?.durationSeconds ?? _callDuration)}",
+                            context.tr.callEndedWithDuration(
+                              _formatDuration(
+                                callSession?.durationSeconds ?? _callDuration,
+                              ),
+                            ),
                           ),
                           behavior: SnackBarBehavior.floating,
                           backgroundColor: Colors.green,
                         ),
                       );
+                    }
+                  },
+                  remoteCallEnded: (sessionId) {
+                    if (sessionId == widget.callSession.id) {
+                      _leaveLocallyAfterRemoteEnd();
                     }
                   },
                   orElse: () {},
@@ -186,6 +202,9 @@ class _VideoCallViewState extends State<VideoCallView>
           ],
           child: BlocBuilder<AgoraCallCubit, AgoraCallState>(
             builder: (context, state) {
+              if (showWaitingLayout) {
+                return _buildWaitingLayout();
+              }
               return Stack(
                 fit: StackFit.expand,
                 children: [
@@ -202,9 +221,76 @@ class _VideoCallViewState extends State<VideoCallView>
     );
   }
 
+  /// The caller's "waiting for answer" screen — branded dark design shown
+  /// before the receiver has joined the Agora channel.
+  Widget _buildWaitingLayout() {
+    final otherParty = _getOtherParty();
+    final name = otherParty?.name.trim();
+    final avatar = otherParty?.resolvedAvatarUrl ?? '';
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Column(
+          children: [
+            SizedBox(height: 12.h),
+            const SnapCallsBrandHeader(),
+            SizedBox(height: 40.h),
+            CallAvatarRing(avatarUrl: avatar),
+            SizedBox(height: 20.h),
+            Text(
+              (name == null || name.isEmpty)
+                  ? context.tr.defaultUserName
+                  : name,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: CallTheme.textPrimary,
+                fontSize: 22.sp,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const CallReasonCard(reason: null),
+            SizedBox(height: 28.h),
+            CallDurationRing(
+              label: context.tr.durationShort,
+              value: _formatDuration(_callDuration),
+            ),
+            SizedBox(height: 16.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.graphic_eq_rounded,
+                  color: CallTheme.textMuted,
+                  size: 16.sp,
+                ),
+                SizedBox(width: 6.w),
+                Text(
+                  context.tr.waitingForAnswer,
+                  style: TextStyle(
+                    color: CallTheme.textMuted,
+                    fontSize: 13.sp,
+                  ),
+                ),
+              ],
+            ),
+            const Spacer(),
+            CallCancelPillButton(
+              label: context.tr.cancelCall,
+              onTap: _endCall,
+            ),
+            SizedBox(height: 24.h),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildBackground() {
     final otherParty = _getOtherParty();
-    final avatar = otherParty?.avatar ?? '';
+    final avatar = otherParty?.resolvedAvatarUrl ?? '';
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -343,7 +429,7 @@ class _VideoCallViewState extends State<VideoCallView>
   Widget _buildUserInfo() {
     final otherParty = _getOtherParty();
     final name = otherParty?.name.trim();
-    final avatar = otherParty?.avatar ?? '';
+    final avatar = otherParty?.resolvedAvatarUrl ?? '';
     final isConnecting = _remoteUids.isEmpty;
 
     return Column(

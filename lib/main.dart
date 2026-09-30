@@ -10,8 +10,10 @@ import 'package:snapcalls_app/core/helpers/app_helper.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/service/fcm_service.dart';
 import 'package:snapcalls_app/core/service/fcm_token_service.dart';
+import 'package:snapcalls_app/core/services/battery_optimization_service.dart';
 import 'package:snapcalls_app/core/utils/device_utils.dart';
 import 'package:snapcalls_app/core/utils/logger.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/firebase_options.dart';
 import 'package:snapcalls_app/material_app.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -38,6 +40,11 @@ Future<void> _runMyApp() async {
 
   // Initialize App
   await AppInitializer(AppConfig.getInstance()).init();
+
+  // Reliable fallback for incoming-call notification: polls for a pending
+  // call directed at the current user, independent of whether the backend's
+  // FCM push is configured correctly. No-ops until a user is logged in.
+  di<CallsCubit>().startIncomingCallPolling();
 
   // Setup FCM token refresh callback after dependencies are initialized
   try {
@@ -68,6 +75,12 @@ Future<void> _runMyApp() async {
       mainView: startWidget,
     ),
   );
+
+  // Fired after the first frame rather than awaited above, so the OS
+  // permission dialog doesn't delay the app's first paint. Android-only;
+  // makes killed-app background calling more reliable on OEMs that
+  // otherwise throttle the FCM background isolate.
+  unawaited(BatteryOptimizationService.requestExemption());
 }
 
 void _reportError(Object error, StackTrace stackTrace) {

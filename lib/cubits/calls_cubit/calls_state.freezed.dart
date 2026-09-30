@@ -55,7 +55,7 @@ extension CallsStatePatterns on CallsState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Loaded value)?  loaded,TResult Function( _Error value)?  error,TResult Function( _StartCallLoading value)?  startCallLoading,TResult Function( _StartCallSuccess value)?  startCallSuccess,TResult Function( _StartCallError value)?  startCallError,TResult Function( _EndCallLoading value)?  endCallLoading,TResult Function( _EndCallSuccess value)?  endCallSuccess,TResult Function( _EndCallError value)?  endCallError,TResult Function( _CallDetailsLoading value)?  callDetailsLoading,TResult Function( _CallDetailsSuccess value)?  callDetailsSuccess,TResult Function( _CallDetailsError value)?  callDetailsError,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Initial value)?  initial,TResult Function( _Loading value)?  loading,TResult Function( _Loaded value)?  loaded,TResult Function( _Error value)?  error,TResult Function( _StartCallLoading value)?  startCallLoading,TResult Function( _StartCallSuccess value)?  startCallSuccess,TResult Function( _StartCallError value)?  startCallError,TResult Function( _EndCallLoading value)?  endCallLoading,TResult Function( _EndCallSuccess value)?  endCallSuccess,TResult Function( _EndCallError value)?  endCallError,TResult Function( _AnswerCallLoading value)?  answerCallLoading,TResult Function( _AnswerCallSuccess value)?  answerCallSuccess,TResult Function( _AnswerCallError value)?  answerCallError,TResult Function( _IncomingCall value)?  incomingCall,TResult Function( _RemoteCallEnded value)?  remoteCallEnded,TResult Function( _CallDetailsLoading value)?  callDetailsLoading,TResult Function( _CallDetailsSuccess value)?  callDetailsSuccess,TResult Function( _CallDetailsError value)?  callDetailsError,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -68,7 +68,12 @@ return startCallSuccess(_that);case _StartCallError() when startCallError != nul
 return startCallError(_that);case _EndCallLoading() when endCallLoading != null:
 return endCallLoading(_that);case _EndCallSuccess() when endCallSuccess != null:
 return endCallSuccess(_that);case _EndCallError() when endCallError != null:
-return endCallError(_that);case _CallDetailsLoading() when callDetailsLoading != null:
+return endCallError(_that);case _AnswerCallLoading() when answerCallLoading != null:
+return answerCallLoading(_that);case _AnswerCallSuccess() when answerCallSuccess != null:
+return answerCallSuccess(_that);case _AnswerCallError() when answerCallError != null:
+return answerCallError(_that);case _IncomingCall() when incomingCall != null:
+return incomingCall(_that);case _RemoteCallEnded() when remoteCallEnded != null:
+return remoteCallEnded(_that);case _CallDetailsLoading() when callDetailsLoading != null:
 return callDetailsLoading(_that);case _CallDetailsSuccess() when callDetailsSuccess != null:
 return callDetailsSuccess(_that);case _CallDetailsError() when callDetailsError != null:
 return callDetailsError(_that);case _:
@@ -89,7 +94,7 @@ return callDetailsError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Loaded value)  loaded,required TResult Function( _Error value)  error,required TResult Function( _StartCallLoading value)  startCallLoading,required TResult Function( _StartCallSuccess value)  startCallSuccess,required TResult Function( _StartCallError value)  startCallError,required TResult Function( _EndCallLoading value)  endCallLoading,required TResult Function( _EndCallSuccess value)  endCallSuccess,required TResult Function( _EndCallError value)  endCallError,required TResult Function( _CallDetailsLoading value)  callDetailsLoading,required TResult Function( _CallDetailsSuccess value)  callDetailsSuccess,required TResult Function( _CallDetailsError value)  callDetailsError,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Initial value)  initial,required TResult Function( _Loading value)  loading,required TResult Function( _Loaded value)  loaded,required TResult Function( _Error value)  error,required TResult Function( _StartCallLoading value)  startCallLoading,required TResult Function( _StartCallSuccess value)  startCallSuccess,required TResult Function( _StartCallError value)  startCallError,required TResult Function( _EndCallLoading value)  endCallLoading,required TResult Function( _EndCallSuccess value)  endCallSuccess,required TResult Function( _EndCallError value)  endCallError,required TResult Function( _AnswerCallLoading value)  answerCallLoading,required TResult Function( _AnswerCallSuccess value)  answerCallSuccess,required TResult Function( _AnswerCallError value)  answerCallError,required TResult Function( _IncomingCall value)  incomingCall,required TResult Function( _RemoteCallEnded value)  remoteCallEnded,required TResult Function( _CallDetailsLoading value)  callDetailsLoading,required TResult Function( _CallDetailsSuccess value)  callDetailsSuccess,required TResult Function( _CallDetailsError value)  callDetailsError,}){
 final _that = this;
 switch (_that) {
 case _Initial():
@@ -102,7 +107,12 @@ return startCallSuccess(_that);case _StartCallError():
 return startCallError(_that);case _EndCallLoading():
 return endCallLoading(_that);case _EndCallSuccess():
 return endCallSuccess(_that);case _EndCallError():
-return endCallError(_that);case _CallDetailsLoading():
+return endCallError(_that);case _AnswerCallLoading():
+return answerCallLoading(_that);case _AnswerCallSuccess():
+return answerCallSuccess(_that);case _AnswerCallError():
+return answerCallError(_that);case _IncomingCall():
+return incomingCall(_that);case _RemoteCallEnded():
+return remoteCallEnded(_that);case _CallDetailsLoading():
 return callDetailsLoading(_that);case _CallDetailsSuccess():
 return callDetailsSuccess(_that);case _CallDetailsError():
 return callDetailsError(_that);case _:
@@ -122,7 +132,7 @@ return callDetailsError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Loaded value)?  loaded,TResult? Function( _Error value)?  error,TResult? Function( _StartCallLoading value)?  startCallLoading,TResult? Function( _StartCallSuccess value)?  startCallSuccess,TResult? Function( _StartCallError value)?  startCallError,TResult? Function( _EndCallLoading value)?  endCallLoading,TResult? Function( _EndCallSuccess value)?  endCallSuccess,TResult? Function( _EndCallError value)?  endCallError,TResult? Function( _CallDetailsLoading value)?  callDetailsLoading,TResult? Function( _CallDetailsSuccess value)?  callDetailsSuccess,TResult? Function( _CallDetailsError value)?  callDetailsError,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Initial value)?  initial,TResult? Function( _Loading value)?  loading,TResult? Function( _Loaded value)?  loaded,TResult? Function( _Error value)?  error,TResult? Function( _StartCallLoading value)?  startCallLoading,TResult? Function( _StartCallSuccess value)?  startCallSuccess,TResult? Function( _StartCallError value)?  startCallError,TResult? Function( _EndCallLoading value)?  endCallLoading,TResult? Function( _EndCallSuccess value)?  endCallSuccess,TResult? Function( _EndCallError value)?  endCallError,TResult? Function( _AnswerCallLoading value)?  answerCallLoading,TResult? Function( _AnswerCallSuccess value)?  answerCallSuccess,TResult? Function( _AnswerCallError value)?  answerCallError,TResult? Function( _IncomingCall value)?  incomingCall,TResult? Function( _RemoteCallEnded value)?  remoteCallEnded,TResult? Function( _CallDetailsLoading value)?  callDetailsLoading,TResult? Function( _CallDetailsSuccess value)?  callDetailsSuccess,TResult? Function( _CallDetailsError value)?  callDetailsError,}){
 final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
@@ -135,7 +145,12 @@ return startCallSuccess(_that);case _StartCallError() when startCallError != nul
 return startCallError(_that);case _EndCallLoading() when endCallLoading != null:
 return endCallLoading(_that);case _EndCallSuccess() when endCallSuccess != null:
 return endCallSuccess(_that);case _EndCallError() when endCallError != null:
-return endCallError(_that);case _CallDetailsLoading() when callDetailsLoading != null:
+return endCallError(_that);case _AnswerCallLoading() when answerCallLoading != null:
+return answerCallLoading(_that);case _AnswerCallSuccess() when answerCallSuccess != null:
+return answerCallSuccess(_that);case _AnswerCallError() when answerCallError != null:
+return answerCallError(_that);case _IncomingCall() when incomingCall != null:
+return incomingCall(_that);case _RemoteCallEnded() when remoteCallEnded != null:
+return remoteCallEnded(_that);case _CallDetailsLoading() when callDetailsLoading != null:
 return callDetailsLoading(_that);case _CallDetailsSuccess() when callDetailsSuccess != null:
 return callDetailsSuccess(_that);case _CallDetailsError() when callDetailsError != null:
 return callDetailsError(_that);case _:
@@ -155,7 +170,7 @@ return callDetailsError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<CallSessionResponseModel> calls)?  loaded,TResult Function( String message)?  error,TResult Function()?  startCallLoading,TResult Function( CallSessionResponseModel callSession)?  startCallSuccess,TResult Function( String message)?  startCallError,TResult Function()?  endCallLoading,TResult Function( CallSessionResponseModel? callSession)?  endCallSuccess,TResult Function( String message)?  endCallError,TResult Function()?  callDetailsLoading,TResult Function( CallSessionResponseModel callSession)?  callDetailsSuccess,TResult Function( String message)?  callDetailsError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<CallSessionResponseModel> calls)?  loaded,TResult Function( String message)?  error,TResult Function()?  startCallLoading,TResult Function( CallSessionResponseModel callSession)?  startCallSuccess,TResult Function( String message)?  startCallError,TResult Function()?  endCallLoading,TResult Function( CallSessionResponseModel? callSession)?  endCallSuccess,TResult Function( String message)?  endCallError,TResult Function()?  answerCallLoading,TResult Function( CallSessionResponseModel callSession)?  answerCallSuccess,TResult Function( String message)?  answerCallError,TResult Function( CallSessionResponseModel callSession)?  incomingCall,TResult Function( int sessionId)?  remoteCallEnded,TResult Function()?  callDetailsLoading,TResult Function( CallSessionResponseModel callSession)?  callDetailsSuccess,TResult Function( String message)?  callDetailsError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -167,7 +182,12 @@ return startCallSuccess(_that.callSession);case _StartCallError() when startCall
 return startCallError(_that.message);case _EndCallLoading() when endCallLoading != null:
 return endCallLoading();case _EndCallSuccess() when endCallSuccess != null:
 return endCallSuccess(_that.callSession);case _EndCallError() when endCallError != null:
-return endCallError(_that.message);case _CallDetailsLoading() when callDetailsLoading != null:
+return endCallError(_that.message);case _AnswerCallLoading() when answerCallLoading != null:
+return answerCallLoading();case _AnswerCallSuccess() when answerCallSuccess != null:
+return answerCallSuccess(_that.callSession);case _AnswerCallError() when answerCallError != null:
+return answerCallError(_that.message);case _IncomingCall() when incomingCall != null:
+return incomingCall(_that.callSession);case _RemoteCallEnded() when remoteCallEnded != null:
+return remoteCallEnded(_that.sessionId);case _CallDetailsLoading() when callDetailsLoading != null:
 return callDetailsLoading();case _CallDetailsSuccess() when callDetailsSuccess != null:
 return callDetailsSuccess(_that.callSession);case _CallDetailsError() when callDetailsError != null:
 return callDetailsError(_that.message);case _:
@@ -188,7 +208,7 @@ return callDetailsError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<CallSessionResponseModel> calls)  loaded,required TResult Function( String message)  error,required TResult Function()  startCallLoading,required TResult Function( CallSessionResponseModel callSession)  startCallSuccess,required TResult Function( String message)  startCallError,required TResult Function()  endCallLoading,required TResult Function( CallSessionResponseModel? callSession)  endCallSuccess,required TResult Function( String message)  endCallError,required TResult Function()  callDetailsLoading,required TResult Function( CallSessionResponseModel callSession)  callDetailsSuccess,required TResult Function( String message)  callDetailsError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<CallSessionResponseModel> calls)  loaded,required TResult Function( String message)  error,required TResult Function()  startCallLoading,required TResult Function( CallSessionResponseModel callSession)  startCallSuccess,required TResult Function( String message)  startCallError,required TResult Function()  endCallLoading,required TResult Function( CallSessionResponseModel? callSession)  endCallSuccess,required TResult Function( String message)  endCallError,required TResult Function()  answerCallLoading,required TResult Function( CallSessionResponseModel callSession)  answerCallSuccess,required TResult Function( String message)  answerCallError,required TResult Function( CallSessionResponseModel callSession)  incomingCall,required TResult Function( int sessionId)  remoteCallEnded,required TResult Function()  callDetailsLoading,required TResult Function( CallSessionResponseModel callSession)  callDetailsSuccess,required TResult Function( String message)  callDetailsError,}) {final _that = this;
 switch (_that) {
 case _Initial():
 return initial();case _Loading():
@@ -200,7 +220,12 @@ return startCallSuccess(_that.callSession);case _StartCallError():
 return startCallError(_that.message);case _EndCallLoading():
 return endCallLoading();case _EndCallSuccess():
 return endCallSuccess(_that.callSession);case _EndCallError():
-return endCallError(_that.message);case _CallDetailsLoading():
+return endCallError(_that.message);case _AnswerCallLoading():
+return answerCallLoading();case _AnswerCallSuccess():
+return answerCallSuccess(_that.callSession);case _AnswerCallError():
+return answerCallError(_that.message);case _IncomingCall():
+return incomingCall(_that.callSession);case _RemoteCallEnded():
+return remoteCallEnded(_that.sessionId);case _CallDetailsLoading():
 return callDetailsLoading();case _CallDetailsSuccess():
 return callDetailsSuccess(_that.callSession);case _CallDetailsError():
 return callDetailsError(_that.message);case _:
@@ -220,7 +245,7 @@ return callDetailsError(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<CallSessionResponseModel> calls)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  startCallLoading,TResult? Function( CallSessionResponseModel callSession)?  startCallSuccess,TResult? Function( String message)?  startCallError,TResult? Function()?  endCallLoading,TResult? Function( CallSessionResponseModel? callSession)?  endCallSuccess,TResult? Function( String message)?  endCallError,TResult? Function()?  callDetailsLoading,TResult? Function( CallSessionResponseModel callSession)?  callDetailsSuccess,TResult? Function( String message)?  callDetailsError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<CallSessionResponseModel> calls)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  startCallLoading,TResult? Function( CallSessionResponseModel callSession)?  startCallSuccess,TResult? Function( String message)?  startCallError,TResult? Function()?  endCallLoading,TResult? Function( CallSessionResponseModel? callSession)?  endCallSuccess,TResult? Function( String message)?  endCallError,TResult? Function()?  answerCallLoading,TResult? Function( CallSessionResponseModel callSession)?  answerCallSuccess,TResult? Function( String message)?  answerCallError,TResult? Function( CallSessionResponseModel callSession)?  incomingCall,TResult? Function( int sessionId)?  remoteCallEnded,TResult? Function()?  callDetailsLoading,TResult? Function( CallSessionResponseModel callSession)?  callDetailsSuccess,TResult? Function( String message)?  callDetailsError,}) {final _that = this;
 switch (_that) {
 case _Initial() when initial != null:
 return initial();case _Loading() when loading != null:
@@ -232,7 +257,12 @@ return startCallSuccess(_that.callSession);case _StartCallError() when startCall
 return startCallError(_that.message);case _EndCallLoading() when endCallLoading != null:
 return endCallLoading();case _EndCallSuccess() when endCallSuccess != null:
 return endCallSuccess(_that.callSession);case _EndCallError() when endCallError != null:
-return endCallError(_that.message);case _CallDetailsLoading() when callDetailsLoading != null:
+return endCallError(_that.message);case _AnswerCallLoading() when answerCallLoading != null:
+return answerCallLoading();case _AnswerCallSuccess() when answerCallSuccess != null:
+return answerCallSuccess(_that.callSession);case _AnswerCallError() when answerCallError != null:
+return answerCallError(_that.message);case _IncomingCall() when incomingCall != null:
+return incomingCall(_that.callSession);case _RemoteCallEnded() when remoteCallEnded != null:
+return remoteCallEnded(_that.sessionId);case _CallDetailsLoading() when callDetailsLoading != null:
 return callDetailsLoading();case _CallDetailsSuccess() when callDetailsSuccess != null:
 return callDetailsSuccess(_that.callSession);case _CallDetailsError() when callDetailsError != null:
 return callDetailsError(_that.message);case _:
@@ -767,6 +797,302 @@ class __$EndCallErrorCopyWithImpl<$Res>
   return _then(_EndCallError(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AnswerCallLoading implements CallsState {
+  const _AnswerCallLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnswerCallLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'CallsState.answerCallLoading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _AnswerCallSuccess implements CallsState {
+  const _AnswerCallSuccess({required this.callSession});
+  
+
+ final  CallSessionResponseModel callSession;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AnswerCallSuccessCopyWith<_AnswerCallSuccess> get copyWith => __$AnswerCallSuccessCopyWithImpl<_AnswerCallSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnswerCallSuccess&&(identical(other.callSession, callSession) || other.callSession == callSession));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,callSession);
+
+@override
+String toString() {
+  return 'CallsState.answerCallSuccess(callSession: $callSession)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AnswerCallSuccessCopyWith<$Res> implements $CallsStateCopyWith<$Res> {
+  factory _$AnswerCallSuccessCopyWith(_AnswerCallSuccess value, $Res Function(_AnswerCallSuccess) _then) = __$AnswerCallSuccessCopyWithImpl;
+@useResult
+$Res call({
+ CallSessionResponseModel callSession
+});
+
+
+
+
+}
+/// @nodoc
+class __$AnswerCallSuccessCopyWithImpl<$Res>
+    implements _$AnswerCallSuccessCopyWith<$Res> {
+  __$AnswerCallSuccessCopyWithImpl(this._self, this._then);
+
+  final _AnswerCallSuccess _self;
+  final $Res Function(_AnswerCallSuccess) _then;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? callSession = null,}) {
+  return _then(_AnswerCallSuccess(
+callSession: null == callSession ? _self.callSession : callSession // ignore: cast_nullable_to_non_nullable
+as CallSessionResponseModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _AnswerCallError implements CallsState {
+  const _AnswerCallError({required this.message});
+  
+
+ final  String message;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AnswerCallErrorCopyWith<_AnswerCallError> get copyWith => __$AnswerCallErrorCopyWithImpl<_AnswerCallError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnswerCallError&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'CallsState.answerCallError(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AnswerCallErrorCopyWith<$Res> implements $CallsStateCopyWith<$Res> {
+  factory _$AnswerCallErrorCopyWith(_AnswerCallError value, $Res Function(_AnswerCallError) _then) = __$AnswerCallErrorCopyWithImpl;
+@useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class __$AnswerCallErrorCopyWithImpl<$Res>
+    implements _$AnswerCallErrorCopyWith<$Res> {
+  __$AnswerCallErrorCopyWithImpl(this._self, this._then);
+
+  final _AnswerCallError _self;
+  final $Res Function(_AnswerCallError) _then;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(_AnswerCallError(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _IncomingCall implements CallsState {
+  const _IncomingCall({required this.callSession});
+  
+
+ final  CallSessionResponseModel callSession;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$IncomingCallCopyWith<_IncomingCall> get copyWith => __$IncomingCallCopyWithImpl<_IncomingCall>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IncomingCall&&(identical(other.callSession, callSession) || other.callSession == callSession));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,callSession);
+
+@override
+String toString() {
+  return 'CallsState.incomingCall(callSession: $callSession)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$IncomingCallCopyWith<$Res> implements $CallsStateCopyWith<$Res> {
+  factory _$IncomingCallCopyWith(_IncomingCall value, $Res Function(_IncomingCall) _then) = __$IncomingCallCopyWithImpl;
+@useResult
+$Res call({
+ CallSessionResponseModel callSession
+});
+
+
+
+
+}
+/// @nodoc
+class __$IncomingCallCopyWithImpl<$Res>
+    implements _$IncomingCallCopyWith<$Res> {
+  __$IncomingCallCopyWithImpl(this._self, this._then);
+
+  final _IncomingCall _self;
+  final $Res Function(_IncomingCall) _then;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? callSession = null,}) {
+  return _then(_IncomingCall(
+callSession: null == callSession ? _self.callSession : callSession // ignore: cast_nullable_to_non_nullable
+as CallSessionResponseModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _RemoteCallEnded implements CallsState {
+  const _RemoteCallEnded({required this.sessionId});
+  
+
+ final  int sessionId;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$RemoteCallEndedCopyWith<_RemoteCallEnded> get copyWith => __$RemoteCallEndedCopyWithImpl<_RemoteCallEnded>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RemoteCallEnded&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,sessionId);
+
+@override
+String toString() {
+  return 'CallsState.remoteCallEnded(sessionId: $sessionId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$RemoteCallEndedCopyWith<$Res> implements $CallsStateCopyWith<$Res> {
+  factory _$RemoteCallEndedCopyWith(_RemoteCallEnded value, $Res Function(_RemoteCallEnded) _then) = __$RemoteCallEndedCopyWithImpl;
+@useResult
+$Res call({
+ int sessionId
+});
+
+
+
+
+}
+/// @nodoc
+class __$RemoteCallEndedCopyWithImpl<$Res>
+    implements _$RemoteCallEndedCopyWith<$Res> {
+  __$RemoteCallEndedCopyWithImpl(this._self, this._then);
+
+  final _RemoteCallEnded _self;
+  final $Res Function(_RemoteCallEnded) _then;
+
+/// Create a copy of CallsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sessionId = null,}) {
+  return _then(_RemoteCallEnded(
+sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 

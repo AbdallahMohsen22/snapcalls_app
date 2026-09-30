@@ -1,9 +1,13 @@
 import 'dart:io';
 
-import 'package:snapcalls_app/core/config/app_navigator.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
-import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/core.dart' hide UserModel;
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
+import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -16,7 +20,11 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
   FcmService._logMessage(message, "BACKGROUND");
-  await FcmService._showNotification(message);
+  if (FcmService._isIncomingCallMessage(message)) {
+    await FcmService._showIncomingCallNotification(message);
+  } else {
+    await FcmService._showNotification(message);
+  }
 }
 
 class FcmService {
@@ -34,6 +42,8 @@ class FcmService {
     android: _androidSettings,
     iOS: _iosSettings,
   );
+  static const _incomingCallChannelId = 'incoming_call_channel';
+  static const _incomingCallPayloadPrefix = 'call:';
 
   /// Main FCM initialization method
   static Future<void> fcmInit() async {
@@ -72,7 +82,16 @@ class FcmService {
   static void _handleNotificationTap(NotificationResponse details) {
     debugPrint("🔔 Notification tapped: ${details.payload}");
 
-    final orderId = int.tryParse(details.payload ?? '');
+    final payload = details.payload ?? '';
+    if (payload.startsWith(_incomingCallPayloadPrefix)) {
+      final callId = int.tryParse(
+        payload.substring(_incomingCallPayloadPrefix.length),
+      );
+      if (callId != null) _fetchAndRingIncomingCall(callId);
+      return;
+    }
+
+    final orderId = int.tryParse(payload);
     if (orderId != null) {
       _navigateToOrderDetails(orderId);
     }
@@ -99,6 +118,13 @@ class FcmService {
           'Test Notifications',
           description: 'Test channel for debugging',
           importance: Importance.max,
+        ),
+        AndroidNotificationChannel(
+          _incomingCallChannelId,
+          'Incoming Calls',
+          description: 'Rings for incoming SnapCalls calls.',
+          importance: Importance.max,
+          sound: RawResourceAndroidNotificationSound('ringtone'),
         ),
       ];
 
@@ -142,6 +168,14 @@ class FcmService {
   /// Handle foreground messages
   static void _handleForegroundMessage(RemoteMessage message) {
     _logMessage(message, "FOREGROUND");
+    if (_isIncomingCallMessage(message)) {
+      _handleIncomingCallForeground(message);
+      return;
+    }
+    if (_isCallEndMessage(message)) {
+      _handleCallEndForeground(message);
+      return;
+    }
     _showNotification(message);
     _handleOrderNavigation(message);
   }
@@ -235,6 +269,149 @@ class FcmService {
     }
   }
 
+  /// Whether this push represents an incoming call. Confirmed payload shape
+  /// (verified against a real push from the backend):
+  /// `data: {action: 'incoming_call', type: 'call', session_id, channel,
+  /// caller_id, caller_name, caller_avatar, caller_phone, receiver_id,
+  /// receiver_name, receiver_avatar, receiver_phone, call_type, duration}`.
+  /// Note `type` is `'call'` here, not `'incoming_call'` - `action` is the
+  /// actual signal field.
+  static bool _isIncomingCallMessage(RemoteMessage message) =>
+      message.data['action'] == 'incoming_call';
+
+  /// Whether this push signals the other party ended/declined the call.
+  /// Confirmed payload shape: `data: {action: 'call_end', type: 'call_end',
+  /// session_id, ended_by, ended_by_name, duration, duration_seconds}`.
+  static bool _isCallEndMessage(RemoteMessage message) =>
+      message.data['action'] == 'call_end';
+
+  /// Foreground: skip the generic notification entirely and go straight to
+  /// the ringing screen + ringtone. The push already carries everything
+  /// needed to render it (names, avatars, channel), so we build the session
+  /// locally instead of round-tripping to `GET call/{id}` first.
+  static void _handleIncomingCallForeground(RemoteMessage message) {
+    final session = _buildSessionFromIncomingCallPush(message.data);
+    if (session == null) {
+      debugPrint("ℹ️ Incoming call push missing required fields; ignoring");
+      return;
+    }
+    di<CallsCubit>().receiveIncomingCall(session);
+  }
+
+  /// Foreground: the other party ended the call - let the ringing/in-call
+  /// screen react (stop the ringtone, leave the Agora channel, navigate
+  /// back) instead of leaving it stuck.
+  static void _handleCallEndForeground(RemoteMessage message) {
+    final sessionId = _extractCallId(message.data['session_id']);
+    if (sessionId == null) return;
+    di<CallsCubit>().handleRemoteCallEnded(sessionId);
+  }
+
+  /// Builds a [CallSessionResponseModel] directly from an incoming-call
+  /// push payload. The Agora token isn't included in the push (it's only
+  /// returned by `POST call/{id}/answer`), so it stays null until answered
+  /// - fine, since the ringing screen never joins the channel itself.
+  static CallSessionResponseModel? _buildSessionFromIncomingCallPush(
+    Map<String, dynamic> data,
+  ) {
+    final sessionId = _extractCallId(data['session_id']);
+    final callerId = _extractCallId(data['caller_id']);
+    final receiverId = _extractCallId(data['receiver_id']);
+    if (sessionId == null || callerId == null || receiverId == null) {
+      return null;
+    }
+
+    final channel = data['channel'] as String?;
+    final caller = UserModel(
+      id: callerId,
+      name: (data['caller_name'] as String?) ?? '',
+      email: '',
+      phone: (data['caller_phone'] as String?) ?? '',
+      avatarUrl: data['caller_avatar'] as String?,
+      isVerified: true,
+    );
+    final receiver = UserModel(
+      id: receiverId,
+      name: (data['receiver_name'] as String?) ?? '',
+      email: '',
+      phone: (data['receiver_phone'] as String?) ?? '',
+      avatarUrl: data['receiver_avatar'] as String?,
+      isVerified: true,
+    );
+
+    return CallSessionResponseModel(
+      role: 'receiver',
+      channel: channel,
+      session: CallSessionModel(
+        id: sessionId,
+        callerId: callerId,
+        receiverId: receiverId,
+        type: data['call_type'] as String?,
+        status: 'pending',
+        agoraChannel: channel,
+        caller: caller,
+        receiver: receiver,
+      ),
+    );
+  }
+
+  /// Background/killed: show a distinct, high-priority ringing notification
+  /// with a full-screen intent (Android) so it rings over the lock screen.
+  /// Tapping it fetches the call and surfaces the ringing screen the same
+  /// way the foreground path does.
+  static Future<void> _showIncomingCallNotification(
+    RemoteMessage message,
+  ) async {
+    final callId = _extractCallId(message.data['call_id']);
+    if (callId == null) return;
+
+    final callerName = message.data['caller_name'] ?? S.current.callerLabel;
+    const notificationDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _incomingCallChannelId,
+        'Incoming Calls',
+        channelDescription: 'Rings for incoming SnapCalls calls.',
+        importance: Importance.max,
+        priority: Priority.max,
+        category: AndroidNotificationCategory.call,
+        fullScreenIntent: true,
+        icon: '@drawable/ic_notification',
+        enableLights: true,
+        sound: RawResourceAndroidNotificationSound('ringtone'),
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+        interruptionLevel: InterruptionLevel.timeSensitive,
+      ),
+    );
+
+    try {
+      await _localNotifications.show(
+        _generateNotificationId(),
+        S.current.incomingCallNotificationTitle,
+        S.current.incomingCallNotificationBody(callerName),
+        notificationDetails,
+        payload: '$_incomingCallPayloadPrefix$callId',
+      );
+    } catch (e) {
+      debugPrint("❌ Failed to show incoming call notification: $e");
+    }
+  }
+
+  /// Fetches the full call session (channel/token/caller info live on the
+  /// backend, not the push payload) then hands it to the app-wide
+  /// [CallsCubit] so whichever listener is mounted can show the ringing UI.
+  static Future<void> _fetchAndRingIncomingCall(int callId) async {
+    try {
+      final session = await di<CallRepository>().getCallDetails(callId);
+      di<CallsCubit>().receiveIncomingCall(session);
+    } catch (e) {
+      debugPrint("❌ Failed to fetch incoming call $callId: $e");
+    }
+  }
+
   /// Get FCM token
   static Future<String?> getDeviceToken({int retries = 5}) async {
     try {
@@ -313,6 +490,13 @@ class FcmService {
     return null;
   }
 
+  /// Extract and parse call ID
+  static int? _extractCallId(dynamic rawCallId) {
+    if (rawCallId is int) return rawCallId;
+    if (rawCallId is String) return int.tryParse(rawCallId);
+    return null;
+  }
+
   /// Generate unique notification ID
   static int _generateNotificationId() =>
       DateTime.now().millisecondsSinceEpoch.remainder(100000);
@@ -320,7 +504,7 @@ class FcmService {
   /// Navigate to order details
   static void _navigateToOrderDetails(int orderId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      AppNavigator.navigatorKey.currentState?.pushNamed(
+      navigatorKey.currentState?.pushNamed(
         orderDetailsPageRoute,
         arguments: orderId,
       );
@@ -330,7 +514,7 @@ class FcmService {
   /// Navigate to notifications list
   static void _navigateToNotifications() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      AppNavigator.navigatorKey.currentState?.pushNamed(notificationsPageRoute);
+      navigatorKey.currentState?.pushNamed(notificationsPageRoute);
     });
   }
 

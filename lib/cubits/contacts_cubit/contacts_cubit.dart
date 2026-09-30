@@ -14,6 +14,9 @@ class ContactsCubit extends Cubit<ContactsState> {
 
   final ContactsRepository _contactsRepository = di<ContactsRepository>();
   List<ContactModel> _allContacts = [];
+  int _currentPage = 1;
+  int _lastPage = 1;
+  String _searchQuery = '';
 
   Future<void> getAllContacts({bool isRefresh = false}) async {
     if (state is Loading) return;
@@ -25,7 +28,15 @@ class ContactsCubit extends Cubit<ContactsState> {
     try {
       final response = await _contactsRepository.getAllContacts();
       _allContacts = response.data;
-      emit(ContactsState.loaded(contacts: _allContacts));
+      _currentPage = response.currentPage;
+      _lastPage = response.lastPage;
+      _searchQuery = '';
+      emit(
+        ContactsState.loaded(
+          contacts: _allContacts,
+          hasMore: _currentPage < _lastPage,
+        ),
+      );
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data?['message'] ??
@@ -37,9 +48,47 @@ class ContactsCubit extends Cubit<ContactsState> {
     }
   }
 
+  /// Fetches the next page and appends it to the already-loaded contacts.
+  /// No-ops while a search filter is active (there's nothing server-side to
+  /// paginate through once the list has been narrowed client-side), while
+  /// already loading, or once the last page has been reached.
+  Future<void> loadMoreContacts() async {
+    final currentState = state;
+    if (currentState is! Loaded) return;
+    if (currentState.isLoadingMore || !currentState.hasMore) return;
+    if (_searchQuery.isNotEmpty) return;
+
+    emit(currentState.copyWith(isLoadingMore: true));
+
+    try {
+      final response = await _contactsRepository.getAllContacts(
+        page: _currentPage + 1,
+      );
+      _allContacts = [..._allContacts, ...response.data];
+      _currentPage = response.currentPage;
+      _lastPage = response.lastPage;
+      emit(
+        ContactsState.loaded(
+          contacts: _allContacts,
+          hasMore: _currentPage < _lastPage,
+        ),
+      );
+    } catch (e) {
+      // Keep the already-loaded contacts visible; just drop the spinner so
+      // the user can retry by scrolling again.
+      emit(currentState.copyWith(isLoadingMore: false));
+    }
+  }
+
   void searchContacts(String query) {
+    _searchQuery = query;
     if (query.isEmpty) {
-      emit(ContactsState.loaded(contacts: _allContacts));
+      emit(
+        ContactsState.loaded(
+          contacts: _allContacts,
+          hasMore: _currentPage < _lastPage,
+        ),
+      );
       return;
     }
 

@@ -7,13 +7,19 @@ import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
+    as calls_state;
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/core/service/voip_token_service.dart';
+import 'package:snapcalls_app/core/services/callkit_service.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_callkit_incoming/entities/entities.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -31,10 +37,49 @@ class _MyAppState extends State<MyApp> {
     super.initState();
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      context.defaultSnackBar(
+      // Incoming-call / call-end pushes get their own dedicated handling
+      // (see FcmService._handleForegroundMessage and the CallsCubit
+      // listener below) - a generic snackbar on top would just be noise.
+      final action = message.data['action'];
+      if (action == 'incoming_call' || action == 'call_end') return;
+
+      // Uses navigatorKey.currentContext rather than this State's own
+      // context: this State sits *above* the MaterialApp it builds, so its
+      // own context has no Directionality ancestor and crashes any widget
+      // (like the toast this calls into) that needs one.
+      final ctx = navigatorKey.currentContext;
+      if (ctx == null) return;
+      ctx.defaultSnackBar(
         title: message.notification?.title ?? "notification.title",
         description: message.notification?.body ?? "notification.body",
       );
+    });
+
+    // iOS only: turns CallKit's native accept/decline (from a PushKit VoIP
+    // push - see ios/Runner/AppDelegate.swift) into the same CallsCubit
+    // calls the in-app Accept/Reject buttons use. This stream is what lets
+    // an already-running Flutter engine react; when the app was fully
+    // killed, iOS launches it fresh and this listener is set up in time to
+    // catch the event that follows.
+    FlutterCallkitIncoming.onEvent.listen((event) {
+      if (event == null) return;
+      final callsCubit = di<CallsCubit>();
+      switch (event) {
+        case CallEventActionCallAccept(:final callKitParams):
+          final sessionId = CallKitService.sessionIdFromExtra(
+            callKitParams.extra,
+          );
+          if (sessionId != null) callsCubit.answerCallSession(sessionId);
+        case CallEventActionCallDecline(:final callKitParams):
+          final sessionId = CallKitService.sessionIdFromExtra(
+            callKitParams.extra,
+          );
+          if (sessionId != null) callsCubit.endCallSession(sessionId);
+        case CallEventActionDidUpdateDevicePushTokenVoip():
+          di<VoipTokenService>().updateVoipTokenOnServer();
+        default:
+          break;
+      }
     });
   }
 
@@ -63,29 +108,79 @@ class _MyAppState extends State<MyApp> {
               create: (_) => di<ScheduledCubit>()..getScheduledCalls(),
             ),
           ],
-          child: BlocBuilder<LanguageCubit, LanguageState>(
-            builder: (context, langState) {
-              return MaterialApp(
-                navigatorKey: navigatorKey,
-                debugShowCheckedModeBanner: false,
-                theme: AppTheme.lightTheme,
-                darkTheme: AppTheme.lightTheme,
-                themeMode: ThemeMode.light,
-                locale: langState.locale,
-                localizationsDelegates: const [
-                  S.delegate,
-                  CountryLocalizations.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                supportedLocales: S.delegate.supportedLocales,
-                title: UiConstants.appName,
-                onGenerateRoute: AppRouters.routeGenerator,
-                navigatorObservers: [RouteLogger()],
-                home: child,
+          child: BlocListener<CallsCubit, calls_state.CallsState>(
+            // Single, app-wide place that reacts to CallsCubit - avoids the
+            // duplicate/missing-navigation bugs that came from several
+            // screens each wiring their own listener for the same events.
+            listener: (context, state) {
+              state.maybeWhen(
+                startCallSuccess: (callSession) {
+                  navigatorKey.currentState?.pushNamed(
+                    videoCallPageRoute,
+                    arguments: {
+                      'callSession': callSession,
+                      'isVideoCall': callSession.type == 'video',
+                    },
+                  );
+                },
+                startCallError: (message) {
+                  final ctx = navigatorKey.currentContext;
+                  if (ctx != null) {
+                    ScaffoldMessenger.of(
+                      ctx,
+                    ).showSnackBar(SnackBar(content: Text(message)));
+                  }
+                },
+                incomingCall: (callSession) {
+                  navigatorKey.currentState?.pushNamed(
+                    incomingCallPageRoute,
+                    arguments: {'callSession': callSession},
+                  );
+                },
+                answerCallSuccess: (callSession) {
+                  // Removes any ringing screen still on the stack (or is a
+                  // no-op if there wasn't one - e.g. answered natively via
+                  // iOS CallKit while the app was killed, so nothing was
+                  // ever pushed) before showing the connected call.
+                  navigatorKey.currentState?.pushNamedAndRemoveUntil(
+                    videoCallPageRoute,
+                    ModalRoute.withName(bottomNavBarPageRoute),
+                    arguments: {
+                      'callSession': callSession,
+                      'isVideoCall': callSession.type == 'video',
+                    },
+                  );
+                },
+                remoteCallEnded: (sessionId) {
+                  CallKitService.endCall(sessionId);
+                },
+                orElse: () {},
               );
             },
+            child: BlocBuilder<LanguageCubit, LanguageState>(
+              builder: (context, langState) {
+                return MaterialApp(
+                  navigatorKey: navigatorKey,
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.lightTheme,
+                  darkTheme: AppTheme.lightTheme,
+                  themeMode: ThemeMode.light,
+                  locale: langState.locale,
+                  localizationsDelegates: const [
+                    S.delegate,
+                    CountryLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: S.delegate.supportedLocales,
+                  title: UiConstants.appName,
+                  onGenerateRoute: AppRouters.routeGenerator,
+                  navigatorObservers: [RouteLogger()],
+                  home: child,
+                );
+              },
+            ),
           ),
         );
       },

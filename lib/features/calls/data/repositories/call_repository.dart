@@ -12,17 +12,23 @@ class CallRepository {
     int? scheduledCallId,
     int? receiverId,
     required String type, // 'video' or 'audio'
+    String? duration,
   }) async {
     final requestBody = StartCallSessionRequestBody(
       scheduledCallId: scheduledCallId,
       receiverId: receiverId,
       type: type,
+      duration: duration,
     );
     return await _apiClient.startCallSession(requestBody);
   }
 
   Future<CallSessionResponseModel> endCallSession(int sessionId) async {
     return await _apiClient.endCallSession(sessionId);
+  }
+
+  Future<CallSessionResponseModel> answerCallSession(int sessionId) async {
+    return await _apiClient.answerCallSession(sessionId);
   }
 
   Future<CallHistoryResponseModel> getCallHistory() async {

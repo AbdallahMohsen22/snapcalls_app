@@ -7,6 +7,7 @@ import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 import 'package:snapcalls_app/generated/assets.dart';
@@ -27,6 +28,22 @@ class UserCallListItem extends StatelessWidget {
     if (result == true && context.mounted) {
       context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
     }
+  }
+
+  Future<void> _startCall(BuildContext context, String initialType) async {
+    final options = await CallStartOptionsDialog.show(
+      context,
+      receiverName: user.name ?? context.tr.guestLabel,
+      initialType: initialType,
+    );
+    if (options == null || !context.mounted) return;
+    context.read<CallsCubit>().startCallSession(
+      receiverId: user.id,
+      receiverName: user.name,
+      receiverAvatar: user.avatar,
+      type: options.type,
+      duration: options.duration,
+    );
   }
 
   @override
@@ -89,27 +106,13 @@ class UserCallListItem extends StatelessWidget {
           _CallMenuButton(
             icon: Icons.videocam_outlined,
             onSchedule: () => _openScheduleDialog(context),
-            onInstant: () {
-              context.read<CallsCubit>().startCallSession(
-                receiverId: user.id,
-                receiverName: user.name,
-                receiverAvatar: user.avatar,
-                type: 'video',
-              );
-            },
+            onInstant: () => _startCall(context, 'video'),
           ),
           SizedBox(width: 8.w),
           _CallMenuButton(
             icon: Icons.call_outlined,
             onSchedule: () => _openScheduleDialog(context),
-            onInstant: () {
-              context.read<CallsCubit>().startCallSession(
-                receiverId: user.id,
-                receiverName: user.name,
-                receiverAvatar: user.avatar,
-                type: 'audio',
-              );
-            },
+            onInstant: () => _startCall(context, 'audio'),
           ),
         ],
       ),

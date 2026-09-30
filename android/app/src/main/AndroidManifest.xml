@@ -21,6 +21,19 @@
     <!-- For Android 12 and above devices, the following permission is also required. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <!-- Lets the incoming-call notification launch the ringing screen over the lock screen (Android 14+/API 34 requires this explicitly). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Keeps the CPU awake long enough to show the full-screen ringing UI
+         when a call arrives while the app is backgrounded/killed. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Lets us ask the user to exempt the app from battery optimization,
+         which several OEMs (Oppo/Realme/Xiaomi ColorOS/MIUI, etc.) apply
+         aggressively and can otherwise prevent the background FCM handler
+         from running at all when the app is killed. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <application
         android:label="Snapcall"
         android:name="${applicationName}"
@@ -38,6 +51,8 @@
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:enableOnBackInvokedCallback="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:windowSoftInputMode="adjustResize">
             <!-- Specifies an Android theme to apply to this Activity as soon as
                  the Android process has started. This theme is visible to the user

@@ -8,6 +8,7 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
     as auth;
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
@@ -19,14 +20,26 @@ import 'package:snapcalls_app/generated/assets.dart';
 ) {
   switch (status) {
     case 'pending':
-      return (label: context.tr.callStatusPending, color: AppColors.warningColor);
+      return (
+        label: context.tr.callStatusPending,
+        color: AppColors.warningColor,
+      );
     case 'accepted':
-      return (label: context.tr.callStatusAccepted, color: AppColors.primaryColor);
+      return (
+        label: context.tr.callStatusAccepted,
+        color: AppColors.primaryColor,
+      );
     case 'completed':
-      return (label: context.tr.callStatusCompleted, color: AppColors.accentGreen);
+      return (
+        label: context.tr.callStatusCompleted,
+        color: AppColors.accentGreen,
+      );
     case 'cancelled':
     case 'rejected':
-      return (label: context.tr.callStatusCancelled, color: AppColors.errorColor);
+      return (
+        label: context.tr.callStatusCancelled,
+        color: AppColors.errorColor,
+      );
     default:
       return null;
   }
@@ -147,9 +160,7 @@ class ScheduledCallCard extends StatelessWidget {
                           ),
                         ),
                         child: Icon(
-                          isVideo
-                              ? Icons.videocam_rounded
-                              : Icons.call_rounded,
+                          isVideo ? Icons.videocam_rounded : Icons.call_rounded,
                           size: 10.sp,
                           color: AppColors.primaryWhite,
                         ),
@@ -214,17 +225,16 @@ class ScheduledCallCard extends StatelessWidget {
                   color: AppColors.grey.shade400,
                 ),
                 SizedBox(width: 4.w),
-                Flexible(
-                  child: Text(
-                    "$day • $time",
-                    style: TextStyle(
-                      fontSize: 11.5.sp,
-                      color: AppColors.grey.shade500,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                Text(
+                  "$day • $time",
+                  style: TextStyle(
+                    fontSize: 11.5.sp,
+                    color: AppColors.grey.shade500,
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
+
                 SizedBox(width: 10.w),
                 Icon(
                   Icons.timer_outlined,
@@ -260,12 +270,19 @@ class ScheduledCallCard extends StatelessWidget {
                     } else if (value == 'instant' &&
                         context.mounted &&
                         otherUserId != null) {
+                      final options = await CallStartOptionsDialog.show(
+                        context,
+                        receiverName: name,
+                        initialType: call.type == 'audio' ? 'audio' : 'video',
+                      );
+                      if (options == null || !context.mounted) return;
                       context.read<CallsCubit>().startCallSession(
                         scheduledCallId: call.id,
                         receiverId: otherUserId,
                         receiverName: name,
                         receiverAvatar: _otherUser?.avatar,
-                        type: call.type == 'audio' ? 'audio' : 'video',
+                        type: options.type,
+                        duration: options.duration,
                       );
                     }
                   },

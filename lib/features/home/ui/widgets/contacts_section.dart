@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
-import 'package:snapcalls_app/core/shared/widgets/cached_network_image_wrapper.dart';
-import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
     as contacts_state;
-import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:snapcalls_app/generated/assets.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
+import 'package:snapcalls_app/generated/assets.dart';
 
 class ContactsSection extends StatefulWidget {
   const ContactsSection({super.key});
@@ -23,10 +23,31 @@ class ContactsSection extends StatefulWidget {
 }
 
 class _ContactsSectionState extends State<ContactsSection> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
     context.read<ContactsCubit>().getAllContacts();
+    _scrollController.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+    super.dispose();
+  }
+
+  /// Triggers the next page once the user scrolls near the trailing edge,
+  /// rather than waiting for them to hit the exact end.
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - 120.w) {
+      context.read<ContactsCubit>().loadMoreContacts();
+    }
   }
 
   @override
@@ -50,20 +71,22 @@ class _ContactsSectionState extends State<ContactsSection> {
               itemBuilder: (context, index) => _buildSkeletonItem(),
             ),
           ),
-          loaded: (contacts) {
+          loaded: (contacts, hasMore, isLoadingMore) {
             if (contacts.isEmpty) return const SizedBox.shrink();
+            final itemCount = contacts.length + (isLoadingMore ? 1 : 0);
             return Container(
               height: 95.h,
               alignment: Alignment.centerRight,
               child: ListView.separated(
+                controller: _scrollController,
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.zero,
-                itemCount: contacts.length,
+                itemCount: itemCount,
                 separatorBuilder: (context, index) => SizedBox(width: 12.w),
                 itemBuilder: (context, index) {
-                  // if (index == 0) {
-                  //   return _buildAllItem();
-                  // }
+                  if (index >= contacts.length) {
+                    return _buildLoadMoreIndicator();
+                  }
                   final contact = contacts[index];
                   return _buildContactItem(context, contact);
                 },
@@ -79,6 +102,22 @@ class _ContactsSectionState extends State<ContactsSection> {
           orElse: () => const SizedBox.shrink(),
         );
       },
+    );
+  }
+
+  Widget _buildLoadMoreIndicator() {
+    return SizedBox(
+      width: 60.r,
+      child: Center(
+        child: SizedBox(
+          width: 22.r,
+          height: 22.r,
+          child: const CircularProgressIndicator(
+            strokeWidth: 2.5,
+            color: AppColors.primaryColor,
+          ),
+        ),
+      ),
     );
   }
 
@@ -117,7 +156,7 @@ class _ContactsSectionState extends State<ContactsSection> {
                       : Icon(Icons.person, size: 30.sp, color: Colors.grey),
                 ),
               ),
-              Positioned(
+              /*Positioned(
                 top: 2.r,
                 right: 2.r,
                 child: Container(
@@ -129,7 +168,7 @@ class _ContactsSectionState extends State<ContactsSection> {
                     border: Border.all(color: Colors.white, width: 2.r),
                   ),
                 ),
-              ),
+              ),*/
             ],
           ),
           SizedBox(height: 6.h),
@@ -211,11 +250,18 @@ class _ContactsSectionState extends State<ContactsSection> {
           context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
         }
       } else {
+        final options = await CallStartOptionsDialog.show(
+          context,
+          receiverName: contact.name,
+          initialType: value == 'video' ? 'video' : 'audio',
+        );
+        if (options == null || !context.mounted) return;
         context.read<CallsCubit>().startCallSession(
           receiverId: contact.userId,
           receiverName: contact.name,
           receiverAvatar: contact.avatar,
-          type: value == 'video' ? 'video' : 'audio',
+          type: options.type,
+          duration: options.duration,
         );
       }
     });

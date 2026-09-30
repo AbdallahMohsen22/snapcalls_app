@@ -77,10 +77,8 @@ class _CallDetailsViewState extends State<CallDetailsView> {
         ? (call.receiverId ?? call.receiver?.id)
         : call.callerId;
 
-    return BlocProvider(
-      create: (context) => di<CallsCubit>(),
-      child: Scaffold(
-        appBar: AppBar(
+    return Scaffold(
+      appBar: AppBar(
           title: Text(
             context.tr.callDetails,
             style: TextStyle(
@@ -97,30 +95,10 @@ class _CallDetailsViewState extends State<CallDetailsView> {
           elevation: 0,
           backgroundColor: Colors.transparent,
         ),
-        body: BlocConsumer<CallsCubit, CallsState>(
-          listener: (context, state) {
-            state.maybeWhen(
-              startCallSuccess: (callSession) {
-                // Navigate to call screen
-                context.pushNamed(
-                  videoCallPageRoute,
-                  arguments: {
-                    'callSession': callSession,
-                    'isVideoCall': callSession.type == 'video',
-                  },
-                );
-              },
-              startCallError: (message) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(message),
-                    backgroundColor: Colors.red,
-                  ),
-                );
-              },
-              orElse: () {},
-            );
-          },
+        body: BlocBuilder<CallsCubit, CallsState>(
+          // Navigation on startCallSuccess/startCallError is handled by the
+          // single app-root listener (material_app.dart) - CallsCubit is a
+          // shared singleton, so a local listener here would double-fire.
           builder: (context, state) {
             final isLoading = state.maybeMap(
               startCallLoading: (_) => true,
@@ -375,7 +353,6 @@ class _CallDetailsViewState extends State<CallDetailsView> {
             );
           },
         ),
-      ),
     );
   }
 

@@ -42,7 +42,7 @@ class AppDialog extends StatelessWidget {
     final width = maxWidth ?? math.min(480.w, screenSize.width - 32.w);
 
     final body = Padding(
-      padding: padding ?? EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 20.h),
+      padding: padding ?? EdgeInsets.fromLTRB(22.w, 20.h, 22.w, 22.h),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -56,28 +56,42 @@ class AppDialog extends StatelessWidget {
               onClose: onClose,
             ),
             SizedBox(height: 18.h),
+            Container(height: 1, color: AppColors.grey.shade100),
+            SizedBox(height: 18.h),
           ],
           child,
           if (actions != null) ...[
-            SizedBox(height: 20.h),
+            SizedBox(height: 22.h),
             actions!,
           ],
         ],
       ),
     );
 
+    // Custom shadow instead of the flat platform-default Dialog shadow, so
+    // the card reads as properly elevated above the barrel-darkened
+    // background rather than just having rounded corners.
     return Dialog(
-      backgroundColor: AppColors.primaryWhite,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Dimensions.r20),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(
+      child: Container(
         constraints: BoxConstraints(
           maxWidth: width,
           maxHeight: screenSize.height * 0.88,
         ),
+        decoration: BoxDecoration(
+          color: AppColors.primaryWhite,
+          borderRadius: BorderRadius.circular(Dimensions.r24),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withValues(alpha: 0.16),
+              blurRadius: 40,
+              offset: const Offset(0, 16),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
         child: scrollable
             ? SingleChildScrollView(
                 padding: EdgeInsets.only(bottom: viewInsets.bottom),
@@ -107,20 +121,26 @@ class _AppDialogHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (icon != null) ...[
           Container(
-            width: 40.w,
-            height: 40.w,
+            width: 44.w,
+            height: 44.w,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.primaryColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12.r),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  AppColors.primaryColor.withValues(alpha: 0.16),
+                  AppColors.primaryColor.withValues(alpha: 0.06),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(14.r),
             ),
             child: icon,
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 14.w),
         ],
         Expanded(
           child: Column(
@@ -128,9 +148,9 @@ class _AppDialogHeader extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: CustomTextStyle.kTextStyleF16.copyWith(
+                style: CustomTextStyle.kTextStyleF17.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primaryColor,
+                  color: AppColors.black,
                 ),
               ),
               if (subtitle != null) ...[
@@ -206,11 +226,12 @@ class AppDialogActions extends StatelessWidget {
                     ? null
                     : (onCancel ?? () => Navigator.of(context).maybePop()),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.grey.shade500,
-                  side: BorderSide(color: AppColors.grey.shade300),
-                  padding: EdgeInsets.symmetric(vertical: 13.h),
+                  foregroundColor: AppColors.grey.shade600,
+                  backgroundColor: AppColors.grey.shade50,
+                  side: BorderSide.none,
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.r12),
+                    borderRadius: BorderRadius.circular(Dimensions.r15),
                   ),
                 ),
                 child: Text(
@@ -227,33 +248,50 @@ class AppDialogActions extends StatelessWidget {
         Expanded(
           child: Tooltip(
             message: confirmTooltip ?? confirmLabel,
-            child: OutlinedButton(
-              onPressed: isLoading ? null : onConfirm,
-              style: OutlinedButton.styleFrom(
-                backgroundColor: AppColors.primaryColor,
-                foregroundColor: AppColors.primaryWhite,
-                elevation: 0,
-                padding: EdgeInsets.symmetric(vertical: 13.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Dimensions.r12),
-                ),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.r15),
+                boxShadow: isLoading || onConfirm == null
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: AppColors.primaryColor.withValues(
+                            alpha: 0.35,
+                          ),
+                          blurRadius: 16,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
               ),
-              child: isLoading
-                  ? SizedBox(
-                      width: 20.w,
-                      height: 20.w,
-                      child: const CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: AppColors.primaryWhite,
+              child: ElevatedButton(
+                onPressed: isLoading ? null : onConfirm,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primaryColor,
+                  disabledBackgroundColor: AppColors.grey.shade300,
+                  foregroundColor: AppColors.primaryWhite,
+                  elevation: 0,
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(Dimensions.r15),
+                  ),
+                ),
+                child: isLoading
+                    ? SizedBox(
+                        width: 20.w,
+                        height: 20.w,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.primaryWhite,
+                        ),
+                      )
+                    : Text(
+                        confirmLabel,
+                        style: CustomTextStyle.kTextStyleF14.copyWith(
+                          color: AppColors.primaryWhite,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    )
-                  : Text(
-                      confirmLabel,
-                      style: CustomTextStyle.kTextStyleF14.copyWith(
-                        color: AppColors.primaryWhite,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+              ),
             ),
           ),
         ),

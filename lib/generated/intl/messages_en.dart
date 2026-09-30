@@ -26,37 +26,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(location) => "${location} away from your location";
 
-  static String m3(planName) =>
+  static String m3(duration) => "Call ended. Duration: ${duration}";
+
+  static String m4(name) => "Call ${name}";
+
+  static String m5(planName) =>
       "Are you sure you want to subscribe to the plan ${planName}?";
 
-  static String m4(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+  static String m6(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
 
-  static String m5(errCode) => "Error: ${errCode}";
+  static String m7(errCode) => "Error: ${errCode}";
 
-  static String m6(userName) => "Hello\n<a>${userName}</a>";
+  static String m8(userName) => "Hello\n<a>${userName}</a>";
 
-  static String m7(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+  static String m9(name) => "${name} is calling you";
 
-  static String m8(price) => "${price} <a>/Month</a>";
+  static String m10(name, link) =>
+      "Hi ${name}! I\'m using Snap Calls to chat and call - join me here: ${link}";
 
-  static String m9(ratingCount) => "${ratingCount} Rating";
+  static String m11(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
 
-  static String m10(productId) =>
+  static String m12(price) => "${price} <a>/Month</a>";
+
+  static String m13(ratingCount) => "${ratingCount} Rating";
+
+  static String m14(productId) =>
       "check out this ad https://akark.coddiv.com/product/${productId}";
 
-  static String m11(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
 
-  static String m12(count) =>
+  static String m16(count) =>
       "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
 
-  static String m13(count) =>
+  static String m17(count) =>
       "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
 
-  static String m14(count) =>
+  static String m18(count) =>
       "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
 
-  static String m15(description, price, id) =>
+  static String m19(description, price, id) =>
       "Hello, I\'m interested in your property *${description}* listed at *${price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -284,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callBalance": MessageLookupByLibrary.simpleMessage("Call Balance"),
     "callDetails": MessageLookupByLibrary.simpleMessage("Call Details"),
     "callDuration": MessageLookupByLibrary.simpleMessage("Call Duration"),
+    "callEndedWithDuration": m3,
     "callErrorMissingId": MessageLookupByLibrary.simpleMessage(
       "Error: call ID not provided",
     ),
@@ -303,9 +313,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusPending": MessageLookupByLibrary.simpleMessage("Pending"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Call Type"),
+    "callWithName": m4,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Caller"),
     "calls": MessageLookupByLibrary.simpleMessage("Calls"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "cancelCall": MessageLookupByLibrary.simpleMessage("Cancel call"),
+    "cannotCallYourself": MessageLookupByLibrary.simpleMessage(
+      "You can\'t call yourself.",
+    ),
     "carChargingStations": MessageLookupByLibrary.simpleMessage(
       "Car Charging Stations (EV Charging)",
     ),
@@ -366,7 +381,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirmSubscription": MessageLookupByLibrary.simpleMessage(
       "Confirm subscription",
     ),
-    "confirmSubscriptionMessage": m3,
+    "confirmSubscriptionMessage": m5,
     "confirm_order": MessageLookupByLibrary.simpleMessage("Confirm Order"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm New Password",
@@ -383,6 +398,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "contactInformation": MessageLookupByLibrary.simpleMessage(
       "Contact Information",
+    ),
+    "contactNotRegisteredMessage": MessageLookupByLibrary.simpleMessage(
+      "Invite them to download the app and sign up so you can chat and call each other.",
+    ),
+    "contactNotRegisteredTitle": MessageLookupByLibrary.simpleMessage(
+      "Hasn\'t joined Snap Calls yet",
+    ),
+    "contactStatusCheckFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t check if this contact has joined yet.",
     ),
     "contactUs": MessageLookupByLibrary.simpleMessage("Contact us"),
     "continueAsAGuest": MessageLookupByLibrary.simpleMessage(
@@ -404,6 +428,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Create New Account",
     ),
     "current_orders": MessageLookupByLibrary.simpleMessage("Current Orders"),
+    "customDuration": MessageLookupByLibrary.simpleMessage("Custom"),
     "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
     "cvv_code": MessageLookupByLibrary.simpleMessage("CVV Code"),
     "data_review": MessageLookupByLibrary.simpleMessage("Data Review"),
@@ -426,6 +451,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Don\'t have an account,",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
+    "durationShort": MessageLookupByLibrary.simpleMessage("Duration"),
     "electricity": MessageLookupByLibrary.simpleMessage("Electricity"),
     "elevator": MessageLookupByLibrary.simpleMessage("Elevator"),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
@@ -452,6 +478,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterConfirmationCode": MessageLookupByLibrary.simpleMessage(
       "Enter confirmation code",
     ),
+    "enterDurationMinutes": MessageLookupByLibrary.simpleMessage(
+      "Enter minutes",
+    ),
     "enterNewPassword": MessageLookupByLibrary.simpleMessage(
       "Enter new password",
     ),
@@ -459,8 +488,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
       "Enter the price in the correct format (optional field)",
     ),
-    "enterThe4NumbersThatWereSentToYourPhone": m4,
+    "enterThe4NumbersThatWereSentToYourPhone": m6,
     "enterTheCode": MessageLookupByLibrary.simpleMessage("Enter the code"),
+    "enterValidDuration": MessageLookupByLibrary.simpleMessage(
+      "Enter a valid duration in minutes.",
+    ),
     "environmentFacilities": MessageLookupByLibrary.simpleMessage(
       "Environment/Facilities",
     ),
@@ -602,7 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gardenYard": MessageLookupByLibrary.simpleMessage("Garden/Yard"),
     "gasSupply": MessageLookupByLibrary.simpleMessage("Gas Supply"),
     "gatedCommunity": MessageLookupByLibrary.simpleMessage("Gated Community"),
-    "general_error": m5,
+    "general_error": m7,
     "good": MessageLookupByLibrary.simpleMessage("Good"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("Grand Total"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
@@ -620,7 +652,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gym/Fitness Center",
     ),
     "heating": MessageLookupByLibrary.simpleMessage("Heating"),
-    "hello": m6,
+    "hello": m8,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "Hello, Fill in the details of your <a>property</a>",
     ),
@@ -638,6 +670,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "Include property-related images only (optional field)",
     ),
+    "incomingCallNotificationBody": m9,
+    "incomingCallNotificationTitle": MessageLookupByLibrary.simpleMessage(
+      "Incoming call",
+    ),
     "indoorPool": MessageLookupByLibrary.simpleMessage("Indoor Pool"),
     "instagram": MessageLookupByLibrary.simpleMessage("Instagram"),
     "instantAudioCall": MessageLookupByLibrary.simpleMessage(
@@ -648,6 +684,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Instant video call",
     ),
     "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
+    "inviteMessage": m10,
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
     "join": MessageLookupByLibrary.simpleMessage("Join"),
     "kitchen": MessageLookupByLibrary.simpleMessage("Kitchen"),
@@ -730,6 +767,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "oldPassword": MessageLookupByLibrary.simpleMessage("Old Password"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("On-Site Service"),
+    "openEndedCall": MessageLookupByLibrary.simpleMessage("Open"),
     "order_accepted": MessageLookupByLibrary.simpleMessage(
       "The order delivery has been accepted",
     ),
@@ -746,7 +784,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "others": MessageLookupByLibrary.simpleMessage("Others"),
-    "otpIsSendTo": m7,
+    "otpIsSendTo": m11,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "OTP must be 6 digits",
     ),
@@ -860,7 +898,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "Price must be added",
     ),
-    "pricePerMonth": m8,
+    "pricePerMonth": m12,
     "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
       "Our Privacy and Condition",
     ),
@@ -905,7 +943,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "publicAuctions": MessageLookupByLibrary.simpleMessage("Public Auctions"),
     "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
     "quickConnection": MessageLookupByLibrary.simpleMessage("Quick Connection"),
-    "rating": m9,
+    "rating": m13,
     "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
     "readyToExplore": MessageLookupByLibrary.simpleMessage("Ready to explore?"),
     "realEstateOffices": MessageLookupByLibrary.simpleMessage(
@@ -945,6 +983,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "resendOtp": MessageLookupByLibrary.simpleMessage("Resend OTP"),
     "reset_password": MessageLookupByLibrary.simpleMessage("Reset Password"),
     "restrooms": MessageLookupByLibrary.simpleMessage("Restrooms"),
+    "retryLabel": MessageLookupByLibrary.simpleMessage("Retry"),
     "rooftopDeck": MessageLookupByLibrary.simpleMessage("Rooftop Deck"),
     "saled": MessageLookupByLibrary.simpleMessage("Saled"),
     "saunaSteamRoom": MessageLookupByLibrary.simpleMessage("Sauna/Steam Room"),
@@ -989,6 +1028,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sell": MessageLookupByLibrary.simpleMessage("Sell"),
     "seller_phone": MessageLookupByLibrary.simpleMessage("Seller Phone"),
     "send": MessageLookupByLibrary.simpleMessage("Send"),
+    "sendInvitation": MessageLookupByLibrary.simpleMessage("Send Invitation"),
     "serviceFee": MessageLookupByLibrary.simpleMessage("Service Fee"),
     "service_advantages": MessageLookupByLibrary.simpleMessage(
       "Service Advantages",
@@ -1010,7 +1050,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Sewage System"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
-    "shareLink": m10,
+    "shareLink": m14,
     "sharedGym": MessageLookupByLibrary.simpleMessage("Shared Gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Shared Pool"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
@@ -1025,6 +1065,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sold": MessageLookupByLibrary.simpleMessage("Sold"),
     "spare_parts": MessageLookupByLibrary.simpleMessage("Spare Parts"),
     "start": MessageLookupByLibrary.simpleMessage("Start"),
+    "startCall": MessageLookupByLibrary.simpleMessage("Start Call"),
     "startTime": MessageLookupByLibrary.simpleMessage("Start Time"),
     "startYourJourney": MessageLookupByLibrary.simpleMessage(
       "Start your journey to connect without \nlimits – join now and get closer to those who matter most.",
@@ -1082,10 +1123,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
-    "timeAgo": m11,
-    "timeAgoDay": m12,
-    "timeAgoHour": m13,
-    "timeAgoMinute": m14,
+    "timeAgo": m15,
+    "timeAgoDay": m16,
+    "timeAgoHour": m17,
+    "timeAgoMinute": m18,
     "tires_and_wheels": MessageLookupByLibrary.simpleMessage(
       "Tires and wheels",
     ),
@@ -1125,6 +1166,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "video": MessageLookupByLibrary.simpleMessage("Video"),
     "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
     "voiceCall": MessageLookupByLibrary.simpleMessage("Voice Call"),
+    "waitingForAnswer": MessageLookupByLibrary.simpleMessage(
+      "Waiting for answer",
+    ),
     "walkInCloset": MessageLookupByLibrary.simpleMessage("Walk-in Closet"),
     "walkingJoggingTrails": MessageLookupByLibrary.simpleMessage(
       "Walking/Jogging Trails",
@@ -1138,7 +1182,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeToCarak": MessageLookupByLibrary.simpleMessage("Welcome To Carak"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp Chat"),
-    "whatsappMessage": m15,
+    "whatsappMessage": m19,
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Wheelchair Accessibility",
     ),

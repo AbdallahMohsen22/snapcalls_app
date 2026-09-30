@@ -10,6 +10,14 @@ class UserModel {
   final String email;
   final String phone;
   final String? avatar;
+
+  /// Absolute, ready-to-use avatar URL the backend already computes (see
+  /// e.g. `call/history`'s embedded caller/receiver objects). Prefer this
+  /// over manually prefixing [avatar] - use [resolvedAvatarUrl] to get
+  /// whichever is available.
+  @JsonKey(name: 'avatar_url')
+  final String? avatarUrl;
+
   final String? bio;
 
   @JsonKey(name: 'truecaller_name')
@@ -42,6 +50,7 @@ class UserModel {
     required this.email,
     required this.phone,
     this.avatar,
+    this.avatarUrl,
     this.bio,
     this.truecallerName,
     required this.isVerified,
@@ -83,6 +92,7 @@ class UserModel {
     String? email,
     String? phone,
     String? avatar,
+    String? avatarUrl,
     String? bio,
     String? truecallerName,
     bool? isVerified,
@@ -99,6 +109,7 @@ class UserModel {
       email: email ?? this.email,
       phone: phone ?? this.phone,
       avatar: avatar ?? this.avatar,
+      avatarUrl: avatarUrl ?? this.avatarUrl,
       bio: bio ?? this.bio,
       truecallerName: truecallerName ?? this.truecallerName,
       isVerified: isVerified ?? this.isVerified,
@@ -109,5 +120,17 @@ class UserModel {
       callBalance: callBalance ?? this.callBalance,
       groupCallBalance: groupCallBalance ?? this.groupCallBalance,
     );
+  }
+
+  /// The backend's own absolute URL when available, otherwise falls back to
+  /// prefixing the relative [avatar] path the same way the rest of the app
+  /// does. Returns null (not empty string) when there's no photo at all, so
+  /// callers can cleanly fall back to an initial/icon placeholder.
+  String? get resolvedAvatarUrl {
+    if (avatarUrl != null && avatarUrl!.isNotEmpty) return avatarUrl;
+    if (avatar == null || avatar!.isEmpty) return null;
+    return avatar!.startsWith('http')
+        ? avatar
+        : "https://snapcall.coddiv.com/$avatar";
   }
 }

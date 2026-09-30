@@ -30,6 +30,7 @@ import 'package:snapcalls_app/features/settings/presentation/views/technical_sup
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/video_call_view.dart';
+import 'package:snapcalls_app/features/calls/ui/views/incoming_call_view.dart';
 import 'package:snapcalls_app/features/groups/ui/views/group_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_call_details_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/call_details_view.dart';
@@ -199,6 +200,16 @@ class AppRouters {
             callSession: callSession,
             isVideoCall: isVideoCall,
           ),
+          isIOS,
+          settings,
+        );
+
+      case incomingCallPageRoute:
+        final incomingArgs = settings.arguments as Map<String, dynamic>;
+        final incomingSession =
+            incomingArgs['callSession'] as CallSessionResponseModel;
+        return _buildRoute(
+          IncomingCallView(callSession: incomingSession),
           isIOS,
           settings,
         );

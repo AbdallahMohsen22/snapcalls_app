@@ -9,11 +9,13 @@ class StartCallSessionRequestBody {
   @JsonKey(name: 'receiver_id')
   final int? receiverId;
   final String type; // 'video' or 'audio'
+  final String? duration; // e.g. 'open' for an open-ended call
 
   StartCallSessionRequestBody({
     this.scheduledCallId,
     this.receiverId,
     required this.type,
+    this.duration,
   });
 
   factory StartCallSessionRequestBody.fromJson(Map<String, dynamic> json) =>

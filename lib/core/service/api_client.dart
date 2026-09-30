@@ -4,6 +4,7 @@ import 'package:retrofit/retrofit.dart';
 import 'package:snapcalls_app/core/constants/api_constants.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_request_body.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_response_model.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_voip_token_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
 import 'package:snapcalls_app/features/auth/register/data/models/register_response_model.dart';
@@ -69,6 +70,12 @@ abstract class ApiClient {
     @Body() UpdateFCMTokenRequestBody updateFCMTokenRequestBody,
   );
 
+  // Placeholder endpoint - see ApiConstants.updateVoipTokenEndPoint.
+  @POST(ApiConstants.updateVoipTokenEndPoint)
+  Future<void> updateVoipToken(
+    @Body() UpdateVoipTokenRequestBody updateVoipTokenRequestBody,
+  );
+
   /// Contact Categories
   @GET(ApiConstants.contactCategoriesEndPoint)
   Future<ContactCategoriesResponseModel> getContactCategories();
@@ -84,7 +91,9 @@ abstract class ApiClient {
   ///Contacts
 
   @GET(ApiConstants.getAllContactsEndPoint)
-  Future<GetAllContactsResponseModel> getAllContacts();
+  Future<GetAllContactsResponseModel> getAllContacts(
+    @Query("page") int page,
+  );
 
   @POST(ApiConstants.addContactEndPoint)
   Future<AddContactResponseModel> addContact(
@@ -159,6 +168,9 @@ abstract class ApiClient {
 
   @POST("call/{id}/end")
   Future<CallSessionResponseModel> endCallSession(@Path("id") int id);
+
+  @POST("call/{id}/answer")
+  Future<CallSessionResponseModel> answerCallSession(@Path("id") int id);
 
   @GET(ApiConstants.callHistoryEndPoint)
   Future<CallHistoryResponseModel> getCallHistory();

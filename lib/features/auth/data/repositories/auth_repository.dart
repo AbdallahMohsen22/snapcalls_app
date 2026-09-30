@@ -4,6 +4,7 @@ import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/service/api_client.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_request_body.dart';
 import 'package:snapcalls_app/features/auth/data/models/update_fcm_token_response_model.dart';
+import 'package:snapcalls_app/features/auth/data/models/update_voip_token_request_body.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_request_body.dart';
 import 'package:snapcalls_app/features/auth/login/data/models/login_response_model.dart';
@@ -104,6 +105,10 @@ class AuthRepository {
     UpdateFCMTokenRequestBody requestBody,
   ) async {
     return await _apiClient.updateFcmToken(requestBody);
+  }
+
+  Future<void> updateVoipToken(UpdateVoipTokenRequestBody requestBody) async {
+    await _apiClient.updateVoipToken(requestBody);
   }
 
   Future<void> logout() async {

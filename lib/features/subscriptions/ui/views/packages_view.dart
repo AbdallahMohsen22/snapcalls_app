@@ -56,21 +56,11 @@ class _PackagesViewState extends State<PackagesView> {
           listener: (context, state) {
             state.maybeWhen(
               subscribeSuccess: (subscription) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.tr.subscribeSuccess),
-                    backgroundColor: Colors.green,
-                  ),
-                );
+                context.showSuccessSnackBar(context.tr.subscribeSuccess);
                 Navigator.pop(context);
               },
               subscribeError: (message) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(message),
-                    backgroundColor: Colors.red,
-                  ),
-                );
+                context.showErrorSnackBar(message);
               },
               orElse: () {},
             );

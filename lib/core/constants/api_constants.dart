@@ -13,6 +13,12 @@ class ApiConstants {
   static const registerEndPoint = "register";
   static const loginEndPoint = "login";
   static const updateFcmTokenEndPoint = "save-fcm";
+  // NOTE: placeholder endpoint name, following the "save-fcm" naming
+  // convention - the backend does not implement this yet. Needed to send
+  // an iOS PushKit VoIP token so killed-app calling can work on iOS (see
+  // VoipTokenService / CallKitService). Confirm the real endpoint name
+  // with the backend team before relying on this.
+  static const updateVoipTokenEndPoint = "save-voip-token";
   static const logoutEndPoint = "logout";
   static const getAllUsersEndPoint = "allUsers";
   static const updateProfileEndPoint = "profile";

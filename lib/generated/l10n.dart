@@ -5055,6 +5055,166 @@ class S {
       args: [],
     );
   }
+
+  /// `Waiting for answer`
+  String get waitingForAnswer {
+    return Intl.message(
+      'Waiting for answer',
+      name: 'waitingForAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel call`
+  String get cancelCall {
+    return Intl.message('Cancel call', name: 'cancelCall', desc: '', args: []);
+  }
+
+  /// `Duration`
+  String get durationShort {
+    return Intl.message('Duration', name: 'durationShort', desc: '', args: []);
+  }
+
+  /// `Call ended. Duration: {duration}`
+  String callEndedWithDuration(Object duration) {
+    return Intl.message(
+      'Call ended. Duration: $duration',
+      name: 'callEndedWithDuration',
+      desc: '',
+      args: [duration],
+    );
+  }
+
+  /// `Incoming call`
+  String get incomingCallNotificationTitle {
+    return Intl.message(
+      'Incoming call',
+      name: 'incomingCallNotificationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} is calling you`
+  String incomingCallNotificationBody(Object name) {
+    return Intl.message(
+      '$name is calling you',
+      name: 'incomingCallNotificationBody',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Hasn't joined Snap Calls yet`
+  String get contactNotRegisteredTitle {
+    return Intl.message(
+      'Hasn\'t joined Snap Calls yet',
+      name: 'contactNotRegisteredTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invite them to download the app and sign up so you can chat and call each other.`
+  String get contactNotRegisteredMessage {
+    return Intl.message(
+      'Invite them to download the app and sign up so you can chat and call each other.',
+      name: 'contactNotRegisteredMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send Invitation`
+  String get sendInvitation {
+    return Intl.message(
+      'Send Invitation',
+      name: 'sendInvitation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hi {name}! I'm using Snap Calls to chat and call - join me here: {link}`
+  String inviteMessage(Object name, Object link) {
+    return Intl.message(
+      'Hi $name! I\'m using Snap Calls to chat and call - join me here: $link',
+      name: 'inviteMessage',
+      desc: '',
+      args: [name, link],
+    );
+  }
+
+  /// `Couldn't check if this contact has joined yet.`
+  String get contactStatusCheckFailed {
+    return Intl.message(
+      'Couldn\'t check if this contact has joined yet.',
+      name: 'contactStatusCheckFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry`
+  String get retryLabel {
+    return Intl.message('Retry', name: 'retryLabel', desc: '', args: []);
+  }
+
+  /// `You can't call yourself.`
+  String get cannotCallYourself {
+    return Intl.message(
+      'You can\'t call yourself.',
+      name: 'cannotCallYourself',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Call`
+  String get startCall {
+    return Intl.message('Start Call', name: 'startCall', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get openEndedCall {
+    return Intl.message('Open', name: 'openEndedCall', desc: '', args: []);
+  }
+
+  /// `Custom`
+  String get customDuration {
+    return Intl.message('Custom', name: 'customDuration', desc: '', args: []);
+  }
+
+  /// `Enter minutes`
+  String get enterDurationMinutes {
+    return Intl.message(
+      'Enter minutes',
+      name: 'enterDurationMinutes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid duration in minutes.`
+  String get enterValidDuration {
+    return Intl.message(
+      'Enter a valid duration in minutes.',
+      name: 'enterValidDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call {name}`
+  String callWithName(Object name) {
+    return Intl.message(
+      'Call $name',
+      name: 'callWithName',
+      desc: '',
+      args: [name],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -76,13 +76,8 @@ class _UpdateProfileViewState extends State<UpdateProfileView> {
       listener: (context, state) {
         state.maybeWhen(
           success: (response) async {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  response.message ?? "Profile updated successfully",
-                ),
-                backgroundColor: Colors.green,
-              ),
+            context.showSuccessSnackBar(
+              response.message ?? "Profile updated successfully",
             );
 
             // Update cached user data
@@ -105,12 +100,7 @@ class _UpdateProfileViewState extends State<UpdateProfileView> {
             }
           },
           error: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                backgroundColor: Colors.red,
-              ),
-            );
+            context.showErrorSnackBar(message);
           },
           orElse: () {},
         );
@@ -295,22 +285,12 @@ class _UpdateProfileViewState extends State<UpdateProfileView> {
     final passwordConfirmation = _confirmPasswordController.text;
 
     if (name.isEmpty || email.isEmpty || phone.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Name, email and phone are required"),
-          backgroundColor: Colors.red,
-        ),
-      );
+      context.showErrorSnackBar(context.tr.pleaseFillAllFields);
       return;
     }
 
     if (password.isNotEmpty && password != passwordConfirmation) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.tr.passwordsDoNotMatch),
-          backgroundColor: Colors.red,
-        ),
-      );
+      context.showErrorSnackBar(context.tr.passwordsDoNotMatch);
       return;
     }
 

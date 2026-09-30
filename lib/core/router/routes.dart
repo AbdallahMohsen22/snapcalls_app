@@ -48,6 +48,7 @@ const String allUsersPageRoute = '/allUsers';
 const String callsPageRoute = '/calls';
 const String activeCallPageRoute = '/activeCall';
 const String videoCallPageRoute = '/videoCall';
+const String incomingCallPageRoute = '/incomingCall';
 const String groupCallPageRoute = '/groupCall';
 const String userProfilePageRoute = '/userProfile';
 const String contactDetailsPageRoute = '/contactDetails';

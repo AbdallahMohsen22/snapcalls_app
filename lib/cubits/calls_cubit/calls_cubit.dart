@@ -1,14 +1,28 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/services/callkit_service.dart';
+import 'package:snapcalls_app/core/services/ringtone_service.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
+import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
 import 'package:snapcalls_app/features/calls/data/repositories/call_repository.dart';
+import 'package:snapcalls_app/generated/l10n.dart';
 
 class CallsCubit extends Cubit<CallsState> {
   CallsCubit() : super(const CallsState.initial());
 
   final CallRepository _callRepository = di<CallRepository>();
+  final AuthRepository _authRepository = di<AuthRepository>();
+  final RingtoneService _ringtoneService = RingtoneService();
+
+  Timer? _incomingCallPollTimer;
+  int? _ringingCallId;
+  final Set<int> _dismissedCallIds = {};
 
   Future<void> getCallHistory({bool isRefresh = false}) async {
     final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
@@ -39,7 +53,14 @@ class CallsCubit extends Cubit<CallsState> {
     String? receiverName,
     String? receiverAvatar,
     required String type, // 'video' or 'audio'
+    String duration = 'open',
   }) async {
+    final currentUserId = _authRepository.userNotifier.value?.id;
+    if (receiverId != null && receiverId == currentUserId) {
+      emit(CallsState.startCallError(message: S.current.cannotCallYourself));
+      return;
+    }
+
     emit(const CallsState.startCallLoading());
 
     try {
@@ -47,6 +68,7 @@ class CallsCubit extends Cubit<CallsState> {
         scheduledCallId: scheduledCallId,
         receiverId: receiverId,
         type: type,
+        duration: duration,
       );
 
       final session = response.session;
@@ -90,6 +112,7 @@ class CallsCubit extends Cubit<CallsState> {
   }
 
   Future<void> endCallSession(int sessionId) async {
+    _dismissIncomingCall(sessionId);
     emit(const CallsState.endCallLoading());
 
     try {
@@ -105,6 +128,109 @@ class CallsCubit extends Cubit<CallsState> {
     } catch (e) {
       emit(CallsState.endCallError(message: e.toString()));
     }
+  }
+
+  Future<void> answerCallSession(int sessionId) async {
+    _dismissIncomingCall(sessionId);
+    emit(const CallsState.answerCallLoading());
+
+    try {
+      final response = await _callRepository.answerCallSession(sessionId);
+      emit(CallsState.answerCallSuccess(callSession: response));
+    } on DioException catch (e) {
+      final errorMessage =
+          e.response?.data?['error'] ??
+          e.response?.data?['message'] ??
+          e.message ??
+          'Failed to answer call. Please try again.';
+      emit(CallsState.answerCallError(message: errorMessage));
+    } catch (e) {
+      emit(CallsState.answerCallError(message: e.toString()));
+    }
+  }
+
+  /// Surfaces an incoming call (from FCM or [_pollForIncomingCalls]) so any
+  /// listener (e.g. the app-root call listener) can navigate to the ringing
+  /// screen, regardless of which screen is currently on top. The ringtone
+  /// is started here rather than by the ringing screen's initState, so it's
+  /// driven entirely by cubit state and keeps playing across navigation.
+  void receiveIncomingCall(CallSessionResponseModel session) {
+    _ringingCallId = session.id;
+    _ringtoneService.start();
+    emit(CallsState.incomingCall(callSession: session));
+  }
+
+  /// The other party ended/declined the call (FCM push with
+  /// `action: 'call_end'`) - lets the ringing or in-call screen react even
+  /// though *we* didn't call [endCallSession].
+  void handleRemoteCallEnded(int sessionId) {
+    _dismissIncomingCall(sessionId);
+    emit(CallsState.remoteCallEnded(sessionId: sessionId));
+  }
+
+  /// Polls `call/history` for a pending call directed at the current user.
+  /// Kept as a redundant safety net alongside the (now-confirmed-working)
+  /// FCM push - if a push is ever dropped, this still surfaces the call
+  /// within a few seconds.
+  void startIncomingCallPolling({
+    Duration interval = const Duration(seconds: 5),
+  }) {
+    _incomingCallPollTimer?.cancel();
+    _incomingCallPollTimer = Timer.periodic(
+      interval,
+      (_) => _pollForIncomingCalls(),
+    );
+  }
+
+  void stopIncomingCallPolling() {
+    _incomingCallPollTimer?.cancel();
+    _incomingCallPollTimer = null;
+  }
+
+  Future<void> _pollForIncomingCalls() async {
+    final currentUserId = _authRepository.userNotifier.value?.id;
+    if (currentUserId == null) return;
+
+    try {
+      final response = await _callRepository.getCallHistory();
+      final pendingForMe =
+          response.data.where((call) {
+            return call.status == 'pending' &&
+                call.receiverId == currentUserId &&
+                call.callerId != currentUserId;
+          }).toList()..sort((a, b) => b.id.compareTo(a.id));
+
+      if (pendingForMe.isEmpty) return;
+
+      final incoming = pendingForMe.first;
+      if (_dismissedCallIds.contains(incoming.id)) return;
+      if (_ringingCallId == incoming.id) return;
+
+      receiveIncomingCall(incoming);
+    } catch (e) {
+      debugPrint("⚠️ CallsCubit: incoming-call poll failed: $e");
+    }
+  }
+
+  /// Stops the ringing screen from being re-triggered for a call the user
+  /// already answered, rejected, or that ended - called once we know its
+  /// outcome, since the backend may take a moment to flip its status away
+  /// from 'pending'. Also the single place the ringtone stops and CallKit
+  /// (iOS) gets told the call is resolved, so every resolution path
+  /// (answer/reject/remote-end) reliably cleans both up.
+  void _dismissIncomingCall(int callId) {
+    _dismissedCallIds.add(callId);
+    CallKitService.endCall(callId);
+    if (_ringingCallId == callId) {
+      _ringingCallId = null;
+      _ringtoneService.stop();
+    }
+  }
+
+  @override
+  Future<void> close() {
+    _incomingCallPollTimer?.cancel();
+    return super.close();
   }
 
   Future<void> getCallDetails(int sessionId) async {

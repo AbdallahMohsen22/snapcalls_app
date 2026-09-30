@@ -13,4 +13,8 @@ class UiConstants {
   static const placeholderImg = "https://picsum.photos/";
   static const placeholder = "https://via.placeholder.com/";
   static const karbalaLocation = LatLng(32.6027147, 44.0196987);
+
+  /// Placeholder invite landing page - swap for the real Play Store / App
+  /// Store listing links once the app is published.
+  static const inviteDownloadUrl = "https://snapcall.coddiv.com";
 }
