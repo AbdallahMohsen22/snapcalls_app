@@ -70,9 +70,7 @@ class IncomingCallView extends StatelessWidget {
           // listener here would either double-navigate or be redundant.
           state.maybeWhen(
             answerCallError: (message) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(message), backgroundColor: Colors.red),
-              );
+              context.showErrorSnackBar(message);
             },
             remoteCallEnded: (sessionId) {
               // The caller cancelled before we answered/rejected.

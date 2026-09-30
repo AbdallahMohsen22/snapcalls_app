@@ -23,7 +23,7 @@ class HomeAppBar extends StatelessWidget {
               onPressed: () {},
               icon: const Icon(Icons.notifications_none_outlined),
               style: IconButton.styleFrom(
-                backgroundColor: Colors.white,
+                backgroundColor: AppColors.card,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r),
                 ),

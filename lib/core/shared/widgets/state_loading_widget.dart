@@ -18,8 +18,8 @@ class StateLoadingWidget extends StatelessWidget {
             height: 100.h,
             width: 100.w,
             child: const CircularProgressIndicator.adaptive(
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryWhite,),
-              backgroundColor: AppColors.secondaryGold,
+              valueColor: AlwaysStoppedAnimation<Color>(AppColors.accentCyan),
+              backgroundColor: AppColors.cardElevated,
             ),
           ),
         ),

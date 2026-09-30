@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core.dart';
 
+/// Primary app button. Renders the accent-gradient [GradientButton] unless a
+/// custom [btnStyle] is supplied, in which case a themed [ElevatedButton] is
+/// used instead.
 class CustomBtn extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -33,38 +35,24 @@ class CustomBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (isLoading == true) {
-      return Container(
-        height: 56.h,
-        alignment: Alignment.center,
-        child: const CircularProgressIndicator(
-          color: AppColors.primaryColor,
-          strokeWidth: 2.5,
-        ),
+    final text = isUpperCase ? label.toUpperCase() : label;
+
+    if (btnStyle != null) {
+      return ElevatedButton(
+        onPressed: isLoading == true ? null : onPressed,
+        style: btnStyle,
+        child: Text(text, style: textStyle),
       );
     }
 
-    return ElevatedButton(
+    return GradientButton(
+      label: text,
       onPressed: onPressed,
-      style: btnStyle ?? ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30.r),
-          side: const BorderSide(
-            color: Colors.transparent,
-            width: 1,
-          ),
-        ),
-        padding: EdgeInsets.symmetric(
-          horizontal: 24.w,
-          vertical: 16.h,
-        ),
-        elevation: 2,
-      ),
-      child: Text(
-        isUpperCase ? label.toUpperCase() : label,
-        style: textStyle ?? CustomTextStyle.regular.copyWith(color: AppColors.primaryWhite),
-        // textAlign: TextAlign.center,
+      isLoading: isLoading ?? false,
+      color: bgColor,
+      textStyle: textStyle?.copyWith(
+        color: fgColor ?? AppColors.textPrimary,
+        fontWeight: FontWeight.w700,
       ),
     );
   }

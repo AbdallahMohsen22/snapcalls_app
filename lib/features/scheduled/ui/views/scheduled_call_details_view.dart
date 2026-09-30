@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
@@ -8,7 +9,6 @@ import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
-import 'package:intl/intl.dart';
 
 class ScheduledCallDetailsView extends StatefulWidget {
   const ScheduledCallDetailsView({super.key});
@@ -64,7 +64,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
             getCallDetailsLoading: () =>
                 const Center(child: CircularProgressIndicator()),
             getCallDetailsError: (message) =>
-                Center(child: Text(message as String)),
+                Center(child: Text(message)),
             getCallDetailsSuccess: (call) => _buildDetailsBody(context, call),
             orElse: () {
               // If state is not loaded, we trigger loading
@@ -135,7 +135,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                           call.receiver?.phone ?? "",
                           style: TextStyle(
                             fontSize: 14.sp,
-                            color: Colors.grey[600],
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -194,7 +194,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                       Navigator.pop(context);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                      backgroundColor: AppColors.accept,
                       padding: EdgeInsets.symmetric(vertical: 14.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),
@@ -202,7 +202,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                     ),
                     child: Text(
                       context.tr.accept,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
@@ -219,7 +219,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                       Navigator.pop(context);
                     },
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.red),
+                      side: const BorderSide(color: AppColors.errorColor),
                       padding: EdgeInsets.symmetric(vertical: 14.h),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),
@@ -227,8 +227,8 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
                     ),
                     child: Text(
                       context.tr.reject,
-                      style: TextStyle(
-                        color: Colors.red,
+                      style: const TextStyle(
+                        color: AppColors.errorColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -283,7 +283,7 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: Colors.grey[100],
+            color: AppColors.cardElevated,
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Column(
@@ -299,11 +299,11 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
       padding: EdgeInsets.symmetric(vertical: 8.h),
       child: Row(
         children: [
-          Icon(icon, size: 20.sp, color: Colors.grey[600]),
+          Icon(icon, size: 20.sp, color: AppColors.textSecondary),
           SizedBox(width: 12.w),
           Text(
             label,
-            style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary),
           ),
           const Spacer(),
           Text(
@@ -316,34 +316,18 @@ class _ScheduledCallDetailsViewState extends State<ScheduledCallDetailsView> {
   }
 
   Widget _buildStatusBadge(String status) {
-    Color color;
-    String text;
-    switch (status) {
-      case 'completed':
-        color = Colors.green;
-        text = context.tr.callStatusCompleted;
-        break;
-      case 'ended':
-        color = Colors.red;
-        text = context.tr.callStatusEnded;
-        break;
-      case 'cancelled':
-        color = Colors.grey;
-        text = context.tr.callStatusCancelled;
-        break;
-      case 'accepted':
-        color = Colors.greenAccent;
-        text = context.tr.callStatusAccepted;
-        break;
-      default: //pending
-        color = Colors.orange;
-        text = context.tr.callStatusPending;
-    }
+    final (color, text) = switch (status) {
+      'completed' => (AppColors.accept, context.tr.callStatusCompleted),
+      'ended' => (AppColors.errorColor, context.tr.callStatusEnded),
+      'cancelled' => (AppColors.textMuted, context.tr.callStatusCancelled),
+      'accepted' => (AppColors.accept, context.tr.callStatusAccepted),
+      _ => (AppColors.warningColor, context.tr.callStatusPending),
+    };
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(color: color),
       ),

@@ -1,6 +1,10 @@
+import 'dart:io';
+
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
@@ -9,8 +13,6 @@ import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:styled_text/tags/styled_text_tag.dart';
 import 'package:styled_text/widgets/styled_text.dart';
-import 'dart:io';
-import 'package:image_picker/image_picker.dart';
 import 'package:toastification/toastification.dart';
 
 class RegisterView extends StatefulWidget {
@@ -25,10 +27,12 @@ class _RegisterViewState extends State<RegisterView> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
   File? _imageFile;
+  String _selectedCountryCode = '+966';
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
@@ -123,7 +127,8 @@ class _RegisterViewState extends State<RegisterView> {
                         children: [
                           CircleAvatar(
                             radius: 50.r,
-                            backgroundColor: context.customColors.onSecondary.withOpacity(0.1),
+                            backgroundColor: context.customColors.onSecondary
+                                .withValues(alpha: 0.1),
                             backgroundImage: _imageFile != null
                                 ? FileImage(_imageFile!)
                                 : null,
@@ -196,7 +201,7 @@ class _RegisterViewState extends State<RegisterView> {
 
                     hGap15,
 
-                    /// Phone
+                    /// country code + Phone section
                     Row(
                       children: [
                         StyledText(
@@ -206,12 +211,79 @@ class _RegisterViewState extends State<RegisterView> {
                       ],
                     ),
                     hGap5,
-                    CustomFormField(
-                      controller: _phoneController,
-                      stream: const Stream.empty(),
-                      keyboardType: TextInputType.phone,
-                      hint: S.of(context).phoneNumber,
-                      onChanged: (v) {},
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.cardElevated,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: Row(
+                        children: [
+                          CountryCodePicker(
+                            onChanged: (code) {
+                              setState(() {
+                                _selectedCountryCode = code.dialCode ?? '+966';
+                              });
+                            },
+                            initialSelection: 'SA',
+                            textStyle: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            dialogBackgroundColor: AppColors.surface,
+                            barrierColor: Colors.black54,
+                            dialogTextStyle: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 14.sp,
+                            ),
+                            searchStyle: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 14.sp,
+                            ),
+                            searchDecoration: InputDecoration(
+                              hintText: S.of(context).phoneNumber,
+                              hintStyle: const TextStyle(color: AppColors.textMuted),
+                              filled: true,
+                              fillColor: AppColors.cardElevated,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8.r),
+                                borderSide: BorderSide.none,
+                              ),
+                            ),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 6.w,
+                            ),
+                          ),
+                          Container(
+                            width: 1,
+                            height: 30.h,
+                            color: AppColors.cardBorder,
+                          ),
+                          Expanded(
+                            child: TextField(
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontSize: 14.sp,
+                              ),
+                              decoration: InputDecoration(
+                                hintText: S.of(context).phoneNumber,
+                                hintStyle: TextStyle(
+                                  color: AppColors.textMuted,
+                                  fontSize: 14.sp,
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 12.w,
+                                  vertical: 14.h,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
 
                     hGap15,
@@ -278,7 +350,8 @@ class _RegisterViewState extends State<RegisterView> {
                         ),
                         onPressed: () {
                           setState(() {
-                            _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
+                            _isConfirmPasswordVisible =
+                                !_isConfirmPasswordVisible;
                           });
                         },
                       ),
@@ -324,14 +397,14 @@ class _RegisterViewState extends State<RegisterView> {
                             }
 
                             context.read<RegisterCubit>().register(
-                                  name: _nameController.text.trim(),
-                                  email: _emailController.text.trim(),
-                                  phone: _phoneController.text.trim(),
-                                  password: _passwordController.text,
-                                  passwordConfirmation:
-                                      _confirmPasswordController.text,
-                                  avatar: _imageFile?.path,
-                                );
+                              name: _nameController.text.trim(),
+                              email: _emailController.text.trim(),
+                              phone: "$_selectedCountryCode${_phoneController.text.trim()}",
+                              password: _passwordController.text,
+                              passwordConfirmation:
+                                  _confirmPasswordController.text,
+                              avatar: _imageFile?.path,
+                            );
                           },
                         );
                       },

@@ -1,7 +1,7 @@
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:toastification/toastification.dart';
 
 extension ContextExtensions on BuildContext {
@@ -34,92 +34,146 @@ extension ContextExtensions on BuildContext {
     ToastificationType? type,
     Color? textColor,
     Duration? duration,
+    AlignmentGeometry? alignment,
+    bool showProgressBar = true,
   }) {
     final resolvedType = type ?? ToastificationType.info;
-    toastification.show(
+    final resolvedDuration = duration ??
+        (resolvedType == ToastificationType.error
+            ? const Duration(seconds: 5)
+            : const Duration(seconds: 4));
+    final targetAlignment = alignment ?? Alignment.topCenter;
+
+    toastification.showCustom(
       context: this,
-      type: resolvedType,
-      style: ToastificationStyle.fillColored,
-      title: Text(
-        title,
-        style: const TextStyle(fontWeight: FontWeight.w700),
-      ),
-      description: description != null ? Text(description) : null,
-      alignment: Alignment.bottomCenter,
-      autoCloseDuration:
-          duration ??
-          (resolvedType == ToastificationType.error
-              ? const Duration(seconds: 6)
-              : const Duration(seconds: 4)),
-      animationBuilder: (context, animation, alignment, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(
-              begin: 0.85,
-              end: 1,
-            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutBack)),
-            child: child,
+      alignment: targetAlignment,
+      autoCloseDuration: resolvedDuration,
+      dismissDirection: DismissDirection.horizontal,
+      animationDuration: const Duration(milliseconds: 320),
+      animationBuilder: (context, animation, animAlignment, child) {
+        final isTop = targetAlignment is! Alignment || targetAlignment.y <= 0;
+        final beginOffset =
+            isTop ? const Offset(0, -0.6) : const Offset(0, 0.6);
+
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: beginOffset,
+            end: Offset.zero,
+          ).animate(
+            CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOutCubic,
+            ),
+          ),
+          child: FadeTransition(
+            opacity: CurvedAnimation(
+              parent: animation,
+              curve: Curves.easeOut,
+            ),
+            child: ScaleTransition(
+              scale: Tween<double>(
+                begin: 0.95,
+                end: 1,
+              ).animate(
+                CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeOutCubic,
+                ),
+              ),
+              child: child,
+            ),
           ),
         );
       },
-      foregroundColor: textColor ?? Colors.white,
-      borderRadius: BorderRadius.circular(Dimensions.r15),
-      margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      boxShadow: [
-        BoxShadow(
-          color: resolvedType.color.withValues(alpha: 0.35),
-          blurRadius: 20,
-          offset: const Offset(0, 8),
-        ),
-      ],
-      closeButtonShowType: CloseButtonShowType.onHover,
-      applyBlurEffect: true,
-      showProgressBar: true,
-      closeOnClick: true,
-      dragToClose: true,
+      builder: (context, holder) {
+        final isTop = targetAlignment is! Alignment || targetAlignment.y <= 0;
+
+        return SafeArea(
+          top: isTop,
+          bottom: !isTop,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: isTop ? 8.h : 16.h,
+            ),
+            child: AppToastWidget(
+              title: title,
+              description: description,
+              type: resolvedType,
+              duration: resolvedDuration,
+              showProgressBar: showProgressBar,
+              customColor: textColor,
+              onClose: () => toastification.dismiss(holder),
+            ),
+          ),
+        );
+      },
     );
   }
 
   /// Shortcut for a success toast - `message` is the description, with a
   /// localized "Success" title unless overridden.
-  void showSuccessSnackBar(String message, {String? title}) {
+  void showSuccessSnackBar(
+    String message, {
+    String? title,
+    Duration? duration,
+    AlignmentGeometry? alignment,
+  }) {
     defaultSnackBar(
       title: title ?? tr.success,
       description: message,
       type: ToastificationType.success,
+      duration: duration,
+      alignment: alignment,
     );
   }
 
   /// Shortcut for an error toast - `message` is the description, with a
-  /// localized "Error" title unless overridden. This is what almost every
-  /// existing `ScaffoldMessenger...showSnackBar(SnackBar(content: Text(...)))`
-  /// call site should become.
-  void showErrorSnackBar(String message, {String? title}) {
+  /// localized "Error" title unless overridden.
+  void showErrorSnackBar(
+    String message, {
+    String? title,
+    Duration? duration,
+    AlignmentGeometry? alignment,
+  }) {
     defaultSnackBar(
       title: title ?? tr.error,
       description: message,
       type: ToastificationType.error,
+      duration: duration,
+      alignment: alignment,
     );
   }
 
   /// Shortcut for a warning toast.
-  void showWarningSnackBar(String message, {String? title}) {
+  void showWarningSnackBar(
+    String message, {
+    String? title,
+    Duration? duration,
+    AlignmentGeometry? alignment,
+  }) {
     defaultSnackBar(
       title: title ?? tr.warning,
       description: message,
       type: ToastificationType.warning,
+      duration: duration,
+      alignment: alignment,
     );
   }
 
-  /// Shortcut for a plain info toast - no generic "Info" label exists in
-  /// the app's copy, so `message` is shown as the title itself.
-  void showInfoSnackBar(String message, {String? title}) {
+  /// Shortcut for a plain info toast.
+  void showInfoSnackBar(
+    String message, {
+    String? title,
+    Duration? duration,
+    AlignmentGeometry? alignment,
+  }) {
     defaultSnackBar(
       title: title ?? message,
       description: title != null ? message : null,
       type: ToastificationType.info,
+      duration: duration,
+      alignment: alignment,
     );
   }
 

@@ -104,13 +104,6 @@ class ErrorInfo extends StatelessWidget {
             button ??
                 ElevatedButton(
                   onPressed: press,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black,
-                    foregroundColor: Colors.white,
-                    shape: const RoundedRectangleBorder(
-                      side: BorderSide(),
-                    ),
-                  ),
                   child: Text(btnText ?? "Retry".toUpperCase()),
                 ),
             hGap15,

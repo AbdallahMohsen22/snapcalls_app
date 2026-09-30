@@ -193,12 +193,12 @@ class _UserProfileViewState extends State<UserProfileView> {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: AppColors.textPrimary,
             ),
           ),
           Text(
             user?.bio ?? context.tr.noBioAvailable,
-            style: TextStyle(fontSize: 14.sp, color: Colors.grey),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.textMuted),
           ),
 
           SizedBox(height: 20.h),
@@ -306,7 +306,7 @@ class _UserProfileViewState extends State<UserProfileView> {
                       style: TextStyle(
                         height: 1.5,
                         fontSize: 14.sp,
-                        color: Colors.black87,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
@@ -417,7 +417,7 @@ class _UserProfileViewState extends State<UserProfileView> {
           ),
           Text(
             value,
-            style: TextStyle(fontSize: 14.sp, color: Colors.black),
+            style: TextStyle(fontSize: 14.sp, color: AppColors.textPrimary),
           ),
         ],
       ),

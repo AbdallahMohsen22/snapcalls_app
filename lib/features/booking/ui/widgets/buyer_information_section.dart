@@ -14,7 +14,7 @@ class BuyerInformationSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.grey.shade100,
+        color: AppColors.cardElevated,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Column(

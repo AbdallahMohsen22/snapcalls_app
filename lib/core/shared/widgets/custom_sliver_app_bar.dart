@@ -29,40 +29,42 @@ class CustomSliverAppBar extends StatefulWidget {
 
 class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     if (widget.title != null) {
       return SliverAppBar(
         backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
+        leadingWidth: 64.w,
         title: Text(
           widget.title!,
           style: TextStyle(
-            color: AppColors.primaryColor,
-            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.w700,
             fontSize: 18.sp,
           ),
         ),
-        leading: GestureDetector(
-          onTap: () => Navigator.pop(context),
-          child: const Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.primaryColor,
-          ),
-        ),
+        leading: Navigator.canPop(context)
+            ? Center(
+                child: GlassIconButton(
+                  icon: Icons.arrow_back_ios_new_rounded,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onTap: () => Navigator.pop(context),
+                ),
+              )
+            : null,
       );
     }
 
     return SliverAppBar(
       automaticallyImplyLeading: false,
-      expandedHeight: 70.h,
-      backgroundColor: Colors.transparent, // Match design background
+      expandedHeight: 76.h,
+      toolbarHeight: 76.h,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
+      titleSpacing: 16.w,
       title: ValueListenableBuilder<auth.UserModel?>(
         valueListenable: di<AuthRepository>().userNotifier,
         builder: (context, user, child) {
@@ -70,41 +72,68 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
           final avatarUrl = user?.avatar;
 
           return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  ClipOval(
-                    //radius: 20.r,
-                    //backgroundColor: AppColors.primaryColor.withValues(
-                    //  alpha: 0.1,
-                    //),
-                    //clipBehavior: Clip.antiAlias,
+              Container(
+                padding: EdgeInsets.all(2.r),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: AppColors.accentGradient,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.accentCyan.withValues(alpha: 0.35),
+                      blurRadius: 14,
+                    ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Container(
+                    width: 42.r,
+                    height: 42.r,
+                    color: AppColors.card,
                     child: (avatarUrl != null && avatarUrl.isNotEmpty)
                         ? CachedNetworkImageWrapper(
                             imageUrl: avatarUrl.startsWith('http')
                                 ? avatarUrl
                                 : "https://snapcall.coddiv.com/$avatarUrl",
-                            height: 40.r,
-                            width: 40.r,
+                            height: 42.r,
+                            width: 42.r,
                             fit: BoxFit.cover,
+                            useAvatarPlaceholder: true,
                           )
                         : Icon(
-                            Icons.person,
-                            color: AppColors.primaryColor,
+                            Icons.person_rounded,
+                            color: AppColors.textMuted,
                             size: 24.sp,
                           ),
                   ),
-                  wGap8,
-                  Text(
-                    "${context.tr.welcome} $userName",
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryColor,
+                ),
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      context.tr.welcome,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: AppColors.textMuted,
+                      ),
                     ),
-                  ),
-                ],
+                    SizedBox(height: 2.h),
+                    Text(
+                      userName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               if (widget.showNotification)
                 BlocBuilder<NotificationsCubit, NotificationsState>(
@@ -114,9 +143,12 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                       orElse: () => 0,
                     );
                     return Stack(
+                      clipBehavior: Clip.none,
                       children: [
-                        IconButton(
-                          onPressed: () {
+                        GlassIconButton(
+                          icon: Icons.notifications_none_rounded,
+                          tooltip: context.tr.notifications,
+                          onTap: () {
                             Navigator.pushNamed(
                               context,
                               notificationsPageRoute,
@@ -128,31 +160,30 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
                               }
                             });
                           },
-                          icon: const Icon(
-                            Icons.notifications_none_outlined,
-                            color: AppColors.primaryColor,
-                          ),
-                          style: IconButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                          ),
                         ),
                         if (count > 0)
-                          Positioned(
-                            right: 8.w,
-                            top: 8.h,
+                          PositionedDirectional(
+                            end: -4.w,
+                            top: -4.h,
                             child: Container(
-                              padding: EdgeInsets.all(4.r),
-                              decoration: const BoxDecoration(
-                                color: Colors.red,
-                                shape: BoxShape.circle,
+                              constraints: BoxConstraints(minWidth: 18.r),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 5.w,
+                                vertical: 2.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.reject,
+                                borderRadius: BorderRadius.circular(10.r),
+                                border: Border.all(
+                                  color: AppColors.background,
+                                  width: 2,
+                                ),
                               ),
                               child: Text(
                                 count > 99 ? '99+' : '$count',
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   fontSize: 10.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -168,5 +199,46 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
         },
       ),
     );
+  }
+}
+
+/// Square glass icon button used in app bars (back, notifications, etc).
+class GlassIconButton extends StatelessWidget {
+  const GlassIconButton({
+    required this.icon,
+    required this.onTap,
+    super.key,
+    this.tooltip,
+    this.color = AppColors.textPrimary,
+    this.size = 42,
+  });
+
+  final IconData icon;
+  final VoidCallback onTap;
+  final String? tooltip;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final button = Material(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14.r),
+        side: const BorderSide(color: AppColors.cardBorder),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14.r),
+        ),
+        child: SizedBox(
+          width: size.r,
+          height: size.r,
+          child: Icon(icon, color: color, size: 20.sp),
+        ),
+      ),
+    );
+    return tooltip == null ? button : Tooltip(message: tooltip, child: button);
   }
 }

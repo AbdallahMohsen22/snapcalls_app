@@ -36,7 +36,7 @@ class _ServiceNotesDialogState extends State<ServiceNotesDialog> {
         children: [
           Text(
             'اكتب الخدمة المطلوبة',
-            style: CustomTextStyle.kTextStyleF14.copyWith(color: AppColors.grey.shade400),
+            style: CustomTextStyle.kTextStyleF14.copyWith(color: AppColors.textMuted),
           ),
           SizedBox(height: 10.h),
           CustomFormField(

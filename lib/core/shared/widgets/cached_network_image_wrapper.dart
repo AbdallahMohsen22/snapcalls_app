@@ -29,16 +29,16 @@ class CachedNetworkImageWrapper extends StatelessWidget {
       fit: fit,
       errorWidget: (_, __, ___) => useAvatarPlaceholder
           ? Container(
-              color: Colors.grey.shade200,
+              color: AppColors.cardElevated,
               child: Icon(
                 Icons.person,
                 size: (height ?? 24.r) * 0.7,
-                color: Colors.grey.shade400,
+                color: AppColors.textMuted,
               ),
             )
           : Icon(
               Icons.person,
-              color: AppColors.primaryColor,
+              color: AppColors.textMuted,
               size: 24.sp,
             ),
     );

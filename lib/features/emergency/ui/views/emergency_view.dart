@@ -42,7 +42,7 @@ class EmergencyView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: Colors.grey.shade200),
+                    border: Border.all(color: AppColors.cardBorder),
                   ),
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: TextField(
@@ -50,7 +50,7 @@ class EmergencyView extends StatelessWidget {
                     decoration: InputDecoration(
                       hintText: 'بحث عن .....',
                       border: InputBorder.none,
-                      suffixIcon: const Icon(Icons.search, color: Colors.grey),
+                      suffixIcon: const Icon(Icons.search, color: AppColors.textMuted),
                       contentPadding: EdgeInsets.symmetric(vertical: 12.h),
                     ),
                   ),
@@ -60,7 +60,7 @@ class EmergencyView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("الارقام الطارئة", style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.primaryColor)),
-                    Text(context.tr.viewAll, style: TextStyle(color: Colors.grey, fontSize: 12.sp)),
+                    Text(context.tr.viewAll, style: TextStyle(color: AppColors.textMuted, fontSize: 12.sp)),
                   ],
                 ),
                 SizedBox(height: 12.h),
@@ -75,27 +75,27 @@ class EmergencyView extends StatelessWidget {
                             decoration: BoxDecoration(
                                color: Colors.white,
                                borderRadius: BorderRadius.circular(16.r),
-                               border: Border.all(color: (index == 0) ? Colors.red.withOpacity(0.5) : Colors.red), // Red border for emergency look
+                               border: Border.all(color: (index == 0) ? AppColors.errorColor.withOpacity(0.5) : AppColors.errorColor), // Red border for emergency look
                             ),
                             child: Row(
                               children: [
                                  Container(
                                    decoration: BoxDecoration(
-                                     color: (index == 0) ? Colors.red : Colors.white,
+                                     color: (index == 0) ? AppColors.errorColor : Colors.white,
                                      borderRadius: BorderRadius.circular(12.r),
-                                     border: Border.all(color: Colors.grey.shade300),
+                                     border: Border.all(color: AppColors.borderStrong),
                                    ),
                                    padding: EdgeInsets.all(8.r),
-                                   child: Icon(Icons.call, color: (index == 0) ? Colors.white : Colors.grey),
+                                   child: Icon(Icons.call, color: (index == 0) ? Colors.white : AppColors.textMuted),
                                  ),
                                  SizedBox(width: 8.w),
                                  Container(
                                    decoration: BoxDecoration(
                                      borderRadius: BorderRadius.circular(12.r),
-                                     border: Border.all(color: Colors.grey.shade300),
+                                     border: Border.all(color: AppColors.borderStrong),
                                    ),
                                    padding: EdgeInsets.all(8.r),
-                                   child: const Icon(Icons.videocam_outlined, color: Colors.grey),
+                                   child: const Icon(Icons.videocam_outlined, color: AppColors.textMuted),
                                  ),
                                  const Spacer(),
                                  Text(names[index], style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp, color: AppColors.primaryColor)),

@@ -186,7 +186,8 @@ class _GroupsViewState extends State<GroupsView> {
                           child: Column(
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     context.tr.groups,
@@ -199,7 +200,7 @@ class _GroupsViewState extends State<GroupsView> {
                                   // Text(
                                   //   context.tr.viewAll,
                                   //   style: TextStyle(
-                                  //     color: Colors.grey,
+                                  //     color: AppColors.textMuted,
                                   //     fontSize: 12.sp,
                                   //   ),
                                   // ),
@@ -482,7 +483,7 @@ class _GroupCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 20.sp,
                     fontWeight: FontWeight.bold,
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -504,7 +505,7 @@ class _GroupCard extends StatelessWidget {
                         group.description!,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: Colors.grey,
+                          color: AppColors.textMuted,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -538,13 +539,17 @@ class _GroupCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.person_outline, size: 16.sp, color: Colors.grey),
+                  Icon(
+                    Icons.person_outline,
+                    size: 16.sp,
+                    color: AppColors.textMuted,
+                  ),
                   SizedBox(width: 4.w),
                   Text(
                     'Owner: $ownerName',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: Colors.grey[700],
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -597,7 +602,7 @@ class _GroupCard extends StatelessWidget {
                             vertical: 6.h,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.green.withOpacity(0.1),
+                            color: AppColors.accept.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20.r),
                           ),
                           child: Row(
@@ -605,14 +610,14 @@ class _GroupCard extends StatelessWidget {
                               Icon(
                                 Icons.call,
                                 size: 16.sp,
-                                color: Colors.green,
+                                color: AppColors.accept,
                               ),
                               SizedBox(width: 4.w),
                               Text(
                                 'Start',
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: Colors.green,
+                                  color: AppColors.accept,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -629,7 +634,7 @@ class _GroupCard extends StatelessWidget {
                             vertical: 6.h,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.red.withOpacity(0.1),
+                            color: AppColors.errorColor.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20.r),
                           ),
                           child: Row(
@@ -637,14 +642,14 @@ class _GroupCard extends StatelessWidget {
                               Icon(
                                 Icons.call_end,
                                 size: 16.sp,
-                                color: Colors.red,
+                                color: AppColors.errorColor,
                               ),
                               SizedBox(width: 4.w),
                               Text(
                                 'End',
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: Colors.red,
+                                  color: AppColors.errorColor,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -657,13 +662,17 @@ class _GroupCard extends StatelessWidget {
               ] else ...[
                 Row(
                   children: [
-                    Icon(Icons.group_outlined, size: 16.sp, color: Colors.grey),
+                    Icon(
+                      Icons.group_outlined,
+                      size: 16.sp,
+                      color: AppColors.textMuted,
+                    ),
                     SizedBox(width: 4.w),
                     Text(
                       '${group.members?.length ?? 0} Members',
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: Colors.grey[700],
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],

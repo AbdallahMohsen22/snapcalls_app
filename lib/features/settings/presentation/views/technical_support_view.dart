@@ -96,8 +96,8 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                             hGap35,
                             GestureDetector(
                               onTap: () {
-                                if (data?.supportPhone != null &&
-                                    data!.supportPhone!.isNotEmpty) {
+                                if (data.supportPhone != null &&
+                                    data.supportPhone!.isNotEmpty) {
                                   IntentUtils.makePhoneCall(data.supportPhone!);
                                 }
                               },
@@ -126,7 +126,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                   ),
                                   wGap15,
                                   Text(
-                                    data?.supportPhone ?? '',
+                                    data.supportPhone ?? '',
                                     style: CustomTextStyle.kTextStyleF14,
                                   ),
                                 ],
@@ -158,7 +158,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                 ),
                                 wGap15,
                                 Text(
-                                  data?.supportEmail ?? '',
+                                  data.supportEmail ?? '',
                                   style: CustomTextStyle.kTextStyleF14,
                                 ),
                               ],
@@ -189,7 +189,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                 ),
                                 wGap15,
                                 Text(
-                                  data?.supportAddress ?? '',
+                                  data.supportAddress ?? '',
                                   style: CustomTextStyle.kTextStyleF14,
                                 ),
                               ],
@@ -273,15 +273,8 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                         _phoneController.text.isEmpty ||
                                         _subjectController.text.isEmpty ||
                                         _messageController.text.isEmpty) {
-                                      ScaffoldMessenger.of(
-                                        context,
-                                      ).showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            context.tr.pleaseFillAllFields,
-                                          ),
-                                          backgroundColor: Colors.red,
-                                        ),
+                                      context.showErrorSnackBar(
+                                        context.tr.pleaseFillAllFields,
                                       );
                                       return;
                                     }

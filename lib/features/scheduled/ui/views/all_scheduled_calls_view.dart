@@ -64,8 +64,9 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
 
   @override
   void dispose() {
-    _scrollController.removeListener(_onScroll);
-    _scrollController.dispose();
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
     super.dispose();
   }
 
@@ -88,15 +89,30 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.grey.shade50,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryWhite,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         centerTitle: true,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(
+            height: 1,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.cardBorder.withValues(alpha: 0),
+                  AppColors.cardBorder,
+                  AppColors.cardBorder.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+        ),
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: AppColors.black,
+            color: AppColors.textPrimary,
             size: 18.sp,
           ),
           onPressed: () => Navigator.pop(context),
@@ -106,7 +122,8 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w700,
-            color: AppColors.black,
+            color: AppColors.textPrimary,
+            letterSpacing: 0.3,
           ),
         ),
       ),
@@ -130,7 +147,9 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
                 return Center(
                   child: Text(
                     context.tr.noScheduledCallsYet,
-                    style: CustomTextStyle.k400RegularF14,
+                    style: CustomTextStyle.k400RegularF14.copyWith(
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 );
               }
@@ -150,7 +169,7 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
                     if (index >= calls.length) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 16.h),
-                        child: Center(
+                        child: const Center(
                           child: CircularProgressIndicator(
                             color: AppColors.primaryColor,
                             strokeWidth: 2,

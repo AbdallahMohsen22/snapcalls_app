@@ -124,12 +124,12 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
                   SizedBox(height: 16.h),
                   Row(
                     children: [
-                      Icon(Icons.info_outline, size: 16.r, color: AppColors.grey.shade400),
+                      Icon(Icons.info_outline, size: 16.r, color: AppColors.textMuted),
                       SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
                           context.tr.contactInformation,
-                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.grey.shade400),
+                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.textMuted),
                         ),
                       ),
                     ],

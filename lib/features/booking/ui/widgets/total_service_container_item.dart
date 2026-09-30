@@ -43,7 +43,7 @@ class TotalServiceContainerItem extends StatelessWidget {
               SvgPicture.asset(
                 Assets.svgsRiyal,
                 colorFilter: const ColorFilter.mode(
-                  AppColors.black,
+                  AppColors.textPrimary,
                   BlendMode.srcIn,
                 ),
               ),

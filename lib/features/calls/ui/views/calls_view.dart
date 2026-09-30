@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
-import 'package:snapcalls_app/features/calls/widgets/dial_pad.dart';
-
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
 
@@ -63,7 +61,7 @@ class _CallsViewState extends State<CallsView> {
                               // Text(
                               //   context.tr.viewAll,
                               //   style: TextStyle(
-                              //     color: Colors.grey,
+                              //     color: AppColors.textMuted,
                               //     fontSize: 12.sp,
                               //   ),
                               // ),
@@ -119,20 +117,22 @@ class _CallsViewState extends State<CallsView> {
                                   child: Container(
                                     padding: EdgeInsets.all(16.r),
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      gradient: AppColors.cardGradient,
                                       borderRadius: BorderRadius.circular(20.r),
+                                      border: Border.all(
+                                        color: isMissed
+                                            ? AppColors.errorColor.withValues(alpha: 0.25)
+                                            : AppColors.cardBorder,
+                                      ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withOpacity(0.05),
-                                          blurRadius: 10,
+                                          color: isMissed
+                                              ? AppColors.errorColor.withValues(alpha: 0.08)
+                                              : AppColors.accentPurple.withValues(alpha: 0.08),
+                                          blurRadius: 14,
                                           offset: const Offset(0, 4),
                                         ),
                                       ],
-                                      border: Border.all(
-                                        color: isMissed
-                                            ? Colors.red.withOpacity(0.1)
-                                            : Colors.blue.withOpacity(0.1),
-                                      ),
                                     ),
                                     child: Column(
                                       children: [
@@ -156,7 +156,7 @@ class _CallsViewState extends State<CallsView> {
                                                       fontSize: 13.sp,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: Colors.black87,
+                                                      color: AppColors.textPrimary,
                                                     ),
                                                     maxLines: 1,
                                                     overflow:
@@ -166,7 +166,7 @@ class _CallsViewState extends State<CallsView> {
                                                     context.tr.callerLabel,
                                                     style: TextStyle(
                                                       fontSize: 10.sp,
-                                                      color: Colors.grey,
+                                                      color: AppColors.textMuted,
                                                     ),
                                                   ),
                                                 ],
@@ -182,7 +182,7 @@ class _CallsViewState extends State<CallsView> {
                                                     : Icons.call,
                                                 size: 20.sp,
                                                 color: isMissed
-                                                    ? Colors.red
+                                                    ? AppColors.errorColor
                                                     : AppColors.primaryColor,
                                               ),
                                             ),
@@ -198,7 +198,7 @@ class _CallsViewState extends State<CallsView> {
                                                       fontSize: 13.sp,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: Colors.black87,
+                                                      color: AppColors.textPrimary,
                                                     ),
                                                     maxLines: 1,
                                                     overflow:
@@ -209,7 +209,7 @@ class _CallsViewState extends State<CallsView> {
                                                     context.tr.receiverLabel,
                                                     style: TextStyle(
                                                       fontSize: 10.sp,
-                                                      color: Colors.grey,
+                                                      color: AppColors.textMuted,
                                                     ),
                                                     textAlign: TextAlign.end,
                                                   ),
@@ -225,7 +225,18 @@ class _CallsViewState extends State<CallsView> {
                                           ],
                                         ),
                                         SizedBox(height: 12.h),
-                                        const Divider(height: 1),
+                                        Container(
+                                          height: 1,
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                AppColors.cardBorder.withValues(alpha: 0),
+                                                AppColors.cardBorder,
+                                                AppColors.cardBorder.withValues(alpha: 0),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
                                         SizedBox(height: 12.h),
                                         Row(
                                           mainAxisAlignment:
@@ -238,8 +249,8 @@ class _CallsViewState extends State<CallsView> {
                                                       ? Icons.call_missed
                                                       : Icons.call_made,
                                                   color: isMissed
-                                                      ? Colors.red
-                                                      : Colors.green,
+                                                      ? AppColors.errorColor
+                                                      : AppColors.accept,
                                                   size: 16.sp,
                                                 ),
                                                 SizedBox(width: 4.w),
@@ -252,8 +263,8 @@ class _CallsViewState extends State<CallsView> {
                                                     fontSize: 11.sp,
                                                     fontWeight: FontWeight.w600,
                                                     color: isMissed
-                                                        ? Colors.red
-                                                        : Colors.green,
+                                                        ? AppColors.errorColor
+                                                        : AppColors.accept,
                                                   ),
                                                 ),
                                               ],
@@ -262,7 +273,7 @@ class _CallsViewState extends State<CallsView> {
                                               "$dateStr  |  $timeStr",
                                               style: TextStyle(
                                                 fontSize: 11.sp,
-                                                color: Colors.grey[600],
+                                                color: AppColors.textSecondary,
                                               ),
                                             ),
                                           ],
@@ -323,31 +334,46 @@ class _CallsViewState extends State<CallsView> {
 
   Widget _buildUserAvatar(String name, String? avatar) {
     return Container(
-      width: 40.r,
-      height: 40.r,
+      width: 42.r,
+      height: 42.r,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.grey.shade200, width: 2),
+        gradient: AppColors.accentGradient,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryColor.withValues(alpha: 0.25),
+            blurRadius: 8,
+          ),
+        ],
       ),
-      child: ClipOval(
-        child: avatar != null && avatar.isNotEmpty
-            ? CachedNetworkImageWrapper(
-                imageUrl: avatar.startsWith('http')
-                    ? avatar
-                    : "https://snapcall.coddiv.com/$avatar",
-                fit: BoxFit.cover,
-                useAvatarPlaceholder: true,
-              )
-            : Container(
-                color: Colors.grey.shade100,
-                child: Center(
-                  child: Icon(
-                    Icons.person,
-                    color: Colors.grey.shade400,
-                    size: 24.sp,
+      child: Padding(
+        padding: EdgeInsets.all(2.r),
+        child: Container(
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.cardElevated,
+          ),
+          child: ClipOval(
+            child: avatar != null && avatar.isNotEmpty
+                ? CachedNetworkImageWrapper(
+                    imageUrl: avatar.startsWith('http')
+                        ? avatar
+                        : "https://snapcall.coddiv.com/$avatar",
+                    fit: BoxFit.cover,
+                    useAvatarPlaceholder: true,
+                  )
+                : const ColoredBox(
+                    color: AppColors.cardElevated,
+                    child: Center(
+                      child: Icon(
+                        Icons.person,
+                        color: AppColors.textMuted,
+                        size: 22,
+                      ),
+                    ),
                   ),
-                ),
-              ),
+          ),
+        ),
       ),
     );
   }

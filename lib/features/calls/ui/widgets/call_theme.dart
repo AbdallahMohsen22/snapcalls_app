@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:snapcalls_app/core/theme/app_colors.dart';
 
-/// Color palette for the redesigned call screens (outgoing/incoming/in-call).
-/// Deliberately a dark theme distinct from the rest of the (light) app.
+/// Color palette for the call screens (outgoing/incoming/in-call). Aliases
+/// of the app-wide [AppColors] so the call UI and the rest of the app stay in
+/// sync.
 class CallTheme {
   const CallTheme._();
 
-  static const Color background = Color(0xFF0A0E27);
-  static const Color card = Color(0xFF141B36);
-  static const Color cardBorder = Color(0xFF232B4D);
-  static const Color cyan = Color(0xFF4FC3F7);
-  static const Color purple = Color(0xFF7C4DFF);
-  static const Color accept = Color(0xFF34C759);
-  static const Color reject = Color(0xFFFF3B5C);
-  static const Color textPrimary = Colors.white;
-  static const Color textMuted = Color(0xFF8B93B8);
+  static const Color background = AppColors.background;
+  static const Color card = AppColors.card;
+  static const Color cardBorder = AppColors.cardBorder;
+  static const Color cyan = AppColors.accentCyan;
+  static const Color purple = AppColors.accentPurple;
+  static const Color accept = AppColors.accept;
+  static const Color reject = AppColors.reject;
+  static const Color textPrimary = AppColors.textPrimary;
+  static const Color textMuted = AppColors.textMuted;
 
-  static const LinearGradient accentGradient = LinearGradient(
-    colors: [cyan, purple],
-  );
+  static const LinearGradient accentGradient = AppColors.accentGradient;
 }

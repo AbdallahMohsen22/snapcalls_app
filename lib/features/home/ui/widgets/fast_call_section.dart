@@ -42,29 +42,10 @@ class _FastCallSectionState extends State<FastCallSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.only(bottom: 12.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                context.tr.allUsers,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColor,
-                ),
-              ),
-              InkWell(
-                borderRadius: BorderRadius.circular(8.r),
-                onTap: () => context.pushNamed(allUsersPageRoute),
-                child: Text(
-                  context.tr.viewAll,
-                  style: CustomTextStyle.k400RegularF14,
-                ),
-              ),
-            ],
-          ),
+        SectionHeader(
+          title: context.tr.allUsers,
+          actionLabel: context.tr.viewAll,
+          onAction: () => context.pushNamed(allUsersPageRoute),
         ),
         BlocBuilder<UsersCubit, UsersState>(
           builder: (context, state) {
@@ -88,7 +69,9 @@ class _FastCallSectionState extends State<FastCallSection> {
                       padding: EdgeInsets.symmetric(vertical: 20.h),
                       child: Text(
                         context.tr.noUsersFound,
-                        style: CustomTextStyle.k400RegularF14,
+                        style: CustomTextStyle.k400RegularF14.copyWith(
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ),
                   );
@@ -108,7 +91,7 @@ class _FastCallSectionState extends State<FastCallSection> {
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: Text(
                     message,
-                    style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                    style: TextStyle(color: AppColors.errorColor, fontSize: 12.sp),
                   ),
                 ),
               ),

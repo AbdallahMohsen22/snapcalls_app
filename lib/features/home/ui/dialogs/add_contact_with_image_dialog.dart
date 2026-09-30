@@ -131,15 +131,15 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                           width: 92.w,
                           height: 92.w,
                           decoration: BoxDecoration(
-                            color: AppColors.grey.shade50,
+                            color: AppColors.card,
                             borderRadius: BorderRadius.circular(Dimensions.r20),
-                            border: Border.all(color: AppColors.grey.shade200),
+                            border: Border.all(color: AppColors.cardBorder),
                             image: _selectedImage != null
                                 ? DecorationImage(image: FileImage(_selectedImage!), fit: BoxFit.cover)
                                 : null,
                           ),
                           child: _selectedImage == null
-                              ? Icon(Icons.add_a_photo_outlined, size: 32.r, color: AppColors.grey.shade400)
+                              ? Icon(Icons.add_a_photo_outlined, size: 32.r, color: AppColors.textMuted)
                               : null,
                         ),
                       ),
@@ -163,11 +163,11 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                               contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(Dimensions.r12),
-                                borderSide: BorderSide(color: AppColors.grey.shade300),
+                                borderSide: BorderSide(color: AppColors.borderStrong),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(Dimensions.r12),
-                                borderSide: BorderSide(color: AppColors.grey.shade300),
+                                borderSide: BorderSide(color: AppColors.borderStrong),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(Dimensions.r12),

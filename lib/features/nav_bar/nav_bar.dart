@@ -1,3 +1,4 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/features/home/ui/views/home_view.dart';
@@ -22,6 +23,8 @@ class _NavBarState extends State<NavBar> {
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
+    if (index == _selectedIndex) return;
+    HapticFeedback.selectionClick();
     setState(() {
       _selectedIndex = index;
     });
@@ -30,6 +33,18 @@ class _NavBarState extends State<NavBar> {
   @override
   Widget build(BuildContext context) {
     final tr = S.of(context);
+    final items = [
+      _NavItem(Assets.svgsInactiveHome, Assets.svgsActiveHome, context.tr.home),
+      _NavItem(Assets.svgsInactiveCall, Assets.svgsActiveCall, context.tr.calls),
+      _NavItem(
+        Assets.svgsInactiveScheduled,
+        Assets.svgsActiveScheduled,
+        context.tr.scheduling,
+      ),
+      _NavItem(Assets.svgsGroups, Assets.svgsGroups, context.tr.groups),
+      _NavItem(Assets.svgsSettings, Assets.svgsSettings, context.tr.settings),
+    ];
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (shouldClose, value) async {
@@ -50,7 +65,8 @@ class _NavBarState extends State<NavBar> {
             false;
       },
       child: Scaffold(
-        body: Center(
+        extendBody: true,
+        body: GlowBackground(
           child: IndexedStack(
             index: _selectedIndex,
             children: const [
@@ -62,37 +78,116 @@ class _NavBarState extends State<NavBar> {
             ],
           ),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveHome),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveHome),
-              label: context.tr.home, // Home
+        bottomNavigationBar: SafeArea(
+          minimum: EdgeInsets.fromLTRB(12.w, 0, 12.w, 10.h),
+          child: Container(
+            height: 68.h,
+            padding: EdgeInsets.symmetric(horizontal: 6.w),
+            decoration: BoxDecoration(
+              color: AppColors.surface.withValues(alpha: 0.96),
+              borderRadius: BorderRadius.circular(24.r),
+              border: Border.all(color: AppColors.cardBorder),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.backgroundDeep.withValues(alpha: 0.7),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
-             BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsInactiveCall),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveCall),
-              label: context.tr.calls, // Calls
+            child: Row(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Expanded(
+                    child: _NavBarButton(
+                      item: items[i],
+                      selected: i == _selectedIndex,
+                      onTap: () => _onItemTapped(i),
+                    ),
+                  ),
+              ],
             ),
-             BottomNavigationBarItem(
-               icon: SvgPicture.asset(Assets.svgsInactiveScheduled),
-              activeIcon: SvgPicture.asset(Assets.svgsActiveScheduled),
-              label: context.tr.scheduling, // Scheduled
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem {
+  const _NavItem(this.icon, this.activeIcon, this.label);
+
+  final String icon;
+  final String activeIcon;
+  final String label;
+}
+
+class _NavBarButton extends StatelessWidget {
+  const _NavBarButton({
+    required this.item,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _NavItem item;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.accentCyan : AppColors.textMuted;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: item.label,
+      child: InkResponse(
+        onTap: onTap,
+        radius: 36.r,
+        highlightColor: Colors.transparent,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              padding: EdgeInsets.symmetric(
+                horizontal: selected ? 16.w : 10.w,
+                vertical: 6.h,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14.r),
+                gradient: selected
+                    ? LinearGradient(
+                        colors: [
+                          AppColors.accentCyan.withValues(alpha: 0.22),
+                          AppColors.accentPurple.withValues(alpha: 0.22),
+                        ],
+                      )
+                    : null,
+              ),
+              child: SvgPicture.asset(
+                selected ? item.activeIcon : item.icon,
+                height: 20.r,
+                width: 20.r,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+              ),
             ),
-             BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsGroups),
-              activeIcon: SvgPicture.asset(Assets.svgsGroups,color: AppColors.primaryColor,),
-              label: context.tr.groups, // Groups
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(Assets.svgsSettings),
-              activeIcon: SvgPicture.asset(Assets.svgsSettings,color: AppColors.primaryColor,),
-              label: context.tr.settings, // Settings
+            SizedBox(height: 4.h),
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 250),
+              style: TextStyle(
+                fontFamily: UiConstants.mainFontFamily,
+                fontSize: 10.sp,
+                color: color,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              ),
+              child: Text(
+                item.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
-          currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
         ),
       ),
     );

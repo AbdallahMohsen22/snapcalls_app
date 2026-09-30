@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/theme/app_colors.dart';
 import 'package:snapcalls_app/core/helpers/spacing.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
 import 'package:flutter/material.dart';
@@ -28,13 +29,13 @@ class CustomTextTime extends StatelessWidget {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w400,
-            color: Color.fromARGB(255, 176, 176, 176),
+            color: AppColors.textMuted,
           ),
         ),
         verticalSpace(6),
         CustomFormField(
           label: label,
-          postIcon: const Icon(Icons.access_time, size: 20,color: Colors.grey,),
+          postIcon: const Icon(Icons.access_time, size: 20,color: AppColors.textMuted,),
           onChanged: (value) {},
           controller: controller, stream: null,
         ),

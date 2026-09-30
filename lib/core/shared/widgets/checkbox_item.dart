@@ -35,7 +35,7 @@ class _CheckBoxItemState extends State<CheckBoxItem> {
                 widget.style ??
                 CustomTextStyle.kTextStyleF12.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: AppColors.black.shade300,
+                  color: AppColors.textSecondary,
                 ),
           ),
         ),

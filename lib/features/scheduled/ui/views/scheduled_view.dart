@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
-import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/home/ui/widgets/scheduled_calls_list.dart';
 
 class ScheduledView extends StatelessWidget {
   const ScheduledView({super.key});

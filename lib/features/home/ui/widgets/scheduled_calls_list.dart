@@ -48,32 +48,10 @@ class ScheduledCallsList extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(bottom: 12.h),
-                  child: Text(
-                    context.tr.scheduledCalls,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                ),
-                InkWell(
-                  borderRadius: BorderRadius.circular(8.r),
-                  onTap: () => context.pushNamed(allScheduledCallsPageRoute),
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    child: Text(
-                      context.tr.viewAll,
-                      style: CustomTextStyle.k400RegularF14,
-                    ),
-                  ),
-                ),
-              ],
+            SectionHeader(
+              title: context.tr.scheduledCalls,
+              actionLabel: context.tr.viewAll,
+              onAction: () => context.pushNamed(allScheduledCallsPageRoute),
             ),
             state.maybeWhen(
               loading: () => Skeletonizer(
@@ -99,7 +77,9 @@ class ScheduledCallsList extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 20.h),
                       child: Text(
                         context.tr.noScheduledCallsYet,
-                        style: CustomTextStyle.k400RegularF14,
+                        style: CustomTextStyle.k400RegularF14.copyWith(
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ),
                   );
@@ -134,7 +114,7 @@ class ScheduledCallsList extends StatelessWidget {
                           context.tr.viewAll,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: AppColors.primaryColor,
+                            color: AppColors.accentCyan,
                           ),
                         ),
                       ),
@@ -144,7 +124,7 @@ class ScheduledCallsList extends StatelessWidget {
               error: (message) => Center(
                 child: Text(
                   message,
-                  style: const TextStyle(color: Colors.red),
+                  style: const TextStyle(color: AppColors.errorColor),
                 ),
               ),
               orElse: () => const SizedBox.shrink(),

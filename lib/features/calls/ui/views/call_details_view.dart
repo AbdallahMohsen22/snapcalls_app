@@ -84,12 +84,12 @@ class _CallDetailsViewState extends State<CallDetailsView> {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: AppColors.textPrimary,
             ),
           ),
           centerTitle: true,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios, color: Colors.black87),
+            icon: const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary),
             onPressed: () => Navigator.pop(context),
           ),
           elevation: 0,
@@ -144,7 +144,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.black87,
+                                            color: AppColors.textPrimary,
                                           ),
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
@@ -155,7 +155,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                           context.tr.callerLabel,
                                           style: TextStyle(
                                             fontSize: 11.sp,
-                                            color: Colors.grey,
+                                            color: AppColors.textMuted,
                                           ),
                                         ),
                                       ],
@@ -173,7 +173,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                           isVideo ? Icons.videocam : Icons.call,
                                           size: 28.sp,
                                           color: isMissed
-                                              ? Colors.red
+                                              ? AppColors.errorColor
                                               : AppColors.primaryColor,
                                         ),
                                         SizedBox(height: 8.h),
@@ -184,10 +184,10 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                             gradient: LinearGradient(
                                               colors: isMissed
                                                   ? [
-                                                      Colors.red.withOpacity(
+                                                      AppColors.errorColor.withOpacity(
                                                         0.5,
                                                       ),
-                                                      Colors.red,
+                                                      AppColors.errorColor,
                                                     ]
                                                   : [
                                                       AppColors.primaryColor
@@ -216,7 +216,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontWeight: FontWeight.bold,
-                                            color: Colors.black87,
+                                            color: AppColors.textPrimary,
                                           ),
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
@@ -227,7 +227,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                                           context.tr.receiverLabel,
                                           style: TextStyle(
                                             fontSize: 11.sp,
-                                            color: Colors.grey,
+                                            color: AppColors.textMuted,
                                           ),
                                         ),
                                       ],
@@ -254,9 +254,9 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                       Container(
                         padding: EdgeInsets.all(16.r),
                         decoration: BoxDecoration(
-                          color: Colors.grey[50],
+                          color: AppColors.card,
                           borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(color: Colors.grey.shade200),
+                          border: Border.all(color: AppColors.cardBorder),
                         ),
                         child: Column(
                           children: [
@@ -294,7 +294,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                               isMissed ? Icons.call_missed : Icons.call_made,
                               context.tr.statusLabel,
                               _getStatusText(call.status),
-                              valueColor: isMissed ? Colors.red : Colors.green,
+                              valueColor: isMissed ? AppColors.errorColor : AppColors.accept,
                             ),
                           ],
                         ),
@@ -344,7 +344,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                 ),
                 if (isLoading)
                   Container(
-                    color: Colors.black26,
+                    color: AppColors.cardBorder,
                     child: const Center(
                       child: CircularProgressIndicator(),
                     ),
@@ -392,11 +392,11 @@ class _CallDetailsViewState extends State<CallDetailsView> {
   }) {
     return Row(
       children: [
-        Icon(icon, size: 20.sp, color: Colors.grey[600]),
+        Icon(icon, size: 20.sp, color: AppColors.textSecondary),
         SizedBox(width: 12.w),
         Text(
           label,
-          style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+          style: TextStyle(fontSize: 14.sp, color: AppColors.textSecondary),
         ),
         const Spacer(),
         Text(
@@ -404,7 +404,7 @@ class _CallDetailsViewState extends State<CallDetailsView> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: valueColor ?? Colors.black87,
+            color: valueColor ?? AppColors.textPrimary,
           ),
         ),
       ],

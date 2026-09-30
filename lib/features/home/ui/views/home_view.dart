@@ -27,10 +27,14 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: Builder(
           builder: (context) {
             return RefreshIndicator(
+              color: AppColors.accentCyan,
+              backgroundColor: AppColors.cardElevated,
               onRefresh: () async {
                 await Future.wait([
                   context.read<ScheduledCubit>().getScheduledCalls(
@@ -55,7 +59,7 @@ class _HomeViewState extends State<HomeView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 20.h),
+                          SizedBox(height: 8.h),
 
                           const HomeSearchBar(),
                           SizedBox(height: 20.h),
@@ -75,8 +79,8 @@ class _HomeViewState extends State<HomeView> {
 
                           const FastCallSection(),
                           SizedBox(
-                            height: 80.h,
-                          ), // Bottom padding for nav bar
+                            height: 110.h,
+                          ), // Bottom padding for the floating nav bar
                         ],
                       ),
                     ),

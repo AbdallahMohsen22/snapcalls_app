@@ -25,10 +25,11 @@ class DefaultAlertDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
-            Icons.help_outline_rounded,
-            color: AppColors.primaryColor,
-            size: 36.r,
+          const Center(
+            child: IconBadge(
+              icon: Icons.help_outline_rounded,
+              size: 56,
+            ),
           ),
           SizedBox(height: 12.h),
           Text(
@@ -48,12 +49,11 @@ class DefaultAlertDialog extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onPressed1,
                     style: OutlinedButton.styleFrom(
+                      backgroundColor: AppColors.errorColor.withValues(alpha: 0.08),
                       side: const BorderSide(color: AppColors.errorColor),
                       foregroundColor: AppColors.errorColor,
-                      padding: EdgeInsets.symmetric(vertical: 13.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.r12),
-                      ),
+                      minimumSize: Size.fromHeight(48.h),
+                      shape: const StadiumBorder(),
                     ),
                     child: Text(
                       btn1,
@@ -75,10 +75,8 @@ class DefaultAlertDialog extends StatelessWidget {
                       elevation: 0,
                       backgroundColor: AppColors.successColor,
                       foregroundColor: AppColors.primaryWhite,
-                      padding: EdgeInsets.symmetric(vertical: 13.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.r12),
-                      ),
+                      minimumSize: Size.fromHeight(48.h),
+                      shape: const StadiumBorder(),
                     ),
                     child: Text(
                       btn2,

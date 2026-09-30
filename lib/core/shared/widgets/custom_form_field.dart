@@ -87,14 +87,14 @@ class CustomFormField extends StatefulWidget {
 class _CustomFormFieldState extends State<CustomFormField> {
   OutlineInputBorder _outlineBorder(Color color, {double width = 1}) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(Dimensions.r12),
+      borderRadius: BorderRadius.circular(Dimensions.r14),
       borderSide: BorderSide(color: color, width: width),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final enabledBorderColor = widget.borderColor ?? AppColors.grey.shade300;
+    final enabledBorderColor = widget.borderColor ?? AppColors.cardBorder;
     final labelStyle = widget.labelStyle ?? CustomTextStyle.kFormFieldTextStyle;
 
     return StreamBuilder(
@@ -119,7 +119,7 @@ class _CustomFormFieldState extends State<CustomFormField> {
           minLines: widget.minLines,
           initialValue: widget.initValue,
           inputFormatters: widget.formatters,
-          cursorColor: AppColors.primaryColor,
+          cursorColor: AppColors.accentCyan,
           style: widget.textStyle ?? CustomTextStyle.k400RegularF14,
           decoration: InputDecoration(
             alignLabelWithHint: true,
@@ -130,13 +130,13 @@ class _CustomFormFieldState extends State<CustomFormField> {
             counter: const Offstage(),
             labelText: widget.label,
             labelStyle: labelStyle,
-            floatingLabelStyle: labelStyle.copyWith(color: AppColors.primaryColor),
+            floatingLabelStyle: labelStyle.copyWith(color: AppColors.accentCyan),
             floatingLabelBehavior: widget.floatingLabel
                 ? FloatingLabelBehavior.always
                 : FloatingLabelBehavior.auto,
             helperText: widget.helperText,
             helperStyle: CustomTextStyle.kTextStyleF12.copyWith(
-              color: AppColors.grey.shade400,
+              color: AppColors.textMuted,
             ),
             hintText: widget.hintText ?? widget.hint,
             hintStyle: widget.hintStyle ?? CustomTextStyle.kFormFieldTextStyle,
@@ -145,12 +145,14 @@ class _CustomFormFieldState extends State<CustomFormField> {
             errorStyle: CustomTextStyle.kTextStyleF12.copyWith(
               color: AppColors.errorColor,
             ),
-            filled: widget.fillColor != null || !widget.enabled,
-            fillColor: !widget.enabled ? AppColors.grey.shade50 : widget.fillColor,
+            filled: true,
+            fillColor: !widget.enabled
+                ? AppColors.surface
+                : widget.fillColor ?? AppColors.card,
             border: _outlineBorder(enabledBorderColor),
             enabledBorder: _outlineBorder(enabledBorderColor),
-            disabledBorder: _outlineBorder(AppColors.grey.shade200),
-            focusedBorder: _outlineBorder(AppColors.primaryColor, width: 1.5),
+            disabledBorder: _outlineBorder(AppColors.cardBorder),
+            focusedBorder: _outlineBorder(AppColors.accentCyan, width: 1.4),
             errorBorder: _outlineBorder(AppColors.errorColor),
             focusedErrorBorder: _outlineBorder(AppColors.errorColor, width: 1.5),
           ),

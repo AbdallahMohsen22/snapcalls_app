@@ -1,6 +1,7 @@
 import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 
+/// Secondary (outlined, glass) button - the counterpart of [CustomBtn].
 class CustomButtonWhite extends StatelessWidget {
 
   const CustomButtonWhite({
@@ -29,23 +30,20 @@ class CustomButtonWhite extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return OutlinedButton(
       onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: fgColor ?? Colors.black,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: bgColor ?? AppColors.card,
+        foregroundColor: fgColor ?? AppColors.textPrimary,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(borderRadius ?? 4),
-          side: BorderSide(
-            color: borderColor ?? AppColors.primaryColor,
-          ),
+          borderRadius: BorderRadius.circular(borderRadius ?? Dimensions.r30),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-        elevation: 2,
+        side: BorderSide(color: borderColor ?? AppColors.cardBorder),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
       ),
       child: Text(
         isUpperCase ? label.toUpperCase() : label,
-        style: textStyle ?? CustomTextStyle.kBtnWhiteTextStyle,
+        style: textStyle ?? CustomTextStyle.kBtnTextStyle,
       ),
     );
   }

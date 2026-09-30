@@ -122,7 +122,7 @@ class CustomTextStyle {
     fontSize: Dimensions.f14,
     fontWeight: Dimensions.w400Regular,
     fontFamily: UiConstants.mainFontFamily,
-    color: AppColors.grey.shade300,
+    color: AppColors.textMuted,
   );
 
   static TextStyle kGreyTextStyle = TextStyle(
@@ -136,14 +136,14 @@ class CustomTextStyle {
     fontSize: Dimensions.f24,
     fontWeight: Dimensions.w700Bold,
     fontFamily: UiConstants.mainFontFamily,
-    color: AppColors.black,
+    color: AppColors.textPrimary,
   );
 
   static TextStyle onBoardingTitleTextStyle = TextStyle(
     fontSize: Dimensions.f18,
     fontWeight: Dimensions.w700Bold,
     fontFamily: UiConstants.alexandriaFontFamily,
-    color: AppColors.black,
+    color: AppColors.textPrimary,
   );
   static TextStyle kFormlogin = TextStyle(
     fontSize: Dimensions.f24,
@@ -153,10 +153,10 @@ class CustomTextStyle {
   );
 
   static TextStyle kBtnTextStyle = TextStyle(
-    fontSize: Dimensions.f17,
-    fontWeight: Dimensions.w500Medium,
+    fontSize: Dimensions.f16,
+    fontWeight: Dimensions.w700Bold,
     fontFamily: UiConstants.mainFontFamily,
-    color: AppColors.primaryColor,
+    color: AppColors.textPrimary,
   );
   static TextStyle kBtnWhiteTextStyle = TextStyle(
     fontSize: Dimensions.f17,
@@ -168,7 +168,7 @@ class CustomTextStyle {
     fontSize: Dimensions.f14,
     fontWeight: Dimensions.w400Regular,
     fontFamily: UiConstants.mainFontFamily,
-    color: AppColors.black,
+    color: AppColors.textPrimary,
   );
   static TextStyle k400RegularF12 = TextStyle(
     fontSize: Dimensions.f12,

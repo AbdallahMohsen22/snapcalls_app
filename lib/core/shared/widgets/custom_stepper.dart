@@ -22,7 +22,8 @@ class CustomStepper extends StatelessWidget {
           width: 44.w,
           height: 8.h,
           decoration: BoxDecoration(
-            color: isActive ? AppColors.primaryColor : AppColors.grey.shade200,
+            color: isActive ? null : AppColors.cardElevated,
+            gradient: isActive ? AppColors.accentGradient : null,
             borderRadius: BorderRadius.circular(20.r),
           ),
         );

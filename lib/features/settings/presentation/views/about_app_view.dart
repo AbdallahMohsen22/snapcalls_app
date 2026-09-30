@@ -40,7 +40,7 @@ class AboutAppView extends StatelessWidget {
                               message,
                               style: TextStyle(
                                 fontSize: 16.sp,
-                                color: Colors.red,
+                                color: AppColors.errorColor,
                               ),
                             ),
                           ),
@@ -76,7 +76,7 @@ class AboutAppView extends StatelessWidget {
                                   : TextAlign.left,
                               style: TextStyle(
                                 fontSize: 14.sp,
-                                color: Colors.black87,
+                                color: AppColors.textPrimary,
                                 height: 1.5,
                               ),
                             ),

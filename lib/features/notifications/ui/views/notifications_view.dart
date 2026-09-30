@@ -60,12 +60,12 @@ class _NotificationsViewState extends State<NotificationsView> {
                       Icon(
                         Icons.notifications_off_outlined,
                         size: 64.r,
-                        color: Colors.grey,
+                        color: AppColors.textMuted,
                       ),
                       SizedBox(height: 16.h),
                       Text(
                         context.tr.youHaveNoNotificationsYet,
-                        style: TextStyle(fontSize: 16.sp, color: Colors.grey),
+                        style: TextStyle(fontSize: 16.sp, color: AppColors.textMuted),
                       ),
                     ],
                   ),
@@ -118,7 +118,7 @@ class _NotificationsViewState extends State<NotificationsView> {
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isRead
-                ? Colors.grey.shade200
+                ? AppColors.cardBorder
                 : AppColors.primaryColor.withOpacity(0.2),
           ),
           boxShadow: [
@@ -137,13 +137,13 @@ class _NotificationsViewState extends State<NotificationsView> {
               padding: EdgeInsets.all(10.r),
               decoration: BoxDecoration(
                 color: isRead
-                    ? Colors.grey.shade100
+                    ? AppColors.cardElevated
                     : AppColors.primaryColor.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.notifications_outlined,
-                color: isRead ? Colors.grey : AppColors.primaryColor,
+                color: isRead ? AppColors.textMuted : AppColors.primaryColor,
                 size: 24.r,
               ),
             ),
@@ -163,7 +163,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                             fontWeight: isRead
                                 ? FontWeight.w600
                                 : FontWeight.bold,
-                            color: Colors.black87,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),
@@ -172,7 +172,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                           _formatDate(notification.createdAt!),
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: Colors.grey,
+                            color: AppColors.textMuted,
                           ),
                         ),
                     ],
@@ -182,7 +182,7 @@ class _NotificationsViewState extends State<NotificationsView> {
                     notification.body,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: isRead ? Colors.grey.shade600 : Colors.black87,
+                      color: isRead ? AppColors.textSecondary : AppColors.textPrimary,
                       height: 1.4,
                     ),
                   ),

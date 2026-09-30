@@ -46,7 +46,7 @@ class _DialPadState extends State<DialPad> {
             alignment: Alignment.centerRight,
             child: IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: Icon(Icons.close, color: Colors.grey, size: 24.sp),
+              icon: Icon(Icons.close, color: AppColors.textMuted, size: 24.sp),
             ),
           ),
 
@@ -125,14 +125,14 @@ class _DialPadState extends State<DialPad> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: Colors.grey.shade300),
+          border: Border.all(color: AppColors.borderStrong),
         ),
         child: Text(
           key,
           style: TextStyle(
             fontSize: 24.sp,
             fontWeight: FontWeight.bold,
-            color: Colors.grey,
+            color: AppColors.textMuted,
           ),
         ),
       ),

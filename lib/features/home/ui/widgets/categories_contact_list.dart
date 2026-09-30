@@ -46,16 +46,16 @@ class _CategoriesContactListState extends State<CategoriesContactList> {
         );
 
         return SizedBox(
-          height: 40.h,
+          height: 46.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: categories.length + 1, // +1 for "+" button
             separatorBuilder: (context, index) => SizedBox(width: 8.w),
             itemBuilder: (context, index) {
               if (index == categories.length) {
-                return Tooltip(
-                  message: context.tr.addNewCategory,
-                  child: GestureDetector(
+                return Center(
+                  child: AddSquareButton(
+                    tooltip: context.tr.addNewCategory,
                     onTap: () async {
                       final result = await showDialog(
                         context: context,
@@ -69,44 +69,14 @@ class _CategoriesContactListState extends State<CategoriesContactList> {
                             );
                       }
                     },
-                    child: Container(
-                      width: 40.w,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.primaryColor),
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      child: const Icon(Icons.add, color: AppColors.primaryColor),
-                    ),
                   ),
                 );
               }
-              final isSelected = selectedIndex == index;
-              return GestureDetector(
-                onTap: () {
-                  setState(() {
-                    selectedIndex = index;
-                  });
-                },
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: isSelected ? AppColors.primaryColor : Colors.white,
-                    borderRadius: BorderRadius.circular(8.r),
-                    border: Border.all(
-                      color: isSelected
-                          ? AppColors.primaryColor
-                          : Colors.grey.shade300,
-                    ),
-                  ),
-                  child: Text(
-                    categories[index],
-                    style: TextStyle(
-                      color: isSelected ? Colors.white : Colors.black,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+              return Center(
+                child: SelectableChip(
+                  label: categories[index],
+                  selected: selectedIndex == index,
+                  onTap: () => setState(() => selectedIndex = index),
                 ),
               );
             },

@@ -41,7 +41,7 @@ class _AllUsersViewState extends State<AllUsersView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.grey.shade50,
+      backgroundColor: AppColors.card,
       appBar: AppBar(
         backgroundColor: AppColors.primaryWhite,
         elevation: 0,
@@ -49,7 +49,7 @@ class _AllUsersViewState extends State<AllUsersView> {
         leading: IconButton(
           icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: AppColors.black,
+            color: AppColors.textPrimary,
             size: 18.sp,
           ),
           onPressed: () => Navigator.pop(context),
@@ -59,7 +59,7 @@ class _AllUsersViewState extends State<AllUsersView> {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w700,
-            color: AppColors.black,
+            color: AppColors.textPrimary,
           ),
         ),
       ),
@@ -78,18 +78,18 @@ class _AllUsersViewState extends State<AllUsersView> {
                 hintStyle: CustomTextStyle.kFormFieldTextStyle,
                 prefixIcon: Icon(
                   Icons.search_rounded,
-                  color: AppColors.grey.shade400,
+                  color: AppColors.textMuted,
                 ),
                 filled: true,
                 fillColor: AppColors.primaryWhite,
                 contentPadding: EdgeInsets.symmetric(vertical: 12.h),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),
-                  borderSide: BorderSide(color: AppColors.grey.shade200),
+                  borderSide: BorderSide(color: AppColors.cardBorder),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),
-                  borderSide: BorderSide(color: AppColors.grey.shade200),
+                  borderSide: BorderSide(color: AppColors.cardBorder),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),

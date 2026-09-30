@@ -167,7 +167,7 @@ class _CallStartOptionsDialogState extends State<CallStartOptionsDialog> {
                           child: Text(
                             context.tr.minutesUnit,
                             style: CustomTextStyle.kTextStyleF13.copyWith(
-                              color: AppColors.grey.shade400,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ),
@@ -223,9 +223,9 @@ class _OptionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected
               ? AppColors.primaryColor
-              : AppColors.grey.shade50,
+              : AppColors.card,
           border: Border.all(
-            color: selected ? AppColors.primaryColor : AppColors.grey.shade200,
+            color: selected ? AppColors.primaryColor : AppColors.cardBorder,
           ),
           borderRadius: BorderRadius.circular(Dimensions.r12),
         ),
@@ -241,7 +241,7 @@ class _OptionCard extends StatelessWidget {
             Text(
               label,
               style: CustomTextStyle.kTextStyleF13.copyWith(
-                color: selected ? AppColors.primaryWhite : AppColors.grey.shade600,
+                color: selected ? AppColors.primaryWhite : AppColors.textSecondary,
                 fontWeight: FontWeight.w600,
               ),
             ),

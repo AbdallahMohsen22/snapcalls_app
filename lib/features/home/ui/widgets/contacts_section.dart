@@ -96,7 +96,7 @@ class _ContactsSectionState extends State<ContactsSection> {
           error: (message) => Center(
             child: Text(
               message,
-              style: TextStyle(color: Colors.red, fontSize: 12.sp),
+              style: TextStyle(color: AppColors.errorColor, fontSize: 12.sp),
             ),
           ),
           orElse: () => const SizedBox.shrink(),
@@ -139,8 +139,8 @@ class _ContactsSectionState extends State<ContactsSection> {
                 height: 60.r,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.grey.shade100,
-                  border: Border.all(color: Colors.grey.shade200),
+                  color: AppColors.cardElevated,
+                  border: Border.all(color: AppColors.cardBorder),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(30.r),
@@ -153,7 +153,7 @@ class _ContactsSectionState extends State<ContactsSection> {
                           width: 60.r,
                           fit: BoxFit.cover,
                         )
-                      : Icon(Icons.person, size: 30.sp, color: Colors.grey),
+                      : Icon(Icons.person, size: 30.sp, color: AppColors.textMuted),
                 ),
               ),
               /*Positioned(
@@ -163,7 +163,7 @@ class _ContactsSectionState extends State<ContactsSection> {
                   width: 12.r,
                   height: 12.r,
                   decoration: BoxDecoration(
-                    color: Colors.green,
+                    color: AppColors.accept,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2.r),
                   ),
@@ -179,7 +179,7 @@ class _ContactsSectionState extends State<ContactsSection> {
               style: TextStyle(
                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
-                color: Colors.black,
+                color: AppColors.textPrimary,
               ),
               textAlign: TextAlign.center,
               maxLines: 1,
@@ -275,7 +275,7 @@ class _ContactsSectionState extends State<ContactsSection> {
           height: 60.r,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.grey.shade100,
+            color: AppColors.cardElevated,
           ),
         ),
         SizedBox(height: 8.h),
@@ -283,7 +283,7 @@ class _ContactsSectionState extends State<ContactsSection> {
           width: 40.w,
           height: 10.h,
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
+            color: AppColors.cardElevated,
             borderRadius: BorderRadius.circular(4.r),
           ),
         ),

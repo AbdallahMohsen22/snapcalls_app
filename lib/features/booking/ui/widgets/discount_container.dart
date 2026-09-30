@@ -16,14 +16,14 @@ class DiscountContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.grey.shade100,
+        color: AppColors.cardElevated,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: ListTile(
         leading: SvgPicture.asset(
           leadingIcon,
           colorFilter: ColorFilter.mode(
-            AppColors.grey.shade400,
+            AppColors.textMuted,
             BlendMode.srcIn,
           ),
         ),

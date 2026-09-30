@@ -18,7 +18,7 @@ class ThanksForYourTimeDialog extends StatelessWidget {
         children: [
           Center(
             child: CircleAvatar(
-              backgroundColor: AppColors.grey.shade50,
+              backgroundColor: AppColors.card,
               radius: 80.r,
               child: Padding(
                 padding: EdgeInsets.all(24.r),

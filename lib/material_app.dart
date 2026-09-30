@@ -126,9 +126,7 @@ class _MyAppState extends State<MyApp> {
                 startCallError: (message) {
                   final ctx = navigatorKey.currentContext;
                   if (ctx != null) {
-                    ScaffoldMessenger.of(
-                      ctx,
-                    ).showSnackBar(SnackBar(content: Text(message)));
+                    ctx.showErrorSnackBar(message);
                   }
                 },
                 incomingCall: (callSession) {
@@ -162,9 +160,9 @@ class _MyAppState extends State<MyApp> {
                 return MaterialApp(
                   navigatorKey: navigatorKey,
                   debugShowCheckedModeBanner: false,
-                  theme: AppTheme.lightTheme,
-                  darkTheme: AppTheme.lightTheme,
-                  themeMode: ThemeMode.light,
+                  theme: AppTheme.darkTheme,
+                  darkTheme: AppTheme.darkTheme,
+                  themeMode: ThemeMode.dark,
                   locale: langState.locale,
                   localizationsDelegates: const [
                     S.delegate,

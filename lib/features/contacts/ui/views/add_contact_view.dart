@@ -28,10 +28,10 @@ class AddContactView extends StatelessWidget {
                     height: 100.h,
                     width: 100.h,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
+                      color: AppColors.cardBorder,
                       borderRadius: BorderRadius.circular(16.r),
                     ),
-                    child: Icon(Icons.image, size: 50.r, color: Colors.grey),
+                    child: Icon(Icons.image, size: 50.r, color: AppColors.textMuted),
                   ),
                   SizedBox(height: 20.h),
                   _buildTextField("الاسم الاول"),
@@ -47,19 +47,19 @@ class AddContactView extends StatelessWidget {
                   Container(
                     height: 100.h,
                     decoration: BoxDecoration(
-                       border: Border.all(color: Colors.grey.shade300),
+                       border: Border.all(color: AppColors.borderStrong),
                        borderRadius: BorderRadius.circular(12.r),
                     ),
                     alignment: Alignment.topRight,
                     padding: EdgeInsets.all(8.r),
-                    child: Text("ملاحظات", style: TextStyle(color: Colors.grey.shade400)),
+                    child: Text("ملاحظات", style: TextStyle(color: AppColors.textMuted)),
                   ),
                    SizedBox(height: 10.h),
                    // Row(
                    //   mainAxisAlignment: MainAxisAlignment.end,
                    //   children: [
-                   //     Text("اضف الى الطوارئ", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
-                   //     Checkbox(value: false, onChanged: (v) {}, activeColor: Colors.red,),
+                   //     Text("اضف الى الطوارئ", style: TextStyle(color: AppColors.errorColor, fontWeight: FontWeight.bold)),
+                   //     Checkbox(value: false, onChanged: (v) {}, activeColor: AppColors.errorColor,),
                    //   ],
                    // ),
                    SizedBox(height: 20.h),
@@ -110,7 +110,7 @@ class AddContactView extends StatelessWidget {
   Widget _buildPhoneField() {
     return Row(
       children: [
-         IconButton(onPressed: (){}, icon: Icon(Icons.remove_circle_outline, color: Colors.red)),
+         IconButton(onPressed: (){}, icon: Icon(Icons.remove_circle_outline, color: AppColors.errorColor)),
          Expanded(
            child: TextField(
              textAlign: TextAlign.right,

@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,6 +23,7 @@ class _LoginViewState extends State<LoginView> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
+  String _selectedCountryCode = '+966';
 
   @override
   void dispose() {
@@ -84,12 +86,80 @@ class _LoginViewState extends State<LoginView> {
                     ],
                   ),
                   hGap5,
-                  CustomFormField(
-                    controller: _phoneController,
-                    stream: const Stream.empty(),
-                    keyboardType: TextInputType.phone,
-                    hint: S.of(context).phone,
-                    onChanged: (v) {},
+                  // Country code + phone row
+                  Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.cardElevated,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(color: AppColors.cardBorder),
+                    ),
+                    child: Row(
+                      children: [
+                        CountryCodePicker(
+                          onChanged: (code) {
+                            setState(() {
+                              _selectedCountryCode = code.dialCode ?? '+966';
+                            });
+                          },
+                          initialSelection: 'SA',
+                          textStyle: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          dialogBackgroundColor: AppColors.surface,
+                          barrierColor: Colors.black54,
+                          dialogTextStyle: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 14.sp,
+                          ),
+                          searchStyle: TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 14.sp,
+                          ),
+                          searchDecoration: InputDecoration(
+                            hintText: S.of(context).phoneNumber,
+                            hintStyle: const TextStyle(color: AppColors.textMuted),
+                            filled: true,
+                            fillColor: AppColors.cardElevated,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 6.w,
+                          ),
+                        ),
+                        Container(
+                          width: 1,
+                          height: 30.h,
+                          color: AppColors.cardBorder,
+                        ),
+                        Expanded(
+                          child: TextField(
+                            controller: _phoneController,
+                            keyboardType: TextInputType.phone,
+                            style: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 14.sp,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: S.of(context).phone,
+                              hintStyle: TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 14.sp,
+                              ),
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 14.h,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
 
                   hGap20,
@@ -152,7 +222,7 @@ class _LoginViewState extends State<LoginView> {
                             return;
                           }
                           context.read<LoginCubit>().login(
-                                _phoneController.text.trim(),
+                                "$_selectedCountryCode${_phoneController.text.trim()}",
                                 _passwordController.text,
                               );
                         },

@@ -14,10 +14,10 @@ class CategoryItem extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(8.r),
         border: Border.all(
-          color: AppColors.greyColor.withValues(alpha: 0.1),
+          color: AppColors.cardBorder,
           width: 1.w,
         ),
       ),
@@ -34,7 +34,7 @@ class CategoryItem extends StatelessWidget {
           Text(
             category.name,
             style: CustomTextStyle.kTextStyleF12.copyWith(
-              color: AppColors.black,
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w500,
             ),
           ),

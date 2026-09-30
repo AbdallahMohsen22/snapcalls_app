@@ -8,7 +8,7 @@ class CustomColors {
       primaryColor: AppColors.primaryWhite,
       secondaryColor: AppColors.secondaryGold,
       accentColor: AppColors.accentGreen,
-      black: AppColors.black,
+      black: AppColors.textPrimary,
       errorColor: AppColors.errorColor,
       warningColor: AppColors.warningColor,
       successColor: AppColors.successColor,
@@ -25,7 +25,7 @@ class CustomColors {
       primaryColor: AppColors.primaryWhite,
       secondaryColor: AppColors.secondaryGold,
       accentColor: AppColors.accentGreen,
-      black: AppColors.black,
+      black: AppColors.textPrimary,
       errorColor: AppColors.errorColor,
       warningColor: AppColors.warningColor,
       successColor: AppColors.successColor,
@@ -54,7 +54,7 @@ class CustomColors {
   final MaterialColor primaryColor;
   final MaterialColor secondaryColor;
   final MaterialColor accentColor;
-  final MaterialColor black;
+  final Color black;
   final Color errorColor;
   final Color warningColor;
   final Color successColor;

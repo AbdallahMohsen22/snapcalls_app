@@ -186,7 +186,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                       child: CustomFormField(
                         controller: _timeController,
                         hintText: context.tr.time,
-                        suffixIcon: Icon(Icons.access_time, color: AppColors.grey.shade400),
+                        suffixIcon: Icon(Icons.access_time, color: AppColors.textMuted),
                         stream: const Stream.empty(),
                         onChanged: (v) {},
                       ),
@@ -203,7 +203,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                       child: CustomFormField(
                         controller: _dateController,
                         hintText: context.tr.date,
-                        suffixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.grey.shade400),
+                        suffixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.textMuted),
                         stream: const Stream.empty(),
                         onChanged: (v) {},
                       ),
@@ -215,7 +215,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                 CustomFormField(
                   controller: _durationController,
                   hintText: context.tr.callDuration,
-                  suffixIcon: Icon(Icons.timer_outlined, color: AppColors.grey.shade400),
+                  suffixIcon: Icon(Icons.timer_outlined, color: AppColors.textMuted),
                   keyboardType: TextInputType.number,
                   stream: const Stream.empty(),
                   onChanged: (v) {},
@@ -252,7 +252,7 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? AppColors.primaryColor : AppColors.primaryWhite,
-            border: Border.all(color: isSelected ? AppColors.primaryColor : AppColors.grey.shade300),
+            border: Border.all(color: isSelected ? AppColors.primaryColor : AppColors.borderStrong),
             borderRadius: BorderRadius.circular(Dimensions.r12),
           ),
           child: Text(

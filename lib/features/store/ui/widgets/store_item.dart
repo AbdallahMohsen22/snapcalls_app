@@ -42,7 +42,7 @@ class _StoreItemState extends State<StoreItem> {
           Text(
             widget.item.name,
             style: CustomTextStyle.kTextStyleF12.copyWith(
-              color: AppColors.black,
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -53,7 +53,7 @@ class _StoreItemState extends State<StoreItem> {
               Text(
                 widget.item.price.toString(),
                 style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.black,
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.bold,
                 ),
               ),

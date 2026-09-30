@@ -42,26 +42,36 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: Colors.grey.shade200),
+        gradient: AppColors.cardGradient,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: TextField(
         controller: _controller,
         onChanged: _onSearch,
+        style: CustomTextStyle.kTextStyleF14,
         textAlign: context.isArabic ? TextAlign.right : TextAlign.left,
         decoration: InputDecoration(
           hintText: context.tr.searchFor,
+          filled: false,
           border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
           prefixIcon: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            child: SvgPicture.asset(Assets.svgsSearch),
+            padding: EdgeInsets.symmetric(horizontal: 14.w),
+            child: SvgPicture.asset(
+              Assets.svgsSearch,
+              colorFilter: const ColorFilter.mode(
+                AppColors.textMuted,
+                BlendMode.srcIn,
+              ),
+            ),
           ),
           prefixIconConstraints: BoxConstraints(
             minWidth: 20.w,
             minHeight: 20.h,
           ),
-          contentPadding: EdgeInsets.symmetric(vertical: 12.h),
+          contentPadding: EdgeInsets.symmetric(vertical: 15.h),
           suffixIcon: ValueListenableBuilder<TextEditingValue>(
             valueListenable: _controller,
             builder: (context, value, child) {

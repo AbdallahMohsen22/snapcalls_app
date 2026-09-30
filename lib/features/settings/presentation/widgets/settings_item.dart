@@ -27,17 +27,19 @@ class SettingsItem extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: Dimensions.p12.h),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        gradient: AppColors.cardGradient,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: isDestructive
-              ? AppColors.errorColor.withValues(alpha: 0.2)
-              : AppColors.grey.shade100,
+              ? AppColors.errorColor.withValues(alpha: 0.3)
+              : AppColors.cardBorder,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
+            color: isDestructive
+                ? AppColors.errorColor.withValues(alpha: 0.06)
+                : AppColors.accentPurple.withValues(alpha: 0.06),
+            blurRadius: 10,
             offset: const Offset(0, 2),
           ),
         ],
@@ -60,8 +62,12 @@ class SettingsItem extends StatelessWidget {
                   height: 40.r,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: accentColor.withValues(alpha: 0.1),
+                    color: accentColor.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: accentColor.withValues(alpha: 0.3),
+                      width: 0.8,
+                    ),
                   ),
                   child: Icon(icon, color: accentColor, size: 20.sp),
                 ),
@@ -72,18 +78,20 @@ class SettingsItem extends StatelessWidget {
                     style: CustomTextStyle.kTextStyleF14.copyWith(
                       color: isDestructive
                           ? AppColors.errorColor
-                          : AppColors.black,
+                          : AppColors.textPrimary,
                       fontWeight: FontWeight.w600,
+                      letterSpacing: 0.2,
                     ),
                   ),
                 ),
-                Icon(
-                  Directionality.of(context) == TextDirection.rtl
-                      ? Icons.arrow_back_ios_new_rounded
-                      : Icons.arrow_forward_ios_rounded,
-                  size: 14.sp,
-                  color: AppColors.grey.shade300,
-                ),
+                if (!isDestructive)
+                  Icon(
+                    Directionality.of(context) == TextDirection.rtl
+                        ? Icons.arrow_back_ios_new_rounded
+                        : Icons.arrow_forward_ios_rounded,
+                    size: 14.sp,
+                    color: AppColors.textMuted,
+                  ),
               ],
             ),
           ),

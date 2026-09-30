@@ -57,7 +57,7 @@ class TermsAndConditionsView extends StatelessWidget {
                                     : TextAlign.left,
                                 style: TextStyle(
                                   fontSize: 14.sp,
-                                  color: Colors.black87,
+                                  color: AppColors.textPrimary,
                                   height: 1.5,
                                 ),
                               ),

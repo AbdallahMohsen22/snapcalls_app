@@ -96,7 +96,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       initialType: initialType,
     );
     if (options == null || !context.mounted) return;
-    context.read<CallsCubit>().startCallSession(
+    await context.read<CallsCubit>().startCallSession(
       receiverId: receiverId,
       receiverName: contact.name,
       receiverAvatar: contact.avatar,
@@ -122,15 +122,30 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     return BlocProvider(
       create: (context) => di<ChatCubit>(),
       child: Scaffold(
-        backgroundColor: AppColors.grey.shade50,
+        backgroundColor: AppColors.background,
         appBar: AppBar(
-          backgroundColor: AppColors.primaryWhite,
+          backgroundColor: AppColors.surface,
           elevation: 0,
           centerTitle: true,
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(1),
+            child: Container(
+              height: 1,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.cardBorder.withValues(alpha: 0),
+                    AppColors.cardBorder,
+                    AppColors.cardBorder.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
           leading: IconButton(
             icon: Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: AppColors.black,
+              color: AppColors.textPrimary,
               size: 18.sp,
             ),
             onPressed: () => Navigator.pop(context),
@@ -140,7 +155,8 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w700,
-              color: AppColors.black,
+              color: AppColors.textPrimary,
+              letterSpacing: 0.3,
             ),
           ),
         ),
@@ -190,9 +206,9 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
                         ),
                       ),
                       if (isBusy)
-                        Container(
-                          color: AppColors.black.withValues(alpha: 0.15),
-                          child: Center(
+                        ColoredBox(
+                          color: AppColors.textPrimary.withValues(alpha: 0.15),
+                          child: const Center(
                             child: CircularProgressIndicator(
                               color: AppColors.primaryColor,
                             ),
@@ -219,12 +235,13 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 28.h, horizontal: 16.w),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        gradient: AppColors.cardGradient,
         borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.cardBorder),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
+            color: AppColors.accentPurple.withValues(alpha: 0.08),
+            blurRadius: 16,
             offset: const Offset(0, 4),
           ),
         ],
@@ -232,35 +249,47 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       child: Column(
         children: [
           Container(
-            width: 88.r,
-            height: 88.r,
+            width: 92.r,
+            height: 92.r,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.primaryColor.withValues(alpha: 0.1),
-              border: Border.all(
-                color: AppColors.primaryColor.withValues(alpha: 0.15),
-                width: 3,
-              ),
+              gradient: AppColors.accentGradient,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primaryColor.withValues(alpha: 0.35),
+                  blurRadius: 18,
+                  spreadRadius: 2,
+                ),
+              ],
             ),
-            child: ClipOval(
-              child: avatarUrl.isEmpty
-                  ? Center(
-                      child: Text(
-                        initial,
-                        style: TextStyle(
-                          fontSize: 30.sp,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primaryColor,
+            child: Padding(
+              padding: EdgeInsets.all(3.r),
+              child: Container(
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.cardElevated,
+                ),
+                child: ClipOval(
+                  child: avatarUrl.isEmpty
+                      ? Center(
+                          child: Text(
+                            initial,
+                            style: TextStyle(
+                              fontSize: 30.sp,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.accentCyan,
+                            ),
+                          ),
+                        )
+                      : CachedNetworkImageWrapper(
+                          imageUrl: avatarUrl,
+                          height: 86.r,
+                          width: 86.r,
+                          fit: BoxFit.cover,
+                          useAvatarPlaceholder: true,
                         ),
-                      ),
-                    )
-                  : CachedNetworkImageWrapper(
-                      imageUrl: avatarUrl,
-                      height: 88.r,
-                      width: 88.r,
-                      fit: BoxFit.cover,
-                      useAvatarPlaceholder: true,
-                    ),
+                ),
+              ),
             ),
           ),
           SizedBox(height: 14.h),
@@ -269,7 +298,8 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w700,
-              color: AppColors.black,
+              color: AppColors.textPrimary,
+              letterSpacing: 0.3,
             ),
             textAlign: TextAlign.center,
             maxLines: 2,
@@ -281,7 +311,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
               contact.phone,
               style: TextStyle(
                 fontSize: 13.sp,
-                color: AppColors.grey.shade400,
+                color: AppColors.textMuted,
               ),
             ),
           ],
@@ -321,12 +351,13 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        gradient: AppColors.cardGradient,
         borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.cardBorder),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
+            color: AppColors.accentPurple.withValues(alpha: 0.08),
+            blurRadius: 16,
             offset: const Offset(0, 4),
           ),
         ],
@@ -375,15 +406,16 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       height: 86.h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        gradient: AppColors.cardGradient,
         borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: SizedBox(
         width: 22.r,
         height: 22.r,
         child: const CircularProgressIndicator(
           strokeWidth: 2.5,
-          color: AppColors.primaryColor,
+          color: AppColors.accentCyan,
         ),
       ),
     );
@@ -393,27 +425,31 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        gradient: AppColors.cardGradient,
         borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: Row(
         children: [
           Icon(
             Icons.error_outline_rounded,
-            color: AppColors.grey.shade400,
+            color: AppColors.textMuted,
             size: 20.sp,
           ),
           SizedBox(width: 10.w),
           Expanded(
             child: Text(
               context.tr.contactStatusCheckFailed,
-              style: TextStyle(fontSize: 12.5.sp, color: AppColors.grey.shade600),
+              style: TextStyle(fontSize: 12.5.sp, color: AppColors.textSecondary),
             ),
           ),
           TextButton(
             onPressed: () =>
                 context.read<UsersCubit>().getAllUsers(isRefresh: true),
-            child: Text(context.tr.retryLabel),
+            child: Text(
+              context.tr.retryLabel,
+              style: const TextStyle(color: AppColors.accentCyan),
+            ),
           ),
         ],
       ),
@@ -427,9 +463,9 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 18.h, horizontal: 16.w),
       decoration: BoxDecoration(
-        color: AppColors.warningColor.withValues(alpha: 0.08),
+        color: AppColors.warningColor.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.warningColor.withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.warningColor.withValues(alpha: 0.35)),
       ),
       child: Column(
         children: [
@@ -444,7 +480,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w700,
-              color: AppColors.black,
+              color: AppColors.textPrimary,
             ),
             textAlign: TextAlign.center,
           ),
@@ -488,7 +524,8 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
           style: TextStyle(
             fontSize: 15.sp,
             fontWeight: FontWeight.w700,
-            color: AppColors.primaryColor,
+            color: AppColors.accentCyan,
+            letterSpacing: 0.3,
           ),
         ),
         SizedBox(height: 10.h),
@@ -496,9 +533,9 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: AppColors.primaryWhite,
+            gradient: AppColors.cardGradient,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: AppColors.grey.shade100),
+            border: Border.all(color: AppColors.cardBorder),
           ),
           child: Column(
             children: [
@@ -508,7 +545,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
                 contact.phone,
               ),
               if (hasEmail) ...[
-                Divider(height: 24.h, color: AppColors.grey.shade100),
+                Divider(height: 24.h, color: AppColors.cardElevated),
                 _buildInfoRow(
                   Icons.email_rounded,
                   context.tr.email,
@@ -516,7 +553,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
                 ),
               ],
               if (hasNotes) ...[
-                Divider(height: 24.h, color: AppColors.grey.shade100),
+                Divider(height: 24.h, color: AppColors.cardElevated),
                 _buildInfoRow(
                   Icons.sticky_note_2_rounded,
                   context.tr.notes,
@@ -534,11 +571,11 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18.sp, color: AppColors.grey.shade400),
+        Icon(icon, size: 18.sp, color: AppColors.accentCyan),
         SizedBox(width: 10.w),
         Text(
           label,
-          style: TextStyle(fontSize: 13.sp, color: AppColors.grey.shade500),
+          style: TextStyle(fontSize: 13.sp, color: AppColors.textMuted),
         ),
         const Spacer(),
         Text(
@@ -546,7 +583,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
           style: TextStyle(
             fontSize: 13.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.black,
+            color: AppColors.textPrimary,
           ),
           textAlign: TextAlign.end,
         ),
@@ -584,12 +621,16 @@ class _ContactAction extends StatelessWidget {
               height: 52.r,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: color.withValues(alpha: isDisabled ? 0.05 : 0.1),
+                color: color.withValues(alpha: isDisabled ? 0.05 : 0.15),
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: color.withValues(alpha: isDisabled ? 0.05 : 0.3),
+                  width: 0.8,
+                ),
               ),
               child: Icon(
                 icon,
-                color: isDisabled ? AppColors.grey.shade300 : color,
+                color: isDisabled ? AppColors.borderStrong : color,
                 size: 22.sp,
               ),
             ),
@@ -599,7 +640,7 @@ class _ContactAction extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.5.sp,
                 fontWeight: FontWeight.w600,
-                color: isDisabled ? AppColors.grey.shade300 : AppColors.black,
+                color: isDisabled ? AppColors.borderStrong : AppColors.textPrimary,
               ),
             ),
           ],

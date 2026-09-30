@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
-import 'package:snapcalls_app/core/theme/app_colors.dart';
+import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_with_image_dialog.dart';
@@ -32,27 +32,44 @@ class _VideoCallAndVoiceCallState extends State<VideoCallAndVoiceCall> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40.h,
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Tooltip(
-          message: context.tr.addToContacts,
-          child: InkWell(
-            onTap: _openAddContactDialog,
-            borderRadius: BorderRadius.circular(8.r),
-            child: Container(
-              width: 40.w,
-              height: 40.w,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(8.r),
-              ),
-              child: const Icon(Icons.add, color: AppColors.primaryColor),
+    return GlassCard(
+      onTap: _openAddContactDialog,
+      padding: EdgeInsets.all(14.r),
+      child: Row(
+        children: [
+          Container(
+            width: 44.r,
+            height: 44.r,
+            decoration: BoxDecoration(
+              gradient: AppColors.accentGradient,
+              borderRadius: BorderRadius.circular(14.r),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accentPurple.withValues(alpha: 0.35),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Icon(
+              Icons.person_add_alt_1_rounded,
+              color: AppColors.textPrimary,
+              size: 22.sp,
             ),
           ),
-        ),
+          SizedBox(width: 14.w),
+          Expanded(
+            child: Text(
+              context.tr.addToContacts,
+              style: TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const IconBadge(icon: Icons.add_rounded, size: 34, circle: true),
+        ],
       ),
     );
   }

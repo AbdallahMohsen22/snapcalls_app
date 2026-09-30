@@ -24,7 +24,7 @@ class BookingStepHeader extends StatelessWidget {
           currentStepTitle,
           style: CustomTextStyle.kTextStyleF16.copyWith(
             fontWeight: FontWeight.w400,
-            color: AppColors.grey.shade300,
+            color: AppColors.borderStrong,
           ),
         ),
         hGap10,

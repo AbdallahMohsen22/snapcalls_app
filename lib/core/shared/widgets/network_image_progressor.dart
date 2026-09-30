@@ -11,7 +11,7 @@ class NetworkImageProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: CircularProgressIndicator(
-        color: AppColors.secondaryGold,
+        color: AppColors.accentCyan,
         value: downloadProgress.progress,
       ),
     );

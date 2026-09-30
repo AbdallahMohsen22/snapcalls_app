@@ -142,9 +142,7 @@ class _VideoCallViewState extends State<VideoCallView>
               listener: (context, state) {
                 state.whenOrNull(
                   error: (message) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(message)),
-                    );
+                    context.showErrorSnackBar(message);
                   },
                   remoteUserJoined: (remoteUid) {
                     if (mounted) {
@@ -175,17 +173,11 @@ class _VideoCallViewState extends State<VideoCallView>
                         bottomNavBarPageRoute,
                         (route) => false,
                       );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            context.tr.callEndedWithDuration(
-                              _formatDuration(
-                                callSession?.durationSeconds ?? _callDuration,
-                              ),
-                            ),
+                      context.showSuccessSnackBar(
+                        context.tr.callEndedWithDuration(
+                          _formatDuration(
+                            callSession?.durationSeconds ?? _callDuration,
                           ),
-                          behavior: SnackBarBehavior.floating,
-                          backgroundColor: Colors.green,
                         ),
                       );
                     }

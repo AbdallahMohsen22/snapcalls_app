@@ -16,7 +16,7 @@ class SellerPhoneSection extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: AppColors.grey.shade100,
+            color: AppColors.cardElevated,
             blurRadius: 10.r,
           ),
         ],

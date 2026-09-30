@@ -100,7 +100,7 @@ class _ChatViewState extends State<ChatView> {
                 height: 4.h,
                 margin: EdgeInsets.only(bottom: 16.h),
                 decoration: BoxDecoration(
-                  color: AppColors.grey.shade200,
+                  color: AppColors.cardBorder,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
@@ -180,7 +180,7 @@ class _ChatViewState extends State<ChatView> {
 
             Expanded(
               child: Container(
-                color: AppColors.grey.shade50,
+                color: AppColors.card,
                 child: BlocBuilder<ChatCubit, ChatState>(
                   builder: (context, state) {
                     return state.maybeWhen(
@@ -203,7 +203,7 @@ class _ChatViewState extends State<ChatView> {
                             child: Text(
                               context.tr.noMessagesYetStartConversation,
                               style: CustomTextStyle.kTextStyleF13.copyWith(
-                                color: AppColors.grey.shade400,
+                                color: AppColors.textMuted,
                               ),
                             ),
                           );
@@ -262,7 +262,7 @@ class _ChatViewState extends State<ChatView> {
         color: AppColors.primaryWhite,
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.04),
+            color: AppColors.textPrimary.withValues(alpha: 0.04),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
@@ -287,9 +287,9 @@ class _ChatViewState extends State<ChatView> {
               child: Container(
                 padding: EdgeInsetsDirectional.only(start: 6.w, end: 6.w),
                 decoration: BoxDecoration(
-                  color: AppColors.grey.shade50,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(26.r),
-                  //border: Border.all(color: AppColors.grey.shade200),
+                  //border: Border.all(color: AppColors.cardBorder),
                 ),
                 child: Row(
                   children: [
@@ -318,7 +318,7 @@ class _ChatViewState extends State<ChatView> {
                       message: context.tr.emojis,
                       child: _InputIconButton(
                         icon: Icons.emoji_emotions_outlined,
-                        iconColor: AppColors.grey.shade400,
+                        iconColor: AppColors.textMuted,
                         onTap: () {},
                       ),
                     ),*/
@@ -326,7 +326,7 @@ class _ChatViewState extends State<ChatView> {
                       message: context.tr.takePhoto,
                       child: _InputIconButton(
                         icon: Icons.camera_alt_rounded,
-                        iconColor: AppColors.grey.shade400,
+                        iconColor: AppColors.textMuted,
                         onTap: () => _pickImage(ImageSource.camera),
                       ),
                     ),
@@ -351,7 +351,7 @@ class _ChatViewState extends State<ChatView> {
                   decoration: BoxDecoration(
                     color: hasText
                         ? AppColors.primaryColor
-                        : AppColors.grey.shade100,
+                        : AppColors.cardElevated,
                     shape: BoxShape.circle,
                     boxShadow: hasText
                         ? [
@@ -524,7 +524,7 @@ class _ChatViewState extends State<ChatView> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.black.withValues(alpha: 0.05),
+                        color: AppColors.textPrimary.withValues(alpha: 0.05),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -564,7 +564,7 @@ class _ChatViewState extends State<ChatView> {
                             message,
                             textAlign: TextAlign.right,
                             style: CustomTextStyle.kTextStyleF14.copyWith(
-                              color: AppColors.black,
+                              color: AppColors.textPrimary,
                               height: 1.4,
                             ),
                           ),
@@ -573,7 +573,7 @@ class _ChatViewState extends State<ChatView> {
                       Text(
                         time,
                         style: CustomTextStyle.kTextStyleF10.copyWith(
-                          color: AppColors.grey.shade400,
+                          color: AppColors.textMuted,
                         ),
                       ),
                     ],
@@ -605,7 +605,7 @@ class _ChatHeader extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: BoxDecoration(
         color: AppColors.primaryWhite,
-        border: Border(bottom: BorderSide(color: AppColors.grey.shade100)),
+        border: Border(bottom: BorderSide(color: AppColors.cardElevated)),
       ),
       child: Row(
         children: [
@@ -638,7 +638,7 @@ class _ChatHeader extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: CustomTextStyle.kTextStyleF15.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.black,
+                color: AppColors.textPrimary,
               ),
             ),
           ),
@@ -697,7 +697,7 @@ class _MessageImage extends StatelessWidget {
     Navigator.of(context).push(
       PageRouteBuilder(
         opaque: false,
-        barrierColor: AppColors.black,
+        barrierColor: AppColors.textPrimary,
         pageBuilder: (context, animation, secondaryAnimation) => FadeTransition(
           opacity: animation,
           child: _ImagePreviewScreen(url: url),
@@ -721,7 +721,7 @@ class _MessageImage extends StatelessWidget {
             width: 200.w,
             fadeInDuration: const Duration(milliseconds: 150),
             progressIndicatorBuilder: (context, url, progress) => Container(
-              color: AppColors.grey.shade100,
+              color: AppColors.cardElevated,
               height: 150.h,
               width: 200.w,
               alignment: Alignment.center,
@@ -732,7 +732,7 @@ class _MessageImage extends StatelessWidget {
               ),
             ),
             errorWidget: (context, url, error) => Container(
-              color: AppColors.grey.shade100,
+              color: AppColors.cardElevated,
               height: 150.h,
               width: 200.w,
               alignment: Alignment.center,
@@ -742,13 +742,13 @@ class _MessageImage extends StatelessWidget {
                   Icon(
                     Icons.broken_image_rounded,
                     size: 32.r,
-                    color: AppColors.grey.shade400,
+                    color: AppColors.textMuted,
                   ),
                   SizedBox(height: 6.h),
                   Text(
                     context.tr.couldNotLoadImage,
                     style: CustomTextStyle.kTextStyleF10.copyWith(
-                      color: AppColors.grey.shade400,
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ],
@@ -769,7 +769,7 @@ class _ImagePreviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.black,
+      backgroundColor: AppColors.textPrimary,
       body: Stack(
         children: [
           Positioned.fill(
@@ -792,7 +792,7 @@ class _ImagePreviewScreen extends StatelessWidget {
                     errorWidget: (context, url, error) => Icon(
                       Icons.broken_image_rounded,
                       size: 48.r,
-                      color: AppColors.grey.shade400,
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ),
@@ -809,7 +809,7 @@ class _ImagePreviewScreen extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.all(10.r),
                   decoration: BoxDecoration(
-                    color: AppColors.black.withValues(alpha: 0.4),
+                    color: AppColors.textPrimary.withValues(alpha: 0.4),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -887,7 +887,7 @@ class _InputIconButton extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
       child: Icon(
         icon,
-        color: iconColor ?? AppColors.grey.shade400,
+        color: iconColor ?? AppColors.textMuted,
         size: 22.sp,
       ),
     );
@@ -945,7 +945,7 @@ class _AttachmentOption extends StatelessWidget {
               label,
               style: CustomTextStyle.kTextStyleF15.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.black,
+                color: AppColors.textPrimary,
               ),
             ),
           ],

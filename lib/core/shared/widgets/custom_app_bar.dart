@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/theme/app_colors.dart';
 import 'package:snapcalls_app/core/shared/widgets/gaps.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_state.dart';
@@ -14,7 +15,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.transparent,
       elevation: 0,
       automaticallyImplyLeading: false,
       title: Row(
@@ -34,7 +35,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: Color.fromARGB(255, 51, 51, 51),
+                              color: AppColors.textPrimary,
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
                             ),
@@ -50,7 +51,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color.fromARGB(255, 51, 51, 51),
+                              color: AppColors.textPrimary,
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
                             ),
@@ -64,7 +65,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           Text(
                             'Error',
                             style: TextStyle(
-                              color: Colors.red,
+                              color: AppColors.errorColor,
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
                             ),
@@ -78,7 +79,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         Text(
                           'Unknown',
                           style: TextStyle(
-                            color: Color.fromARGB(255, 51, 51, 51),
+                            color: AppColors.textPrimary,
                             fontSize: 15,
                             fontWeight: FontWeight.w400,
                           ),
@@ -88,7 +89,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   },
                 ),
                 onPressed: () => context.read<LocationCubit>().getLocation(),
-                color: const Color.fromARGB(255, 0, 107, 43),
+                color: AppColors.accentCyan,
               ),
               wGap10,
               const Icon(Icons.keyboard_arrow_down),
@@ -100,7 +101,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               children: [
                 Icon(
                   Icons.notifications_none,
-                  color: Color.fromARGB(255, 0, 107, 43),
+                  color: AppColors.accentCyan,
                   size: 28,
                 ),
               ],

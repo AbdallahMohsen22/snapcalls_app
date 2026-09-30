@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
@@ -11,7 +12,6 @@ import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
 import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
-import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/generated/assets.dart';
 
 ({String label, Color color})? scheduledCallStatusInfo(
@@ -83,7 +83,7 @@ class ScheduledCallCard extends StatelessWidget {
       ),
     );
     if (result == true && context.mounted) {
-      context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
+      await context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
     }
   }
 
@@ -101,22 +101,22 @@ class ScheduledCallCard extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(18.r),
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: AppColors.primaryWhite,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: AppColors.grey.shade100),
+          gradient: AppColors.cardGradient,
+          borderRadius: BorderRadius.circular(18.r),
+          border: Border.all(color: AppColors.cardBorder),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.04),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
+              color: AppColors.accentPurple.withValues(alpha: 0.08),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        padding: EdgeInsets.all(12.r),
+        padding: EdgeInsets.all(14.r),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -128,19 +128,35 @@ class ScheduledCallCard extends StatelessWidget {
                   clipBehavior: Clip.none,
                   children: [
                     Container(
-                      width: 46.r,
-                      height: 46.r,
+                      width: 50.r,
+                      height: 50.r,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: AppColors.grey.shade100,
+                        gradient: AppColors.accentGradient,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primaryColor.withValues(alpha: 0.3),
+                            blurRadius: 10,
+                            spreadRadius: 1,
+                          ),
+                        ],
                       ),
-                      child: ClipOval(
-                        child: CachedNetworkImageWrapper(
-                          imageUrl: avatarUrl,
-                          height: 46.r,
-                          width: 46.r,
-                          fit: BoxFit.cover,
-                          useAvatarPlaceholder: true,
+                      child: Padding(
+                        padding: EdgeInsets.all(2.r),
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColors.cardElevated,
+                          ),
+                          child: ClipOval(
+                            child: CachedNetworkImageWrapper(
+                              imageUrl: avatarUrl,
+                              height: 46.r,
+                              width: 46.r,
+                              fit: BoxFit.cover,
+                              useAvatarPlaceholder: true,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -155,14 +171,14 @@ class ScheduledCallCard extends StatelessWidget {
                               : AppColors.accentGreen,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.primaryWhite,
+                            color: AppColors.card,
                             width: 2,
                           ),
                         ),
                         child: Icon(
                           isVideo ? Icons.videocam_rounded : Icons.call_rounded,
                           size: 10.sp,
-                          color: AppColors.primaryWhite,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),
@@ -182,7 +198,8 @@ class ScheduledCallCard extends StatelessWidget {
                               style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 14.sp,
-                                color: AppColors.black,
+                                color: AppColors.textPrimary,
+                                letterSpacing: 0.2,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -203,7 +220,7 @@ class ScheduledCallCard extends StatelessWidget {
                           call.reason!,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: AppColors.grey.shade400,
+                            color: AppColors.textMuted,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -215,38 +232,76 @@ class ScheduledCallCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 12.h),
-            Divider(height: 1, color: AppColors.grey.shade100),
+            Container(
+              height: 1,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.cardBorder.withValues(alpha: 0),
+                    AppColors.cardBorder,
+                    AppColors.cardBorder.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
             SizedBox(height: 10.h),
             Row(
               children: [
-                Icon(
-                  Icons.calendar_today_rounded,
-                  size: 13.sp,
-                  color: AppColors.grey.shade400,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  "$day • $time",
-                  style: TextStyle(
-                    fontSize: 11.5.sp,
-                    color: AppColors.grey.shade500,
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.cardElevated,
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(color: AppColors.cardBorder),
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.calendar_today_rounded,
+                        size: 11.sp,
+                        color: AppColors.accentCyan,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        "$day • $time",
+                        style: TextStyle(
+                          fontSize: 10.5.sp,
+                          color: AppColors.textSecondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
-
-                SizedBox(width: 10.w),
-                Icon(
-                  Icons.timer_outlined,
-                  size: 13.sp,
-                  color: AppColors.grey.shade400,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  "$duration${context.tr.minutesUnit}",
-                  style: TextStyle(
-                    fontSize: 11.5.sp,
-                    color: AppColors.grey.shade500,
+                SizedBox(width: 8.w),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.cardElevated,
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(color: AppColors.cardBorder),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.timer_outlined,
+                        size: 11.sp,
+                        color: AppColors.accentCyan,
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        "$duration${context.tr.minutesUnit}",
+                        style: TextStyle(
+                          fontSize: 10.5.sp,
+                          color: AppColors.textSecondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const Spacer(),
@@ -260,9 +315,10 @@ class ScheduledCallCard extends StatelessWidget {
                 SizedBox(width: 6.w),
                 PopupMenuButton<String>(
                   offset: const Offset(0, 44),
-                  color: AppColors.primaryWhite,
+                  color: AppColors.surface,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.r),
+                    side: const BorderSide(color: AppColors.cardBorder),
                   ),
                   onSelected: (value) async {
                     if (value == 'schedule') {
@@ -276,7 +332,7 @@ class ScheduledCallCard extends StatelessWidget {
                         initialType: call.type == 'audio' ? 'audio' : 'video',
                       );
                       if (options == null || !context.mounted) return;
-                      context.read<CallsCubit>().startCallSession(
+                      await context.read<CallsCubit>().startCallSession(
                         scheduledCallId: call.id,
                         receiverId: otherUserId,
                         receiverName: name,
@@ -295,11 +351,18 @@ class ScheduledCallCard extends StatelessWidget {
                               SvgPicture.asset(
                                 Assets.svgsInactiveCall,
                                 height: 20.h,
+                                colorFilter: const ColorFilter.mode(
+                                  AppColors.accentCyan,
+                                  BlendMode.srcIn,
+                                ),
                               ),
                               SizedBox(width: 8.w),
                               Text(
                                 context.tr.instantCallLabel,
-                                style: TextStyle(fontSize: 14.sp),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                             ],
                           ),
@@ -311,11 +374,18 @@ class ScheduledCallCard extends StatelessWidget {
                               SvgPicture.asset(
                                 Assets.svgsInactiveScheduled,
                                 height: 20.h,
+                                colorFilter: const ColorFilter.mode(
+                                  AppColors.accentCyan,
+                                  BlendMode.srcIn,
+                                ),
                               ),
                               SizedBox(width: 8.w),
                               Text(
                                 context.tr.scheduleShort,
-                                style: TextStyle(fontSize: 14.sp),
+                                style: TextStyle(
+                                  fontSize: 14.sp,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                             ],
                           ),
@@ -323,14 +393,15 @@ class ScheduledCallCard extends StatelessWidget {
                       ],
                   child: Container(
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.grey.shade200),
+                      color: AppColors.cardElevated,
+                      border: Border.all(color: AppColors.cardBorder),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     padding: EdgeInsets.all(6.r),
                     child: Icon(
                       Icons.more_vert_rounded,
                       size: 18.sp,
-                      color: AppColors.grey.shade500,
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ),
@@ -354,8 +425,9 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: color.withValues(alpha: 0.4), width: 0.8),
       ),
       child: Text(
         label,
@@ -384,11 +456,12 @@ class _ActionIconButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(10.r),
       child: Container(
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.grey.shade200),
+          color: AppColors.cardElevated,
+          border: Border.all(color: AppColors.cardBorder),
           borderRadius: BorderRadius.circular(10.r),
         ),
         padding: EdgeInsets.all(6.r),
-        child: Icon(icon, size: 18.sp, color: AppColors.grey.shade500),
+        child: Icon(icon, size: 18.sp, color: AppColors.textMuted),
       ),
     );
   }

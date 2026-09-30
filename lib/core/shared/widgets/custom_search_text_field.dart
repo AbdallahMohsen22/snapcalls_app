@@ -16,10 +16,7 @@ class CustomSearchTextField extends StatelessWidget
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.p16),
       child: TextField(
         decoration: InputDecoration(
-          fillColor: AppColors.greyColor.withValues(alpha: 0.1),
-          border: const OutlineInputBorder(
-            borderSide: BorderSide(color: AppColors.greyColor),
-          ),
+          fillColor: AppColors.card,
           prefixIcon: Padding(
             padding: EdgeInsets.all(12.r),
             child: SvgPicture.asset(
