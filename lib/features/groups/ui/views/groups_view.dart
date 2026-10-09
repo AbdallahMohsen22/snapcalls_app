@@ -36,65 +36,58 @@ class _GroupsViewState extends State<GroupsView> {
   void _showAddGroupDialog(BuildContext context, GroupsCubit cubit) {
     showDialog(
       context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: Theme.of(context).cardColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r),
+      builder: (dialogContext) {
+        return AppDialog(
+          title: context.tr.groupAddNew,
+          icon: Icon(
+            Icons.group_add_rounded,
+            color: AppColors.accentCyan,
+            size: 22.r,
           ),
-          title: const Text('Add New Group'),
-          content: Form(
+          child: Form(
             key: _formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextFormField(
+                AppFieldLabel(context.tr.groupName),
+                SizedBox(height: 6.h),
+                CustomFormField(
                   controller: _nameController,
-                  decoration: const InputDecoration(labelText: 'Group Name'),
+                  hintText: context.tr.groupName,
+                  nextAction: TextInputAction.next,
+                  preIcon: const Icon(Icons.groups_rounded),
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter group name';
+                    if (value == null || value.trim().isEmpty) {
+                      return context.tr.groupNameRequired;
                     }
                     return null;
                   },
                 ),
-                SizedBox(height: 16.h),
-                TextFormField(
+                SizedBox(height: 14.h),
+                AppFieldLabel(context.tr.groupDescription),
+                SizedBox(height: 6.h),
+                CustomFormField(
                   controller: _descriptionController,
-                  decoration: const InputDecoration(labelText: 'Description'),
+                  hintText: context.tr.groupDescription,
                   maxLines: 3,
                 ),
               ],
             ),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Theme.of(context).primaryColor,
-              ),
-              onPressed: () {
-                if (_formKey.currentState!.validate()) {
-                  cubit.addGroup(
-                    name: _nameController.text,
-                    description: _descriptionController.text,
-                  );
-                  Navigator.pop(context);
-                }
-              },
-              child: Text(
-                'Add',
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
+          actions: AppDialogActions(
+            cancelLabel: context.tr.cancel,
+            confirmLabel: context.tr.groupAdd,
+            onConfirm: () {
+              if (_formKey.currentState!.validate()) {
+                cubit.addGroup(
+                  name: _nameController.text.trim(),
+                  description: _descriptionController.text.trim(),
+                );
+                Navigator.pop(dialogContext);
+              }
+            },
+          ),
         );
       },
     );
@@ -110,21 +103,16 @@ class _GroupsViewState extends State<GroupsView> {
       child: Builder(
         builder: (context) {
           return Scaffold(
-            floatingActionButton: Tooltip(
-              message: 'Add New Group',
-              child: FloatingActionButton(
-                heroTag: 'groups_fab',
-                onPressed: () =>
-                    _showAddGroupDialog(context, context.read<GroupsCubit>()),
-                child: const Icon(Icons.add),
-              ),
-            ),
+            backgroundColor: Colors.transparent,
             body: SafeArea(
+              bottom: false,
               child: BlocListener<GroupsCubit, GroupsState>(
                 listener: (context, state) {
                   state.maybeWhen(
                     addGroupSuccess: (group) {
-                      context.showSuccessSnackBar('Group added successfully');
+                      context.showSuccessSnackBar(
+                        context.tr.groupAddedSuccessfully,
+                      );
                       _nameController.clear();
                       _descriptionController.clear();
                     },
@@ -133,7 +121,7 @@ class _GroupsViewState extends State<GroupsView> {
                     },
                     addMemberSuccess: (member) {
                       context.showSuccessSnackBar(
-                        'Member added successfully',
+                        context.tr.groupMemberAddedSuccessfully,
                       );
                     },
                     addMemberError: (message) {
@@ -145,7 +133,9 @@ class _GroupsViewState extends State<GroupsView> {
                           _activeCalls[response.groupCall!.groupId] =
                               response.groupCall!.id;
                         });
-                        context.showSuccessSnackBar('Group Call Started');
+                        context.showSuccessSnackBar(
+                          context.tr.groupCallStarted,
+                        );
                         // Navigate to GroupCallView
                         Navigator.pushNamed(
                           context,
@@ -161,7 +151,7 @@ class _GroupsViewState extends State<GroupsView> {
                       context.showErrorSnackBar(message);
                     },
                     endGroupCallSuccess: () {
-                      context.showWarningSnackBar('Group Call Ended');
+                      context.showWarningSnackBar(context.tr.groupCallEnded);
                     },
                     endGroupCallError: (message) {
                       context.showErrorSnackBar(message);
@@ -170,6 +160,8 @@ class _GroupsViewState extends State<GroupsView> {
                   );
                 },
                 child: RefreshIndicator(
+                  color: AppColors.accentCyan,
+                  backgroundColor: AppColors.cardElevated,
                   onRefresh: () =>
                       context.read<GroupsCubit>().getAllGroups(isRefresh: true),
                   child: CustomScrollView(
@@ -183,39 +175,26 @@ class _GroupsViewState extends State<GroupsView> {
                             horizontal: 16.w,
                             vertical: 12.h,
                           ),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    context.tr.groups,
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.primaryColor,
-                                    ),
-                                  ),
-                                  // Text(
-                                  //   context.tr.viewAll,
-                                  //   style: TextStyle(
-                                  //     color: AppColors.textMuted,
-                                  //     fontSize: 12.sp,
-                                  //   ),
-                                  // ),
-                                ],
+                          child: SectionHeader(
+                            title: context.tr.groups,
+                            padding: EdgeInsets.zero,
+                            // Lives in the header rather than a FAB: the
+                            // floating nav bar (extendBody) would cover a FAB.
+                            trailing: AddSquareButton(
+                              tooltip: context.tr.groupAddNew,
+                              onTap: () => _showAddGroupDialog(
+                                context,
+                                context.read<GroupsCubit>(),
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
 
                       SliverPadding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 16.h,
-                        ),
+                        // Bottom inset keeps the last card clear of the
+                        // floating nav bar.
+                        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 110.h),
                         sliver: BlocBuilder<GroupsCubit, GroupsState>(
                           buildWhen: (previous, current) =>
                               current is GroupsInitial ||
@@ -238,51 +217,52 @@ class _GroupsViewState extends State<GroupsView> {
                                     int? currentUserId,
                                   ) {
                                     if (groups.isEmpty) {
-                                      return const SliverFillRemaining(
+                                      return SliverFillRemaining(
                                         child: Center(
-                                          child: Text("No groups found"),
+                                          child: Text(
+                                            context.tr.groupNoGroupsFound,
+                                          ),
                                         ),
                                       );
                                     }
                                     return SliverList(
-                                      delegate: SliverChildBuilderDelegate(
-                                        (context, index) {
-                                          final group = groups[index];
-                                          final activeCallId =
-                                              _activeCalls[group.id];
+                                      delegate: SliverChildBuilderDelegate((
+                                        context,
+                                        index,
+                                      ) {
+                                        final group = groups[index];
+                                        final activeCallId =
+                                            _activeCalls[group.id];
 
-                                          return _GroupCard(
-                                            group: group,
-                                            currentUserId: currentUserId,
-                                            activeCallId: activeCallId,
-                                            onStartCall: () {
-                                              context
-                                                  .read<GroupsCubit>()
-                                                  .startGroupCall(group.id);
-                                            },
-                                            onEndCall: (callId) {
-                                              context
-                                                  .read<GroupsCubit>()
-                                                  .endGroupCall(callId);
-                                              // Optimistically remove
-                                              setState(() {
-                                                _activeCalls.remove(group.id);
-                                              });
-                                            },
-                                            onAddMember: () =>
-                                                _showAddMemberBottomSheet(
-                                                  context,
-                                                  group,
-                                                ),
-                                          );
-                                        },
-                                        childCount: groups.length,
-                                      ),
+                                        return _GroupCard(
+                                          group: group,
+                                          currentUserId: currentUserId,
+                                          activeCallId: activeCallId,
+                                          onStartCall: () {
+                                            context
+                                                .read<GroupsCubit>()
+                                                .startGroupCall(group.id);
+                                          },
+                                          onEndCall: (callId) {
+                                            context
+                                                .read<GroupsCubit>()
+                                                .endGroupCall(callId);
+                                            // Optimistically remove
+                                            setState(() {
+                                              _activeCalls.remove(group.id);
+                                            });
+                                          },
+                                          onAddMember: () =>
+                                              _showAddMemberBottomSheet(
+                                                context,
+                                                group,
+                                              ),
+                                        );
+                                      }, childCount: groups.length),
                                     );
                                   },
-                              orElse: () => const SliverFillRemaining(
-                                child: SizedBox(),
-                              ),
+                              orElse: () =>
+                                  const SliverFillRemaining(child: SizedBox()),
                             );
                           },
                         ),
@@ -348,14 +328,14 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
       child: Column(
         children: [
           Text(
-            'Add Member',
+            context.tr.groupAddMember,
             style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 16.h),
           TextField(
             controller: _searchController,
             decoration: InputDecoration(
-              hintText: 'Search for users...',
+              hintText: context.tr.groupSearchUsersHint,
               prefixIcon: const Icon(Icons.search),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
@@ -378,7 +358,7 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
                     }).toList();
 
                     if (filteredUsers.isEmpty) {
-                      return const Center(child: Text('No users found'));
+                      return Center(child: Text(context.tr.noUsersFound));
                     }
 
                     return ListView.builder(
@@ -447,7 +427,7 @@ class _GroupCard extends StatelessWidget {
         ?.where((m) => m.userId == group.ownerId)
         .firstOrNull;
 
-    final ownerName = ownerMember?.user?.name ?? 'Unknown';
+    final ownerName = ownerMember?.user?.name ?? context.tr.groupUnknownOwner;
     final isCurrentUserOwner =
         currentUserId != null && group.ownerId == currentUserId;
 
@@ -464,9 +444,7 @@ class _GroupCard extends StatelessWidget {
             offset: const Offset(0, 4),
           ),
         ],
-        border: Border.all(
-          color: Colors.grey.withOpacity(0.1),
-        ),
+        border: Border.all(color: Colors.grey.withOpacity(0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -521,7 +499,7 @@ class _GroupCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8.r),
                   ),
                   child: Text(
-                    'You',
+                    context.tr.groupYou,
                     style: TextStyle(
                       fontSize: 10.sp,
                       color: Theme.of(context).primaryColor,
@@ -546,7 +524,7 @@ class _GroupCard extends StatelessWidget {
                   ),
                   SizedBox(width: 4.w),
                   Text(
-                    'Owner: $ownerName',
+                    context.tr.groupOwner(ownerName),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: AppColors.textSecondary,
@@ -581,7 +559,7 @@ class _GroupCard extends StatelessWidget {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              'Add',
+                              context.tr.groupAdd,
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 color: Theme.of(context).primaryColor,
@@ -614,7 +592,7 @@ class _GroupCard extends StatelessWidget {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                'Start',
+                                context.tr.groupStartCall,
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   color: AppColors.accept,
@@ -646,7 +624,7 @@ class _GroupCard extends StatelessWidget {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                'End',
+                                context.tr.groupEndCall,
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   color: AppColors.errorColor,
@@ -669,7 +647,7 @@ class _GroupCard extends StatelessWidget {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      '${group.members?.length ?? 0} Members',
+                      context.tr.groupMembersCount(group.members?.length ?? 0),
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: AppColors.textSecondary,

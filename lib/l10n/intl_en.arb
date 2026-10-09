@@ -1,210 +1,169 @@
 {
   "@@locale": "en",
-  
   "ErrorHandler_success": "success",
   "@ErrorHandler_success": {
     "description": "Message shown when an operation is successful."
   },
-
   "ErrorHandler_badRequestError": "bad request. try again later",
   "@ErrorHandler_badRequestError": {
     "description": "Error message for a bad request from the user."
   },
-
   "ErrorHandler_noContent": "success with not content",
   "@ErrorHandler_noContent": {
     "description": "Message for successful request with no content."
   },
-
   "ErrorHandler_multipleChoices": "Choose an option to continue",
   "@ErrorHandler_multipleChoices": {
     "description": "Message shown when multiple choices are available."
   },
-
   "ErrorHandler_movedPermanently": "This URL is no longer available",
   "@ErrorHandler_movedPermanently": {
     "description": "Message for permanently moved resources."
   },
-
   "ErrorHandler_forbiddenError": "forbidden request. try again later",
   "@ErrorHandler_forbiddenError": {
     "description": "Error message for forbidden requests."
   },
-
   "ErrorHandler_unauthorizedError": "user unauthorized, try again later",
   "@ErrorHandler_unauthorizedError": {
     "description": "Error message for unauthorized access."
   },
-
   "ErrorHandler_paymentRequired": "Payment Required",
   "@ErrorHandler_paymentRequired": {
     "description": "Message shown when payment is required for access."
   },
-
   "ErrorHandler_unprocessableContentError": "unprocessable data, check it and try again",
   "@ErrorHandler_unprocessableContentError": {
     "description": "Error message for unprocessable content or invalid data."
   },
-
   "ErrorHandler_badGateway": "Invalid data, please try again",
   "@ErrorHandler_badGateway": {
     "description": "Error message for invalid gateway data."
   },
-
   "ErrorHandler_serviceUnavailable": "Server is under maintenance",
   "@ErrorHandler_serviceUnavailable": {
     "description": "Message for when the server is unavailable due to maintenance."
   },
-
   "ErrorHandler_notFoundError": "url not found, try again later",
   "@ErrorHandler_notFoundError": {
     "description": "Message for when the requested URL is not found."
   },
-
   "ErrorHandler_conflictError": "conflict found, try again later",
   "@ErrorHandler_conflictError": {
     "description": "Message shown when there is a conflict in the request."
   },
-
   "ErrorHandler_internalServerError": "some thing went wrong, try again later",
   "@ErrorHandler_internalServerError": {
     "description": "Error message for internal server errors."
   },
-
   "ErrorHandler_unknownError": "some thing went wrong, try again later",
   "@ErrorHandler_unknownError": {
     "description": "Message for any unknown errors that occur."
   },
-
   "ErrorHandler_timeoutError": "time out, try again late",
   "@ErrorHandler_timeoutError": {
     "description": "Message shown when a request times out."
   },
-
   "ErrorHandler_defaultError": "some thing went wrong, try again later",
   "@ErrorHandler_defaultError": {
     "description": "Generic error message for fallback scenarios."
   },
-
   "ErrorHandler_cacheError": "cache error, try again later",
   "@ErrorHandler_cacheError": {
     "description": "Error message for issues with the cache."
   },
-
   "ErrorHandler_noInternetError": "Please check your internet connection",
   "@ErrorHandler_noInternetError": {
     "description": "Message shown when there is no internet connection."
   },
-
   "ErrorHandler_methodNotAllowedError": "Unsupported, please try Again later",
   "@ErrorHandler_methodNotAllowedError": {
     "description": "Message for unsupported or forbidden HTTP methods."
   },
-
   "ErrorHandler_permanentRedirect": "Permanent redirect, method and body will not change",
   "@ErrorHandler_permanentRedirect": {
     "description": "Message for when the resource has been permanently redirected."
   },
-
   "ErrorHandler_tooManyRequests": "Too many requests. Please try again later.",
   "@ErrorHandler_tooManyRequests": {
     "description": "Message shown when the server has received too many requests."
   },
-
   "ErrorHandler_unavailableForLegalReasons": "Access to this resource is denied due to legal reasons.",
   "@ErrorHandler_unavailableForLegalReasons": {
     "description": "Message shown when access to a resource is blocked for legal reasons."
   },
-
   "ErrorHandler_unknownErrorOccurred": "Unknown error occurred",
   "@ErrorHandler_unknownErrorOccurred": {
     "description": "Generic message for any unknown errors."
   },
-
   "ErrorHandler_connectionError": "Connection to server failed",
   "@ErrorHandler_connectionError": {
     "description": "Message shown when the connection to the server fails."
   },
-
   "ErrorHandler_requestError": "Request to the server was cancelled",
   "@ErrorHandler_requestError": {
     "description": "Message for when the request is cancelled before completion."
   },
-
   "ErrorHandler_connectionTimeout": "Connection timeout with the server",
   "@ErrorHandler_connectionTimeout": {
     "description": "Error message for when the connection times out."
   },
-
   "ErrorHandler_connectionToServerFailed": "Connection to the server failed due to internet connection",
   "@ErrorHandler_connectionToServerFailed": {
     "description": "Message when the server connection fails due to network issues."
   },
-
   "ErrorHandler_receiveTimeout": "Receive timeout in connection with the server",
   "@ErrorHandler_receiveTimeout": {
     "description": "Message for when a receive timeout occurs in a server connection."
   },
-
   "ErrorHandler_sendTimeout": "Send timeout in connection with the server",
   "@ErrorHandler_sendTimeout": {
     "description": "Message for when a send timeout occurs in a server connection."
   },
-
   "ErrorHandler_somethingWentWrong": "Something went wrong",
   "@ErrorHandler_somethingWentWrong": {
     "description": "Generic error message for any unspecified issues."
   },
-
   "ErrorWidgets_errorOccurred": "Error Occurred!",
   "@ErrorWidgets_errorOccurred": {
     "description": "Message displayed when an error occurs."
   },
-
   "ErrorWidgets_errorSummary": "Error Summary",
   "@ErrorWidgets_errorSummary": {
     "description": "Label for a section summarizing an error."
   },
-
   "ErrorWidgets_errorContext": "Error Context",
   "@ErrorWidgets_errorContext": {
     "description": "Label for a section describing the error's context."
   },
-
   "ErrorWidgets_exception": "Exception",
   "@ErrorWidgets_exception": {
     "description": "Label for an exception that caused the error."
   },
-
   "ErrorWidgets_errorCode": "Error Code",
   "@ErrorWidgets_errorCode": {
     "description": "Label for displaying the error code."
   },
-
   "NoInternetWidget_noInternetConnection": "No Internet Connection",
   "@NoInternetWidget_noInternetConnection": {
     "description": "Message shown when there is no internet connection."
   },
-  
   "NoInternetWidget_checkInternetConnection": "Something wrong with your connection, Please try again after a moment",
   "@NoInternetWidget_checkInternetConnection": {
     "description": "Message instructing the user to check their internet connection."
   },
-
   "GeneralMessages_error": "Error: {errCode}, {err}",
   "@GeneralMessages_error": {
     "description": "General error message displaying error code and error description.",
     "placeholders": {
-      "errCode": {},"err":{}
-
-  }
+      "errCode": {},
+      "err": {}
+    }
   },
-
   "GeneralMessages_noImageAvailable": "No image available",
   "@GeneralMessages_noImageAvailable": {
     "description": "Message shown when an image is unavailable."
   },
-
   "GeneralMessages_stateError": "Error {errCode}",
   "@GeneralMessages_stateError": {
     "description": "General error message displaying error code on cubit state errors.",
@@ -337,7 +296,7 @@
   "viewAll": "View all",
   "rating": "{ratingCount} Rating",
   "@rating": {
-    "placeholders" : {
+    "placeholders": {
       "ratingCount": {}
     }
   },
@@ -524,7 +483,7 @@
   "scrollForMore": "Scroll for more",
   "iqd": "IQD",
   "shareLink": "check out this ad https://akark.coddiv.com/product/{productId}",
-  "@shareLink" : {
+  "@shareLink": {
     "placeholders": {
       "productId": {}
     }
@@ -565,21 +524,21 @@
   "buy": "Buy",
   "auction": "Auction",
   "trade": "Trade",
-    "adTitle": "Ad Title",
+  "adTitle": "Ad Title",
   "adDescription": "Ad Description",
   "status": "Status",
   "New": "New",
   "used": "Used",
   "ad": "ad",
   "selectType": "Select Type",
-  "cancel": "cancel",
+  "cancel": "Cancel",
   "createNewAccount": "Create new account",
   "compareBetweenItems": "compare between items",
   "pleaseEnterOtp": "Please enter OTP",
-    "otpMustBe6Digits": "OTP must be 6 digits",
-    "seconds": "seconds",
-    "otpResentSuccessfully": "OTP resent successfully",
-  "welcome": "Welcome to Carak",
+  "otpMustBe6Digits": "OTP must be 6 digits",
+  "seconds": "seconds",
+  "otpResentSuccessfully": "OTP resent successfully",
+  "welcome": "Welcome,",
   "create_account": "Create New Account",
   "no_account": "I don't have an account, create one",
   "email_or_phone": "Email or Mobile Number",
@@ -639,7 +598,7 @@
   "confirm_order": "Confirm Order",
   "service_advantages": "Service Advantages",
   "service_description": "With Cark, you no longer need to worry about tires! We offer high-quality tire replacement, wheel alignment, and wheel alignment services, delivered quickly and efficiently, whether at the center or at your location. You can choose from the best brands, and our technical teams guarantee safe installation and optimal performance for your vehicle, so you can drive with peace of mind.",
-  "first_step":"First Step",
+  "first_step": "First Step",
   "complete_booking": "Complete Booking",
   "requestSchedule": "Request Schedule",
   "i_agree_on": "I agree on",
@@ -658,15 +617,15 @@
   "end_time": "End Time",
   "second_step": "Second Step",
   "third_step": "Third Step",
-  "failed_to_select_location":"Failed to select location",
-  "search_location":"Search",
+  "failed_to_select_location": "Failed to select location",
+  "search_location": "Search",
   "select_location": "Select Location",
   "data_review": "Data Review",
   "seller_phone": "Seller Phone",
   "buyer_information": "Buyer Information",
   "full_name": "Full Name",
   "total_service_cost": "Total Service Cost",
-  "stc_pay":"STC Pay",
+  "stc_pay": "STC Pay",
   "total_service_cost_with_vat": "Total Service Cost (with VAT)",
   "service_review": "Service Review",
   "buyerInformation": "Buyer information",
@@ -722,153 +681,181 @@
   "groups": "Groups",
   "fastCall": "Fast call",
   "allUsers": "All Users",
-  "welcome": "Welcome,",
   "pleaseFillAllFields": "Please fill all fields",
   "quickConnection": "Quick Connection",
   "pleaseSelectAnImage": "Please select an image",
-    "noPlansAvailable": "No Plans Available",
-    "subscribeSuccess": "Subscribe Success",
-    "days": "Days",
-    "duration": "Duration",
-    "callBalance": "Call Balance",
-    "groupCallBalance": "Group call balance",
-    "subscribeNow": "Subscribe now",
-    "confirmSubscription": "Confirm subscription",
-    "confirmSubscriptionMessage": "Are you sure you want to subscribe to the plan {planName}?",
-    "@confirmSubscriptionMessage": {
-      "placeholders": {
-        "planName": {}
-      }
-    },
-    "markAllAsRead": "Mark all as read",
-     "subject": "Subject",
-     "updateProfile": "Update profile",
-     "chat": "Chat",
-    "unreadNotifications": "Unread Notifications",
-    "bio": "Bio",
-    "noBioAvailable": "No bio available for this user",
-    "contactInformation": "Contact Information",
-    "notAvailable": "Not available",
-    "scheduleCall": "Schedule Call",
-    "addNewCategory": "Add New Category",
-    "save": "Save",
-    "categoryName": "Category Name",
-    "categoryNameHint": "e.g. Work, Family...",
-    "video": "Video",
-    "voiceCall": "Voice Call",
-    "time": "Time",
-    "date": "Date",
-    "callDuration": "Call Duration",
-    "reasonForCall": "Call Reason",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "pleaseSelectSection": "Please select a section",
-    "contactAddedSuccessfully": "Contact added successfully",
-    "addToContacts": "Add to your contacts",
-    "section": "Section",
-    "chooseSection": "Choose Section",
-    "failedToLoadSections": "Failed to load sections",
-    "notes": "Notes",
-    "attachDocument": "Document",
-    "photoGallery": "Photo Gallery",
-    "noMessagesYetStartConversation": "No messages yet, start the conversation",
-    "defaultUserName": "User",
-    "userNamePlaceholder": "User Name",
-    "attachFile": "Attach file",
-    "typeAMessage": "Type a message...",
-    "emojis": "Emojis",
-    "takePhoto": "Take photo",
-    "recordVoice": "Record voice",
-    "couldNotLoadImage": "Couldn't load image",
-    "callStatusPending": "Pending",
-    "callStatusAccepted": "Accepted",
-    "callStatusCompleted": "Completed",
-    "callStatusCancelled": "Cancelled",
-    "callStatusEnded": "Ended",
-    "callStatusRejected": "Rejected",
-    "callNotAnswered": "Not answered",
-    "scheduleAgain": "Schedule again",
-    "allScheduledCalls": "All Scheduled Calls",
-    "noScheduledCallsYet": "No scheduled calls yet",
-    "sessionInformation": "Session Information",
-    "callInformation": "Call Information",
-    "startTime": "Start Time",
-    "endTime": "End Time",
-    "callTypeLabel": "Call Type",
-    "audioType": "Audio",
-    "callReasonNotSpecified": "No reason specified",
-    "accept": "Accept",
-    "reject": "Reject",
-    "callerLabel": "Caller",
-    "receiverLabel": "Receiver",
-    "callErrorMissingId": "Error: call ID not provided",
-    "callDetails": "Call Details",
-    "unknownName": "Unknown name",
-    "unknownValue": "Unknown",
-    "statusLabel": "Status",
-    "minutesUnit": "min",
-    "secondsUnit": "sec",
-    "instantVideoCall": "Instant video call",
-    "instantAudioCall": "Instant audio call",
-    "guestLabel": "Guest",
-    "instantCallLabel": "Instant call",
-    "scheduleShort": "Schedule",
-    "contactDetailsTitle": "Contact Details",
-    "privateChatDescription": "Private chat",
-    "noUsersFound": "No users found",
-    "noSearchResults": "No results found",
-    "searchUsersHint": "Search by name or phone...",
-    "connecting": "Connecting...",
-    "muteAudio": "Mute",
-    "unmuteAudio": "Unmute",
-    "turnOffCamera": "Turn off camera",
-    "turnOnCamera": "Turn on camera",
-    "switchCameraTooltip": "Switch camera",
-    "turnOffSpeaker": "Turn off speaker",
-    "turnOnSpeaker": "Turn on speaker",
-    "endCallTooltip": "End call",
-    "noCallsYet": "No calls yet",
-    "newNotification": "New notification",
-    "youHaveANewNotification": "You have a new notification",
-    "waitingForAnswer": "Waiting for answer",
-    "cancelCall": "Cancel call",
-    "durationShort": "Duration",
-    "callEndedWithDuration": "Call ended. Duration: {duration}",
-    "@callEndedWithDuration": {
-      "placeholders": {
-        "duration": {}
-      }
-    },
-    "incomingCallNotificationTitle": "Incoming call",
-    "incomingCallNotificationBody": "{name} is calling you",
-    "@incomingCallNotificationBody": {
-      "placeholders": {
-        "name": {}
-      }
-    },
-    "contactNotRegisteredTitle": "Hasn't joined Snap Calls yet",
-    "contactNotRegisteredMessage": "Invite them to download the app and sign up so you can chat and call each other.",
-    "sendInvitation": "Send Invitation",
-    "inviteMessage": "Hi {name}! I'm using Snap Calls to chat and call - join me here: {link}",
-    "@inviteMessage": {
-      "placeholders": {
-        "name": {},
-        "link": {}
-      }
-    },
-    "contactStatusCheckFailed": "Couldn't check if this contact has joined yet.",
-    "retryLabel": "Retry",
-    "cannotCallYourself": "You can't call yourself.",
-    "startCall": "Start Call",
-    "openEndedCall": "Open",
-    "customDuration": "Custom",
-    "enterDurationMinutes": "Enter minutes",
-    "enterValidDuration": "Enter a valid duration in minutes.",
-    "callWithName": "Call {name}",
-    "@callWithName": {
-      "placeholders": {
-        "name": {}
+  "noPlansAvailable": "No Plans Available",
+  "subscribeSuccess": "Subscribe Success",
+  "days": "Days",
+  "duration": "Duration",
+  "callBalance": "Call Balance",
+  "groupCallBalance": "Group call balance",
+  "subscribeNow": "Subscribe now",
+  "confirmSubscription": "Confirm subscription",
+  "confirmSubscriptionMessage": "Are you sure you want to subscribe to the plan {planName}?",
+  "@confirmSubscriptionMessage": {
+    "placeholders": {
+      "planName": {}
+    }
+  },
+  "markAllAsRead": "Mark all as read",
+  "subject": "Subject",
+  "updateProfile": "Update profile",
+  "chat": "Chat",
+  "unreadNotifications": "Unread Notifications",
+  "bio": "Bio",
+  "noBioAvailable": "No bio available for this user",
+  "contactInformation": "Contact Information",
+  "notAvailable": "Not available",
+  "scheduleCall": "Schedule Call",
+  "addNewCategory": "Add New Category",
+  "save": "Save",
+  "categoryName": "Category Name",
+  "categoryNameHint": "e.g. Work, Family...",
+  "video": "Video",
+  "voiceCall": "Voice Call",
+  "time": "Time",
+  "date": "Date",
+  "callDuration": "Call Duration",
+  "reasonForCall": "Call Reason",
+  "pleaseSelectSection": "Please select a section",
+  "contactAddedSuccessfully": "Contact added successfully",
+  "addToContacts": "Add to your contacts",
+  "section": "Section",
+  "chooseSection": "Choose Section",
+  "failedToLoadSections": "Failed to load sections",
+  "notes": "Notes",
+  "attachDocument": "Document",
+  "photoGallery": "Photo Gallery",
+  "noMessagesYetStartConversation": "No messages yet, start the conversation",
+  "defaultUserName": "User",
+  "userNamePlaceholder": "User Name",
+  "attachFile": "Attach file",
+  "typeAMessage": "Type a message...",
+  "emojis": "Emojis",
+  "takePhoto": "Take photo",
+  "recordVoice": "Record voice",
+  "couldNotLoadImage": "Couldn't load image",
+  "callStatusPending": "Pending",
+  "callStatusAccepted": "Accepted",
+  "callStatusCompleted": "Completed",
+  "callStatusCancelled": "Cancelled",
+  "callStatusEnded": "Ended",
+  "callStatusRejected": "Rejected",
+  "callNotAnswered": "Not answered",
+  "scheduleAgain": "Schedule again",
+  "allScheduledCalls": "All Scheduled Calls",
+  "noScheduledCallsYet": "No scheduled calls yet",
+  "sessionInformation": "Session Information",
+  "callInformation": "Call Information",
+  "startTime": "Start Time",
+  "endTime": "End Time",
+  "callTypeLabel": "Call Type",
+  "audioType": "Audio",
+  "callReasonNotSpecified": "No reason specified",
+  "accept": "Accept",
+  "reject": "Reject",
+  "callerLabel": "Caller",
+  "receiverLabel": "Receiver",
+  "callErrorMissingId": "Error: call ID not provided",
+  "callDetails": "Call Details",
+  "unknownName": "Unknown name",
+  "unknownValue": "Unknown",
+  "statusLabel": "Status",
+  "minutesUnit": "min",
+  "secondsUnit": "sec",
+  "instantVideoCall": "Instant video call",
+  "instantAudioCall": "Instant audio call",
+  "guestLabel": "Guest",
+  "instantCallLabel": "Instant call",
+  "scheduleShort": "Schedule",
+  "contactDetailsTitle": "Contact Details",
+  "privateChatDescription": "Private chat",
+  "noUsersFound": "No users found",
+  "noSearchResults": "No results found",
+  "searchUsersHint": "Search by name or phone...",
+  "connecting": "Connecting...",
+  "muteAudio": "Mute",
+  "unmuteAudio": "Unmute",
+  "turnOffCamera": "Turn off camera",
+  "turnOnCamera": "Turn on camera",
+  "switchCameraTooltip": "Switch camera",
+  "turnOffSpeaker": "Turn off speaker",
+  "turnOnSpeaker": "Turn on speaker",
+  "endCallTooltip": "End call",
+  "noCallsYet": "No calls yet",
+  "newNotification": "New notification",
+  "youHaveANewNotification": "You have a new notification",
+  "waitingForAnswer": "Waiting for answer",
+  "cancelCall": "Cancel call",
+  "durationShort": "Duration",
+  "callEndedWithDuration": "Call ended. Duration: {duration}",
+  "@callEndedWithDuration": {
+    "placeholders": {
+      "duration": {}
+    }
+  },
+  "incomingCallNotificationTitle": "Incoming call",
+  "incomingCallNotificationBody": "{name} is calling you",
+  "@incomingCallNotificationBody": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "contactNotRegisteredTitle": "Hasn't joined Snap Calls yet",
+  "contactNotRegisteredMessage": "Invite them to download the app and sign up so you can chat and call each other.",
+  "sendInvitation": "Send Invitation",
+  "inviteMessage": "Hi {name}! I'm using Snap Calls to chat and call - join me here: {link}",
+  "@inviteMessage": {
+    "placeholders": {
+      "name": {},
+      "link": {}
+    }
+  },
+  "contactStatusCheckFailed": "Couldn't check if this contact has joined yet.",
+  "retryLabel": "Retry",
+  "cannotCallYourself": "You can't call yourself.",
+  "startCall": "Start Call",
+  "openEndedCall": "Open",
+  "customDuration": "Custom",
+  "enterDurationMinutes": "Enter minutes",
+  "enterValidDuration": "Enter a valid duration in minutes.",
+  "callWithName": "Call {name}",
+  "@callWithName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "groupAddNew": "Add New Group",
+  "groupName": "Group Name",
+  "groupNameRequired": "Please enter group name",
+  "groupDescription": "Description",
+  "groupAdd": "Add",
+  "groupAddedSuccessfully": "Group added successfully",
+  "groupMemberAddedSuccessfully": "Member added successfully",
+  "groupCallStarted": "Group call started",
+  "groupCallEnded": "Group call ended",
+  "groupNoGroupsFound": "No groups found",
+  "groupAddMember": "Add Member",
+  "groupSearchUsersHint": "Search for users...",
+  "groupYou": "You",
+  "groupUnknownOwner": "Unknown",
+  "groupOwner": "Owner: {name}",
+  "@groupOwner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
       }
     }
+  },
+  "groupMembersCount": "{count} Members",
+  "@groupMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupStartCall": "Start",
+  "groupEndCall": "End"
 }
-

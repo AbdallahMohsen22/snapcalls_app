@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
@@ -41,125 +42,188 @@ class _AllUsersViewState extends State<AllUsersView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.card,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryWhite,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.textPrimary,
-            size: 18.sp,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          context.tr.allUsers,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+        toolbarHeight: 64.h,
+        leadingWidth: 64.w,
+        leading: Center(
+          child: GlassIconButton(
+            icon: Icons.arrow_back_ios_new_rounded,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onTap: () => Navigator.pop(context),
           ),
         ),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 4.h),
-            child: TextField(
-              controller: _searchController,
-              textAlign: TextAlign.right,
-              onChanged: (query) =>
-                  context.read<UsersCubit>().searchUsers(query),
-              style: CustomTextStyle.k400RegularF14,
-              decoration: InputDecoration(
-                hintText: context.tr.searchUsersHint,
-                hintStyle: CustomTextStyle.kFormFieldTextStyle,
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  color: AppColors.textMuted,
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.graphic_eq_rounded,
+                  color: AppColors.accentCyan,
+                  size: 18.sp,
                 ),
-                filled: true,
-                fillColor: AppColors.primaryWhite,
-                contentPadding: EdgeInsets.symmetric(vertical: 12.h),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: BorderSide(color: AppColors.cardBorder),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: BorderSide(color: AppColors.cardBorder),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: const BorderSide(color: AppColors.primaryColor),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: BlocBuilder<UsersCubit, UsersState>(
-              builder: (context, state) {
-                return state.maybeWhen(
-                  loading: () => ListView.separated(
-                    padding: EdgeInsets.all(16.r),
-                    itemCount: 6,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 12.h),
-                    itemBuilder: (context, index) =>
-                        const UserCallListItemSkeleton(),
+                SizedBox(width: 6.w),
+                Text(
+                  context.tr.allUsers,
+                  style: TextStyle(
+                    fontSize: 17.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
                   ),
-                  loaded: (users) {
-                    final filteredUsers = users
-                        .where((user) => user.id != _currentUserId)
-                        .toList();
-
-                    if (filteredUsers.isEmpty) {
-                      return Center(
-                        child: Text(
-                          context.tr.noSearchResults,
-                          style: CustomTextStyle.k400RegularF14,
-                        ),
-                      );
-                    }
-
-                    return RefreshIndicator(
-                      color: AppColors.primaryColor,
-                      onRefresh: () =>
-                          context.read<UsersCubit>().getAllUsers(),
-                      child: ListView.separated(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        padding: EdgeInsets.all(16.r),
-                        itemCount: filteredUsers.length,
-                        separatorBuilder: (context, index) =>
-                            SizedBox(height: 12.h),
-                        itemBuilder: (context, index) {
-                          return UserCallListItem(user: filteredUsers[index]);
-                        },
-                      ),
-                    );
-                  },
-                  error: (message) => Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: Text(
-                        message,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.errorColor,
-                          fontSize: 13.sp,
-                        ),
-                      ),
+                ),
+              ],
+            ),
+            BlocBuilder<UsersCubit, UsersState>(
+              builder: (context, state) {
+                final count = state.maybeWhen(
+                  loaded: (users) =>
+                      users.where((u) => u.id != _currentUserId).length,
+                  orElse: () => null,
+                );
+                if (count == null) return const SizedBox.shrink();
+                return Padding(
+                  padding: EdgeInsets.only(top: 2.h),
+                  child: Text(
+                    '$count',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textMuted,
                     ),
                   ),
-                  orElse: () => const SizedBox.shrink(),
                 );
               },
             ),
+          ],
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(
+            height: 1,
+            margin: EdgeInsets.symmetric(horizontal: 16.w),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.accentCyan.withValues(alpha: 0),
+                  AppColors.accentCyan.withValues(alpha: 0.4),
+                  AppColors.accentPurple.withValues(alpha: 0.4),
+                  AppColors.accentPurple.withValues(alpha: 0),
+                ],
+              ),
+            ),
           ),
-        ],
+        ),
       ),
+      body: GlowBackground(
+        child: SafeArea(bottom: false, child: _buildBody(context)),
+      ),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 4.h),
+          child: TextField(
+            controller: _searchController,
+            textAlign: TextAlign.start,
+            onChanged: (query) => context.read<UsersCubit>().searchUsers(query),
+            style: CustomTextStyle.k400RegularF14,
+            decoration: InputDecoration(
+              hintText: context.tr.searchUsersHint,
+              hintStyle: CustomTextStyle.kFormFieldTextStyle,
+              prefixIcon: Icon(
+                Icons.search_rounded,
+                color: AppColors.textMuted,
+              ),
+              filled: true,
+              fillColor: AppColors.card,
+              contentPadding: EdgeInsets.symmetric(vertical: 12.h),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: BorderSide(color: AppColors.cardBorder),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: BorderSide(color: AppColors.cardBorder),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14.r),
+                borderSide: const BorderSide(color: AppColors.accentCyan),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: BlocBuilder<UsersCubit, UsersState>(
+            builder: (context, state) {
+              return state.maybeWhen(
+                loading: () => ListView.separated(
+                  padding: EdgeInsets.all(16.r),
+                  itemCount: 6,
+                  separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                  itemBuilder: (context, index) =>
+                      const UserCallListItemSkeleton(),
+                ),
+                loaded: (users) {
+                  final filteredUsers = users
+                      .where((user) => user.id != _currentUserId)
+                      .toList();
+
+                  if (filteredUsers.isEmpty) {
+                    return Center(
+                      child: Text(
+                        context.tr.noSearchResults,
+                        style: CustomTextStyle.k400RegularF14.copyWith(
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return RefreshIndicator(
+                    color: AppColors.accentCyan,
+                    backgroundColor: AppColors.cardElevated,
+                    onRefresh: () => context.read<UsersCubit>().getAllUsers(),
+                    child: ListView.separated(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: EdgeInsets.all(16.r),
+                      itemCount: filteredUsers.length,
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: 12.h),
+                      itemBuilder: (context, index) {
+                        return UserCallListItem(user: filteredUsers[index]);
+                      },
+                    ),
+                  );
+                },
+                error: (message) => Center(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: AppColors.errorColor,
+                        fontSize: 13.sp,
+                      ),
+                    ),
+                  ),
+                ),
+                orElse: () => const SizedBox.shrink(),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

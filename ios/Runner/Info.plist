@@ -4,6 +4,12 @@
 	<dict>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>ar</string>
+			<string>sv</string>
+		</array>
 		<key>CFBundleDisplayName</key>
 		<string>Snapcall</string>
 		<key>CFBundleExecutable</key>
@@ -48,15 +54,19 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>NSCameraUsageDescription</key>
-		<string>This app needs access to camera for video calls</string>
+		<string>Snapcall uses your camera so the people you call can see you during video calls.</string>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>This app needs access to microphone for audio and video calls</string>
+		<string>Snapcall uses your microphone so the people you call can hear you during voice and video calls.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
-		<string>This app needs access to your photo library to attach and set profile and chat images</string>
+		<string>Snapcall lets you choose photos from your library to set your profile picture and share images in chats.</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>
-		<string>This app needs permission to save images to your photo library</string>
+		<string>Snapcall saves images you choose to keep from chats to your photo library.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>This app uses your location to show nearby services and improve scheduling</string>
+		<string>Snapcall uses your location to show your current area and schedule calls in your local time.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>Snapcall uses your location to show your current area and schedule calls in your local time.</string>
+		<key>NSBluetoothAlwaysUsageDescription</key>
+		<string>Snapcall uses Bluetooth to route call audio to your connected headset or car.</string>
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
 			<string>tel</string>

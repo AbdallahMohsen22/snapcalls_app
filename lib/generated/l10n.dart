@@ -5215,6 +5215,161 @@ class S {
       args: [name],
     );
   }
+
+  /// `Add New Group`
+  String get groupAddNew {
+    return Intl.message(
+      'Add New Group',
+      name: 'groupAddNew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group Name`
+  String get groupName {
+    return Intl.message('Group Name', name: 'groupName', desc: '', args: []);
+  }
+
+  /// `Please enter group name`
+  String get groupNameRequired {
+    return Intl.message(
+      'Please enter group name',
+      name: 'groupNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Description`
+  String get groupDescription {
+    return Intl.message(
+      'Description',
+      name: 'groupDescription',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add`
+  String get groupAdd {
+    return Intl.message('Add', name: 'groupAdd', desc: '', args: []);
+  }
+
+  /// `Group added successfully`
+  String get groupAddedSuccessfully {
+    return Intl.message(
+      'Group added successfully',
+      name: 'groupAddedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Member added successfully`
+  String get groupMemberAddedSuccessfully {
+    return Intl.message(
+      'Member added successfully',
+      name: 'groupMemberAddedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group call started`
+  String get groupCallStarted {
+    return Intl.message(
+      'Group call started',
+      name: 'groupCallStarted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group call ended`
+  String get groupCallEnded {
+    return Intl.message(
+      'Group call ended',
+      name: 'groupCallEnded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No groups found`
+  String get groupNoGroupsFound {
+    return Intl.message(
+      'No groups found',
+      name: 'groupNoGroupsFound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Member`
+  String get groupAddMember {
+    return Intl.message(
+      'Add Member',
+      name: 'groupAddMember',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for users...`
+  String get groupSearchUsersHint {
+    return Intl.message(
+      'Search for users...',
+      name: 'groupSearchUsersHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You`
+  String get groupYou {
+    return Intl.message('You', name: 'groupYou', desc: '', args: []);
+  }
+
+  /// `Unknown`
+  String get groupUnknownOwner {
+    return Intl.message(
+      'Unknown',
+      name: 'groupUnknownOwner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Owner: {name}`
+  String groupOwner(String name) {
+    return Intl.message(
+      'Owner: $name',
+      name: 'groupOwner',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{count} Members`
+  String groupMembersCount(int count) {
+    return Intl.message(
+      '$count Members',
+      name: 'groupMembersCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Start`
+  String get groupStartCall {
+    return Intl.message('Start', name: 'groupStartCall', desc: '', args: []);
+  }
+
+  /// `End`
+  String get groupEndCall {
+    return Intl.message('End', name: 'groupEndCall', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

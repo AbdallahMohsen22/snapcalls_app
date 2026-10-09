@@ -1,210 +1,169 @@
 {
   "@@locale": "sv",
-
   "ErrorHandler_success": "framgång",
   "@ErrorHandler_success": {
     "description": "Meddelande som visas när en åtgärd lyckas."
   },
-
   "ErrorHandler_badRequestError": "felaktig begäran. försök igen senare",
   "@ErrorHandler_badRequestError": {
     "description": "Felmeddelande för en felaktig begäran från användaren."
   },
-
   "ErrorHandler_noContent": "framgång utan innehåll",
   "@ErrorHandler_noContent": {
     "description": "Meddelande för lyckad begäran utan innehåll."
   },
-
   "ErrorHandler_multipleChoices": "Välj ett alternativ för att fortsätta",
   "@ErrorHandler_multipleChoices": {
     "description": "Meddelande som visas när flera alternativ finns tillgängliga."
   },
-
   "ErrorHandler_movedPermanently": "Denna URL är inte längre tillgänglig",
   "@ErrorHandler_movedPermanently": {
     "description": "Meddelande för permanent flyttade resurser."
   },
-
   "ErrorHandler_forbiddenError": "förbjuden begäran. försök igen senare",
   "@ErrorHandler_forbiddenError": {
     "description": "Felmeddelande för förbjudna begäranden."
   },
-
   "ErrorHandler_unauthorizedError": "användare obehörig, försök igen senare",
   "@ErrorHandler_unauthorizedError": {
     "description": "Felmeddelande för obehörig åtkomst."
   },
-
   "ErrorHandler_paymentRequired": "Betalning krävs",
   "@ErrorHandler_paymentRequired": {
     "description": "Meddelande som visas när betalning krävs för åtkomst."
   },
-
   "ErrorHandler_unprocessableContentError": "obearbetningsbar data, kontrollera den och försök igen",
   "@ErrorHandler_unprocessableContentError": {
     "description": "Felmeddelande för obearbetningsbart innehåll eller ogiltiga data."
   },
-
   "ErrorHandler_badGateway": "Ogiltiga data, försök igen",
   "@ErrorHandler_badGateway": {
     "description": "Felmeddelande för ogiltiga gatewaydata."
   },
-
   "ErrorHandler_serviceUnavailable": "Servern är under underhåll",
   "@ErrorHandler_serviceUnavailable": {
     "description": "Meddelande när servern inte är tillgänglig på grund av underhåll."
   },
-
   "ErrorHandler_notFoundError": "url hittades inte, försök igen senare",
   "@ErrorHandler_notFoundError": {
     "description": "Meddelande när den begärda URL:en inte hittas."
   },
-
   "ErrorHandler_conflictError": "konflikt hittades, försök igen senare",
   "@ErrorHandler_conflictError": {
     "description": "Meddelande som visas när det finns en konflikt i begäran."
   },
-
   "ErrorHandler_internalServerError": "något gick fel, försök igen senare",
   "@ErrorHandler_internalServerError": {
     "description": "Felmeddelande för interna serverfel."
   },
-
   "ErrorHandler_unknownError": "något gick fel, försök igen senare",
   "@ErrorHandler_unknownError": {
     "description": "Meddelande för alla okända fel som uppstår."
   },
-
   "ErrorHandler_timeoutError": "timeout, försök igen senare",
   "@ErrorHandler_timeoutError": {
     "description": "Meddelande som visas när en begäran går ut på tid."
   },
-
   "ErrorHandler_defaultError": "något gick fel, försök igen senare",
   "@ErrorHandler_defaultError": {
     "description": "Generiskt felmeddelande för reservscenarier."
   },
-
   "ErrorHandler_cacheError": "cachefel, försök igen senare",
   "@ErrorHandler_cacheError": {
     "description": "Felmeddelande för problem med cachen."
   },
-
   "ErrorHandler_noInternetError": "Kontrollera din internetanslutning",
   "@ErrorHandler_noInternetError": {
     "description": "Meddelande som visas när det inte finns någon internetanslutning."
   },
-
   "ErrorHandler_methodNotAllowedError": "Ej stöds, försök igen senare",
   "@ErrorHandler_methodNotAllowedError": {
     "description": "Meddelande för ej stödda eller förbjudna HTTP-metoder."
   },
-
   "ErrorHandler_permanentRedirect": "Permanent omdirigering, metod och kropp kommer inte att ändras",
   "@ErrorHandler_permanentRedirect": {
     "description": "Meddelande när resursen har omdirigerats permanent."
   },
-
   "ErrorHandler_tooManyRequests": "För många begäranden. Försök igen senare.",
   "@ErrorHandler_tooManyRequests": {
     "description": "Meddelande som visas när servern har fått för många begäranden."
   },
-
   "ErrorHandler_unavailableForLegalReasons": "Åtkomst till denna resurs nekas av juridiska skäl.",
   "@ErrorHandler_unavailableForLegalReasons": {
     "description": "Meddelande som visas när åtkomst till en resurs blockeras av juridiska skäl."
   },
-
   "ErrorHandler_unknownErrorOccurred": "Okänt fel uppstod",
   "@ErrorHandler_unknownErrorOccurred": {
     "description": "Generiskt meddelande för alla okända fel."
   },
-
   "ErrorHandler_connectionError": "Anslutning till servern misslyckades",
   "@ErrorHandler_connectionError": {
     "description": "Meddelande som visas när anslutningen till servern misslyckas."
   },
-
   "ErrorHandler_requestError": "Begäran till servern avbröts",
   "@ErrorHandler_requestError": {
     "description": "Meddelande när begäran avbryts innan den är klar."
   },
-
   "ErrorHandler_connectionTimeout": "Anslutningstimeout med servern",
   "@ErrorHandler_connectionTimeout": {
     "description": "Felmeddelande när anslutningen går ut på tid."
   },
-
   "ErrorHandler_connectionToServerFailed": "Anslutning till servern misslyckades på grund av internetanslutning",
   "@ErrorHandler_connectionToServerFailed": {
     "description": "Meddelande när serveranslutningen misslyckas på grund av nätverksproblem."
   },
-
   "ErrorHandler_receiveTimeout": "Mottagningstimeout i anslutning med servern",
   "@ErrorHandler_receiveTimeout": {
     "description": "Meddelande när en mottagningstimeout uppstår i en serveranslutning."
   },
-
   "ErrorHandler_sendTimeout": "Sändningstimeout i anslutning med servern",
   "@ErrorHandler_sendTimeout": {
     "description": "Meddelande när en sändningstimeout uppstår i en serveranslutning."
   },
-
   "ErrorHandler_somethingWentWrong": "Något gick fel",
   "@ErrorHandler_somethingWentWrong": {
     "description": "Generiskt felmeddelande för alla ospecificerade problem."
   },
-
   "ErrorWidgets_errorOccurred": "Ett fel uppstod!",
   "@ErrorWidgets_errorOccurred": {
     "description": "Meddelande som visas när ett fel uppstår."
   },
-
   "ErrorWidgets_errorSummary": "Felöversikt",
   "@ErrorWidgets_errorSummary": {
     "description": "Etikett för en sektion som sammanfattar ett fel."
   },
-
   "ErrorWidgets_errorContext": "Felkontext",
   "@ErrorWidgets_errorContext": {
     "description": "Etikett för en sektion som beskriver felets kontext."
   },
-
   "ErrorWidgets_exception": "Undantag",
   "@ErrorWidgets_exception": {
     "description": "Etikett för ett undantag som orsakade felet."
   },
-
   "ErrorWidgets_errorCode": "Felkod",
   "@ErrorWidgets_errorCode": {
     "description": "Etikett för att visa felkoden."
   },
-
   "NoInternetWidget_noInternetConnection": "Ingen internetanslutning",
   "@NoInternetWidget_noInternetConnection": {
     "description": "Meddelande som visas när det inte finns någon internetanslutning."
   },
-
   "NoInternetWidget_checkInternetConnection": "Något är fel med din anslutning, försök igen om en stund",
   "@NoInternetWidget_checkInternetConnection": {
     "description": "Meddelande som instruerar användaren att kontrollera sin internetanslutning."
   },
-
   "GeneralMessages_error": "Fel: {errCode}, {err}",
   "@GeneralMessages_error": {
     "description": "Generellt felmeddelande som visar felkod och felbeskrivning.",
     "placeholders": {
-      "errCode": {},"err":{}
-
-  }
+      "errCode": {},
+      "err": {}
+    }
   },
-
   "GeneralMessages_noImageAvailable": "Ingen bild tillgänglig",
   "@GeneralMessages_noImageAvailable": {
     "description": "Meddelande som visas när en bild inte är tillgänglig."
   },
-
   "GeneralMessages_stateError": "Fel {errCode}",
   "@GeneralMessages_stateError": {
     "description": "Generellt felmeddelande som visar felkod vid cubit-tillståndsfel.",
@@ -337,7 +296,7 @@
   "viewAll": "Visa alla",
   "rating": "{ratingCount} Betyg",
   "@rating": {
-    "placeholders" : {
+    "placeholders": {
       "ratingCount": {}
     }
   },
@@ -524,7 +483,7 @@
   "scrollForMore": "Scrolla för mer",
   "iqd": "IQD",
   "shareLink": "kolla in denna annons https://akark.coddiv.com/product/{productId}",
-  "@shareLink" : {
+  "@shareLink": {
     "placeholders": {
       "productId": {}
     }
@@ -572,14 +531,14 @@
   "used": "Begagnad",
   "ad": "annons",
   "selectType": "Välj typ",
-  "cancel": "avbryt",
+  "cancel": "Avbryt",
   "createNewAccount": "Skapa nytt konto",
   "compareBetweenItems": "jämför mellan objekt",
   "pleaseEnterOtp": "Ange OTP",
   "otpMustBe6Digits": "OTP måste vara 6 siffror",
   "seconds": "sekunder",
   "otpResentSuccessfully": "OTP skickades igen",
-  "welcome": "Välkommen till Carak",
+  "welcome": "Välkomna,",
   "create_account": "Skapa nytt konto",
   "no_account": "Jag har inget konto, skapa ett",
   "email_or_phone": "E-post eller mobilnummer",
@@ -722,12 +681,11 @@
   "scheduledCalls": "Schemalagda samtal",
   "fastCall": "Snabba samtal",
   "allUsers": "Alla Användare",
-  "welcome": "Välkomna,",
   "pleaseFillAllFields": "Fyll i alla fält",
   "quickConnection": "Snabb anslutning",
-   "subject": "Subject",
-   "updateProfile": "Update profile",
-   "chat": "Chat",
+  "subject": "Subject",
+  "updateProfile": "Update profile",
+  "chat": "Chat",
   "pleaseSelectAnImage": "Vänligen välj en bild",
   "bio": "Bio",
   "noBioAvailable": "Ingen biografi tillgänglig för denna användare",
@@ -744,8 +702,6 @@
   "date": "Datum",
   "callDuration": "Samtalslängd",
   "reasonForCall": "Samtalsorsak",
-  "confirm": "Bekräfta",
-  "cancel": "Avbryt",
   "pleaseSelectSection": "Vänligen välj en sektion",
   "contactAddedSuccessfully": "Kontakten lades till framgångsrikt",
   "addToContacts": "Lägg till i dina kontakter",
@@ -832,5 +788,23 @@
   "customDuration": "Anpassad",
   "enterDurationMinutes": "Ange minuter",
   "enterValidDuration": "Ange en giltig varaktighet i minuter.",
-  "callWithName": "Ring {name}"
+  "callWithName": "Ring {name}",
+  "groupAddNew": "Lägg till ny grupp",
+  "groupName": "Gruppnamn",
+  "groupNameRequired": "Ange ett gruppnamn",
+  "groupDescription": "Beskrivning",
+  "groupAdd": "Lägg till",
+  "groupAddedSuccessfully": "Gruppen har lagts till",
+  "groupMemberAddedSuccessfully": "Medlemmen har lagts till",
+  "groupCallStarted": "Gruppsamtalet har startat",
+  "groupCallEnded": "Gruppsamtalet har avslutats",
+  "groupNoGroupsFound": "Inga grupper hittades",
+  "groupAddMember": "Lägg till medlem",
+  "groupSearchUsersHint": "Sök efter användare...",
+  "groupYou": "Du",
+  "groupUnknownOwner": "Okänd",
+  "groupOwner": "Ägare: {name}",
+  "groupMembersCount": "{count} medlemmar",
+  "groupStartCall": "Starta",
+  "groupEndCall": "Avsluta"
 }
