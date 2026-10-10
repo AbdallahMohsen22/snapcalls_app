@@ -47,8 +47,7 @@ class AddScheduleCallResponseModel {
   factory AddScheduleCallResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AddScheduleCallResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddScheduleCallResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$AddScheduleCallResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -96,6 +95,5 @@ class ScheduleCallUserModel {
   factory ScheduleCallUserModel.fromJson(Map<String, dynamic> json) =>
       _$ScheduleCallUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$ScheduleCallUserModelToJson(this);
+  Map<String, dynamic> toJson() => _$ScheduleCallUserModelToJson(this);
 }

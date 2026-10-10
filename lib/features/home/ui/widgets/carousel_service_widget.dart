@@ -39,11 +39,7 @@ class _CarouselServiceWidgetState extends State<CarouselServiceWidget> {
             final path = banners[index];
             return ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                path,
-                height: 80.h,
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset(path, height: 80.h, fit: BoxFit.cover),
             );
           },
         ),

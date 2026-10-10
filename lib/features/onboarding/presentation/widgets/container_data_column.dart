@@ -5,7 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:styled_text/styled_text.dart';
 
 class ContainerDataColumn extends StatelessWidget {
-  const ContainerDataColumn({required this.title, required this.nextBtn, required this.skipBtn, super.key,});
+  const ContainerDataColumn({
+    required this.title,
+    required this.nextBtn,
+    required this.skipBtn,
+    super.key,
+  });
   final String title;
   final VoidCallback nextBtn;
   final VoidCallback skipBtn;
@@ -15,8 +20,7 @@ class ContainerDataColumn extends StatelessWidget {
     return Column(
       children: [
         ConstrainedBox(
-          constraints:
-          BoxConstraints(maxWidth: context.queryWidth * 0.8),
+          constraints: BoxConstraints(maxWidth: context.queryWidth * 0.8),
           child: StyledText(
             text: title,
             style: CustomTextStyle.kTextStyleF25.copyWith(
@@ -55,18 +59,18 @@ Widget continueRow(BuildContext context, VoidCallback next, VoidCallback skip) {
         onTap: next,
         child: Container(
           padding: EdgeInsetsDirectional.symmetric(
-              horizontal: Dimensions.p16.w, vertical: Dimensions.p18.h),
+            horizontal: Dimensions.p16.w,
+            vertical: Dimensions.p18.h,
+          ),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.primaryWhite.withValues(alpha:0.9),
-                AppColors.primaryWhite.withValues(alpha:0.6),
+                AppColors.primaryWhite.withValues(alpha: 0.9),
+                AppColors.primaryWhite.withValues(alpha: 0.6),
               ],
             ),
             borderRadius: const BorderRadius.all(
-              Radius.circular(
-                Dimensions.p20,
-              ),
+              Radius.circular(Dimensions.p20),
             ),
           ),
           child: Center(

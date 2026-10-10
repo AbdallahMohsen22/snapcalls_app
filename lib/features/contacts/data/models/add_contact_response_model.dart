@@ -45,6 +45,5 @@ class AddContactResponseModel {
   factory AddContactResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AddContactResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddContactResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$AddContactResponseModelToJson(this);
 }

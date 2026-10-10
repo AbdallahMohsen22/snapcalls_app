@@ -16,10 +16,7 @@ class CategoryItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(8.r),
-        border: Border.all(
-          color: AppColors.cardBorder,
-          width: 1.w,
-        ),
+        border: Border.all(color: AppColors.cardBorder, width: 1.w),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

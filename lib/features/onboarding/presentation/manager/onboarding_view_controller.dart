@@ -1,41 +1,32 @@
 part of '../views/onboarding_view.dart';
 
-abstract class OnboardingViewController extends State<OnboardingView> {
+abstract class OnboardingViewController extends State<OnboardingView>
+    with SingleTickerProviderStateMixin {
+  /// Drives the hero illustration (waveform pulse, orbit drift, glow).
+  late final AnimationController _heroController;
 
   @override
   void initState() {
     super.initState();
-    currentIndex = 0;
-
-    // Add a listener after the first frame is rendered
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _indicatorController.addListener(() {
-        if (_indicatorController.page != null) {
-          setState(() {
-            currentIndex = _indicatorController.page!.round();
-          });
-        }
-      });
-    });
+    _heroController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    )..repeat();
   }
 
   @override
   void dispose() {
-    _indicatorController.dispose();
-    // _carouselController.close();
+    _heroController.dispose();
     super.dispose();
   }
 
-  final _onBoardingData = [
-    {
-      "img": AppImages.images.onboarding1.path,
-      "title": S.current.startYourJourney,
-    },
-  ];
+  void _goToLogin() {
+    Navigator.of(
+      context,
+    ).pushReplacementNamed(loginPageRoute, arguments: {"source": "onboarding"});
+  }
 
-  int currentIndex = 0;
-
-   final _indicatorController = PageController();
-
-
+  void _goToRegister() {
+    Navigator.of(context).pushNamed(registerPageRoute);
+  }
 }

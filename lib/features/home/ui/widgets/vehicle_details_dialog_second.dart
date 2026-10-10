@@ -1,5 +1,4 @@
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/helpers/spacing.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
 import 'package:flutter/material.dart';
@@ -11,9 +10,7 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
       backgroundColor: Colors.white,
       child: Padding(
         padding: EdgeInsets.all(24.w),
@@ -49,17 +46,23 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
               ),
               child: DropdownButton<String>(
                 value: null,
-                hint: Text('نوع الناقله', style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                ),),
+                hint: Text(
+                  'نوع الناقله',
+                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                    color: AppColors.greyColor,
+                  ),
+                ),
                 onChanged: (value) {},
                 items: const [],
                 underline: const SizedBox(),
                 isExpanded: true,
-                icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.greyColor),
+                icon: const Icon(
+                  Icons.keyboard_arrow_down,
+                  color: AppColors.greyColor,
+                ),
                 style: CustomTextStyle.kTextStyleF14.copyWith(
-              color: AppColors.greyColor,
-              ),
+                  color: AppColors.greyColor,
+                ),
                 borderRadius: BorderRadius.circular(8.r),
               ),
             ),
@@ -68,9 +71,9 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
             // Brand Dropdown
             Text(
               'ناقلة عادية',
-                style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                )
+              style: CustomTextStyle.kTextStyleF14.copyWith(
+                color: AppColors.greyColor,
+              ),
             ),
             hGap8,
             Container(
@@ -81,17 +84,23 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
               ),
               child: DropdownButton<String>(
                 value: null,
-                hint: Text('ناقلة عادية', style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                )),
+                hint: Text(
+                  'ناقلة عادية',
+                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                    color: AppColors.greyColor,
+                  ),
+                ),
                 onChanged: (value) {},
                 items: const [],
                 underline: const SizedBox(),
                 isExpanded: true,
-                icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.greyColor),
-                  style: CustomTextStyle.kTextStyleF14.copyWith(
-                    color: AppColors.greyColor,
-                  ),
+                icon: const Icon(
+                  Icons.keyboard_arrow_down,
+                  color: AppColors.greyColor,
+                ),
+                style: CustomTextStyle.kTextStyleF14.copyWith(
+                  color: AppColors.greyColor,
+                ),
                 borderRadius: BorderRadius.circular(8.r),
               ),
             ),
@@ -100,9 +109,9 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
             // Model Dropdown
             Text(
               'ناقلة هايدروليك',
-                style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                )
+              style: CustomTextStyle.kTextStyleF14.copyWith(
+                color: AppColors.greyColor,
+              ),
             ),
             hGap8,
             Container(
@@ -113,17 +122,23 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
               ),
               child: DropdownButton<String>(
                 value: null,
-                hint: Text('ناقلة هايدروليك', style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                )),
+                hint: Text(
+                  'ناقلة هايدروليك',
+                  style: CustomTextStyle.kTextStyleF14.copyWith(
+                    color: AppColors.greyColor,
+                  ),
+                ),
                 onChanged: (value) {},
                 items: const [],
                 underline: const SizedBox(),
                 isExpanded: true,
-                icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.greyColor),
-                  style: CustomTextStyle.kTextStyleF14.copyWith(
-                    color: AppColors.greyColor,
-                  ),
+                icon: const Icon(
+                  Icons.keyboard_arrow_down,
+                  color: AppColors.greyColor,
+                ),
+                style: CustomTextStyle.kTextStyleF14.copyWith(
+                  color: AppColors.greyColor,
+                ),
                 borderRadius: BorderRadius.circular(8.r),
               ),
             ),
@@ -135,10 +150,10 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                      'وجود عوائق تعيق سحب المركبة',
-                      style: CustomTextStyle.kTextStyleF14.copyWith(
-                        color: AppColors.greyColor,
-                      )
+                    'وجود عوائق تعيق سحب المركبة',
+                    style: CustomTextStyle.kTextStyleF14.copyWith(
+                      color: AppColors.greyColor,
+                    ),
                   ),
                 ),
                 Checkbox(
@@ -146,7 +161,6 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
                   onChanged: (val) {},
                   activeColor: AppColors.primaryColor,
                 ),
-
               ],
             ),
             hGap15,
@@ -154,10 +168,10 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
             // Conditional Field: نوع العائق (only shown if checkbox is checked)
             Text(
               'نوع العائق',
-                style: CustomTextStyle.kTextStyleF14.copyWith(
-                  color: AppColors.greyColor,
-                  fontWeight: FontWeight.w500
-                )
+              style: CustomTextStyle.kTextStyleF14.copyWith(
+                color: AppColors.greyColor,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             hGap8,
             TextField(
@@ -167,7 +181,10 @@ class VehicleDetailsDialogSecond extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8.r),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: const BorderSide(color: AppColors.primaryColor, width: 2),
+                  borderSide: const BorderSide(
+                    color: AppColors.primaryColor,
+                    width: 2,
+                  ),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
               ),

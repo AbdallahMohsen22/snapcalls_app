@@ -10,8 +10,10 @@ class AddScheduleCallRequestBody {
   @JsonKey(name: 'call_date_time')
   final String callDateTime;
 
-  @JsonKey(name: 'duration_minutes')
-  final int durationMinutes;
+  /// Null for an open-ended call (no time limit); the key is then omitted
+  /// from the request entirely.
+  @JsonKey(name: 'duration_minutes', includeIfNull: false)
+  final int? durationMinutes;
 
   final String type;
   final String reason;
@@ -19,7 +21,7 @@ class AddScheduleCallRequestBody {
   const AddScheduleCallRequestBody({
     required this.receiverId,
     required this.callDateTime,
-    required this.durationMinutes,
+    this.durationMinutes,
     required this.type,
     required this.reason,
   });
@@ -27,6 +29,5 @@ class AddScheduleCallRequestBody {
   factory AddScheduleCallRequestBody.fromJson(Map<String, dynamic> json) =>
       _$AddScheduleCallRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddScheduleCallRequestBodyToJson(this);
+  Map<String, dynamic> toJson() => _$AddScheduleCallRequestBodyToJson(this);
 }

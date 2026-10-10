@@ -21,9 +21,8 @@ class ScheduledState with _$ScheduledState {
   const factory ScheduledState.addScheduleSuccess({
     required AddScheduleCallResponseModel response,
   }) = _AddScheduleSuccess;
-  const factory ScheduledState.addScheduleError({
-    required String message,
-  }) = _AddScheduleError;
+  const factory ScheduledState.addScheduleError({required String message}) =
+      _AddScheduleError;
 
   // States for scheduled call actions
   const factory ScheduledState.acceptCallLoading() = _AcceptCallLoading;

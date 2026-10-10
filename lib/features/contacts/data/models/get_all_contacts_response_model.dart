@@ -56,8 +56,7 @@ class GetAllContactsResponseModel {
   factory GetAllContactsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetAllContactsResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$GetAllContactsResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAllContactsResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -102,8 +101,7 @@ class ContactModel {
   factory ContactModel.fromJson(Map<String, dynamic> json) =>
       _$ContactModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$ContactModelToJson(this);
+  Map<String, dynamic> toJson() => _$ContactModelToJson(this);
 }
 
 @JsonSerializable()
@@ -121,6 +119,5 @@ class PaginationLinkModel {
   factory PaginationLinkModel.fromJson(Map<String, dynamic> json) =>
       _$PaginationLinkModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$PaginationLinkModelToJson(this);
+  Map<String, dynamic> toJson() => _$PaginationLinkModelToJson(this);
 }

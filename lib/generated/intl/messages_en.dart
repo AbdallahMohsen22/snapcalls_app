@@ -317,6 +317,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusPending": MessageLookupByLibrary.simpleMessage("Pending"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Call Type"),
+    "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("Video call"),
+    "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("Voice call"),
     "callWithName": m4,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Caller"),
     "calls": MessageLookupByLibrary.simpleMessage("Calls"),
@@ -343,6 +345,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_language": MessageLookupByLibrary.simpleMessage("Change Language"),
     "changedMyMind": MessageLookupByLibrary.simpleMessage("Changed my mind"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+    "chatQuickReplies": MessageLookupByLibrary.simpleMessage("Quick replies"),
+    "chatQuickReplyBusy": MessageLookupByLibrary.simpleMessage(
+      "I\'m busy right now.",
+    ),
+    "chatQuickReplyCallSoon": MessageLookupByLibrary.simpleMessage(
+      "I\'ll call you shortly.",
+    ),
+    "chatQuickReplySchedule": MessageLookupByLibrary.simpleMessage(
+      "Let\'s schedule a time.",
+    ),
     "chats": MessageLookupByLibrary.simpleMessage("Chats"),
     "checkOutThisAd": MessageLookupByLibrary.simpleMessage("Check out this ad"),
     "checkPrivacy": MessageLookupByLibrary.simpleMessage(
@@ -437,6 +449,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cvv_code": MessageLookupByLibrary.simpleMessage("CVV Code"),
     "data_review": MessageLookupByLibrary.simpleMessage("Data Review"),
     "date": MessageLookupByLibrary.simpleMessage("Date"),
+    "dateToday": MessageLookupByLibrary.simpleMessage("Today"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("Tomorrow"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("Yesterday"),
     "days": MessageLookupByLibrary.simpleMessage("Days"),
     "defaultUserName": MessageLookupByLibrary.simpleMessage("User"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
@@ -694,7 +709,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "High-Speed Internet",
     ),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
+    "homeChooseContact": MessageLookupByLibrary.simpleMessage(
+      "Choose who to schedule with",
+    ),
+    "homeContacts": MessageLookupByLibrary.simpleMessage("Contacts"),
+    "homeLoadMore": MessageLookupByLibrary.simpleMessage("Load more"),
+    "homeNoContactsYet": MessageLookupByLibrary.simpleMessage(
+      "No contacts yet",
+    ),
     "homeOffice": MessageLookupByLibrary.simpleMessage("Home Office"),
+    "homeShowLess": MessageLookupByLibrary.simpleMessage("Show less"),
     "homeTheater": MessageLookupByLibrary.simpleMessage("Home Theater"),
     "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
       "How was your experience with us?",
@@ -801,6 +825,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "oldPassword": MessageLookupByLibrary.simpleMessage("Old Password"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("On-Site Service"),
+    "onboardingHeadline": MessageLookupByLibrary.simpleMessage(
+      "Every call with a purpose,\nevery minute with value.",
+    ),
+    "onboardingSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Set the reason and length of your call, then start talking with clarity.",
+    ),
     "openEndedCall": MessageLookupByLibrary.simpleMessage("Open"),
     "order_accepted": MessageLookupByLibrary.simpleMessage(
       "The order delivery has been accepted",
@@ -947,6 +977,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Private chat",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "profileMessage": MessageLookupByLibrary.simpleMessage("Message"),
+    "profileRecentCalls": MessageLookupByLibrary.simpleMessage("Recent calls"),
     "propertyDescription": MessageLookupByLibrary.simpleMessage(
       "Property Description",
     ),
@@ -1024,13 +1056,59 @@ class MessageLookup extends MessageLookupByLibrary {
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "scheduleAgain": MessageLookupByLibrary.simpleMessage("Schedule again"),
     "scheduleCall": MessageLookupByLibrary.simpleMessage("Schedule Call"),
+    "scheduleCallType": MessageLookupByLibrary.simpleMessage("Call type"),
+    "scheduleConfirmDuration": MessageLookupByLibrary.simpleMessage(
+      "Confirm duration",
+    ),
+    "scheduleConfirmReason": MessageLookupByLibrary.simpleMessage(
+      "Confirm reason",
+    ),
+    "scheduleCustomDurationSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Set the call length in minutes",
+    ),
+    "scheduleCustomDurationTitle": MessageLookupByLibrary.simpleMessage(
+      "Custom duration",
+    ),
+    "scheduleDateTime": MessageLookupByLibrary.simpleMessage("Date & time"),
+    "scheduleDetails": MessageLookupByLibrary.simpleMessage("Details"),
+    "scheduleMinutes": MessageLookupByLibrary.simpleMessage("minutes"),
+    "scheduleNewCall": MessageLookupByLibrary.simpleMessage(
+      "New scheduled call",
+    ),
+    "scheduleOpenDuration": MessageLookupByLibrary.simpleMessage(
+      "Open duration",
+    ),
+    "scheduleOpenDurationHint": MessageLookupByLibrary.simpleMessage(
+      "No time limit — talk as long as you need",
+    ),
+    "schedulePickDate": MessageLookupByLibrary.simpleMessage("Pick a date"),
+    "schedulePickTime": MessageLookupByLibrary.simpleMessage("Pick a time"),
+    "scheduleReasonHint": MessageLookupByLibrary.simpleMessage(
+      "Write the reason for the call",
+    ),
+    "scheduleReasonShownBeforeAnswer": MessageLookupByLibrary.simpleMessage(
+      "The reason is shown to the other person before they answer",
+    ),
+    "scheduleSaveReason": MessageLookupByLibrary.simpleMessage("Save reason"),
     "scheduleShort": MessageLookupByLibrary.simpleMessage("Schedule"),
+    "scheduleTimeInPast": MessageLookupByLibrary.simpleMessage(
+      "Please choose a time in the future",
+    ),
+    "scheduleVoice": MessageLookupByLibrary.simpleMessage("Voice"),
+    "scheduleWriteAnotherReason": MessageLookupByLibrary.simpleMessage(
+      "Write another reason",
+    ),
+    "scheduleWriteReasonTitle": MessageLookupByLibrary.simpleMessage(
+      "Write the call reason",
+    ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("Schedule Order"),
     "scheduledCalls": MessageLookupByLibrary.simpleMessage("Scheduled Calls"),
     "scheduling": MessageLookupByLibrary.simpleMessage("Scheduling"),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("Scroll for more"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
-    "searchFor": MessageLookupByLibrary.simpleMessage("Search for..."),
+    "searchFor": MessageLookupByLibrary.simpleMessage(
+      "Search for name or number",
+    ),
     "searchNow": MessageLookupByLibrary.simpleMessage("Search now"),
     "searchUsersHint": MessageLookupByLibrary.simpleMessage(
       "Search by name or phone...",

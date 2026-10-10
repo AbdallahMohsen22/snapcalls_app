@@ -5,11 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DataContainer extends StatelessWidget {
-
-  const DataContainer({
-
-    required this.dataWidget, super.key,
-  });
+  const DataContainer({required this.dataWidget, super.key});
   final Widget dataWidget;
 
   @override
@@ -23,15 +19,17 @@ class DataContainer extends StatelessWidget {
           child: Container(
             // height: context.queryHeight / 2.5,
             padding: EdgeInsetsDirectional.symmetric(
-                horizontal: Dimensions.p16.w, vertical: Dimensions.p25.h),
+              horizontal: Dimensions.p16.w,
+              vertical: Dimensions.p25.h,
+            ),
             decoration: BoxDecoration(
-              color: AppColors.primaryWhite.withValues(alpha:0.04),
+              color: AppColors.primaryWhite.withValues(alpha: 0.04),
               borderRadius: BorderRadius.circular(Dimensions.r30),
               gradient: LinearGradient(
                 colors: [
                   AppColors.primaryWhite,
-                  AppColors.primaryWhite.withValues(alpha:0),
-                  AppColors.primaryWhite.withValues(alpha:0.7),
+                  AppColors.primaryWhite.withValues(alpha: 0),
+                  AppColors.primaryWhite.withValues(alpha: 0.7),
                 ],
               ),
               backgroundBlendMode: BlendMode.overlay,
@@ -43,4 +41,3 @@ class DataContainer extends StatelessWidget {
     );
   }
 }
-

@@ -319,6 +319,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusPending": MessageLookupByLibrary.simpleMessage("Väntande"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("Avvisad"),
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Samtalstyp"),
+    "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("Videosamtal"),
+    "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("Röstsamtal"),
     "callWithName": m4,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Uppringare"),
     "calls": MessageLookupByLibrary.simpleMessage("Samtal"),
@@ -345,6 +347,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_language": MessageLookupByLibrary.simpleMessage("Ändra språk"),
     "changedMyMind": MessageLookupByLibrary.simpleMessage("Jag ångrade mig"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+    "chatQuickReplies": MessageLookupByLibrary.simpleMessage("Snabbsvar"),
+    "chatQuickReplyBusy": MessageLookupByLibrary.simpleMessage(
+      "Jag är upptagen just nu.",
+    ),
+    "chatQuickReplyCallSoon": MessageLookupByLibrary.simpleMessage(
+      "Jag ringer dig snart.",
+    ),
+    "chatQuickReplySchedule": MessageLookupByLibrary.simpleMessage(
+      "Låt oss boka en tid.",
+    ),
     "chats": MessageLookupByLibrary.simpleMessage("Chattar"),
     "checkOutThisAd": MessageLookupByLibrary.simpleMessage(
       "Kolla in denna annons",
@@ -435,6 +447,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cvv_code": MessageLookupByLibrary.simpleMessage("CVV-kod"),
     "data_review": MessageLookupByLibrary.simpleMessage("Dataöversyn"),
     "date": MessageLookupByLibrary.simpleMessage("Datum"),
+    "dateToday": MessageLookupByLibrary.simpleMessage("Idag"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("Imorgon"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("Igår"),
     "defaultUserName": MessageLookupByLibrary.simpleMessage("Användare"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Ta bort konto"),
     "deleteAd": MessageLookupByLibrary.simpleMessage("Ta bort annons"),
@@ -685,7 +700,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Höghastighetsinternet",
     ),
     "home": MessageLookupByLibrary.simpleMessage("Hem"),
+    "homeChooseContact": MessageLookupByLibrary.simpleMessage(
+      "Välj vem du vill boka med",
+    ),
+    "homeContacts": MessageLookupByLibrary.simpleMessage("Kontakter"),
+    "homeLoadMore": MessageLookupByLibrary.simpleMessage("Läs in fler"),
+    "homeNoContactsYet": MessageLookupByLibrary.simpleMessage(
+      "Inga kontakter ännu",
+    ),
     "homeOffice": MessageLookupByLibrary.simpleMessage("Hemkontor"),
+    "homeShowLess": MessageLookupByLibrary.simpleMessage("Visa mindre"),
     "homeTheater": MessageLookupByLibrary.simpleMessage("Hemma bio"),
     "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
       "Hur var din upplevelse med oss?",
@@ -796,6 +820,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "oldPassword": MessageLookupByLibrary.simpleMessage("Gammalt lösenord"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("På plats-tjänst"),
+    "onboardingHeadline": MessageLookupByLibrary.simpleMessage(
+      "Varje samtal med ett syfte,\nvarje minut med värde.",
+    ),
+    "onboardingSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Ange samtalets anledning och längd och börja prata tydligt.",
+    ),
     "openEndedCall": MessageLookupByLibrary.simpleMessage("Öppet"),
     "order_accepted": MessageLookupByLibrary.simpleMessage(
       "Orderleveransen har accepterats",
@@ -944,6 +974,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Privat chatt",
     ),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
+    "profileMessage": MessageLookupByLibrary.simpleMessage("Meddelande"),
+    "profileRecentCalls": MessageLookupByLibrary.simpleMessage(
+      "Senaste samtal",
+    ),
     "propertyDescription": MessageLookupByLibrary.simpleMessage(
       "Fastighetsbeskrivning",
     ),
@@ -1031,7 +1065,51 @@ class MessageLookup extends MessageLookupByLibrary {
     "save": MessageLookupByLibrary.simpleMessage("Spara"),
     "scheduleAgain": MessageLookupByLibrary.simpleMessage("Schemalägg igen"),
     "scheduleCall": MessageLookupByLibrary.simpleMessage("Schemalägg samtal"),
+    "scheduleCallType": MessageLookupByLibrary.simpleMessage("Samtalstyp"),
+    "scheduleConfirmDuration": MessageLookupByLibrary.simpleMessage(
+      "Bekräfta längd",
+    ),
+    "scheduleConfirmReason": MessageLookupByLibrary.simpleMessage(
+      "Bekräfta anledning",
+    ),
+    "scheduleCustomDurationSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Ange samtalets längd i minuter",
+    ),
+    "scheduleCustomDurationTitle": MessageLookupByLibrary.simpleMessage(
+      "Anpassad längd",
+    ),
+    "scheduleDateTime": MessageLookupByLibrary.simpleMessage("Datum och tid"),
+    "scheduleDetails": MessageLookupByLibrary.simpleMessage("Detaljer"),
+    "scheduleMinutes": MessageLookupByLibrary.simpleMessage("minuter"),
+    "scheduleNewCall": MessageLookupByLibrary.simpleMessage(
+      "Nytt schemalagt samtal",
+    ),
+    "scheduleOpenDuration": MessageLookupByLibrary.simpleMessage("Öppen längd"),
+    "scheduleOpenDurationHint": MessageLookupByLibrary.simpleMessage(
+      "Ingen tidsgräns – prata så länge du behöver",
+    ),
+    "schedulePickDate": MessageLookupByLibrary.simpleMessage("Välj datum"),
+    "schedulePickTime": MessageLookupByLibrary.simpleMessage("Välj tid"),
+    "scheduleReasonHint": MessageLookupByLibrary.simpleMessage(
+      "Skriv anledningen till samtalet",
+    ),
+    "scheduleReasonShownBeforeAnswer": MessageLookupByLibrary.simpleMessage(
+      "Anledningen visas för personen innan de svarar",
+    ),
+    "scheduleSaveReason": MessageLookupByLibrary.simpleMessage(
+      "Spara anledning",
+    ),
     "scheduleShort": MessageLookupByLibrary.simpleMessage("Schemalägg"),
+    "scheduleTimeInPast": MessageLookupByLibrary.simpleMessage(
+      "Välj en tidpunkt i framtiden",
+    ),
+    "scheduleVoice": MessageLookupByLibrary.simpleMessage("Röst"),
+    "scheduleWriteAnotherReason": MessageLookupByLibrary.simpleMessage(
+      "Skriv en annan anledning",
+    ),
+    "scheduleWriteReasonTitle": MessageLookupByLibrary.simpleMessage(
+      "Skriv anledningen till samtalet",
+    ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("Schemalägg order"),
     "scheduledCalls": MessageLookupByLibrary.simpleMessage(
       "Schemalagda samtal",
@@ -1039,7 +1117,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "scheduling": MessageLookupByLibrary.simpleMessage("Schemaläggning"),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("Scrolla för mer"),
     "search": MessageLookupByLibrary.simpleMessage("Sök"),
-    "searchFor": MessageLookupByLibrary.simpleMessage("Sök efter..."),
+    "searchFor": MessageLookupByLibrary.simpleMessage(
+      "Sök efter namn eller telefon",
+    ),
     "searchNow": MessageLookupByLibrary.simpleMessage("Sök nu"),
     "searchUsersHint": MessageLookupByLibrary.simpleMessage(
       "Sök efter namn eller telefon...",

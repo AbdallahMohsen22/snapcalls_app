@@ -26,28 +26,23 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
   //   title: context.tr.personal_details,
   //   onTap: () {},
   // ), // Personal Data
-
-
   SettingOption(
     title: context.tr.account_settings,
     icon: Icons.person_outline_rounded,
     onTap: () => context.pushNamed(updateProfilePageRoute),
   ), // Account Settings
 
-
-  SettingOption(
+  /*SettingOption(
     title: context.tr.packages,
     icon: Icons.card_giftcard_rounded,
     onTap: () => context.pushNamed(packagesPageRoute),
-  ), // Packages
-
-
+  ),*/
+  // Packages
   SettingOption(
     title: context.tr.privacy_policy, // Privacy Policy
     icon: Icons.privacy_tip_outlined,
     onTap: () => context.pushNamed(privacyPolicyPageRoute),
   ),
-
 
   SettingOption(
     title: context.tr.terms_and_conditions,
@@ -55,13 +50,11 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     onTap: () => context.pushNamed(termsConditionsPageRoute),
   ), // Terms of Use
 
-
   SettingOption(
     title: context.tr.about_app, // About App
     icon: Icons.info_outline_rounded,
     onTap: () => context.pushNamed(aboutAppPageRoute),
   ),
-
 
   SettingOption(
     title: context
@@ -71,17 +64,13 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
     onTap: () => context.pushNamed(technicalSupportPageRoute),
   ),
 
-
   SettingOption(
     title: context.tr.notifications,
     icon: Icons.notifications_none_rounded,
     onTap: () => context.pushNamed(notificationsPageRoute),
   ), // Notifications
 
-
   // SettingOption(title: "التحديثات", onTap: () {}), // Updates
-
-
   SettingOption(
     title: context.tr.change_language,
     icon: Icons.language_rounded,
@@ -92,7 +81,6 @@ List<SettingOption> getSettingsOptions(BuildContext context) => [
       );
     },
   ),
-
 
   SettingOption(
     title: context.tr.logout, // Logout

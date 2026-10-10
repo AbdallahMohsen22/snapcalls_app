@@ -7,12 +7,7 @@ part 'users_state.freezed.dart';
 class UsersState with _$UsersState {
   const factory UsersState.initial() = Initial;
   const factory UsersState.loading() = Loading;
-  const factory UsersState.loaded({
-    required List<AllUsersModel> users,
-  }) = Loaded;
-  const factory UsersState.error({
-    required String message,
-  }) = Error;
+  const factory UsersState.loaded({required List<AllUsersModel> users}) =
+      Loaded;
+  const factory UsersState.error({required String message}) = Error;
 }
-
-

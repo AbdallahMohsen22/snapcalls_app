@@ -311,6 +311,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusPending": MessageLookupByLibrary.simpleMessage("قيد الانتظار"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("مرفوضة"),
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("نوع المكالمة"),
+    "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("مكالمة فيديو"),
+    "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("مكالمة صوتية"),
     "callWithName": m4,
     "callerLabel": MessageLookupByLibrary.simpleMessage("المتصل"),
     "calls": MessageLookupByLibrary.simpleMessage("المكالمات"),
@@ -338,6 +340,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "change_language": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "changedMyMind": MessageLookupByLibrary.simpleMessage("غيرت رأيي"),
     "chat": MessageLookupByLibrary.simpleMessage("محادثة"),
+    "chatQuickReplies": MessageLookupByLibrary.simpleMessage("ردود سريعة"),
+    "chatQuickReplyBusy": MessageLookupByLibrary.simpleMessage("مشغول الآن."),
+    "chatQuickReplyCallSoon": MessageLookupByLibrary.simpleMessage(
+      "اتصل بعد قليل.",
+    ),
+    "chatQuickReplySchedule": MessageLookupByLibrary.simpleMessage(
+      "خلّينا نحدد موعد.",
+    ),
     "chats": MessageLookupByLibrary.simpleMessage("المحادثات"),
     "checkOutThisAd": MessageLookupByLibrary.simpleMessage(
       "اطلع على هذا الإعلان",
@@ -428,6 +438,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cvv_code": MessageLookupByLibrary.simpleMessage("رمز CVV"),
     "data_review": MessageLookupByLibrary.simpleMessage("مراجعة البيانات"),
     "date": MessageLookupByLibrary.simpleMessage("التاريخ"),
+    "dateToday": MessageLookupByLibrary.simpleMessage("اليوم"),
+    "dateTomorrow": MessageLookupByLibrary.simpleMessage("غدًا"),
+    "dateYesterday": MessageLookupByLibrary.simpleMessage("أمس"),
     "days": MessageLookupByLibrary.simpleMessage("أيام"),
     "defaultUserName": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
@@ -681,7 +694,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "إنترنت عالي السرعة",
     ),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+    "homeChooseContact": MessageLookupByLibrary.simpleMessage(
+      "اختر الشخص لجدولة المكالمة",
+    ),
+    "homeContacts": MessageLookupByLibrary.simpleMessage("جهات الاتصال"),
+    "homeLoadMore": MessageLookupByLibrary.simpleMessage("تحميل المزيد"),
+    "homeNoContactsYet": MessageLookupByLibrary.simpleMessage(
+      "لا توجد جهات اتصال بعد",
+    ),
     "homeOffice": MessageLookupByLibrary.simpleMessage("مكتب منزلي"),
+    "homeShowLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "homeTheater": MessageLookupByLibrary.simpleMessage("سينما منزلية"),
     "how_was_your_experience_with_us": MessageLookupByLibrary.simpleMessage(
       "كيف كانت تجربتكم معنا؟",
@@ -790,6 +812,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "officeName": MessageLookupByLibrary.simpleMessage("اسم الشركة العقارية"),
     "oldPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
     "on_site_service": MessageLookupByLibrary.simpleMessage("خدمات في موقعك"),
+    "onboardingHeadline": MessageLookupByLibrary.simpleMessage(
+      "كل مكالمة بهدف،\nوكل دقيقة بقيمة.",
+    ),
+    "onboardingSubtitle": MessageLookupByLibrary.simpleMessage(
+      "حدّد سبب الاتصال ومدته، وابدأ حديثك بوضوح.",
+    ),
     "openEndedCall": MessageLookupByLibrary.simpleMessage("مفتوحة"),
     "order_accepted": MessageLookupByLibrary.simpleMessage(
       "تم قبول توصيل الطلب",
@@ -928,6 +956,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "privateChatDescription": MessageLookupByLibrary.simpleMessage("شات خاص"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "profileMessage": MessageLookupByLibrary.simpleMessage("رسالة"),
+    "profileRecentCalls": MessageLookupByLibrary.simpleMessage("آخر المكالمات"),
     "propertyDescription": MessageLookupByLibrary.simpleMessage("وصف العقار"),
     "propertyDescriptionMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "يجب إضافة وصف العقار",
@@ -1003,7 +1033,49 @@ class MessageLookup extends MessageLookupByLibrary {
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "scheduleAgain": MessageLookupByLibrary.simpleMessage("جدولة مرة أخرى"),
     "scheduleCall": MessageLookupByLibrary.simpleMessage("جدولة مكالمة"),
+    "scheduleCallType": MessageLookupByLibrary.simpleMessage("نوع الاتصال"),
+    "scheduleConfirmDuration": MessageLookupByLibrary.simpleMessage(
+      "تأكيد المدة",
+    ),
+    "scheduleConfirmReason": MessageLookupByLibrary.simpleMessage(
+      "تأكيد السبب",
+    ),
+    "scheduleCustomDurationSubtitle": MessageLookupByLibrary.simpleMessage(
+      "حدد مدة المكالمة بالدقائق",
+    ),
+    "scheduleCustomDurationTitle": MessageLookupByLibrary.simpleMessage(
+      "مدة مخصصة",
+    ),
+    "scheduleDateTime": MessageLookupByLibrary.simpleMessage("موعد المكالمة"),
+    "scheduleDetails": MessageLookupByLibrary.simpleMessage("التفاصيل"),
+    "scheduleMinutes": MessageLookupByLibrary.simpleMessage("دقائق"),
+    "scheduleNewCall": MessageLookupByLibrary.simpleMessage(
+      "جدولة مكالمة جديدة",
+    ),
+    "scheduleOpenDuration": MessageLookupByLibrary.simpleMessage("مدة مفتوحة"),
+    "scheduleOpenDurationHint": MessageLookupByLibrary.simpleMessage(
+      "بدون حد زمني — تحدّث قدر ما تحتاج",
+    ),
+    "schedulePickDate": MessageLookupByLibrary.simpleMessage("اختر التاريخ"),
+    "schedulePickTime": MessageLookupByLibrary.simpleMessage("اختر الوقت"),
+    "scheduleReasonHint": MessageLookupByLibrary.simpleMessage(
+      "اكتب سبب الاتصال",
+    ),
+    "scheduleReasonShownBeforeAnswer": MessageLookupByLibrary.simpleMessage(
+      "يظهر السبب للشخص قبل الرد",
+    ),
+    "scheduleSaveReason": MessageLookupByLibrary.simpleMessage("حفظ السبب"),
     "scheduleShort": MessageLookupByLibrary.simpleMessage("جدولة"),
+    "scheduleTimeInPast": MessageLookupByLibrary.simpleMessage(
+      "يرجى اختيار موعد في المستقبل",
+    ),
+    "scheduleVoice": MessageLookupByLibrary.simpleMessage("صوتي"),
+    "scheduleWriteAnotherReason": MessageLookupByLibrary.simpleMessage(
+      "اكتب سببًا آخر",
+    ),
+    "scheduleWriteReasonTitle": MessageLookupByLibrary.simpleMessage(
+      "اكتب سبب الاتصال",
+    ),
     "schedule_order": MessageLookupByLibrary.simpleMessage("جدولة الطلب"),
     "scheduledCalls": MessageLookupByLibrary.simpleMessage(
       "المكالمات المجدولة",
@@ -1011,7 +1083,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
     "search": MessageLookupByLibrary.simpleMessage("بحث"),
-    "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن..."),
+    "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن اسم أو رقم"),
     "searchNow": MessageLookupByLibrary.simpleMessage("ابحث الآن"),
     "searchUsersHint": MessageLookupByLibrary.simpleMessage(
       "ابحث عن مستخدم بالاسم أو الهاتف...",

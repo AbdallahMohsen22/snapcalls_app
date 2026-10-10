@@ -7,13 +7,12 @@ class UpdateScheduledCallDurationRequestBody {
   @JsonKey(name: 'duration_minutes')
   final int durationMinutes;
 
-  UpdateScheduledCallDurationRequestBody({
-    required this.durationMinutes,
-  });
+  UpdateScheduledCallDurationRequestBody({required this.durationMinutes});
 
-  factory UpdateScheduledCallDurationRequestBody.fromJson(Map<String, dynamic> json) =>
-      _$UpdateScheduledCallDurationRequestBodyFromJson(json);
+  factory UpdateScheduledCallDurationRequestBody.fromJson(
+    Map<String, dynamic> json,
+  ) => _$UpdateScheduledCallDurationRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() => _$UpdateScheduledCallDurationRequestBodyToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$UpdateScheduledCallDurationRequestBodyToJson(this);
 }
-

@@ -8,9 +8,11 @@ import 'package:image_picker/image_picker.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
-import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart' as categories;
+import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_state.dart'
+    as categories;
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
-import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart' as contacts_state;
+import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
+    as contacts_state;
 import 'package:snapcalls_app/generated/assets.dart';
 import 'package:toastification/toastification.dart';
 
@@ -18,7 +20,8 @@ class AddContactWithImageDialog extends StatefulWidget {
   const AddContactWithImageDialog({super.key});
 
   @override
-  State<AddContactWithImageDialog> createState() => _AddContactWithImageDialogState();
+  State<AddContactWithImageDialog> createState() =>
+      _AddContactWithImageDialogState();
 }
 
 class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
@@ -107,7 +110,11 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
 
           return AppDialog(
             title: context.tr.addToContacts,
-            icon: Icon(Icons.person_add_alt_1, color: AppColors.primaryColor, size: 20.r),
+            icon: Icon(
+              Icons.person_add_alt_1,
+              color: AppColors.primaryColor,
+              size: 20.r,
+            ),
             actions: AppDialogActions(
               confirmLabel: context.tr.save,
               onConfirm: isLoading ? null : _saveContact,
@@ -135,11 +142,18 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                             borderRadius: BorderRadius.circular(Dimensions.r20),
                             border: Border.all(color: AppColors.cardBorder),
                             image: _selectedImage != null
-                                ? DecorationImage(image: FileImage(_selectedImage!), fit: BoxFit.cover)
+                                ? DecorationImage(
+                                    image: FileImage(_selectedImage!),
+                                    fit: BoxFit.cover,
+                                  )
                                 : null,
                           ),
                           child: _selectedImage == null
-                              ? Icon(Icons.add_a_photo_outlined, size: 32.r, color: AppColors.textMuted)
+                              ? Icon(
+                                  Icons.add_a_photo_outlined,
+                                  size: 32.r,
+                                  color: AppColors.textMuted,
+                                )
                               : null,
                         ),
                       ),
@@ -149,35 +163,60 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
 
                   AppFieldLabel(context.tr.section),
                   SizedBox(height: 8.h),
-                  BlocBuilder<ContactCategoriesCubit, categories.ContactCategoriesState>(
+                  BlocBuilder<
+                    ContactCategoriesCubit,
+                    categories.ContactCategoriesState
+                  >(
                     builder: (context, state) {
                       return state.maybeWhen(
                         loaded: (categoriesList) {
                           return DropdownButtonFormField<String>(
                             initialValue: _selectedCategoryId,
-                            hint: Text(context.tr.chooseSection, style: CustomTextStyle.kFormFieldTextStyle),
+                            hint: Text(
+                              context.tr.chooseSection,
+                              style: CustomTextStyle.kFormFieldTextStyle,
+                            ),
                             style: CustomTextStyle.k400RegularF14,
                             decoration: InputDecoration(
                               filled: true,
-                              fillColor: AppColors.primaryWhite,
-                              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                              //fillColor: AppColors.primaryWhite,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 16.w,
+                                vertical: 12.h,
+                              ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(Dimensions.r12),
-                                borderSide: BorderSide(color: AppColors.borderStrong),
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.r12,
+                                ),
+                                borderSide: const BorderSide(
+                                  color: AppColors.borderStrong,
+                                ),
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(Dimensions.r12),
-                                borderSide: BorderSide(color: AppColors.borderStrong),
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.r12,
+                                ),
+                                borderSide: BorderSide(
+                                  color: AppColors.borderStrong,
+                                ),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(Dimensions.r12),
-                                borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.5),
+                                borderRadius: BorderRadius.circular(
+                                  Dimensions.r12,
+                                ),
+                                borderSide: const BorderSide(
+                                  color: AppColors.primaryColor,
+                                  width: 1.5,
+                                ),
                               ),
                             ),
                             items: categoriesList.map((category) {
                               return DropdownMenuItem<String>(
                                 value: category.id.toString(),
-                                child: Text(category.name ?? "", style: CustomTextStyle.k400RegularF14),
+                                child: Text(
+                                  category.name ?? "",
+                                  style: CustomTextStyle.k400RegularF14,
+                                ),
                               );
                             }).toList(),
                             onChanged: (value) {
@@ -185,16 +224,22 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                                 _selectedCategoryId = value;
                               });
                             },
-                            validator: (value) => value == null ? context.tr.pleaseSelectSection : null,
+                            validator: (value) => value == null
+                                ? context.tr.pleaseSelectSection
+                                : null,
                           );
                         },
                         loading: () => Padding(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                          child: const Center(
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
                         ),
                         orElse: () => Text(
                           context.tr.failedToLoadSections,
-                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.errorColor),
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            color: AppColors.errorColor,
+                          ),
                         ),
                       );
                     },
@@ -206,7 +251,9 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                   CustomFormField(
                     controller: _firstNameController,
                     hintText: context.tr.firstName,
-                    validator: (value) => value == null || value.isEmpty ? context.tr.firstName : null,
+                    validator: (value) => value == null || value.isEmpty
+                        ? context.tr.firstName
+                        : null,
                   ),
 
                   SizedBox(height: 16.h),
@@ -215,7 +262,9 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                   CustomFormField(
                     controller: _lastNameController,
                     hintText: context.tr.lastName,
-                    validator: (value) => value == null || value.isEmpty ? context.tr.lastName : null,
+                    validator: (value) => value == null || value.isEmpty
+                        ? context.tr.lastName
+                        : null,
                   ),
 
                   SizedBox(height: 16.h),
@@ -230,8 +279,9 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
                     controller: _emailController,
                     hintText: "example@mail.com",
                     keyboardType: TextInputType.emailAddress,
-                    validator: (value) =>
-                        value == null || value.isEmpty ? context.tr.pleaseEnterYourEmail : null,
+                    validator: (value) => value == null || value.isEmpty
+                        ? context.tr.pleaseEnterYourEmail
+                        : null,
                   ),
 
                   SizedBox(height: 16.h),
@@ -258,11 +308,7 @@ class _AddContactWithImageDialogState extends State<AddContactWithImageDialog> {
       keyboardType: TextInputType.number,
       postIcon: Padding(
         padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w),
-        child: SvgPicture.asset(
-          Assets.svgsPhone,
-          height: 20.h,
-          width: 20.w,
-        ),
+        child: SvgPicture.asset(Assets.svgsPhone, height: 20.h, width: 20.w),
       ),
       preIcon: CountryCodePicker(
         initialSelection: 'SA',

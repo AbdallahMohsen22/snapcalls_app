@@ -1,201 +1,121 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
-import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
+import 'package:snapcalls_app/cubits/contact_categories_cubit/contact_categories_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_cubit.dart';
 import 'package:snapcalls_app/cubits/contacts_cubit/contacts_state.dart'
     as contacts_state;
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/cubits/users_cubit/users_cubit.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
-import 'package:snapcalls_app/generated/assets.dart';
+import 'package:snapcalls_app/features/contacts/utils/registered_user_matcher.dart';
+import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
+import 'package:snapcalls_app/features/home/ui/dialogs/add_contact_with_image_dialog.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
+import 'package:toastification/toastification.dart';
 
+/// Home "Contacts" card: rows with avatar, name and direct voice / video call
+/// buttons. Shows the first few contacts (optionally filtered by
+/// [categoryId]) and expands to the full, paginated list.
 class ContactsSection extends StatefulWidget {
-  const ContactsSection({super.key});
+  const ContactsSection({super.key, this.categoryId});
+
+  /// Only show contacts in this category; null shows all.
+  final int? categoryId;
 
   @override
   State<ContactsSection> createState() => _ContactsSectionState();
 }
 
 class _ContactsSectionState extends State<ContactsSection> {
-  final ScrollController _scrollController = ScrollController();
+  static const _collapsedCount = 3;
+
+  bool _expanded = false;
 
   @override
   void initState() {
     super.initState();
     context.read<ContactsCubit>().getAllContacts();
-    _scrollController.addListener(_onScroll);
   }
 
-  @override
-  void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
-    super.dispose();
+  static String _avatarUrl(String? avatar) {
+    if (avatar == null || avatar.isEmpty) return '';
+    return avatar.startsWith('http')
+        ? avatar
+        : "https://snapcall.coddiv.com/$avatar";
   }
 
-  /// Triggers the next page once the user scrolls near the trailing edge,
-  /// rather than waiting for them to hit the exact end.
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    final position = _scrollController.position;
-    if (position.pixels >= position.maxScrollExtent - 120.w) {
-      context.read<ContactsCubit>().loadMoreContacts();
+  Future<void> _addContact() async {
+    final result = await showDialog(
+      context: context,
+      builder: (context) => const AddContactWithImageDialog(),
+    );
+    if (result == true && mounted) {
+      await Future.wait([
+        context.read<ContactCategoriesCubit>().getContactCategories(
+          isRefresh: true,
+        ),
+        context.read<ContactsCubit>().getAllContacts(isRefresh: true),
+      ]);
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
-      buildWhen: (previous, current) => current.maybeMap(
-        loading: (_) => true,
-        loaded: (_) => true,
-        error: (_) => true,
-        orElse: () => false,
-      ),
-      builder: (context, state) {
-        return state.maybeWhen(
-          loading: () => SizedBox(
-            height: 90.h,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.zero,
-              itemCount: 5,
-              separatorBuilder: (context, index) => SizedBox(width: 12.w),
-              itemBuilder: (context, index) => _buildSkeletonItem(),
-            ),
-          ),
-          loaded: (contacts, hasMore, isLoadingMore) {
-            if (contacts.isEmpty) return const SizedBox.shrink();
-            final itemCount = contacts.length + (isLoadingMore ? 1 : 0);
-            return Container(
-              height: 95.h,
-              alignment: Alignment.centerRight,
-              child: ListView.separated(
-                controller: _scrollController,
-                scrollDirection: Axis.horizontal,
-                padding: EdgeInsets.zero,
-                itemCount: itemCount,
-                separatorBuilder: (context, index) => SizedBox(width: 12.w),
-                itemBuilder: (context, index) {
-                  if (index >= contacts.length) {
-                    return _buildLoadMoreIndicator();
-                  }
-                  final contact = contacts[index];
-                  return _buildContactItem(context, contact);
-                },
-              ),
-            );
-          },
-          error: (message) => Center(
-            child: Text(
-              message,
-              style: TextStyle(color: AppColors.errorColor, fontSize: 12.sp),
-            ),
-          ),
-          orElse: () => const SizedBox.shrink(),
-        );
-      },
+  /// The contact's SnapCalls account, matched by phone ([ContactModel.userId]
+  /// is the contact-book *owner*, i.e. you). Loads the directory if needed
+  /// and tells the user when the contact hasn't joined yet.
+  Future<AllUsersModel?> _resolveAccount(ContactModel contact) async {
+    final usersCubit = context.read<UsersCubit>();
+    if (usersCubit.allUsers.isEmpty) await usersCubit.getAllUsers();
+    if (!mounted) return null;
+    final account = findRegisteredUserForContact(contact, usersCubit.allUsers);
+    if (account == null) {
+      context.defaultSnackBar(
+        title: context.tr.contactNotRegisteredTitle,
+        description: context.tr.contactNotRegisteredMessage,
+        type: ToastificationType.warning,
+      );
+    }
+    return account;
+  }
+
+  Future<void> _startCall(ContactModel contact, String type) async {
+    final account = await _resolveAccount(contact);
+    if (account == null || !mounted) return;
+    final options = await CallStartOptionsDialog.show(
+      context,
+      receiverName: contact.name,
+      initialType: type,
+    );
+    if (options == null || !mounted) return;
+    await context.read<CallsCubit>().startCallSession(
+      receiverId: account.id,
+      receiverName: contact.name,
+      receiverAvatar: contact.avatar ?? account.avatar,
+      type: options.type,
+      duration: options.duration,
     );
   }
 
-  Widget _buildLoadMoreIndicator() {
-    return SizedBox(
-      width: 60.r,
-      child: Center(
-        child: SizedBox(
-          width: 22.r,
-          height: 22.r,
-          child: const CircularProgressIndicator(
-            strokeWidth: 2.5,
-            color: AppColors.primaryColor,
-          ),
-        ),
-      ),
+  Future<void> _scheduleCall(ContactModel contact, String type) async {
+    final account = await _resolveAccount(contact);
+    if (account == null || !mounted) return;
+    final scheduled = await ScheduleCallView.open(
+      context,
+      receiverId: account.id,
+      receiverName: contact.name,
+      receiverAvatarUrl: _avatarUrl(contact.avatar),
+      initialType: type,
     );
+    if (scheduled && mounted) {
+      await context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
+    }
   }
 
-  Widget _buildContactItem(BuildContext context, ContactModel contact) {
-    return GestureDetector(
-      onTap: () {
-        context.pushNamed(contactDetailsPageRoute, arguments: contact);
-      },
-      onLongPressStart: (details) {
-        _showContactMenu(context, contact, details.globalPosition);
-      },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Stack(
-            children: [
-              Container(
-                width: 60.r,
-                height: 60.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.cardElevated,
-                  border: Border.all(color: AppColors.cardBorder),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(30.r),
-                  child: (contact.avatar != null && contact.avatar!.isNotEmpty)
-                      ? CachedNetworkImageWrapper(
-                          imageUrl: contact.avatar!.startsWith('http')
-                              ? contact.avatar!
-                              : "https://snapcall.coddiv.com/${contact.avatar}",
-                          height: 60.r,
-                          width: 60.r,
-                          fit: BoxFit.cover,
-                        )
-                      : Icon(Icons.person, size: 30.sp, color: AppColors.textMuted),
-                ),
-              ),
-              /*Positioned(
-                top: 2.r,
-                right: 2.r,
-                child: Container(
-                  width: 12.r,
-                  height: 12.r,
-                  decoration: BoxDecoration(
-                    color: AppColors.accept,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 2.r),
-                  ),
-                ),
-              ),*/
-            ],
-          ),
-          SizedBox(height: 6.h),
-          SizedBox(
-            width: 60.r,
-            child: Text(
-              contact.name.split(' ').first,
-              style: TextStyle(
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-                color: AppColors.textPrimary,
-              ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showContactMenu(
-    BuildContext context,
-    ContactModel contact,
-    Offset position,
-  ) {
+  void _showContactMenu(ContactModel contact, Offset position) {
     showMenu<String>(
       context: context,
       position: RelativeRect.fromLTRB(
@@ -205,89 +125,393 @@ class _ContactsSectionState extends State<ContactsSection> {
         position.dy,
       ),
       items: [
-        PopupMenuItem<String>(
-          value: 'video',
-          child: Row(
-            children: [
-              const Icon(Icons.videocam_outlined),
-              SizedBox(width: 8.w),
-              Text(context.tr.instantVideoCall),
-            ],
-          ),
-        ),
-        PopupMenuItem<String>(
-          value: 'audio',
-          child: Row(
-            children: [
-              const Icon(Icons.call_outlined),
-              SizedBox(width: 8.w),
-              Text(context.tr.instantAudioCall),
-            ],
-          ),
-        ),
-        PopupMenuItem<String>(
-          value: 'schedule',
-          child: Row(
-            children: [
-              SvgPicture.asset(Assets.svgsInactiveScheduled, height: 20.h),
-              SizedBox(width: 8.w),
-              Text(context.tr.scheduleCall),
-            ],
-          ),
+        _menuItem('video', Icons.videocam_rounded, context.tr.instantVideoCall),
+        _menuItem('audio', Icons.call_rounded, context.tr.instantAudioCall),
+        _menuItem(
+          'schedule',
+          Icons.calendar_month_rounded,
+          context.tr.scheduleCall,
         ),
       ],
-    ).then((value) async {
+    ).then((value) {
       if (value == null) return;
       if (value == 'schedule') {
-        final result = await showDialog(
-          context: context,
-          builder: (dialogContext) => BlocProvider(
-            create: (context) => di<ScheduledCubit>(),
-            child: ScheduleCallDialog(receiverId: contact.userId),
-          ),
-        );
-        if (result == true && context.mounted) {
-          context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
-        }
+        _scheduleCall(contact, 'audio');
       } else {
-        final options = await CallStartOptionsDialog.show(
-          context,
-          receiverName: contact.name,
-          initialType: value == 'video' ? 'video' : 'audio',
-        );
-        if (options == null || !context.mounted) return;
-        context.read<CallsCubit>().startCallSession(
-          receiverId: contact.userId,
-          receiverName: contact.name,
-          receiverAvatar: contact.avatar,
-          type: options.type,
-          duration: options.duration,
-        );
+        _startCall(contact, value);
       }
     });
   }
 
-  Widget _buildSkeletonItem() {
-    return Column(
-      children: [
-        Container(
-          width: 60.r,
-          height: 60.r,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.cardElevated,
+  PopupMenuItem<String> _menuItem(String value, IconData icon, String label) {
+    return PopupMenuItem<String>(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.accentCyan, size: 20.sp),
+          SizedBox(width: 10.w),
+          Text(label),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Rebuild when the users directory loads so registration status updates.
+    context.watch<UsersCubit>();
+    return BlocBuilder<ContactsCubit, contacts_state.ContactsState>(
+      buildWhen: (previous, current) => current.maybeMap(
+        loading: (_) => true,
+        loaded: (_) => true,
+        error: (_) => true,
+        orElse: () => false,
+      ),
+      builder: (context, state) {
+        final loaded = state.maybeWhen(
+          loaded: (contacts, hasMore, isLoadingMore) => (
+            contacts: contacts,
+            hasMore: hasMore,
+            loadingMore: isLoadingMore,
+          ),
+          orElse: () => null,
+        );
+        final contacts = loaded == null
+            ? const <ContactModel>[]
+            : widget.categoryId == null
+            ? loaded.contacts
+            : loaded.contacts
+                  .where((c) => c.categoryId == widget.categoryId)
+                  .toList();
+        final canExpand =
+            contacts.length > _collapsedCount || (loaded?.hasMore ?? false);
+        final visible = _expanded
+            ? contacts
+            : contacts.take(_collapsedCount).toList();
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionHeader(
+              title: context.tr.homeContacts,
+              actionLabel: canExpand
+                  ? (_expanded ? context.tr.homeShowLess : context.tr.viewAll)
+                  : null,
+              onAction: () => setState(() => _expanded = !_expanded),
+              trailing: AddSquareButton(
+                tooltip: context.tr.addToContacts,
+                size: 34,
+                onTap: _addContact,
+              ),
+            ),
+            GlassCard(
+              radius: 22,
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+              child: state.maybeWhen(
+                loading: () => Column(
+                  children: [
+                    for (var i = 0; i < _collapsedCount; i++) ...[
+                      const _ContactRowSkeleton(),
+                      if (i < _collapsedCount - 1) const _RowDivider(),
+                    ],
+                  ],
+                ),
+                error: (message) => Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16.h),
+                  child: Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.errorColor,
+                      fontSize: 12.sp,
+                    ),
+                  ),
+                ),
+                orElse: () {
+                  if (visible.isEmpty) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 18.h),
+                      child: Text(
+                        context.tr.homeNoContactsYet,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 13.sp,
+                        ),
+                      ),
+                    );
+                  }
+                  final directory = context.read<UsersCubit>().allUsers;
+                  return Column(
+                    children: [
+                      for (final contact in visible) ...[
+                        _ContactRow(
+                          contact: contact,
+                          // Unknown until the directory loads: keep enabled.
+                          isRegistered:
+                              directory.isEmpty ||
+                              findRegisteredUserForContact(
+                                    contact,
+                                    directory,
+                                  ) !=
+                                  null,
+                          avatarUrl: _avatarUrl(contact.avatar),
+                          onTap: () => context.pushNamed(
+                            contactDetailsPageRoute,
+                            arguments: contact,
+                          ),
+                          onLongPress: (position) =>
+                              _showContactMenu(contact, position),
+                          onVoiceCall: () => _startCall(contact, 'audio'),
+                          onVideoCall: () => _startCall(contact, 'video'),
+                        ),
+                        if (contact != visible.last) const _RowDivider(),
+                      ],
+                      if (_expanded && (loaded?.hasMore ?? false))
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 8.h),
+                          child: (loaded?.loadingMore ?? false)
+                              ? SizedBox(
+                                  width: 22.r,
+                                  height: 22.r,
+                                  child: const CircularProgressIndicator(
+                                    strokeWidth: 2.5,
+                                    color: AppColors.accentCyan,
+                                  ),
+                                )
+                              : TextButton(
+                                  onPressed: () => context
+                                      .read<ContactsCubit>()
+                                      .loadMoreContacts(),
+                                  child: Text(context.tr.homeLoadMore),
+                                ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _RowDivider extends StatelessWidget {
+  const _RowDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(height: 1, color: AppColors.cardBorder);
+  }
+}
+
+class _ContactRow extends StatelessWidget {
+  const _ContactRow({
+    required this.contact,
+    required this.isRegistered,
+    required this.avatarUrl,
+    required this.onTap,
+    required this.onLongPress,
+    required this.onVoiceCall,
+    required this.onVideoCall,
+  });
+
+  final ContactModel contact;
+
+  /// False when the contact hasn't joined SnapCalls: call buttons are dimmed
+  /// (tapping them explains why instead of failing silently).
+  final bool isRegistered;
+  final String avatarUrl;
+  final VoidCallback onTap;
+  final ValueChanged<Offset> onLongPress;
+  final VoidCallback onVoiceCall;
+  final VoidCallback onVideoCall;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14.r),
+      child: GestureDetector(
+        onLongPressStart: (details) => onLongPress(details.globalPosition),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          child: Row(
+            children: [
+              _RingAvatar(url: avatarUrl, size: 50),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Text(
+                  contact.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Opacity(
+                //opacity: isRegistered ? 1 : 0.4,
+                opacity: 1,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _CircleCallButton(
+                      icon: Icons.call_rounded,
+                      colors: const [AppColors.accentCyan, Color(0xFF2D8CFF)],
+                      tooltip: context.tr.instantAudioCall,
+                      onTap: onVoiceCall,
+                    ),
+                    SizedBox(width: 10.w),
+                    _CircleCallButton(
+                      icon: Icons.videocam_rounded,
+                      colors: const [Color(0xFF5B6CFF), AppColors.accentPurple],
+                      tooltip: context.tr.instantVideoCall,
+                      onTap: onVideoCall,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-        SizedBox(height: 8.h),
-        Container(
-          width: 40.w,
-          height: 10.h,
-          decoration: BoxDecoration(
-            color: AppColors.cardElevated,
-            borderRadius: BorderRadius.circular(4.r),
+      ),
+    );
+  }
+}
+
+/// Avatar with a thin gradient ring.
+class _RingAvatar extends StatelessWidget {
+  const _RingAvatar({required this.url, required this.size});
+
+  final String url;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final inner = size.r - 4.r;
+    return Container(
+      width: size.r,
+      height: size.r,
+      padding: EdgeInsets.all(2.r),
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: AppColors.accentGradient,
+      ),
+      child: ClipOval(
+        child: Container(
+          color: AppColors.cardElevated,
+          child: url.isNotEmpty
+              ? CachedNetworkImageWrapper(
+                  imageUrl: url,
+                  width: inner,
+                  height: inner,
+                  fit: BoxFit.cover,
+                  useAvatarPlaceholder: true,
+                )
+              : Icon(
+                  Icons.person_rounded,
+                  color: AppColors.textMuted,
+                  size: inner * 0.55,
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Filled gradient circle call button with a soft glow.
+class _CircleCallButton extends StatelessWidget {
+  const _CircleCallButton({
+    required this.icon,
+    required this.colors,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final List<Color> colors;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: colors,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: colors.last.withValues(alpha: 0.4),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              width: 46.r,
+              height: 46.r,
+              child: Icon(icon, color: AppColors.textPrimary, size: 22.sp),
+            ),
           ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _ContactRowSkeleton extends StatelessWidget {
+  const _ContactRowSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget circle(double size) => Container(
+      width: size.r,
+      height: size.r,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.cardElevated,
+      ),
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 10.h),
+      child: Row(
+        children: [
+          circle(50),
+          SizedBox(width: 14.w),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                width: 110.w,
+                height: 12.h,
+                decoration: BoxDecoration(
+                  color: AppColors.cardElevated,
+                  borderRadius: BorderRadius.circular(6.r),
+                ),
+              ),
+            ),
+          ),
+          circle(46),
+          SizedBox(width: 10.w),
+          circle(46),
+        ],
+      ),
     );
   }
 }

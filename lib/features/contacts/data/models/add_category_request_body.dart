@@ -6,13 +6,10 @@ part 'add_category_request_body.g.dart';
 class AddCategoryRequestBody {
   final String name;
 
-  const AddCategoryRequestBody({
-    required this.name,
-  });
+  const AddCategoryRequestBody({required this.name});
 
   factory AddCategoryRequestBody.fromJson(Map<String, dynamic> json) =>
       _$AddCategoryRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddCategoryRequestBodyToJson(this);
+  Map<String, dynamic> toJson() => _$AddCategoryRequestBodyToJson(this);
 }

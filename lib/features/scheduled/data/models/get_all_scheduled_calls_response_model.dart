@@ -56,13 +56,12 @@ class GetAllScheduledCallsResponseModel {
   });
 
   factory GetAllScheduledCallsResponseModel.fromJson(
-      Map<String, dynamic> json) =>
-      _$GetAllScheduledCallsResponseModelFromJson(json);
+    Map<String, dynamic> json,
+  ) => _$GetAllScheduledCallsResponseModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetAllScheduledCallsResponseModelToJson(this);
 }
-
 
 @JsonSerializable()
 class ScheduledCallModel {
@@ -106,18 +105,13 @@ class ScheduledCallModel {
   Map<String, dynamic> toJson() => _$ScheduledCallModelToJson(this);
 }
 
-
 @JsonSerializable()
 class PaginationLinkModel {
   final String? url;
   final String label;
   final bool active;
 
-  PaginationLinkModel({
-    this.url,
-    required this.label,
-    required this.active,
-  });
+  PaginationLinkModel({this.url, required this.label, required this.active});
 
   factory PaginationLinkModel.fromJson(Map<String, dynamic> json) =>
       _$PaginationLinkModelFromJson(json);

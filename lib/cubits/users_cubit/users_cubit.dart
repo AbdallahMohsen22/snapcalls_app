@@ -13,6 +13,9 @@ class UsersCubit extends Cubit<UsersState> {
   final UsersRepository _usersRepository = di<UsersRepository>();
   List<AllUsersModel> _allUsers = [];
 
+  /// Every loaded user, regardless of the current search filter.
+  List<AllUsersModel> get allUsers => List.unmodifiable(_allUsers);
+
   Future<void> getAllUsers({bool isRefresh = false}) async {
     if (state is Loading) return;
 

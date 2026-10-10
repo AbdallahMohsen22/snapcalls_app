@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/service/api_client.dart';
-import 'package:snapcalls_app/features/contacts/data/models/add_contact_request_body.dart';
 import 'package:snapcalls_app/features/contacts/data/models/add_contact_response_model.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
-import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart' show ContactModel;
+import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart'
+    show ContactModel;
 
 class ContactsRepository {
   final ApiClient _apiClient;

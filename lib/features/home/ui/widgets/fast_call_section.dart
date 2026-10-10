@@ -91,7 +91,10 @@ class _FastCallSectionState extends State<FastCallSection> {
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: Text(
                     message,
-                    style: TextStyle(color: AppColors.errorColor, fontSize: 12.sp),
+                    style: TextStyle(
+                      color: AppColors.errorColor,
+                      fontSize: 12.sp,
+                    ),
                   ),
                 ),
               ),

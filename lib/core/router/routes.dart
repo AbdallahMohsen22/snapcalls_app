@@ -43,6 +43,7 @@ const String addContactPageRoute = '/addContact';
 const String mergeContactPageRoute = '/mergeContact';
 const String scheduledPageRoute = '/scheduled';
 const String scheduledCallDetailsPageRoute = '/scheduledCallDetails';
+const String scheduleCallPageRoute = '/scheduleCall';
 const String allScheduledCallsPageRoute = '/allScheduledCalls';
 const String allUsersPageRoute = '/allUsers';
 const String callsPageRoute = '/calls';

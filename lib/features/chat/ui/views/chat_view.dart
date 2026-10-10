@@ -5,6 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
+import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
+import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
+import 'package:snapcalls_app/features/calls/ui/widgets/snap_calls_brand_header.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 
 import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
@@ -16,7 +22,7 @@ import 'package:snapcalls_app/features/auth/data/models/user_model.dart'
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 class ChatView extends StatefulWidget {
   const ChatView({super.key});
@@ -82,13 +88,77 @@ class _ChatViewState extends State<ChatView> {
     await context.read<ChatCubit>().sendMessage(chat.id, text);
   }
 
+  /// Group chats carry a name; 1:1 chats don't.
+  bool get _isGroupChat => chat.name != null;
+
+  /// The other person in a 1:1 chat (null in group chats).
+  ParticipantModel? get _otherParticipant {
+    if (_isGroupChat) return null;
+    final participants = chat.participants ?? const [];
+    for (final p in participants) {
+      if (p.userId != currentUserId) return p;
+    }
+    return null;
+  }
+
+  Future<void> _startCall() async {
+    final other = _otherParticipant;
+    if (other == null) return;
+    final name = other.user?.name ?? context.tr.defaultUserName;
+    final options = await CallStartOptionsDialog.show(
+      context,
+      receiverName: name,
+    );
+    if (options == null || !mounted) return;
+    await context.read<CallsCubit>().startCallSession(
+      receiverId: other.userId,
+      receiverName: other.user?.name,
+      receiverAvatar: other.user?.avatar,
+      type: options.type,
+      duration: options.duration,
+    );
+  }
+
+  Future<void> _scheduleCall() async {
+    final other = _otherParticipant;
+    if (other == null) return;
+    final scheduled = await ScheduleCallView.open(
+      context,
+      receiverId: other.userId,
+      receiverName: other.user?.name,
+      receiverAvatarUrl: _getFileUrl(other.user?.avatar),
+    );
+    if (scheduled && mounted) {
+      await context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
+    }
+  }
+
+  Future<void> _sendQuickReply(String text) async {
+    await context.read<ChatCubit>().sendMessage(chat.id, text);
+  }
+
+  static DateTime? _parseDay(String? createdAt) {
+    final time = createdAt == null ? null : DateTime.tryParse(createdAt);
+    if (time == null) return null;
+    final local = time.toLocal();
+    return DateTime(local.year, local.month, local.day);
+  }
+
+  String _dayLabel(DateTime day) {
+    final now = DateTime.now();
+    final diff = DateTime(now.year, now.month, now.day).difference(day).inDays;
+    if (diff == 0) return context.tr.dateToday;
+    if (diff == 1) return context.tr.dateYesterday;
+    return DateFormat.yMMMd(
+      Localizations.localeOf(context).toString(),
+    ).format(day);
+  }
+
   void _showAttachmentOptions() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.primaryWhite,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-      ),
+      showDragHandle: false,
+      backgroundColor: AppColors.surface,
       builder: (context) => SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20.r, 12.r, 20.r, 24.r),
@@ -100,13 +170,13 @@ class _ChatViewState extends State<ChatView> {
                 height: 4.h,
                 margin: EdgeInsets.only(bottom: 16.h),
                 decoration: BoxDecoration(
-                  color: AppColors.cardBorder,
+                  color: AppColors.borderStrong,
                   borderRadius: BorderRadius.circular(4.r),
                 ),
               ),
               _AttachmentOption(
                 icon: Icons.insert_drive_file_rounded,
-                iconColor: AppColors.primaryColor,
+                iconColor: AppColors.accentCyan,
                 label: context.tr.attachDocument,
                 onTap: () {
                   Navigator.pop(context);
@@ -116,7 +186,7 @@ class _ChatViewState extends State<ChatView> {
               SizedBox(height: 8.h),
               _AttachmentOption(
                 icon: Icons.image_rounded,
-                iconColor: AppColors.accentGreen,
+                iconColor: AppColors.accentPurple,
                 label: context.tr.photoGallery,
                 onTap: () {
                   Navigator.pop(context);
@@ -153,40 +223,44 @@ class _ChatViewState extends State<ChatView> {
   @override
   Widget build(BuildContext context) {
     if (currentUserId == null) {
-      return Scaffold(
-        backgroundColor: AppColors.primaryWhite,
-        body: const Center(
-          child: CircularProgressIndicator(color: AppColors.primaryColor),
+      return const Scaffold(
+        body: GlowBackground(
+          child: Center(
+            child: CircularProgressIndicator(color: AppColors.accentCyan),
+          ),
         ),
       );
     }
 
-    final otherParticipant = chat.participants?.firstWhere(
-      (p) => p.userId != currentUserId,
-      orElse: () => chat.participants!.first,
-    );
-    final chatTitle = chat.name ?? otherParticipant?.user?.name ?? context.tr.chat;
+    final other = _otherParticipant;
+    final firstOther = chat.participants
+        ?.where((p) => p.userId != currentUserId)
+        .firstOrNull;
+    final chatTitle = chat.name ?? firstOther?.user?.name ?? context.tr.chat;
+    final showScheduleShortcut = other != null;
 
     return Scaffold(
-      backgroundColor: AppColors.primaryWhite,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _ChatHeader(
-              title: chatTitle,
-              avatarUrl: _getFileUrl(otherParticipant?.user?.avatar),
-              onBack: () => Navigator.pop(context),
-            ),
-
-            Expanded(
-              child: Container(
-                color: AppColors.card,
+      body: GlowBackground(
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              SizedBox(height: 6.h),
+              const SnapCallsBrandHeader(),
+              SizedBox(height: 10.h),
+              _ChatHeader(
+                title: chatTitle,
+                avatarUrl: _getFileUrl(firstOther?.user?.avatar),
+                onBack: () => Navigator.pop(context),
+                onCall: other == null ? null : _startCall,
+              ),
+              Expanded(
                 child: BlocBuilder<ChatCubit, ChatState>(
                   builder: (context, state) {
                     return state.maybeWhen(
                       getMessagesLoading: () => const Center(
                         child: CircularProgressIndicator(
-                          color: AppColors.primaryColor,
+                          color: AppColors.accentCyan,
                         ),
                       ),
                       getMessagesError: (message) => Center(
@@ -200,26 +274,59 @@ class _ChatViewState extends State<ChatView> {
                       getMessagesSuccess: (messages, hasReachedMax) {
                         if (messages.isEmpty) {
                           return Center(
-                            child: Text(
-                              context.tr.noMessagesYetStartConversation,
-                              style: CustomTextStyle.kTextStyleF13.copyWith(
-                                color: AppColors.textMuted,
-                              ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  context.tr.noMessagesYetStartConversation,
+                                  style: CustomTextStyle.kTextStyleF13.copyWith(
+                                    color: AppColors.textMuted,
+                                  ),
+                                ),
+                                if (showScheduleShortcut) ...[
+                                  SizedBox(height: 16.h),
+                                  _ScheduleShortcut(onTap: _scheduleCall),
+                                ],
+                              ],
                             ),
                           );
                         }
+                        // The list is reversed (newest at the bottom), so the
+                        // optional schedule shortcut is index 0.
+                        final offset = showScheduleShortcut ? 1 : 0;
                         return ListView.builder(
                           reverse: true,
                           padding: EdgeInsets.symmetric(
                             horizontal: 16.w,
-                            vertical: 16.h,
+                            vertical: 12.h,
                           ),
-                          itemCount: messages.length,
+                          itemCount: messages.length + offset,
                           itemBuilder: (context, index) {
-                            final MessageModel message = messages[index];
+                            if (index < offset) {
+                              return Padding(
+                                padding: EdgeInsets.only(top: 4.h, bottom: 8.h),
+                                child: Center(
+                                  child: _ScheduleShortcut(
+                                    onTap: _scheduleCall,
+                                  ),
+                                ),
+                              );
+                            }
+                            final i = index - offset;
+                            final MessageModel message = messages[i];
                             final isMe = message.senderId == currentUserId;
 
-                            return isMe
+                            // Day separator above the oldest message of each
+                            // day (the next item in a reversed list is older).
+                            final day = _parseDay(message.createdAt);
+                            final olderDay = i + 1 < messages.length
+                                ? _parseDay(messages[i + 1].createdAt)
+                                : null;
+                            final showDay =
+                                day != null &&
+                                (i == messages.length - 1 || day != olderDay);
+
+                            final bubble = isMe
                                 ? _buildMyMessage(
                                     context,
                                     message.message,
@@ -229,13 +336,22 @@ class _ChatViewState extends State<ChatView> {
                                   )
                                 : _buildOpponentMessage(
                                     context,
-                                    message.sender?.name ?? context.tr.defaultUserName,
+                                    message.sender?.name ??
+                                        context.tr.defaultUserName,
                                     message.message,
                                     _formatTime(message.createdAt),
                                     message.sender?.avatar,
                                     type: message.type,
                                     filePath: message.filePath,
                                   );
+                            if (!showDay) return bubble;
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _DaySeparator(label: _dayLabel(day)),
+                                bubble,
+                              ],
+                            );
                           },
                         );
                       },
@@ -244,136 +360,197 @@ class _ChatViewState extends State<ChatView> {
                   },
                 ),
               ),
-            ),
-
-            _buildInputArea(),
-          ],
+              _buildInputArea(),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _buildInputArea() {
-    //final hasText = _messageController.text.trim().isNotEmpty;
-    const hasText = true;
+    final canSend = _messageController.text.trim().isNotEmpty;
+    final quickReplies = [
+      context.tr.chatQuickReplyBusy,
+      context.tr.chatQuickReplyCallSoon,
+      context.tr.chatQuickReplySchedule,
+    ];
     return Container(
       padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
       decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
+        color: AppColors.surface.withValues(alpha: 0.95),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        border: const Border(top: BorderSide(color: AppColors.cardBorder)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.textPrimary.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
+            color: AppColors.backgroundDeep.withValues(alpha: 0.6),
+            blurRadius: 20,
+            offset: const Offset(0, -6),
           ),
         ],
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Tooltip(
-              message: context.tr.attachFile,
-              child: _InputIconButton(
-                icon: Icons.add_rounded,
-                background: AppColors.primaryColor.withValues(alpha: 0.1),
-                iconColor: AppColors.primaryColor,
-                onTap: _showAttachmentOptions,
-              ),
-            ),
-            SizedBox(width: 6.w),
-            Expanded(
-              child: Container(
-                padding: EdgeInsetsDirectional.only(start: 6.w, end: 6.w),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: BorderRadius.circular(26.r),
-                  //border: Border.all(color: AppColors.cardBorder),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _messageController,
-                        textAlign: TextAlign.right,
-                        minLines: 1,
-                        maxLines: 5,
-                        textCapitalization: TextCapitalization.sentences,
-                        style: CustomTextStyle.k400RegularF14,
-                        onSubmitted: (_) => _sendTextMessage(),
-                        decoration: InputDecoration(
-                          hintText: context.tr.typeAMessage,
-                          hintStyle: CustomTextStyle.kFormFieldTextStyle,
-                          border: InputBorder.none,
-                          isDense: true,
-                          contentPadding: EdgeInsets.symmetric(
-                            vertical: 12.h,
-                            horizontal: 6.w,
+            // Quick replies: hidden while typing to leave room for the
+            // keyboard and the draft.
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              alignment: Alignment.bottomCenter,
+              child: canSend
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: EdgeInsets.only(bottom: 10.h),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: 4.w,
+                              bottom: 8.h,
+                            ),
+                            child: Text(
+                              context.tr.chatQuickReplies,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
                           ),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                for (final reply in quickReplies)
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.only(
+                                      end: 8.w,
+                                    ),
+                                    child: _QuickReplyChip(
+                                      label: reply,
+                                      onTap: () => _sendQuickReply(reply),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    constraints: BoxConstraints(minHeight: 50.r),
+                    padding: EdgeInsetsDirectional.only(start: 4.w, end: 4.w),
+                    decoration: BoxDecoration(
+                      color: AppColors.background.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(25.r),
+                      border: Border.all(
+                        color: canSend
+                            ? AppColors.accentCyan.withValues(alpha: 0.6)
+                            : AppColors.cardBorder,
+                      ),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Tooltip(
+                          message: context.tr.attachFile,
+                          child: _InputIconButton(
+                            icon: Icons.add_circle_outline_rounded,
+                            iconColor: AppColors.accentCyan,
+                            onTap: _showAttachmentOptions,
+                          ),
+                        ),
+                        Expanded(
+                          child: TextField(
+                            controller: _messageController,
+                            textAlign: TextAlign.start,
+                            minLines: 1,
+                            maxLines: 5,
+                            textCapitalization: TextCapitalization.sentences,
+                            cursorColor: AppColors.accentCyan,
+                            style: CustomTextStyle.k400RegularF14,
+                            onSubmitted: (_) => _sendTextMessage(),
+                            decoration: InputDecoration(
+                              hintText: context.tr.typeAMessage,
+                              hintStyle: CustomTextStyle.kFormFieldTextStyle,
+                              filled: false,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              isDense: true,
+                              contentPadding: EdgeInsets.symmetric(
+                                vertical: 15.h,
+                                horizontal: 4.w,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Tooltip(
+                          message: context.tr.takePhoto,
+                          child: _InputIconButton(
+                            icon: Icons.camera_alt_rounded,
+                            iconColor: const Color(0xFF9B8CFF),
+                            onTap: () => _pickImage(ImageSource.camera),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Tooltip(
+                  message: context.tr.send,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: 50.r,
+                    height: 50.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: canSend ? AppColors.accentGradient : null,
+                      color: canSend ? null : AppColors.cardElevated,
+                      border: canSend
+                          ? null
+                          : Border.all(color: AppColors.cardBorder),
+                      boxShadow: canSend
+                          ? [
+                              BoxShadow(
+                                color: AppColors.accentPurple.withValues(
+                                  alpha: 0.45,
+                                ),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: canSend ? _sendTextMessage : null,
+                        child: Icon(
+                          Icons.send_rounded,
+                          color: canSend
+                              ? AppColors.textPrimary
+                              : AppColors.textMuted,
+                          size: 22.sp,
                         ),
                       ),
                     ),
-                    /*Tooltip(
-                      message: context.tr.emojis,
-                      child: _InputIconButton(
-                        icon: Icons.emoji_emotions_outlined,
-                        iconColor: AppColors.textMuted,
-                        onTap: () {},
-                      ),
-                    ),*/
-                    Tooltip(
-                      message: context.tr.takePhoto,
-                      child: _InputIconButton(
-                        icon: Icons.camera_alt_rounded,
-                        iconColor: AppColors.textMuted,
-                        onTap: () => _pickImage(ImageSource.camera),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(width: 8.w),
-            Tooltip(
-              message: hasText ? context.tr.send : context.tr.recordVoice,
-              child: InkWell(
-                onTap: hasText
-                    ? _sendTextMessage
-                    : () {
-                        // TODO: Implement voice recording
-                      },
-                borderRadius: BorderRadius.circular(24.r),
-                child: Container(
-                  width: 46.w,
-                  height: 46.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: hasText
-                        ? AppColors.primaryColor
-                        : AppColors.cardElevated,
-                    shape: BoxShape.circle,
-                    boxShadow: hasText
-                        ? [
-                            BoxShadow(
-                              color: AppColors.primaryColor.withValues(
-                                alpha: 0.3,
-                              ),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ]
-                        : null,
-                  ),
-                  child: Icon(
-                    hasText ? Icons.send_rounded : Icons.mic_none_rounded,
-                    color: hasText
-                        ? AppColors.primaryWhite
-                        : AppColors.grey.shade500,
-                    size: 22.sp,
                   ),
                 ),
-              ),
+              ],
             ),
           ],
         ),
@@ -430,13 +607,24 @@ class _ChatViewState extends State<ChatView> {
           child: Container(
             padding: EdgeInsets.all(12.r),
             decoration: BoxDecoration(
-              color: AppColors.primaryColor,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(18.r),
-                topRight: Radius.circular(18.r),
-                bottomLeft: Radius.circular(18.r),
-                bottomRight: Radius.circular(4.r),
+              gradient: const LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [AppColors.accentCyan, AppColors.primaryColor],
               ),
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: Radius.circular(18.r),
+                topEnd: Radius.circular(18.r),
+                bottomStart: Radius.circular(18.r),
+                bottomEnd: Radius.circular(4.r),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accentCyan.withValues(alpha: 0.28),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -457,7 +645,6 @@ class _ChatViewState extends State<ChatView> {
                     ),
                     child: Text(
                       message,
-                      textAlign: TextAlign.right,
                       style: CustomTextStyle.kTextStyleF14.copyWith(
                         color: AppColors.primaryWhite,
                         height: 1.4,
@@ -476,7 +663,7 @@ class _ChatViewState extends State<ChatView> {
                     ),
                     SizedBox(width: 4.w),
                     Icon(
-                      Icons.done_rounded,
+                      Icons.done_all_rounded,
                       size: 14.sp,
                       color: AppColors.primaryWhite.withValues(alpha: 0.8),
                     ),
@@ -507,26 +694,43 @@ class _ChatViewState extends State<ChatView> {
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            _Avatar(url: _getFileUrl(avatarUrl), name: name, size: 32.r),
-            SizedBox(width: 8.w),
+            // In a 1:1 chat the header already shows who this is.
+            if (_isGroupChat) ...[
+              Container(
+                padding: EdgeInsets.all(1.5.r),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: AppColors.accentGradient,
+                ),
+                child: _Avatar(
+                  url: _getFileUrl(avatarUrl),
+                  name: name,
+                  size: 30.r,
+                ),
+              ),
+              SizedBox(width: 8.w),
+            ],
             Flexible(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: 0.68.sw),
                 child: Container(
                   padding: EdgeInsets.all(12.r),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryWhite,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(18.r),
-                      topRight: Radius.circular(18.r),
-                      bottomLeft: Radius.circular(4.r),
-                      bottomRight: Radius.circular(18.r),
+                    gradient: AppColors.cardGradient,
+                    border: Border.all(
+                      color: AppColors.accentPurple.withValues(alpha: 0.35),
+                    ),
+                    borderRadius: BorderRadiusDirectional.only(
+                      topStart: Radius.circular(18.r),
+                      topEnd: Radius.circular(18.r),
+                      bottomStart: Radius.circular(4.r),
+                      bottomEnd: Radius.circular(18.r),
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.textPrimary.withValues(alpha: 0.05),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                        color: AppColors.backgroundDeep.withValues(alpha: 0.4),
+                        blurRadius: 10,
+                        offset: const Offset(0, 3),
                       ),
                     ],
                   ),
@@ -541,7 +745,7 @@ class _ChatViewState extends State<ChatView> {
                             name,
                             style: CustomTextStyle.kTextStyleF12.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primaryColor,
+                              color: AppColors.accentCyan,
                             ),
                           ),
                         ),
@@ -550,9 +754,9 @@ class _ChatViewState extends State<ChatView> {
                       if (type == 'file' && filePath != null)
                         _MessageFileChip(
                           fileName: filePath.split('/').last,
-                          foreground: AppColors.primaryColor,
-                          background: AppColors.primaryColor.withValues(
-                            alpha: 0.08,
+                          foreground: AppColors.accentCyan,
+                          background: AppColors.accentCyan.withValues(
+                            alpha: 0.12,
                           ),
                         ),
                       if (message.isNotEmpty)
@@ -562,7 +766,6 @@ class _ChatViewState extends State<ChatView> {
                           ),
                           child: Text(
                             message,
-                            textAlign: TextAlign.right,
                             style: CustomTextStyle.kTextStyleF14.copyWith(
                               color: AppColors.textPrimary,
                               height: 1.4,
@@ -588,61 +791,209 @@ class _ChatViewState extends State<ChatView> {
   }
 }
 
+/// Glass header card: back, ringed avatar, name and (1:1 only) a call button.
 class _ChatHeader extends StatelessWidget {
   const _ChatHeader({
     required this.title,
     required this.avatarUrl,
     required this.onBack,
+    this.onCall,
   });
 
   final String title;
   final String avatarUrl;
   final VoidCallback onBack;
 
+  /// Null hides the call button (e.g. group chats).
+  final VoidCallback? onCall;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-      decoration: BoxDecoration(
-        color: AppColors.primaryWhite,
-        border: Border(bottom: BorderSide(color: AppColors.cardElevated)),
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      child: GlassCard(
+        radius: 20,
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+        child: Row(
+          children: [
+            IconButton(
+              tooltip: context.tr.back,
+              onPressed: onBack,
+              icon: Icon(
+                isRtl
+                    ? Icons.chevron_right_rounded
+                    : Icons.chevron_left_rounded,
+                color: AppColors.textPrimary,
+                size: 28.sp,
+              ),
+            ),
+            // Gradient ring + glow around the avatar, as on the call screens.
+            Container(
+              padding: EdgeInsets.all(2.r),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: AppColors.accentGradient,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.accentCyan.withValues(alpha: 0.35),
+                    blurRadius: 12,
+                  ),
+                ],
+              ),
+              child: Container(
+                padding: EdgeInsets.all(2.r),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.background,
+                ),
+                child: _Avatar(url: avatarUrl, name: title, size: 44.r),
+              ),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: CustomTextStyle.kTextStyleF17.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
+            if (onCall != null)
+              GlassIconButton(
+                icon: Icons.call_rounded,
+                color: AppColors.accentCyan,
+                tooltip: context.tr.call,
+                onTap: onCall!,
+              ),
+          ],
+        ),
       ),
+    );
+  }
+}
+
+/// "Today" / "Yesterday" / date pill between hairlines.
+class _DaySeparator extends StatelessWidget {
+  const _DaySeparator({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Expanded(
+      child: Container(height: 1, color: AppColors.cardBorder),
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 12.h),
       child: Row(
         children: [
-          Tooltip(
-            message: context.tr.back,
-            child: InkWell(
-              onTap: onBack,
-              borderRadius: BorderRadius.circular(12.r),
-              child: Container(
-                padding: EdgeInsets.all(8.r),
-                decoration: BoxDecoration(
-                  color: AppColors.primaryColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 16.sp,
-                  color: AppColors.primaryColor,
-                ),
+          line,
+          Container(
+            margin: EdgeInsets.symmetric(horizontal: 10.w),
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 5.h),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(14.r),
+              border: Border.all(color: AppColors.cardBorder),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary,
               ),
             ),
           ),
-          SizedBox(width: 12.w),
-          _Avatar(url: avatarUrl, name: title, size: 40.r),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: CustomTextStyle.kTextStyleF15.copyWith(
-                fontWeight: FontWeight.w700,
+          line,
+        ],
+      ),
+    );
+  }
+}
+
+/// Outlined "Schedule call" pill shown under the latest message (1:1 only).
+class _ScheduleShortcut extends StatelessWidget {
+  const _ScheduleShortcut({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(18.r);
+    return Material(
+      color: AppColors.background.withValues(alpha: 0.8),
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(
+          color: AppColors.accentCyan.withValues(alpha: 0.7),
+          width: 1.4,
+        ),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: RoundedRectangleBorder(borderRadius: radius),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 22.w, vertical: 12.h),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.calendar_month_rounded,
+                size: 20.sp,
                 color: AppColors.textPrimary,
               ),
+              SizedBox(width: 10.w),
+              Text(
+                context.tr.scheduleCall,
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Outlined pill that sends a canned reply.
+class _QuickReplyChip extends StatelessWidget {
+  const _QuickReplyChip({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16.r);
+    return Material(
+      color: AppColors.background.withValues(alpha: 0.7),
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: AppColors.accentPurple.withValues(alpha: 0.5)),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: RoundedRectangleBorder(borderRadius: radius),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -659,11 +1010,11 @@ class _Avatar extends StatelessWidget {
     final initial = name.trim().isNotEmpty ? name.trim()[0].toUpperCase() : "?";
     return CircleAvatar(
       radius: size / 2,
-      backgroundColor: AppColors.primaryColor.withValues(alpha: 0.12),
+      backgroundColor: AppColors.cardElevated,
       child: Text(
         initial,
         style: CustomTextStyle.kTextStyleF14.copyWith(
-          color: AppColors.primaryColor,
+          color: AppColors.accentCyan,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -873,37 +1224,21 @@ class _InputIconButton extends StatelessWidget {
     required this.icon,
     required this.onTap,
     this.iconColor,
-    this.background,
   });
 
   final IconData icon;
   final VoidCallback onTap;
   final Color? iconColor;
-  final Color? background;
 
   @override
   Widget build(BuildContext context) {
-    final content = Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
-      child: Icon(
-        icon,
-        color: iconColor ?? AppColors.textMuted,
-        size: 22.sp,
-      ),
-    );
-
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),
-      child: background == null
-          ? content
-          : Container(
-              decoration: BoxDecoration(
-                color: background,
-                shape: BoxShape.circle,
-              ),
-              child: content,
-            ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 10.h),
+        child: Icon(icon, color: iconColor ?? AppColors.textMuted, size: 22.sp),
+      ),
     );
   }
 }

@@ -9,10 +9,7 @@ import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_state.dart';
 import 'package:toastification/toastification.dart';
 
 class ScheduleCallDialog extends StatefulWidget {
-  const ScheduleCallDialog({
-    required this.receiverId,
-    super.key,
-  });
+  const ScheduleCallDialog({required this.receiverId, super.key});
   final int receiverId;
 
   @override
@@ -116,12 +113,12 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
     final type = selectedType == 1 ? 'audio' : 'video';
 
     context.read<ScheduledCubit>().scheduleCall(
-          receiverId: widget.receiverId,
-          callDateTime: callDateTime,
-          durationMinutes: durationMinutes,
-          type: type,
-          reason: _reasonController.text.trim(),
-        );
+      receiverId: widget.receiverId,
+      callDateTime: callDateTime,
+      durationMinutes: durationMinutes,
+      type: type,
+      reason: _reasonController.text.trim(),
+    );
   }
 
   @override
@@ -156,7 +153,11 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
 
           return AppDialog(
             title: context.tr.scheduleCall,
-            icon: Icon(Icons.event_available_outlined, color: AppColors.primaryColor, size: 20.r),
+            icon: Icon(
+              Icons.event_available_outlined,
+              color: AppColors.primaryColor,
+              size: 20.r,
+            ),
             actions: AppDialogActions(
               confirmLabel: context.tr.confirm,
               onConfirm: isLoading ? null : _scheduleCall,
@@ -186,7 +187,10 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                       child: CustomFormField(
                         controller: _timeController,
                         hintText: context.tr.time,
-                        suffixIcon: Icon(Icons.access_time, color: AppColors.textMuted),
+                        suffixIcon: Icon(
+                          Icons.access_time,
+                          color: AppColors.textMuted,
+                        ),
                         stream: const Stream.empty(),
                         onChanged: (v) {},
                       ),
@@ -203,7 +207,10 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                       child: CustomFormField(
                         controller: _dateController,
                         hintText: context.tr.date,
-                        suffixIcon: Icon(Icons.calendar_today_outlined, color: AppColors.textMuted),
+                        suffixIcon: Icon(
+                          Icons.calendar_today_outlined,
+                          color: AppColors.textMuted,
+                        ),
                         stream: const Stream.empty(),
                         onChanged: (v) {},
                       ),
@@ -215,7 +222,10 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
                 CustomFormField(
                   controller: _durationController,
                   hintText: context.tr.callDuration,
-                  suffixIcon: Icon(Icons.timer_outlined, color: AppColors.textMuted),
+                  suffixIcon: Icon(
+                    Icons.timer_outlined,
+                    color: AppColors.textMuted,
+                  ),
                   keyboardType: TextInputType.number,
                   stream: const Stream.empty(),
                   onChanged: (v) {},
@@ -252,13 +262,19 @@ class _ScheduleCallDialogState extends State<ScheduleCallDialog> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? AppColors.primaryColor : AppColors.primaryWhite,
-            border: Border.all(color: isSelected ? AppColors.primaryColor : AppColors.borderStrong),
+            border: Border.all(
+              color: isSelected
+                  ? AppColors.primaryColor
+                  : AppColors.borderStrong,
+            ),
             borderRadius: BorderRadius.circular(Dimensions.r12),
           ),
           child: Text(
             label,
             style: CustomTextStyle.kTextStyleF13.copyWith(
-              color: isSelected ? AppColors.primaryWhite : AppColors.primaryColor,
+              color: isSelected
+                  ? AppColors.primaryWhite
+                  : AppColors.primaryColor,
               fontWeight: FontWeight.w600,
             ),
           ),

@@ -10,5 +10,3 @@ class UsersRepository {
     return await _apiClient.getAllUsers();
   }
 }
-
-

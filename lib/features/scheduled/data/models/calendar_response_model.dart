@@ -6,9 +6,7 @@ part 'calendar_response_model.g.dart';
 class CalendarResponseModel {
   final Map<String, dynamic> data;
 
-  CalendarResponseModel({
-    required this.data,
-  });
+  CalendarResponseModel({required this.data});
 
   factory CalendarResponseModel.fromJson(Map<String, dynamic> json) {
     // If the response is already a map, use it directly
@@ -20,4 +18,3 @@ class CalendarResponseModel {
     return CalendarResponseModel(data: json);
   }
 }
-

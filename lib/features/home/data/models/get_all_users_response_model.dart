@@ -7,15 +7,12 @@ class GetAllUsersResponseModel {
   @JsonKey(defaultValue: [])
   final List<AllUsersModel> users;
 
-  const GetAllUsersResponseModel({
-    required this.users,
-  });
+  const GetAllUsersResponseModel({required this.users});
 
   factory GetAllUsersResponseModel.fromJson(Map<String, dynamic> json) =>
       _$GetAllUsersResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$GetAllUsersResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$GetAllUsersResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -63,6 +60,5 @@ class AllUsersModel {
   factory AllUsersModel.fromJson(Map<String, dynamic> json) =>
       _$AllUsersModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AllUsersModelToJson(this);
+  Map<String, dynamic> toJson() => _$AllUsersModelToJson(this);
 }

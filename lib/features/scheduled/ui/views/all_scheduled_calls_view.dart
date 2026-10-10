@@ -156,9 +156,9 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
 
               return RefreshIndicator(
                 color: AppColors.primaryColor,
-                onRefresh: () => context.read<ScheduledCubit>().getScheduledCalls(
-                  isRefresh: true,
-                ),
+                onRefresh: () => context
+                    .read<ScheduledCubit>()
+                    .getScheduledCalls(isRefresh: true),
                 child: ListView.separated(
                   controller: _scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -199,7 +199,10 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
                 child: Text(
                   message,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.errorColor, fontSize: 13.sp),
+                  style: TextStyle(
+                    color: AppColors.errorColor,
+                    fontSize: 13.sp,
+                  ),
                 ),
               ),
             ),

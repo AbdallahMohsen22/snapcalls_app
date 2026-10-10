@@ -26,13 +26,20 @@ class RouteLogger extends RouteObserver<PageRoute<dynamic>> {
     _logRouteReplacement(newRoute, oldRoute);
   }
 
-  void _logRoute(Route<dynamic>? route, String action, Route<dynamic>? previousRoute) {
+  void _logRoute(
+    Route<dynamic>? route,
+    String action,
+    Route<dynamic>? previousRoute,
+  ) {
     final routeName = route?.settings.name ?? 'unknown';
     final previousRouteName = previousRoute?.settings.name ?? 'unknown';
     logRoute('Route $action: $routeName, from: $previousRouteName');
   }
 
-  void _logRouteReplacement(Route<dynamic>? newRoute, Route<dynamic>? oldRoute) {
+  void _logRouteReplacement(
+    Route<dynamic>? newRoute,
+    Route<dynamic>? oldRoute,
+  ) {
     final newRouteName = newRoute?.settings.name ?? 'unknown';
     final oldRouteName = oldRoute?.settings.name ?? 'unknown';
     logRoute('Route replaced: from $oldRouteName to $newRouteName');

@@ -24,6 +24,5 @@ class AddCategoryResponseModel {
   factory AddCategoryResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AddCategoryResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddCategoryResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$AddCategoryResponseModelToJson(this);
 }

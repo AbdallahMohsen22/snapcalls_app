@@ -1,31 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:snapcalls_app/core/core.dart';
-import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
-import 'package:snapcalls_app/features/home/ui/dialogs/schedule_call_dialog.dart';
-import 'package:snapcalls_app/generated/assets.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 
 class UserCallListItem extends StatelessWidget {
   const UserCallListItem({required this.user, super.key});
 
   final AllUsersModel user;
 
-  Future<void> _openScheduleDialog(BuildContext context) async {
-    final result = await showDialog(
-      context: context,
-      builder: (dialogContext) => BlocProvider(
-        create: (context) => di<ScheduledCubit>(),
-        child: ScheduleCallDialog(receiverId: user.id),
-      ),
+  Future<void> _openScheduleDialog(
+    BuildContext context,
+    String initialType,
+  ) async {
+    final avatar = user.avatar;
+    final scheduled = await ScheduleCallView.open(
+      context,
+      receiverId: user.id,
+      receiverName: user.name,
+      receiverAvatarUrl: (avatar == null || avatar.isEmpty)
+          ? null
+          : avatar.startsWith('http')
+          ? avatar
+          : "https://snapcall.coddiv.com/$avatar",
+      initialType: initialType,
     );
-    if (result == true && context.mounted) {
+    if (scheduled && context.mounted) {
       await context.read<ScheduledCubit>().getScheduledCalls(isRefresh: true);
     }
   }
@@ -136,14 +141,14 @@ class UserCallListItem extends StatelessWidget {
             ),
           ),
           _CallMenuButton(
-            icon: Icons.videocam_outlined,
-            onSchedule: () => _openScheduleDialog(context),
+            isVideo: true,
+            onSchedule: () => _openScheduleDialog(context, 'video'),
             onInstant: () => _startCall(context, 'video'),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 10.w),
           _CallMenuButton(
-            icon: Icons.call_outlined,
-            onSchedule: () => _openScheduleDialog(context),
+            isVideo: false,
+            onSchedule: () => _openScheduleDialog(context, 'audio'),
             onInstant: () => _startCall(context, 'audio'),
           ),
         ],
@@ -152,26 +157,32 @@ class UserCallListItem extends StatelessWidget {
   }
 }
 
+/// Round gradient call badge (purple video / cyan voice, like the
+/// scheduled-call card); tap for "instant call" / "schedule".
 class _CallMenuButton extends StatelessWidget {
   const _CallMenuButton({
-    required this.icon,
+    required this.isVideo,
     required this.onSchedule,
     required this.onInstant,
   });
 
-  final IconData icon;
+  final bool isVideo;
   final VoidCallback onSchedule;
   final VoidCallback onInstant;
 
+  static const _videoColors = [Color(0xFF5B6CFF), AppColors.accentPurple];
+  static const _voiceColors = [AppColors.accentCyan, Color(0xFF2D8CFF)];
+
   @override
   Widget build(BuildContext context) {
+    final colors = isVideo ? _videoColors : _voiceColors;
+    final icon = isVideo ? Icons.videocam_rounded : Icons.call_rounded;
+
     return PopupMenuButton<String>(
-      offset: const Offset(0, 50),
-      color: AppColors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.r),
-        side: const BorderSide(color: AppColors.cardBorder),
-      ),
+      tooltip: isVideo
+          ? context.tr.instantVideoCall
+          : context.tr.instantAudioCall,
+      offset: const Offset(0, 48),
       onSelected: (value) {
         if (value == 'schedule') {
           onSchedule();
@@ -179,17 +190,14 @@ class _CallMenuButton extends StatelessWidget {
           onInstant();
         }
       },
-      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+      itemBuilder: (context) => [
         PopupMenuItem<String>(
           value: 'instant',
           child: Row(
             children: [
-              Icon(icon, size: 20.sp, color: AppColors.accentCyan),
-              SizedBox(width: 8.w),
-              Text(
-                context.tr.instantCallLabel,
-                style: TextStyle(fontSize: 14.sp, color: AppColors.textPrimary),
-              ),
+              Icon(icon, color: AppColors.accentCyan, size: 20.sp),
+              SizedBox(width: 10.w),
+              Text(context.tr.instantCallLabel),
             ],
           ),
         ),
@@ -197,32 +205,50 @@ class _CallMenuButton extends StatelessWidget {
           value: 'schedule',
           child: Row(
             children: [
-              SvgPicture.asset(
-                Assets.svgsInactiveScheduled,
-                height: 20.h,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.accentCyan,
-                  BlendMode.srcIn,
-                ),
+              Icon(
+                Icons.calendar_month_rounded,
+                color: AppColors.accentCyan,
+                size: 20.sp,
               ),
-              SizedBox(width: 8.w),
-              Text(
-                context.tr.scheduleShort,
-                style: TextStyle(fontSize: 14.sp, color: AppColors.textPrimary),
-              ),
+              SizedBox(width: 10.w),
+              Text(context.tr.scheduleShort),
             ],
           ),
         ),
       ],
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.cardElevated,
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.cardBorder),
+      child: _GradientCircle(colors: colors, icon: icon),
+    );
+  }
+}
+
+/// The badge itself, shared with the loading skeleton.
+class _GradientCircle extends StatelessWidget {
+  const _GradientCircle({required this.colors, required this.icon});
+
+  final List<Color> colors;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 42.r,
+      height: 42.r,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
         ),
-        padding: EdgeInsets.all(8.r),
-        child: Icon(icon, color: AppColors.textMuted, size: 20.sp),
+        boxShadow: [
+          BoxShadow(
+            color: colors.last.withValues(alpha: 0.4),
+            blurRadius: 12,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
+      child: Icon(icon, color: AppColors.textPrimary, size: 20.sp),
     );
   }
 }
@@ -253,24 +279,20 @@ class UserCallListItemSkeleton extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.cardBorder),
-              borderRadius: BorderRadius.circular(12.r),
-              color: AppColors.cardElevated,
+          const Opacity(
+            opacity: 0.35,
+            child: _GradientCircle(
+              colors: _CallMenuButton._videoColors,
+              icon: Icons.videocam_rounded,
             ),
-            padding: EdgeInsets.all(8.r),
-            child: const Icon(Icons.videocam_outlined, color: AppColors.textMuted),
           ),
-          SizedBox(width: 8.w),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.cardBorder),
-              borderRadius: BorderRadius.circular(12.r),
-              color: AppColors.cardElevated,
+          SizedBox(width: 10.w),
+          const Opacity(
+            opacity: 0.35,
+            child: _GradientCircle(
+              colors: _CallMenuButton._voiceColors,
+              icon: Icons.call_rounded,
             ),
-            padding: EdgeInsets.all(8.r),
-            child: const Icon(Icons.call_outlined, color: AppColors.textMuted),
           ),
         ],
       ),

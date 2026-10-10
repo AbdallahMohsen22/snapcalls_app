@@ -11,9 +11,7 @@ class VehicleDetailsDialogFirst extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15.r),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.r)),
       backgroundColor: Colors.white,
       child: Padding(
         padding: EdgeInsets.all(24.w),

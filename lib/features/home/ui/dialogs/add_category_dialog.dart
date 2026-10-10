@@ -64,7 +64,11 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
 
           return AppDialog(
             title: context.tr.addNewCategory,
-            icon: Icon(Icons.category_outlined, color: AppColors.primaryColor, size: 20.r),
+            icon: Icon(
+              Icons.category_outlined,
+              color: AppColors.primaryColor,
+              size: 20.r,
+            ),
             actions: AppDialogActions(
               confirmLabel: context.tr.save,
               onConfirm: isLoading ? null : _saveCategory,
@@ -83,7 +87,8 @@ class _AddCategoryDialogState extends State<AddCategoryDialog> {
                   CustomFormField(
                     controller: _nameController,
                     hintText: context.tr.categoryNameHint,
-                    validator: (v) => v!.isEmpty ? context.tr.categoryName : null,
+                    validator: (v) =>
+                        v!.isEmpty ? context.tr.categoryName : null,
                     nextAction: TextInputAction.done,
                     autofocus: true,
                   ),

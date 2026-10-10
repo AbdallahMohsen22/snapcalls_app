@@ -26,6 +26,5 @@ class AddContactRequestBody {
   factory AddContactRequestBody.fromJson(Map<String, dynamic> json) =>
       _$AddContactRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$AddContactRequestBodyToJson(this);
+  Map<String, dynamic> toJson() => _$AddContactRequestBodyToJson(this);
 }

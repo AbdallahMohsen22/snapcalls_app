@@ -2,7 +2,8 @@ import 'package:snapcalls_app/core/service/api_client.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_request_body.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/add_schedule_call_response_model.dart';
 import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart';
-import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart' show ScheduledCallModel;
+import 'package:snapcalls_app/features/scheduled/data/models/get_all_scheduled_calls_response_model.dart'
+    show ScheduledCallModel;
 import 'package:snapcalls_app/features/scheduled/data/models/update_scheduled_call_duration_request_body.dart';
 
 class ScheduledRepository {
@@ -10,7 +11,9 @@ class ScheduledRepository {
 
   ScheduledRepository(this._apiClient);
 
-  Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(int page) async {
+  Future<GetAllScheduledCallsResponseModel> getAllScheduledCalls(
+    int page,
+  ) async {
     final response = await _apiClient.getAllScheduledCalls(page);
     return response.acceptedCalls;
   }

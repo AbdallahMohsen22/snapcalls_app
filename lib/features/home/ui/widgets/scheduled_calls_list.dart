@@ -50,6 +50,7 @@ class ScheduledCallsList extends StatelessWidget {
           children: [
             SectionHeader(
               title: context.tr.scheduledCalls,
+              icon: Icons.calendar_month_rounded,
               actionLabel: context.tr.viewAll,
               onAction: () => context.pushNamed(allScheduledCallsPageRoute),
             ),

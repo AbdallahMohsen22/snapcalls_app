@@ -15,9 +15,13 @@ class SectionHeader extends StatelessWidget {
     this.onAction,
     this.trailing,
     this.padding,
+    this.icon,
   });
 
   final String title;
+
+  /// Optional leading icon; replaces the gradient accent bar.
+  final IconData? icon;
   final String? actionLabel;
   final VoidCallback? onAction;
   final Widget? trailing;
@@ -29,18 +33,21 @@ class SectionHeader extends StatelessWidget {
       padding: padding ?? EdgeInsets.only(bottom: 12.h),
       child: Row(
         children: [
-          Container(
-            width: 4.w,
-            height: 18.h,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.accentCyan, AppColors.accentPurple],
+          if (icon != null)
+            Icon(icon, color: AppColors.accentCyan, size: 22.sp)
+          else
+            Container(
+              width: 4.w,
+              height: 18.h,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [AppColors.accentCyan, AppColors.accentPurple],
+                ),
+                borderRadius: BorderRadius.circular(4.r),
               ),
-              borderRadius: BorderRadius.circular(4.r),
             ),
-          ),
           SizedBox(width: 8.w),
           Expanded(
             child: Text(
@@ -72,14 +79,14 @@ class SectionHeader extends StatelessWidget {
                         color: AppColors.accentCyan,
                       ),
                     ),
-                    SizedBox(width: 2.w),
+                    /*SizedBox(width: 2.w),
                     Icon(
                       Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_left_rounded
                           : Icons.chevron_right_rounded,
                       size: 18.sp,
                       color: AppColors.accentCyan,
-                    ),
+                    ),*/
                   ],
                 ),
               ),

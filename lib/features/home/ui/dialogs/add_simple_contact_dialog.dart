@@ -75,7 +75,11 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
 
           return AppDialog(
             title: context.tr.addToContacts,
-            icon: Icon(Icons.person_add_alt_1, color: AppColors.primaryColor, size: 20.r),
+            icon: Icon(
+              Icons.person_add_alt_1,
+              color: AppColors.primaryColor,
+              size: 20.r,
+            ),
             actions: AppDialogActions(
               confirmLabel: context.tr.save,
               onConfirm: isLoading ? null : _saveContact,
@@ -119,17 +123,24 @@ class _AddSimpleContactDialogState extends State<AddSimpleContactDialog> {
                       },
                       textStyle: CustomTextStyle.kTextStyleF12,
                     ),
-                    validator: (v) => v!.isEmpty ? context.tr.phoneNumber : null,
+                    validator: (v) =>
+                        v!.isEmpty ? context.tr.phoneNumber : null,
                   ),
                   SizedBox(height: 16.h),
                   Row(
                     children: [
-                      Icon(Icons.info_outline, size: 16.r, color: AppColors.textMuted),
+                      Icon(
+                        Icons.info_outline,
+                        size: 16.r,
+                        color: AppColors.textMuted,
+                      ),
                       SizedBox(width: 8.w),
                       Expanded(
                         child: Text(
                           context.tr.contactInformation,
-                          style: CustomTextStyle.kTextStyleF12.copyWith(color: AppColors.textMuted),
+                          style: CustomTextStyle.kTextStyleF12.copyWith(
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ),
                     ],

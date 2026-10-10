@@ -3,7 +3,6 @@ import 'package:snapcalls_app/generated/assets.dart';
 import 'package:flutter/material.dart';
 
 class CategoryModel {
-
   const CategoryModel({
     required this.id,
     required this.name,

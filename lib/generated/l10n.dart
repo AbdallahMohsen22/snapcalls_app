@@ -1592,9 +1592,14 @@ class S {
     return Intl.message('Search', name: 'search', desc: '', args: []);
   }
 
-  /// `Search for...`
+  /// `Search for name or number`
   String get searchFor {
-    return Intl.message('Search for...', name: 'searchFor', desc: '', args: []);
+    return Intl.message(
+      'Search for name or number',
+      name: 'searchFor',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Brief`
@@ -5369,6 +5374,336 @@ class S {
   /// `End`
   String get groupEndCall {
     return Intl.message('End', name: 'groupEndCall', desc: '', args: []);
+  }
+
+  /// `Every call with a purpose,\nevery minute with value.`
+  String get onboardingHeadline {
+    return Intl.message(
+      'Every call with a purpose,\nevery minute with value.',
+      name: 'onboardingHeadline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set the reason and length of your call, then start talking with clarity.`
+  String get onboardingSubtitle {
+    return Intl.message(
+      'Set the reason and length of your call, then start talking with clarity.',
+      name: 'onboardingSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New scheduled call`
+  String get scheduleNewCall {
+    return Intl.message(
+      'New scheduled call',
+      name: 'scheduleNewCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call type`
+  String get scheduleCallType {
+    return Intl.message(
+      'Call type',
+      name: 'scheduleCallType',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voice`
+  String get scheduleVoice {
+    return Intl.message('Voice', name: 'scheduleVoice', desc: '', args: []);
+  }
+
+  /// `minutes`
+  String get scheduleMinutes {
+    return Intl.message('minutes', name: 'scheduleMinutes', desc: '', args: []);
+  }
+
+  /// `Date & time`
+  String get scheduleDateTime {
+    return Intl.message(
+      'Date & time',
+      name: 'scheduleDateTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a date`
+  String get schedulePickDate {
+    return Intl.message(
+      'Pick a date',
+      name: 'schedulePickDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a time`
+  String get schedulePickTime {
+    return Intl.message(
+      'Pick a time',
+      name: 'schedulePickTime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write the reason for the call`
+  String get scheduleReasonHint {
+    return Intl.message(
+      'Write the reason for the call',
+      name: 'scheduleReasonHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The reason is shown to the other person before they answer`
+  String get scheduleReasonShownBeforeAnswer {
+    return Intl.message(
+      'The reason is shown to the other person before they answer',
+      name: 'scheduleReasonShownBeforeAnswer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose a time in the future`
+  String get scheduleTimeInPast {
+    return Intl.message(
+      'Please choose a time in the future',
+      name: 'scheduleTimeInPast',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open duration`
+  String get scheduleOpenDuration {
+    return Intl.message(
+      'Open duration',
+      name: 'scheduleOpenDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No time limit — talk as long as you need`
+  String get scheduleOpenDurationHint {
+    return Intl.message(
+      'No time limit — talk as long as you need',
+      name: 'scheduleOpenDurationHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Custom duration`
+  String get scheduleCustomDurationTitle {
+    return Intl.message(
+      'Custom duration',
+      name: 'scheduleCustomDurationTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set the call length in minutes`
+  String get scheduleCustomDurationSubtitle {
+    return Intl.message(
+      'Set the call length in minutes',
+      name: 'scheduleCustomDurationSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm duration`
+  String get scheduleConfirmDuration {
+    return Intl.message(
+      'Confirm duration',
+      name: 'scheduleConfirmDuration',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write another reason`
+  String get scheduleWriteAnotherReason {
+    return Intl.message(
+      'Write another reason',
+      name: 'scheduleWriteAnotherReason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write the call reason`
+  String get scheduleWriteReasonTitle {
+    return Intl.message(
+      'Write the call reason',
+      name: 'scheduleWriteReasonTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save reason`
+  String get scheduleSaveReason {
+    return Intl.message(
+      'Save reason',
+      name: 'scheduleSaveReason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm reason`
+  String get scheduleConfirmReason {
+    return Intl.message(
+      'Confirm reason',
+      name: 'scheduleConfirmReason',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent calls`
+  String get profileRecentCalls {
+    return Intl.message(
+      'Recent calls',
+      name: 'profileRecentCalls',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get profileMessage {
+    return Intl.message('Message', name: 'profileMessage', desc: '', args: []);
+  }
+
+  /// `Today`
+  String get dateToday {
+    return Intl.message('Today', name: 'dateToday', desc: '', args: []);
+  }
+
+  /// `Yesterday`
+  String get dateYesterday {
+    return Intl.message('Yesterday', name: 'dateYesterday', desc: '', args: []);
+  }
+
+  /// `Voice call`
+  String get callTypeVoiceCall {
+    return Intl.message(
+      'Voice call',
+      name: 'callTypeVoiceCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Video call`
+  String get callTypeVideoCall {
+    return Intl.message(
+      'Video call',
+      name: 'callTypeVideoCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quick replies`
+  String get chatQuickReplies {
+    return Intl.message(
+      'Quick replies',
+      name: 'chatQuickReplies',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'm busy right now.`
+  String get chatQuickReplyBusy {
+    return Intl.message(
+      'I\'m busy right now.',
+      name: 'chatQuickReplyBusy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I'll call you shortly.`
+  String get chatQuickReplyCallSoon {
+    return Intl.message(
+      'I\'ll call you shortly.',
+      name: 'chatQuickReplyCallSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Let's schedule a time.`
+  String get chatQuickReplySchedule {
+    return Intl.message(
+      'Let\'s schedule a time.',
+      name: 'chatQuickReplySchedule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contacts`
+  String get homeContacts {
+    return Intl.message('Contacts', name: 'homeContacts', desc: '', args: []);
+  }
+
+  /// `Show less`
+  String get homeShowLess {
+    return Intl.message('Show less', name: 'homeShowLess', desc: '', args: []);
+  }
+
+  /// `Load more`
+  String get homeLoadMore {
+    return Intl.message('Load more', name: 'homeLoadMore', desc: '', args: []);
+  }
+
+  /// `No contacts yet`
+  String get homeNoContactsYet {
+    return Intl.message(
+      'No contacts yet',
+      name: 'homeNoContactsYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose who to schedule with`
+  String get homeChooseContact {
+    return Intl.message(
+      'Choose who to schedule with',
+      name: 'homeChooseContact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tomorrow`
+  String get dateTomorrow {
+    return Intl.message('Tomorrow', name: 'dateTomorrow', desc: '', args: []);
+  }
+
+  /// `Details`
+  String get scheduleDetails {
+    return Intl.message('Details', name: 'scheduleDetails', desc: '', args: []);
   }
 }
 

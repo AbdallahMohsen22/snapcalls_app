@@ -17,8 +17,7 @@ class ScheduledCubit extends Cubit<ScheduledState> {
     if (isLoading) return;
 
     final alreadyMaxed =
-        state.mapOrNull(loaded: (s) => s.hasReachedMax && !isRefresh) ??
-        false;
+        state.mapOrNull(loaded: (s) => s.hasReachedMax && !isRefresh) ?? false;
     if (alreadyMaxed) return;
 
     int pageToFetch = 1;
@@ -80,9 +79,11 @@ class ScheduledCubit extends Cubit<ScheduledState> {
   Future<void> scheduleCall({
     required int receiverId,
     required String callDateTime,
-    required int durationMinutes,
     required String type,
     required String reason,
+
+    /// Null schedules an open-ended call with no time limit.
+    int? durationMinutes,
   }) async {
     emit(const ScheduledState.addScheduleLoading());
 

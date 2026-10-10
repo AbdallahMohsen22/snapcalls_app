@@ -11,7 +11,7 @@ AddScheduleCallRequestBody _$AddScheduleCallRequestBodyFromJson(
 ) => AddScheduleCallRequestBody(
   receiverId: (json['receiver_id'] as num).toInt(),
   callDateTime: json['call_date_time'] as String,
-  durationMinutes: (json['duration_minutes'] as num).toInt(),
+  durationMinutes: (json['duration_minutes'] as num?)?.toInt(),
   type: json['type'] as String,
   reason: json['reason'] as String,
 );
@@ -21,7 +21,7 @@ Map<String, dynamic> _$AddScheduleCallRequestBodyToJson(
 ) => <String, dynamic>{
   'receiver_id': instance.receiverId,
   'call_date_time': instance.callDateTime,
-  'duration_minutes': instance.durationMinutes,
+  'duration_minutes': ?instance.durationMinutes,
   'type': instance.type,
   'reason': instance.reason,
 };

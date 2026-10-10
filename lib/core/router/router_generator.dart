@@ -20,6 +20,7 @@ import 'package:snapcalls_app/features/contacts/ui/views/merge_contact_view.dart
 import 'package:snapcalls_app/features/chat/ui/views/chat_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/active_call_view.dart';
+import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/all_scheduled_calls_view.dart';
 import 'package:snapcalls_app/features/home/ui/views/all_users_view.dart';
@@ -70,18 +71,10 @@ class AppRouters {
         return _buildRoute(const OnboardingView(), isIOS, settings);
 
       case loginPageRoute:
-        return _buildRoute(
-          const LoginView(),
-          isIOS,
-          settings,
-        );
+        return _buildRoute(const LoginView(), isIOS, settings);
 
       case registerPageRoute:
-        return _buildRoute(
-          const RegisterView(),
-          isIOS,
-          settings,
-        );
+        return _buildRoute(const RegisterView(), isIOS, settings);
 
       case updateProfilePageRoute:
         return _buildRoute(
@@ -94,11 +87,7 @@ class AppRouters {
         );
 
       case otpPageRoute:
-        return _buildRoute(
-          const OtpVerification(),
-          isIOS,
-          settings,
-        );
+        return _buildRoute(const OtpVerification(), isIOS, settings);
 
       case bottomNavBarPageRoute:
         return _buildRoute(const NavBar(), isIOS, settings);
@@ -167,6 +156,22 @@ class AppRouters {
       case allUsersPageRoute:
         return _buildRoute(const AllUsersView(), isIOS, settings);
 
+      case scheduleCallPageRoute:
+        final args = settings.arguments as Map<String, dynamic>;
+        return _buildRoute(
+          BlocProvider(
+            create: (context) => di<ScheduledCubit>(),
+            child: ScheduleCallView(
+              receiverId: args['receiverId'] as int,
+              receiverName: args['receiverName'] as String?,
+              receiverAvatarUrl: args['receiverAvatarUrl'] as String?,
+              initialType: args['initialType'] as String? ?? 'audio',
+            ),
+          ),
+          isIOS,
+          settings,
+        );
+
       case scheduledCallDetailsPageRoute:
         return _buildRoute(
           BlocProvider(
@@ -179,11 +184,7 @@ class AppRouters {
 
       case callDetailsPageRoute:
         final call = settings.arguments as CallSessionResponseModel;
-        return _buildRoute(
-          CallDetailsView(call: call),
-          isIOS,
-          settings,
-        );
+        return _buildRoute(CallDetailsView(call: call), isIOS, settings);
 
       case callsPageRoute:
         return _buildRoute(const CallsView(), isIOS, settings);
@@ -196,10 +197,7 @@ class AppRouters {
         final callSession = args['callSession'] as CallSessionResponseModel;
         final isVideoCall = args['isVideoCall'] as bool? ?? true;
         return _buildRoute(
-          VideoCallView(
-            callSession: callSession,
-            isVideoCall: isVideoCall,
-          ),
+          VideoCallView(callSession: callSession, isVideoCall: isVideoCall),
           isIOS,
           settings,
         );
@@ -222,9 +220,7 @@ class AppRouters {
         return _buildRoute(
           BlocProvider.value(
             value: groupsCubit,
-            child: GroupCallView(
-              callResponse: callResponse,
-            ),
+            child: GroupCallView(callResponse: callResponse),
           ),
           isIOS,
           settings,

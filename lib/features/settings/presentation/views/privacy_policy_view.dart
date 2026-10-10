@@ -1,12 +1,12 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_cubit.dart';
 import 'package:snapcalls_app/cubits/privacy_policy_cubit/privacy_policy_state.dart';
-import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 
 class PrivacyPolicyView extends StatelessWidget {
   const PrivacyPolicyView({super.key});

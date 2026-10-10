@@ -23,7 +23,11 @@ class _ServiceNotesDialogState extends State<ServiceNotesDialog> {
   Widget build(BuildContext context) {
     return AppDialog(
       title: 'حدد بيانات مركبتك',
-      icon: Icon(Icons.directions_car_filled_outlined, color: AppColors.primaryColor, size: 20.r),
+      icon: Icon(
+        Icons.directions_car_filled_outlined,
+        color: AppColors.primaryColor,
+        size: 20.r,
+      ),
       actions: AppDialogActions(
         confirmLabel: context.tr.confirm,
         onConfirm: () => Navigator.pop(context, _controller.text.trim()),
@@ -36,7 +40,9 @@ class _ServiceNotesDialogState extends State<ServiceNotesDialog> {
         children: [
           Text(
             'اكتب الخدمة المطلوبة',
-            style: CustomTextStyle.kTextStyleF14.copyWith(color: AppColors.textMuted),
+            style: CustomTextStyle.kTextStyleF14.copyWith(
+              color: AppColors.textMuted,
+            ),
           ),
           SizedBox(height: 10.h),
           CustomFormField(

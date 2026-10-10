@@ -15,6 +15,7 @@ import 'package:snapcalls_app/cubits/users_cubit/users_state.dart'
     as users_state;
 import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
+import 'package:snapcalls_app/features/contacts/utils/registered_user_matcher.dart';
 import 'package:snapcalls_app/features/home/data/models/get_all_users_response_model.dart';
 
 class ContactDetailsView extends StatefulWidget {
@@ -54,36 +55,10 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
     context.showErrorSnackBar(message);
   }
 
-  /// The contacts API returns [ContactModel.userId] as the *owner* of this
-  /// contact-book entry (i.e. the current logged-in user), not the account
-  /// id of the person the contact refers to - using it as a receiver/
-  /// participant id was causing "cannot call yourself" / participant-count
-  /// errors for every contact. The only reliable way to find their real
-  /// SnapCalls account is to match this contact's phone number against the
-  /// registered-users directory.
-  static String _normalizedPhone(String raw) =>
-      raw.replaceAll(RegExp(r'\D'), '');
-
-  AllUsersModel? _findRegisteredUser(List<AllUsersModel> users) {
-    final target = _normalizedPhone(contact.phone);
-    if (target.length < 6) return null;
-
-    for (final user in users) {
-      final candidate = _normalizedPhone(user.phone ?? '');
-      if (candidate.length < 6) continue;
-      if (candidate == target) return user;
-
-      // Tolerates leading '+' / '00' / country-code formatting differences
-      // by comparing the trailing subscriber-number digits.
-      if (candidate.length >= 9 &&
-          target.length >= 9 &&
-          candidate.substring(candidate.length - 9) ==
-              target.substring(target.length - 9)) {
-        return user;
-      }
-    }
-    return null;
-  }
+  /// See [findRegisteredUserForContact]: [ContactModel.userId] is the
+  /// contact-book owner, so the real account is matched by phone number.
+  AllUsersModel? _findRegisteredUser(List<AllUsersModel> users) =>
+      findRegisteredUserForContact(contact, users);
 
   Future<void> _startCall(
     BuildContext context,
@@ -188,12 +163,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
                   return Stack(
                     children: [
                       SingleChildScrollView(
-                        padding: EdgeInsets.fromLTRB(
-                          16.w,
-                          20.h,
-                          16.w,
-                          32.h,
-                        ),
+                        padding: EdgeInsets.fromLTRB(16.w, 20.h, 16.w, 32.h),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
@@ -309,10 +279,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
             SizedBox(height: 4.h),
             Text(
               contact.phone,
-              style: TextStyle(
-                fontSize: 13.sp,
-                color: AppColors.textMuted,
-              ),
+              style: TextStyle(fontSize: 13.sp, color: AppColors.textMuted),
             ),
           ],
         ],
@@ -440,7 +407,10 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
           Expanded(
             child: Text(
               context.tr.contactStatusCheckFailed,
-              style: TextStyle(fontSize: 12.5.sp, color: AppColors.textSecondary),
+              style: TextStyle(
+                fontSize: 12.5.sp,
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           TextButton(
@@ -465,7 +435,9 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       decoration: BoxDecoration(
         color: AppColors.warningColor.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.warningColor.withValues(alpha: 0.35)),
+        border: Border.all(
+          color: AppColors.warningColor.withValues(alpha: 0.35),
+        ),
       ),
       child: Column(
         children: [
@@ -640,7 +612,9 @@ class _ContactAction extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11.5.sp,
                 fontWeight: FontWeight.w600,
-                color: isDisabled ? AppColors.borderStrong : AppColors.textPrimary,
+                color: isDisabled
+                    ? AppColors.borderStrong
+                    : AppColors.textPrimary,
               ),
             ),
           ],
