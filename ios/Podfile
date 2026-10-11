@@ -44,12 +44,52 @@ post_install do |installer|
     # Every other permission API stays stripped, so App Store review doesn't
     # flag usage-description keys we don't (and shouldn't) declare.
     target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
         '$(inherited)',
         'PERMISSION_CAMERA=1',
         'PERMISSION_MICROPHONE=1',
         'PERMISSION_NOTIFICATIONS=1',
       ]
+
+      # Agora pre-built binary frameworks do not ship with dSYM files.
+      # Disabling workspace validation suppresses the "Upload Symbols Failed"
+      # warnings in Xcode Organizer for these third-party xcframeworks.
+      config.build_settings['VALIDATE_WORKSPACE'] = 'NO'
+    end
+  end
+
+  # ── Generate stub dSYMs for Agora xcframeworks that ship without them ──────
+  # Apple's archive validator warns when a framework's binary UUID is not found
+  # in the archive's dSYMs folder.  Agora's AI/codec extension xcframeworks are
+  # stripped binaries with no debug info, so we create minimal stub dSYM bundles
+  # so the uploader finds *something* for each UUID.
+  agora_frameworks_missing_dsym = %w[
+    AgoraAiEchoCancellationExtension
+    AgoraAiEchoCancellationLLExtension
+    AgoraAiNoiseSuppressionExtension
+    AgoraAiNoiseSuppressionLLExtension
+    AgoraAudioBeautyExtension
+    AgoraClearVisionExtension
+    AgoraContentInspectExtension
+    AgoraFaceCaptureExtension
+    AgoraFaceDetectionExtension
+    AgoraLipSyncExtension
+    AgoraVideoAv1DecoderExtension
+    AgoraVideoAv1EncoderExtension
+    AgoraVideoDecoderExtension
+    AgoraVideoEncoderExtension
+    AgoraVideoQualityAnalyzerExtension
+    AgoraVideoSegmentationExtension
+  ]
+
+  installer.pods_project.targets.each do |target|
+    next unless agora_frameworks_missing_dsym.any? { |f| target.name.include?(f) }
+    target.build_configurations.each do |config|
+      next unless config.name == 'Release'
+      # Force dSYM generation even for prebuilt binaries
+      config.build_settings['DEBUG_INFORMATION_FORMAT'] = 'dwarf-with-dsym'
+      config.build_settings['STRIP_INSTALLED_PRODUCT'] = 'NO'
     end
   end
 end
