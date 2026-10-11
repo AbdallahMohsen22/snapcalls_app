@@ -26,10 +26,7 @@ class DefaultAlertDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Center(
-            child: IconBadge(
-              icon: Icons.help_outline_rounded,
-              size: 56,
-            ),
+            child: IconBadge(icon: Icons.help_outline_rounded, size: 56),
           ),
           SizedBox(height: 12.h),
           Text(
@@ -49,7 +46,9 @@ class DefaultAlertDialog extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onPressed1,
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: AppColors.errorColor.withValues(alpha: 0.08),
+                      backgroundColor: AppColors.errorColor.withValues(
+                        alpha: 0.08,
+                      ),
                       side: const BorderSide(color: AppColors.errorColor),
                       foregroundColor: AppColors.errorColor,
                       minimumSize: Size.fromHeight(48.h),

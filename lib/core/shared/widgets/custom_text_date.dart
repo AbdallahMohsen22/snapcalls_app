@@ -3,10 +3,12 @@ import 'package:snapcalls_app/core/helpers/spacing.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
 import 'package:flutter/material.dart';
 
-
 class CustomTextDate extends StatelessWidget {
   const CustomTextDate({
-    required this.title, required this.label, required this.controller, super.key,
+    required this.title,
+    required this.label,
+    required this.controller,
+    super.key,
     this.enabled = true,
     this.showCursor = true,
   });
@@ -32,9 +34,14 @@ class CustomTextDate extends StatelessWidget {
         verticalSpace(6),
         CustomFormField(
           label: label,
-          postIcon: const Icon(Icons.calendar_today, size: 20,color: AppColors.textMuted,),
+          postIcon: const Icon(
+            Icons.calendar_today,
+            size: 20,
+            color: AppColors.textMuted,
+          ),
           onChanged: (value) {},
-          controller: controller, stream: null,
+          controller: controller,
+          stream: null,
         ),
       ],
     );

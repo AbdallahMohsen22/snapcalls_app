@@ -22,6 +22,7 @@ import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toastification/toastification.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({required this.mainView, super.key});
@@ -157,25 +158,29 @@ class _MyAppState extends State<MyApp> {
             },
             child: BlocBuilder<LanguageCubit, LanguageState>(
               builder: (context, langState) {
-                return MaterialApp(
-                  navigatorKey: navigatorKey,
-                  debugShowCheckedModeBanner: false,
-                  theme: AppTheme.darkTheme,
-                  darkTheme: AppTheme.darkTheme,
-                  themeMode: ThemeMode.dark,
-                  locale: langState.locale,
-                  localizationsDelegates: const [
-                    S.delegate,
-                    CountryLocalizations.delegate,
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                  supportedLocales: S.delegate.supportedLocales,
-                  title: UiConstants.appName,
-                  onGenerateRoute: AppRouters.routeGenerator,
-                  navigatorObservers: [RouteLogger()],
-                  home: child,
+                // Required by toastification: every app toast
+                // (defaultSnackBar / showErrorSnackBar) asserts without it.
+                return ToastificationWrapper(
+                  child: MaterialApp(
+                    navigatorKey: navigatorKey,
+                    debugShowCheckedModeBanner: false,
+                    theme: AppTheme.darkTheme,
+                    darkTheme: AppTheme.darkTheme,
+                    themeMode: ThemeMode.dark,
+                    locale: langState.locale,
+                    localizationsDelegates: const [
+                      S.delegate,
+                      CountryLocalizations.delegate,
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
+                    ],
+                    supportedLocales: S.delegate.supportedLocales,
+                    title: UiConstants.appName,
+                    onGenerateRoute: AppRouters.routeGenerator,
+                    navigatorObservers: [RouteLogger()],
+                    home: child,
+                  ),
                 );
               },
             ),

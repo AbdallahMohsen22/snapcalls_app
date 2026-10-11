@@ -1,4 +1,3 @@
-
 class AppVars {
   AppVars._();
 

@@ -19,10 +19,7 @@ enum TokenStatus {
 }
 
 abstract class IntegrationToken {
-
-  IntegrationToken({
-    required this.status,
-  });
+  IntegrationToken({required this.status});
 
   factory IntegrationToken.fromMap(Map<String, dynamic> data) {
     final status = TokenStatus.fromMap(data['status'] as String);
@@ -54,7 +51,6 @@ class CancelledToken extends IntegrationToken {
 }
 
 class ActiveToken extends IntegrationToken {
-
   ActiveToken({required this.token}) : super(status: TokenStatus.active);
   final String token;
 }

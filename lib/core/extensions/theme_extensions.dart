@@ -10,4 +10,3 @@ extension ThemeContextExtensions on BuildContext {
     return Theme.of(this).customColors;
   }
 }
-

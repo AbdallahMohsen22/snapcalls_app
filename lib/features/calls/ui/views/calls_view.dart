@@ -121,14 +121,19 @@ class _CallsViewState extends State<CallsView> {
                                       borderRadius: BorderRadius.circular(20.r),
                                       border: Border.all(
                                         color: isMissed
-                                            ? AppColors.errorColor.withValues(alpha: 0.25)
+                                            ? AppColors.errorColor.withValues(
+                                                alpha: 0.25,
+                                              )
                                             : AppColors.cardBorder,
                                       ),
                                       boxShadow: [
                                         BoxShadow(
                                           color: isMissed
-                                              ? AppColors.errorColor.withValues(alpha: 0.08)
-                                              : AppColors.accentPurple.withValues(alpha: 0.08),
+                                              ? AppColors.errorColor.withValues(
+                                                  alpha: 0.08,
+                                                )
+                                              : AppColors.accentPurple
+                                                    .withValues(alpha: 0.08),
                                           blurRadius: 14,
                                           offset: const Offset(0, 4),
                                         ),
@@ -156,7 +161,8 @@ class _CallsViewState extends State<CallsView> {
                                                       fontSize: 13.sp,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: AppColors.textPrimary,
+                                                      color:
+                                                          AppColors.textPrimary,
                                                     ),
                                                     maxLines: 1,
                                                     overflow:
@@ -166,7 +172,8 @@ class _CallsViewState extends State<CallsView> {
                                                     context.tr.callerLabel,
                                                     style: TextStyle(
                                                       fontSize: 10.sp,
-                                                      color: AppColors.textMuted,
+                                                      color:
+                                                          AppColors.textMuted,
                                                     ),
                                                   ),
                                                 ],
@@ -198,7 +205,8 @@ class _CallsViewState extends State<CallsView> {
                                                       fontSize: 13.sp,
                                                       fontWeight:
                                                           FontWeight.bold,
-                                                      color: AppColors.textPrimary,
+                                                      color:
+                                                          AppColors.textPrimary,
                                                     ),
                                                     maxLines: 1,
                                                     overflow:
@@ -209,7 +217,8 @@ class _CallsViewState extends State<CallsView> {
                                                     context.tr.receiverLabel,
                                                     style: TextStyle(
                                                       fontSize: 10.sp,
-                                                      color: AppColors.textMuted,
+                                                      color:
+                                                          AppColors.textMuted,
                                                     ),
                                                     textAlign: TextAlign.end,
                                                   ),
@@ -230,9 +239,13 @@ class _CallsViewState extends State<CallsView> {
                                           decoration: BoxDecoration(
                                             gradient: LinearGradient(
                                               colors: [
-                                                AppColors.cardBorder.withValues(alpha: 0),
+                                                AppColors.cardBorder.withValues(
+                                                  alpha: 0,
+                                                ),
                                                 AppColors.cardBorder,
-                                                AppColors.cardBorder.withValues(alpha: 0),
+                                                AppColors.cardBorder.withValues(
+                                                  alpha: 0,
+                                                ),
                                               ],
                                             ),
                                           ),

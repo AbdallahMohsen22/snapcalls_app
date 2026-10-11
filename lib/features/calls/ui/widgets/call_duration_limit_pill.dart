@@ -3,17 +3,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/call_theme.dart';
 
-/// "Call duration: N minutes" pill shown on the receiver's incoming-call
-/// screen when the call has a known fixed duration (e.g. from a scheduled
-/// call). Omit this widget entirely for open-ended calls.
+/// "Call duration: N minutes" pill on the call screens. A null [minutes]
+/// means an open-ended call and shows "Open".
 class CallDurationLimitPill extends StatelessWidget {
   const CallDurationLimitPill({required this.minutes, super.key});
 
-  final int minutes;
+  final int? minutes;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       margin: EdgeInsets.only(top: 16.h),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
       decoration: BoxDecoration(
@@ -24,6 +24,14 @@ class CallDurationLimitPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Icon(
+            minutes == null
+                ? Icons.all_inclusive_rounded
+                : Icons.timer_outlined,
+            color: CallTheme.purple,
+            size: 20.sp,
+          ),
+          SizedBox(width: 14.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -33,7 +41,9 @@ class CallDurationLimitPill extends StatelessWidget {
               ),
               SizedBox(height: 2.h),
               Text(
-                '$minutes ${context.tr.minutesUnit}',
+                minutes == null
+                    ? context.tr.openEndedCall
+                    : '$minutes ${context.tr.minutesUnit}',
                 style: TextStyle(
                   color: CallTheme.textPrimary,
                   fontSize: 14.sp,
@@ -42,8 +52,6 @@ class CallDurationLimitPill extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(width: 14.w),
-          Icon(Icons.timer_outlined, color: CallTheme.purple, size: 20.sp),
         ],
       ),
     );

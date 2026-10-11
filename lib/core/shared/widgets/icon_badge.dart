@@ -37,8 +37,8 @@ class IconBadge extends StatelessWidget {
         borderRadius: circle ? null : BorderRadius.circular(size.r * 0.3),
         border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
-      child: child ??
-          Icon(icon, color: color, size: iconSize?.sp ?? size.r * 0.5),
+      child:
+          child ?? Icon(icon, color: color, size: iconSize?.sp ?? size.r * 0.5),
     );
   }
 }

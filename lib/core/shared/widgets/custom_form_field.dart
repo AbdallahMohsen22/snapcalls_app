@@ -123,14 +123,17 @@ class _CustomFormFieldState extends State<CustomFormField> {
           style: widget.textStyle ?? CustomTextStyle.k400RegularF14,
           decoration: InputDecoration(
             alignLabelWithHint: true,
-            contentPadding: widget.contentPadding ??
+            contentPadding:
+                widget.contentPadding ??
                 EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             prefixIcon: widget.preIcon,
             suffixIcon: widget.suffixIcon ?? widget.postIcon,
             counter: const Offstage(),
             labelText: widget.label,
             labelStyle: labelStyle,
-            floatingLabelStyle: labelStyle.copyWith(color: AppColors.accentCyan),
+            floatingLabelStyle: labelStyle.copyWith(
+              color: AppColors.accentCyan,
+            ),
             floatingLabelBehavior: widget.floatingLabel
                 ? FloatingLabelBehavior.always
                 : FloatingLabelBehavior.auto,
@@ -154,7 +157,10 @@ class _CustomFormFieldState extends State<CustomFormField> {
             disabledBorder: _outlineBorder(AppColors.cardBorder),
             focusedBorder: _outlineBorder(AppColors.accentCyan, width: 1.4),
             errorBorder: _outlineBorder(AppColors.errorColor),
-            focusedErrorBorder: _outlineBorder(AppColors.errorColor, width: 1.5),
+            focusedErrorBorder: _outlineBorder(
+              AppColors.errorColor,
+              width: 1.5,
+            ),
           ),
           autovalidateMode: widget.autovalidateMode,
           validator: widget.validator,

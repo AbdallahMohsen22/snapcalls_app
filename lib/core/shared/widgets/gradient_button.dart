@@ -77,7 +77,11 @@ class GradientButton extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (icon != null) ...[
-                            Icon(icon, color: AppColors.textPrimary, size: 20.sp),
+                            Icon(
+                              icon,
+                              color: AppColors.textPrimary,
+                              size: 20.sp,
+                            ),
                             SizedBox(width: 8.w),
                           ],
                           Flexible(
@@ -85,7 +89,8 @@ class GradientButton extends StatelessWidget {
                               label,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: textStyle ??
+                              style:
+                                  textStyle ??
                                   TextStyle(
                                     color: AppColors.textPrimary,
                                     fontSize: 15.sp,

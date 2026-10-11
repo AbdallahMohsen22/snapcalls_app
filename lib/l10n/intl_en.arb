@@ -895,5 +895,17 @@
   "homeNoContactsYet": "No contacts yet",
   "homeChooseContact": "Choose who to schedule with",
   "dateTomorrow": "Tomorrow",
-  "scheduleDetails": "Details"
+  "scheduleDetails": "Details",
+  "callReasonOptionalLabel": "Reason for the call (optional)",
+  "callReasonHint": "e.g. Review the new offer",
+  "callEndsIn30Seconds": "The call will end in 30 seconds",
+  "callTimeLeft": "{time} left",
+  "@callTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "callTimeIsUp": "Call time is over"
 }

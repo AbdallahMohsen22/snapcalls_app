@@ -1,3 +1,1 @@
-class PermissionUtil {
-  
-}
+class PermissionUtil {}

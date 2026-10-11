@@ -48,6 +48,7 @@ class UserCallListItem extends StatelessWidget {
       receiverAvatar: user.avatar,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

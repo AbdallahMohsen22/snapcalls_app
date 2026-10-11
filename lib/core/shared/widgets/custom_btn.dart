@@ -30,7 +30,9 @@ class CustomBtn extends StatelessWidget {
     this.bgColor,
     this.borderColor,
     this.textStyle,
-    this.btnStyle, this.isColor, this.colorBackground,
+    this.btnStyle,
+    this.isColor,
+    this.colorBackground,
   });
 
   @override

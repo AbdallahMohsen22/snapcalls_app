@@ -21,6 +21,10 @@ class CallsCubit extends Cubit<CallsState> {
   final RingtoneService _ringtoneService = RingtoneService();
 
   Timer? _incomingCallPollTimer;
+
+  /// Ringing sessions by id, so details only the push carried (time limit,
+  /// reason) survive into the answered call.
+  final Map<int, CallSessionModel> _incomingDetails = {};
   int? _ringingCallId;
   final Set<int> _dismissedCallIds = {};
 
@@ -37,8 +41,10 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.loaded(calls: response.data));
     } on DioException catch (e) {
       final errorMessage =
-          e.response?.data?['error'] ??
+          // `message` is the user-facing (localized) text; `error` is a
+          // technical English fallback.
           e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to load call history. Please try again.';
       emit(CallsState.error(message: errorMessage));
@@ -54,6 +60,7 @@ class CallsCubit extends Cubit<CallsState> {
     String? receiverAvatar,
     required String type, // 'video' or 'audio'
     String duration = 'open',
+    String? reason,
   }) async {
     final currentUserId = _authRepository.userNotifier.value?.id;
     if (receiverId != null && receiverId == currentUserId) {
@@ -69,6 +76,7 @@ class CallsCubit extends Cubit<CallsState> {
         receiverId: receiverId,
         type: type,
         duration: duration,
+        reason: reason,
       );
 
       final session = response.session;
@@ -95,14 +103,21 @@ class CallsCubit extends Cubit<CallsState> {
         session: session?.copyWith(
           type: session.type ?? type,
           receiver: fallbackReceiver,
+          // Keep what the caller chose even if the response omits it, so the
+          // in-call countdown and reason work for the caller too.
+          durationLimitMinutes:
+              session.durationLimitMinutes ?? parseCallDurationLimit(duration),
+          reason: session.reason ?? reason,
         ),
       );
 
       emit(CallsState.startCallSuccess(callSession: updatedResponse));
     } on DioException catch (e) {
       final errorMessage =
-          e.response?.data?['error'] ??
+          // `message` is the user-facing (localized) text; `error` is a
+          // technical English fallback.
           e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to start call. Please try again.';
       emit(CallsState.startCallError(message: errorMessage));
@@ -120,8 +135,10 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.endCallSuccess(callSession: response));
     } on DioException catch (e) {
       final errorMessage =
-          e.response?.data?['error'] ??
+          // `message` is the user-facing (localized) text; `error` is a
+          // technical English fallback.
           e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to end call. Please try again.';
       emit(CallsState.endCallError(message: errorMessage));
@@ -136,11 +153,27 @@ class CallsCubit extends Cubit<CallsState> {
 
     try {
       final response = await _callRepository.answerCallSession(sessionId);
-      emit(CallsState.answerCallSuccess(callSession: response));
+      // The answer response may not repeat the time limit / reason that came
+      // with the incoming-call push; carry them over for the in-call screen.
+      final ringing = _incomingDetails.remove(sessionId);
+      final session = response.session;
+      final merged = (ringing == null || session == null)
+          ? response
+          : response.copyWith(
+              session: session.copyWith(
+                durationLimitMinutes:
+                    session.durationLimitMinutes ??
+                    ringing.durationLimitMinutes,
+                reason: session.reason ?? ringing.reason,
+              ),
+            );
+      emit(CallsState.answerCallSuccess(callSession: merged));
     } on DioException catch (e) {
       final errorMessage =
-          e.response?.data?['error'] ??
+          // `message` is the user-facing (localized) text; `error` is a
+          // technical English fallback.
           e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to answer call. Please try again.';
       emit(CallsState.answerCallError(message: errorMessage));
@@ -156,8 +189,19 @@ class CallsCubit extends Cubit<CallsState> {
   /// driven entirely by cubit state and keeps playing across navigation.
   void receiveIncomingCall(CallSessionResponseModel session) {
     _ringingCallId = session.id;
+    if (session.session != null)
+      _incomingDetails[session.id] = session.session!;
     _ringtoneService.start();
     emit(CallsState.incomingCall(callSession: session));
+  }
+
+  /// Details resolved after the push arrived (e.g. the call reason looked
+  /// up by the ringing screen), so they carry into the answered call.
+  /// Ignored once the call is no longer ringing.
+  void updateIncomingDetails(CallSessionModel session) {
+    if (_incomingDetails.containsKey(session.id)) {
+      _incomingDetails[session.id] = session;
+    }
   }
 
   /// The other party ended/declined the call (FCM push with
@@ -193,12 +237,11 @@ class CallsCubit extends Cubit<CallsState> {
 
     try {
       final response = await _callRepository.getCallHistory();
-      final pendingForMe =
-          response.data.where((call) {
-            return call.status == 'pending' &&
-                call.receiverId == currentUserId &&
-                call.callerId != currentUserId;
-          }).toList()..sort((a, b) => b.id.compareTo(a.id));
+      final pendingForMe = response.data.where((call) {
+        return call.status == 'pending' &&
+            call.receiverId == currentUserId &&
+            call.callerId != currentUserId;
+      }).toList()..sort((a, b) => b.id.compareTo(a.id));
 
       if (pendingForMe.isEmpty) return;
 
@@ -241,8 +284,10 @@ class CallsCubit extends Cubit<CallsState> {
       emit(CallsState.callDetailsSuccess(callSession: response));
     } on DioException catch (e) {
       final errorMessage =
-          e.response?.data?['error'] ??
+          // `message` is the user-facing (localized) text; `error` is a
+          // technical English fallback.
           e.response?.data?['message'] ??
+          e.response?.data?['error'] ??
           e.message ??
           'Failed to load call details. Please try again.';
       emit(CallsState.callDetailsError(message: errorMessage));

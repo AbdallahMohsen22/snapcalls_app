@@ -7,7 +7,6 @@ part 'reviews_model.g.dart';
 
 @JsonSerializable()
 class ReviewsModel extends ReviewsEntity {
-
   const ReviewsModel({
     this.success,
     this.message,
@@ -22,7 +21,8 @@ class ReviewsModel extends ReviewsEntity {
     this.updatedAt,
   });
 
-  factory ReviewsModel.fromJson(Map<String, dynamic> json) => _$ReviewsModelFromJson(json);
+  factory ReviewsModel.fromJson(Map<String, dynamic> json) =>
+      _$ReviewsModelFromJson(json);
   @JsonKey(name: "success", includeFromJson: true, includeToJson: false)
   final bool? success;
   @JsonKey(name: "message", includeFromJson: true, includeToJson: false)
@@ -51,15 +51,10 @@ class ReviewsModel extends ReviewsEntity {
 
 @JsonSerializable()
 class UserModel extends UserEntity {
+  const UserModel({this.id, this.firstName, this.lastName, this.avatar});
 
-  const UserModel({
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.avatar,
-  });
-
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
   @JsonKey(name: "first_name", includeFromJson: true, includeToJson: false)

@@ -22,6 +22,12 @@ class RingtoneService {
     _isRinging = true;
 
     try {
+      // iOS: play through the playback category (audible with the screen
+      // locked or the ringer switch off, like a real incoming call) and
+      // keep the device awake while ringing.
+      await _player.setAudioContext(
+        AudioContextConfig(respectSilence: false, stayAwake: true).build(),
+      );
       await _player.setReleaseMode(ReleaseMode.loop);
       await _player.play(AssetSource('audio/ringtone.wav'));
     } catch (e) {

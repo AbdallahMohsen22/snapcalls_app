@@ -13,6 +13,7 @@ StartCallSessionRequestBody _$StartCallSessionRequestBodyFromJson(
   receiverId: (json['receiver_id'] as num?)?.toInt(),
   type: json['type'] as String,
   duration: json['duration'] as String?,
+  reason: json['reason'] as String?,
 );
 
 Map<String, dynamic> _$StartCallSessionRequestBodyToJson(
@@ -22,4 +23,5 @@ Map<String, dynamic> _$StartCallSessionRequestBodyToJson(
   'receiver_id': instance.receiverId,
   'type': instance.type,
   'duration': instance.duration,
+  'reason': ?instance.reason,
 };

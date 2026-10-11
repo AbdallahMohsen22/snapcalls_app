@@ -46,11 +46,11 @@ import flutter_callkit_incoming
   // run this. MUST call showCallkitIncoming (or completion()) promptly, or
   // iOS can penalize/kill the app for not reporting the call to CallKit.
   //
-  // Payload field names are a best guess mirroring the FCM data-message
-  // shape this app's backend already sends for `action: 'incoming_call'`
-  // (see fcm_service.dart) - confirm the real VoIP push payload with the
-  // backend once they implement it, and adjust the keys read below if they
-  // differ.
+  // Expected VoIP payload: the same fields as the FCM `incoming_call` data
+  // message (session_id, caller_name, caller_avatar, caller_phone,
+  // call_type), flat or nested under "data". The backend must send this as
+  // an APNs VoIP push (topic `com.coddive.snapcalls.voip`) to the token
+  // saved via `save-voip-token`.
   func pushRegistry(
     _ registry: PKPushRegistry,
     didReceiveIncomingPushWith payload: PKPushPayload,
@@ -62,17 +62,31 @@ import flutter_callkit_incoming
       return
     }
 
-    let data = payload.dictionaryPayload
-    let sessionId = (data["session_id"] as? String) ?? (data["id"] as? String) ?? ""
-    let callerName = (data["caller_name"] as? String) ?? "Unknown"
-    let callerAvatar = data["caller_avatar"] as? String
-    let callType = (data["call_type"] as? String) ?? "audio"
-    let isVideo = callType == "video"
+    // Accept the fields either at the top level or nested under "data"
+    // (both shapes are common for APNs VoIP payloads), and ids as either
+    // numbers or strings - reading them only as String silently dropped
+    // numeric ids, so Accept/Decline could never reach the API.
+    var data = payload.dictionaryPayload
+    if let nested = data["data"] as? [AnyHashable: Any] {
+      data.merge(nested) { _, new in new }
+    }
+    func string(_ key: String) -> String? {
+      if let value = data[key] as? String, !value.isEmpty { return value }
+      if let value = data[key] as? NSNumber { return value.stringValue }
+      return nil
+    }
+
+    // Same keys as the confirmed FCM `incoming_call` payload.
+    let sessionId = string("session_id") ?? string("call_id") ?? string("id") ?? ""
+    let callerName = string("caller_name") ?? "Snap Calls"
+    let callerHandle = string("caller_phone") ?? callerName
+    let callerAvatar = string("caller_avatar")
+    let isVideo = (string("call_type") ?? string("type")) == "video"
 
     let callData = flutter_callkit_incoming.Data(
-      id: UUID().uuidString,
+      id: string("uuid") ?? UUID().uuidString,
       nameCaller: callerName,
-      handle: callerName,
+      handle: callerHandle,
       type: isVideo ? 1 : 0
     )
     callData.extra = ["sessionId": sessionId]

@@ -60,10 +60,7 @@ class AppDialog extends StatelessWidget {
             SizedBox(height: 18.h),
           ],
           child,
-          if (actions != null) ...[
-            SizedBox(height: 22.h),
-            actions!,
-          ],
+          if (actions != null) ...[SizedBox(height: 22.h), actions!],
         ],
       ),
     );

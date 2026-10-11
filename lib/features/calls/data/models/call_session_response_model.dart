@@ -43,6 +43,8 @@ class CallSessionResponseModel {
   UserModel? get receiver => session?.receiver;
   UserModel? get caller => session?.caller;
   int? get durationSeconds => session?.durationSeconds;
+  int? get durationLimitMinutes => session?.durationLimitMinutes;
+  String? get reason => session?.reason;
 
   factory CallSessionResponseModel.fromJson(Map<String, dynamic> json) {
     // Handle both old flat structure and new nested structure
@@ -59,6 +61,46 @@ class CallSessionResponseModel {
   }
 
   Map<String, dynamic> toJson() => _$CallSessionResponseModelToJson(this);
+}
+
+/// Parses a call's time limit (in minutes) from the backend's `duration`.
+///
+/// Accepts every shape seen from the API: a number (`3`), a numeric string
+/// (`"3"`), a labelled string (`"1 min"`, `"5 minutes"`, `"٣ دقائق"`), or a
+/// clock string (`"00:05:00"` = h:m:s, `"05:00"` = m:s). `"open"`, empty and
+/// zero mean an open-ended call and return null.
+int? parseCallDurationLimit(Object? value) {
+  if (value is num) return value > 0 ? value.ceil() : null;
+  if (value is! String) return null;
+
+  // Normalise Arabic-Indic / Persian digits so "٣ دقائق" parses too.
+  const easternDigits = '٠١٢٣٤٥٦٧٨٩';
+  const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+  final buffer = StringBuffer();
+  for (final char in value.trim().split('')) {
+    final eastern = easternDigits.indexOf(char);
+    final persian = persianDigits.indexOf(char);
+    buffer.write(
+      eastern >= 0 ? '$eastern' : (persian >= 0 ? '$persian' : char),
+    );
+  }
+  final text = buffer.toString();
+
+  final clock = RegExp(
+    r'^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$',
+  ).firstMatch(text);
+  if (clock != null) {
+    final a = int.parse(clock.group(1)!);
+    final b = int.parse(clock.group(2)!);
+    final c = clock.group(3) == null ? null : int.parse(clock.group(3)!);
+    final seconds = c == null ? a * 60 + b : a * 3600 + b * 60 + c;
+    return seconds > 0 ? (seconds / 60).ceil() : null;
+  }
+
+  // First number in the string ("1 min" -> 1); none means "open".
+  final number = RegExp(r'\d+').firstMatch(text);
+  final minutes = number == null ? null : int.parse(number.group(0)!);
+  return (minutes != null && minutes > 0) ? minutes : null;
 }
 
 @JsonSerializable()
@@ -95,6 +137,13 @@ class CallSessionModel {
   final UserModel? caller;
   final UserModel? receiver;
 
+  /// Agreed call length in minutes; null for an open-ended call.
+  @JsonKey(name: 'duration', fromJson: parseCallDurationLimit)
+  final int? durationLimitMinutes;
+
+  /// Why the caller is calling (shown to the receiver before answering).
+  final String? reason;
+
   CallSessionModel({
     required this.id,
     required this.callerId,
@@ -114,6 +163,8 @@ class CallSessionModel {
     this.updatedAt,
     this.caller,
     this.receiver,
+    this.durationLimitMinutes,
+    this.reason,
   });
 
   CallSessionModel copyWith({
@@ -135,6 +186,8 @@ class CallSessionModel {
     DateTime? updatedAt,
     UserModel? caller,
     UserModel? receiver,
+    int? durationLimitMinutes,
+    String? reason,
   }) {
     return CallSessionModel(
       id: id ?? this.id,
@@ -155,6 +208,8 @@ class CallSessionModel {
       updatedAt: updatedAt ?? this.updatedAt,
       caller: caller ?? this.caller,
       receiver: receiver ?? this.receiver,
+      durationLimitMinutes: durationLimitMinutes ?? this.durationLimitMinutes,
+      reason: reason ?? this.reason,
     );
   }
 

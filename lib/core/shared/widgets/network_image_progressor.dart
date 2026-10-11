@@ -3,7 +3,6 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 
 class NetworkImageProgress extends StatelessWidget {
-
   const NetworkImageProgress({required this.downloadProgress, super.key});
   final DownloadProgress downloadProgress;
 

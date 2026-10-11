@@ -10,14 +10,19 @@ extension ContextExtensions on BuildContext {
   }
 
   Future<T?> pushReplacementNamed<T>(String routeName, {Object? arguments}) {
-    return Navigator.of(this)
-        .pushReplacementNamed(routeName, arguments: arguments);
+    return Navigator.of(
+      this,
+    ).pushReplacementNamed(routeName, arguments: arguments);
   }
 
-  Future<T?> pushNamedAndRemoveUntil<T>(String routeName,
-      {required RoutePredicate predicate, Object? arguments}) {
-    return Navigator.of(this)
-        .pushNamedAndRemoveUntil(routeName, predicate, arguments: arguments);
+  Future<T?> pushNamedAndRemoveUntil<T>(
+    String routeName, {
+    required RoutePredicate predicate,
+    Object? arguments,
+  }) {
+    return Navigator.of(
+      this,
+    ).pushNamedAndRemoveUntil(routeName, predicate, arguments: arguments);
   }
 
   void pop() => Navigator.of(this).pop();
@@ -38,7 +43,8 @@ extension ContextExtensions on BuildContext {
     bool showProgressBar = true,
   }) {
     final resolvedType = type ?? ToastificationType.info;
-    final resolvedDuration = duration ??
+    final resolvedDuration =
+        duration ??
         (resolvedType == ToastificationType.error
             ? const Duration(seconds: 5)
             : const Duration(seconds: 4));
@@ -52,33 +58,19 @@ extension ContextExtensions on BuildContext {
       animationDuration: const Duration(milliseconds: 320),
       animationBuilder: (context, animation, animAlignment, child) {
         final isTop = targetAlignment is! Alignment || targetAlignment.y <= 0;
-        final beginOffset =
-            isTop ? const Offset(0, -0.6) : const Offset(0, 0.6);
+        final beginOffset = isTop
+            ? const Offset(0, -0.6)
+            : const Offset(0, 0.6);
 
         return SlideTransition(
-          position: Tween<Offset>(
-            begin: beginOffset,
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOutCubic,
-            ),
+          position: Tween<Offset>(begin: beginOffset, end: Offset.zero).animate(
+            CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
           ),
           child: FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOut,
-            ),
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
             child: ScaleTransition(
-              scale: Tween<double>(
-                begin: 0.95,
-                end: 1,
-              ).animate(
-                CurvedAnimation(
-                  parent: animation,
-                  curve: Curves.easeOutCubic,
-                ),
+              scale: Tween<double>(begin: 0.95, end: 1).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
               ),
               child: child,
             ),

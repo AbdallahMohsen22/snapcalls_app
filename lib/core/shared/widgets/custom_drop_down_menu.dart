@@ -22,12 +22,8 @@ class CustomDropDownMenu extends StatelessWidget {
       enabled: enabled ?? true,
       showTrailingIcon: showTrailingIcon ?? true,
       hintText: hintText,
-      trailingIcon: SvgPicture.asset(
-        Assets.svgsArrowDown,
-      ),
-      selectedTrailingIcon: SvgPicture.asset(
-        Assets.svgsArrowDown,
-      ),
+      trailingIcon: SvgPicture.asset(Assets.svgsArrowDown),
+      selectedTrailingIcon: SvgPicture.asset(Assets.svgsArrowDown),
       dropdownMenuEntries: dropdownMenuEntries ?? [],
       expandedInsets: EdgeInsets.zero,
     );

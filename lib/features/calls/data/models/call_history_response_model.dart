@@ -54,15 +54,10 @@ class PaginationLinkModel {
   final String label;
   final bool active;
 
-  PaginationLinkModel({
-    this.url,
-    required this.label,
-    required this.active,
-  });
+  PaginationLinkModel({this.url, required this.label, required this.active});
 
   factory PaginationLinkModel.fromJson(Map<String, dynamic> json) =>
       _$PaginationLinkModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PaginationLinkModelToJson(this);
 }
-

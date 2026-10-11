@@ -56,8 +56,9 @@ class NoInternetWidget extends StatelessWidget {
               const Spacer(flex: 2),
               ErrorInfo(
                 title: S.of(context).NoInternetWidget_noInternetConnection,
-                description:
-                S.of(context).NoInternetWidget_checkInternetConnection,
+                description: S
+                    .of(context)
+                    .NoInternetWidget_checkInternetConnection,
                 // button: you can pass your custom button,
                 // btnText: default is retry, you can pass your custom text,
                 press: () {},
@@ -72,7 +73,10 @@ class NoInternetWidget extends StatelessWidget {
 
 class ErrorInfo extends StatelessWidget {
   const ErrorInfo({
-    required this.title, required this.description, required this.press, super.key,
+    required this.title,
+    required this.description,
+    required this.press,
+    super.key,
     this.button,
     this.btnText,
   });
@@ -92,14 +96,9 @@ class ErrorInfo extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            title.kF20(
-            fontWeight: Dimensions.w700Bold,
-        ),
+            title.kF20(fontWeight: Dimensions.w700Bold),
             hGap15,
-            Text(
-              description,
-              textAlign: TextAlign.center,
-            ),
+            Text(description, textAlign: TextAlign.center),
             const Gap(16 * 2.5),
             button ??
                 ElevatedButton(

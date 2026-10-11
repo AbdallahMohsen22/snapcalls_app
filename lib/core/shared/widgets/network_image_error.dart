@@ -8,9 +8,9 @@ import 'package:gap/gap.dart';
 import 'package:iconify_flutter_plus/iconify_flutter_plus.dart';
 import 'package:iconify_flutter_plus/icons/mdi.dart';
 
-
 class NetworkImageError extends StatelessWidget {
   const NetworkImageError({super.key});
+
   ///
   /// A widget to be used when a network image fails to load.
   ///
@@ -26,7 +26,7 @@ class NetworkImageError extends StatelessWidget {
       children: [
         Iconify(
           Mdi.image_broken_variant,
-        color: context.customColors.errorColor,
+          color: context.customColors.errorColor,
         ),
         /* Icon(
           MdiIcons.imageBroken,

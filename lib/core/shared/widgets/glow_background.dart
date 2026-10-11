@@ -50,10 +50,7 @@ class _Glow extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
-            colors: [
-              color.withValues(alpha: 0.14),
-              color.withValues(alpha: 0),
-            ],
+            colors: [color.withValues(alpha: 0.14), color.withValues(alpha: 0)],
           ),
         ),
       ),

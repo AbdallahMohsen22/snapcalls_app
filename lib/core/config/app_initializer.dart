@@ -1,4 +1,5 @@
 import 'package:snapcalls_app/core/config/config.dart';
+
 abstract class ApplicationConfig extends Config {}
 
 class AppInitializer {

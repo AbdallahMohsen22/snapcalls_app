@@ -11,11 +11,16 @@ class StartCallSessionRequestBody {
   final String type; // 'video' or 'audio'
   final String? duration; // e.g. 'open' for an open-ended call
 
+  /// Why the caller is calling; omitted from the request when empty.
+  @JsonKey(includeIfNull: false)
+  final String? reason;
+
   StartCallSessionRequestBody({
     this.scheduledCallId,
     this.receiverId,
     required this.type,
     this.duration,
+    this.reason,
   });
 
   factory StartCallSessionRequestBody.fromJson(Map<String, dynamic> json) =>
@@ -23,4 +28,3 @@ class StartCallSessionRequestBody {
 
   Map<String, dynamic> toJson() => _$StartCallSessionRequestBodyToJson(this);
 }
-

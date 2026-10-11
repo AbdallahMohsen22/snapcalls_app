@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 /// Secondary (outlined, glass) button - the counterpart of [CustomBtn].
 class CustomButtonWhite extends StatelessWidget {
-
   const CustomButtonWhite({
     required this.label,
     required this.onPressed,

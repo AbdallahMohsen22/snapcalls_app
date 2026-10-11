@@ -28,7 +28,9 @@ class VoipTokenService {
       debugPrint("✅ VoIP token updated on server");
       return true;
     } catch (e) {
-      debugPrint("⚠️ Failed to update VoIP token (backend endpoint may not exist yet): $e");
+      debugPrint(
+        "⚠️ Failed to update VoIP token (backend endpoint may not exist yet): $e",
+      );
       return false;
     }
   }

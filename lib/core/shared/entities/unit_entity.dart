@@ -2,7 +2,6 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:equatable/equatable.dart';
 
 class UnitEntity extends Equatable {
-
   const UnitEntity({
     this.page,
     this.productTypeId,
@@ -19,14 +18,18 @@ class UnitEntity extends Equatable {
   final UnitDataEntity? data;
 
   @override
-  List<Object?> get props => [productTypeId, categoryId, page, success, message, data,];
+  List<Object?> get props => [
+    productTypeId,
+    categoryId,
+    page,
+    success,
+    message,
+    data,
+  ];
 }
 
 class UnitDataEntity extends Equatable {
-
-  const UnitDataEntity({
-    this.unitDetails,
-  });
+  const UnitDataEntity({this.unitDetails});
   final List<UnitDetailsEntity>? unitDetails;
 
   @override
@@ -34,7 +37,6 @@ class UnitDataEntity extends Equatable {
 }
 
 class UnitDetailsEntity extends Equatable {
-
   const UnitDetailsEntity({
     this.id,
     this.name,
@@ -85,91 +87,69 @@ class UnitDetailsEntity extends Equatable {
   final DateTime? updatedAt;
 
   @override
-  List<Object?> get props =>
-      [
-        id,
-        name,
-        productTypeId,
-        ownershipTypeId,
-        price,
-        area,
-        regionId,
-        location,
-        phone,
-        status,
-        videoUrl,
-        ownerId,
-        categoryId,
-        description,
-        reviewsAvgRating,
-        isFavorite,
-        isDistinct,
-        images,
-        owner,
-        reviews,
-        category,
-        createdAt,
-        updatedAt,
-      ];
-
+  List<Object?> get props => [
+    id,
+    name,
+    productTypeId,
+    ownershipTypeId,
+    price,
+    area,
+    regionId,
+    location,
+    phone,
+    status,
+    videoUrl,
+    ownerId,
+    categoryId,
+    description,
+    reviewsAvgRating,
+    isFavorite,
+    isDistinct,
+    images,
+    owner,
+    reviews,
+    category,
+    createdAt,
+    updatedAt,
+  ];
 }
 
 class ImageEntity extends Equatable {
-
-  const ImageEntity({
-    this.id,
-    this.path,
-    this.productId,
-  });
+  const ImageEntity({this.id, this.path, this.productId});
   final num? id;
   final String? path;
   final num? productId;
 
   @override
-  List<Object?> get props => [id, path, productId,];
+  List<Object?> get props => [id, path, productId];
 }
 
 class LocationEntity extends Equatable {
-
-  const LocationEntity({
-    this.lat,
-    this.long,
-  });
+  const LocationEntity({this.lat, this.long});
   final String? lat;
   final String? long;
 
   @override
-  List<Object?> get props => [lat, long,];
+  List<Object?> get props => [lat, long];
 }
 
 class OwnerEntity extends Equatable {
-
-  const OwnerEntity({
-    this.firstName,
-    this.lastName,
-    this.phone,
-    this.id,
-  });
+  const OwnerEntity({this.firstName, this.lastName, this.phone, this.id});
   final String? firstName;
   final String? lastName;
   final String? phone;
   final num? id;
 
   @override
-  List<Object?> get props => [firstName, lastName, phone, id,];
+  List<Object?> get props => [firstName, lastName, phone, id];
 }
-class CategoryEntity extends Equatable {
 
-  const CategoryEntity({
-    this.id,
-    this.nameEn,
-    this.nameAr,
-  });
+class CategoryEntity extends Equatable {
+  const CategoryEntity({this.id, this.nameEn, this.nameAr});
   final num? id;
   final String? nameEn;
   final String? nameAr;
 
   @override
-  List<Object?> get props => [id, nameEn, nameAr,];
+  List<Object?> get props => [id, nameEn, nameAr];
 }
-

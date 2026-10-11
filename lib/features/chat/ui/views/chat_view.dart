@@ -116,6 +116,7 @@ class _ChatViewState extends State<ChatView> {
       receiverAvatar: other.user?.avatar,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

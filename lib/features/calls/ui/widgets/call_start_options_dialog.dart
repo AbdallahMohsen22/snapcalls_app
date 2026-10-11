@@ -6,7 +6,11 @@ import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 
 /// What the caller picked in [CallStartOptionsDialog].
 class CallStartOptions {
-  const CallStartOptions({required this.type, required this.duration});
+  const CallStartOptions({
+    required this.type,
+    required this.duration,
+    this.reason,
+  });
 
   /// `'audio'` or `'video'`.
   final String type;
@@ -17,6 +21,9 @@ class CallStartOptions {
   /// anywhere the app can confirm, so this is the most natural reading of
   /// that field and should be verified against real backend behavior.
   final String duration;
+
+  /// Optional reason, shown to the receiver before they answer.
+  final String? reason;
 }
 
 /// Lets the caller choose call type (audio/video) and duration (open-ended
@@ -26,11 +33,20 @@ class CallStartOptionsDialog extends StatefulWidget {
   const CallStartOptionsDialog({
     required this.receiverName,
     this.initialType = 'audio',
+    this.initialReason,
+    this.initialDurationMinutes,
     super.key,
   });
 
   final String receiverName;
   final String initialType;
+
+  /// Pre-fills the reason (e.g. a scheduled call's reason).
+  final String? initialReason;
+
+  /// Pre-selects a fixed duration (e.g. a scheduled call's agreed length);
+  /// null starts on "Open".
+  final int? initialDurationMinutes;
 
   /// Shows the dialog and returns the chosen options, or null if the user
   /// cancelled/dismissed it.
@@ -38,38 +54,52 @@ class CallStartOptionsDialog extends StatefulWidget {
     BuildContext context, {
     required String receiverName,
     String initialType = 'audio',
+    String? initialReason,
+    int? initialDurationMinutes,
   }) {
     return showDialog<CallStartOptions>(
       context: context,
       builder: (_) => CallStartOptionsDialog(
         receiverName: receiverName,
         initialType: initialType,
+        initialReason: initialReason,
+        initialDurationMinutes: initialDurationMinutes,
       ),
     );
   }
 
   @override
-  State<CallStartOptionsDialog> createState() =>
-      _CallStartOptionsDialogState();
+  State<CallStartOptionsDialog> createState() => _CallStartOptionsDialogState();
 }
 
 class _CallStartOptionsDialogState extends State<CallStartOptionsDialog> {
   late String _type = widget.initialType;
-  bool _isOpenDuration = true;
-  final TextEditingController _minutesController = TextEditingController();
+  late bool _isOpenDuration = (widget.initialDurationMinutes ?? 0) <= 0;
+  late final TextEditingController _minutesController = TextEditingController(
+    text: _isOpenDuration ? null : '${widget.initialDurationMinutes}',
+  );
+  late final TextEditingController _reasonController = TextEditingController(
+    text: widget.initialReason,
+  );
   String? _durationError;
 
   @override
   void dispose() {
     _minutesController.dispose();
+    _reasonController.dispose();
     super.dispose();
+  }
+
+  String? get _reason {
+    final text = _reasonController.text.trim();
+    return text.isEmpty ? null : text;
   }
 
   void _confirm() {
     if (_isOpenDuration) {
       Navigator.of(
         context,
-      ).pop(CallStartOptions(type: _type, duration: 'open'));
+      ).pop(CallStartOptions(type: _type, duration: 'open', reason: _reason));
       return;
     }
 
@@ -79,9 +109,13 @@ class _CallStartOptionsDialogState extends State<CallStartOptionsDialog> {
       return;
     }
 
-    Navigator.of(
-      context,
-    ).pop(CallStartOptions(type: _type, duration: minutes.toString()));
+    Navigator.of(context).pop(
+      CallStartOptions(
+        type: _type,
+        duration: minutes.toString(),
+        reason: _reason,
+      ),
+    );
   }
 
   @override
@@ -174,7 +208,7 @@ class _CallStartOptionsDialogState extends State<CallStartOptionsDialog> {
                       ),
                       keyboardType: TextInputType.number,
                       formatters: [FilteringTextInputFormatter.digitsOnly],
-                      autofocus: true,
+                      autofocus: widget.initialDurationMinutes == null,
                       onChanged: (_) {
                         if (_durationError != null) {
                           setState(() => _durationError = null);
@@ -192,6 +226,18 @@ class _CallStartOptionsDialogState extends State<CallStartOptionsDialog> {
               ),
             ),
           ],
+          SizedBox(height: 18.h),
+          AppFieldLabel(context.tr.callReasonOptionalLabel),
+          SizedBox(height: 8.h),
+          CustomFormField(
+            controller: _reasonController,
+            hintText: context.tr.callReasonHint,
+            maxLength: 120,
+            maxLines: 2,
+            minLines: 1,
+            preIcon: const Icon(Icons.description_outlined),
+            textCapitalization: TextCapitalization.sentences,
+          ),
         ],
       ),
     );
@@ -221,9 +267,7 @@ class _OptionCard extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 12.h),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected
-              ? AppColors.primaryColor
-              : AppColors.card,
+          color: selected ? AppColors.primaryColor : AppColors.card,
           border: Border.all(
             color: selected ? AppColors.primaryColor : AppColors.cardBorder,
           ),
@@ -235,13 +279,17 @@ class _OptionCard extends StatelessWidget {
             Icon(
               icon,
               size: 20.sp,
-              color: selected ? AppColors.primaryWhite : AppColors.grey.shade500,
+              color: selected
+                  ? AppColors.primaryWhite
+                  : AppColors.grey.shade500,
             ),
             SizedBox(height: 4.h),
             Text(
               label,
               style: CustomTextStyle.kTextStyleF13.copyWith(
-                color: selected ? AppColors.primaryWhite : AppColors.textSecondary,
+                color: selected
+                    ? AppColors.primaryWhite
+                    : AppColors.textSecondary,
                 fontWeight: FontWeight.w600,
               ),
             ),

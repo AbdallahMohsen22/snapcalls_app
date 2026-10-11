@@ -5705,6 +5705,56 @@ class S {
   String get scheduleDetails {
     return Intl.message('Details', name: 'scheduleDetails', desc: '', args: []);
   }
+
+  /// `Reason for the call (optional)`
+  String get callReasonOptionalLabel {
+    return Intl.message(
+      'Reason for the call (optional)',
+      name: 'callReasonOptionalLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `e.g. Review the new offer`
+  String get callReasonHint {
+    return Intl.message(
+      'e.g. Review the new offer',
+      name: 'callReasonHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The call will end in 30 seconds`
+  String get callEndsIn30Seconds {
+    return Intl.message(
+      'The call will end in 30 seconds',
+      name: 'callEndsIn30Seconds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{time} left`
+  String callTimeLeft(String time) {
+    return Intl.message(
+      '$time left',
+      name: 'callTimeLeft',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Call time is over`
+  String get callTimeIsUp {
+    return Intl.message(
+      'Call time is over',
+      name: 'callTimeIsUp',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

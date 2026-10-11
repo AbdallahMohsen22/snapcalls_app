@@ -99,6 +99,7 @@ class _UserProfileViewState extends State<UserProfileView> {
       receiverAvatar: user?.avatar as String?,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

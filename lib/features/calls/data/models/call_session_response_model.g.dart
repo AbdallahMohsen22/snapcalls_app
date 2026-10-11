@@ -60,6 +60,8 @@ CallSessionModel _$CallSessionModelFromJson(Map<String, dynamic> json) =>
       receiver: json['receiver'] == null
           ? null
           : UserModel.fromJson(json['receiver'] as Map<String, dynamic>),
+      durationLimitMinutes: parseCallDurationLimit(json['duration']),
+      reason: json['reason'] as String?,
     );
 
 Map<String, dynamic> _$CallSessionModelToJson(CallSessionModel instance) =>
@@ -82,4 +84,6 @@ Map<String, dynamic> _$CallSessionModelToJson(CallSessionModel instance) =>
       'updated_at': instance.updatedAt?.toIso8601String(),
       'caller': instance.caller,
       'receiver': instance.receiver,
+      'duration': instance.durationLimitMinutes,
+      'reason': instance.reason,
     };

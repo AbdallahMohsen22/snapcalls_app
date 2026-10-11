@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/service/voip_token_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -71,6 +72,7 @@ class RegisterCubit extends Cubit<RegisterState> {
 
           // Update FCM token on server after successful registration
           await _fcmTokenService.updateFcmTokenOnServer();
+          await di<VoipTokenService>().updateVoipTokenOnServer();
         }
 
         emit(
@@ -123,18 +125,9 @@ class RegisterCubit extends Cubit<RegisterState> {
           e.message ??
           'Registration failed. Please try again.';
 
-      emit(
-        RegisterState.error(
-          message: errorMessage,
-          errors: errors,
-        ),
-      );
+      emit(RegisterState.error(message: errorMessage, errors: errors));
     } catch (e) {
-      emit(
-        RegisterState.error(
-          message: e.toString(),
-        ),
-      );
+      emit(RegisterState.error(message: e.toString()));
     }
   }
 }

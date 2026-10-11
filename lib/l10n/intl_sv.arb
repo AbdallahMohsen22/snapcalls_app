@@ -844,5 +844,10 @@
   "homeNoContactsYet": "Inga kontakter ännu",
   "homeChooseContact": "Välj vem du vill boka med",
   "dateTomorrow": "Imorgon",
-  "scheduleDetails": "Detaljer"
+  "scheduleDetails": "Detaljer",
+  "callReasonOptionalLabel": "Anledning till samtalet (valfritt)",
+  "callReasonHint": "t.ex. Gå igenom det nya erbjudandet",
+  "callEndsIn30Seconds": "Samtalet avslutas om 30 sekunder",
+  "callTimeLeft": "{time} kvar",
+  "callTimeIsUp": "Samtalstiden är slut"
 }

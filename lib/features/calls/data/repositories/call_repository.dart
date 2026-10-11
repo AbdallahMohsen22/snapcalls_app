@@ -13,12 +13,14 @@ class CallRepository {
     int? receiverId,
     required String type, // 'video' or 'audio'
     String? duration,
+    String? reason,
   }) async {
     final requestBody = StartCallSessionRequestBody(
       scheduledCallId: scheduledCallId,
       receiverId: receiverId,
       type: type,
       duration: duration,
+      reason: (reason?.trim().isEmpty ?? true) ? null : reason!.trim(),
     );
     return await _apiClient.startCallSession(requestBody);
   }
@@ -39,4 +41,3 @@ class CallRepository {
     return await _apiClient.getCallDetails(sessionId);
   }
 }
-
