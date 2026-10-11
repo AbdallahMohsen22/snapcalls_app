@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class ReviewsEntity extends Equatable {
-
   const ReviewsEntity({
     this.success,
     this.message,
@@ -28,24 +27,27 @@ class ReviewsEntity extends Equatable {
   final DateTime? updatedAt;
 
   @override
-  List<Object?> get props =>
-      [success, message, id, rating, review, userId, reviewableId, reviewableType, user, updatedAt,];
-
+  List<Object?> get props => [
+    success,
+    message,
+    id,
+    rating,
+    review,
+    userId,
+    reviewableId,
+    reviewableType,
+    user,
+    updatedAt,
+  ];
 }
 
 class UserEntity extends Equatable {
-
-  const UserEntity({
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.avatar,
-  });
+  const UserEntity({this.id, this.firstName, this.lastName, this.avatar});
   final num? id;
   final String? firstName;
   final String? lastName;
   final String? avatar;
 
   @override
-  List<Object?> get props => [id, firstName, lastName, avatar,];
+  List<Object?> get props => [id, firstName, lastName, avatar];
 }

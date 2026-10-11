@@ -11,8 +11,5 @@ class LoginState with _$LoginState {
     required UserModel user,
     required String token,
   }) = _Success;
-  const factory LoginState.error({
-    required String message,
-  }) = _Error;
+  const factory LoginState.error({required String message}) = _Error;
 }
-

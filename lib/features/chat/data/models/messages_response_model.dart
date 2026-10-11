@@ -8,10 +8,7 @@ class MessagesResponseModel {
   final String status;
   final MessagesData? data;
 
-  MessagesResponseModel({
-    required this.status,
-    this.data,
-  });
+  MessagesResponseModel({required this.status, this.data});
 
   factory MessagesResponseModel.fromJson(Map<String, dynamic> json) =>
       _$MessagesResponseModelFromJson(json);

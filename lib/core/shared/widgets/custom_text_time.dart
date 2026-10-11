@@ -3,7 +3,6 @@ import 'package:snapcalls_app/core/helpers/spacing.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_form_field.dart';
 import 'package:flutter/material.dart';
 
-
 class CustomTextTime extends StatelessWidget {
   const CustomTextTime({
     super.key,
@@ -35,9 +34,14 @@ class CustomTextTime extends StatelessWidget {
         verticalSpace(6),
         CustomFormField(
           label: label,
-          postIcon: const Icon(Icons.access_time, size: 20,color: AppColors.textMuted,),
+          postIcon: const Icon(
+            Icons.access_time,
+            size: 20,
+            color: AppColors.textMuted,
+          ),
           onChanged: (value) {},
-          controller: controller, stream: null,
+          controller: controller,
+          stream: null,
         ),
       ],
     );

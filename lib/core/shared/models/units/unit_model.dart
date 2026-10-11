@@ -7,7 +7,6 @@ part 'unit_model.g.dart';
 
 @JsonSerializable()
 class UnitModel extends UnitEntity {
-
   const UnitModel({
     this.page,
     this.productTypeId,
@@ -17,10 +16,16 @@ class UnitModel extends UnitEntity {
     this.data,
   });
 
-  factory UnitModel.fromJson(Map<String, dynamic> json) => _$UnitModelFromJson(json);
+  factory UnitModel.fromJson(Map<String, dynamic> json) =>
+      _$UnitModelFromJson(json);
   @JsonKey(name: "page", includeFromJson: false, includeToJson: true)
   final num? page;
-  @JsonKey(name: "product_type_id", includeFromJson: false, includeToJson: true, includeIfNull: false)
+  @JsonKey(
+    name: "product_type_id",
+    includeFromJson: false,
+    includeToJson: true,
+    includeIfNull: false,
+  )
   final num? productTypeId;
   @JsonKey(name: "category_id", includeFromJson: false, includeToJson: true)
   final num? categoryId;
@@ -36,13 +41,10 @@ class UnitModel extends UnitEntity {
 
 @JsonSerializable()
 class UnitDataModel extends UnitDataEntity {
+  const UnitDataModel({this.unitDetails});
 
-  const UnitDataModel({
-    this.unitDetails,
-
-  });
-
-  factory UnitDataModel.fromJson(Map<String, dynamic> json) => _$UnitDataModelFromJson(json);
+  factory UnitDataModel.fromJson(Map<String, dynamic> json) =>
+      _$UnitDataModelFromJson(json);
   @JsonKey(name: "data", includeFromJson: true, includeToJson: false)
   final List<UnitDetailsModel>? unitDetails;
 
@@ -51,7 +53,6 @@ class UnitDataModel extends UnitDataEntity {
 
 @JsonSerializable()
 class UnitDetailsModel extends UnitDetailsEntity {
-
   const UnitDetailsModel({
     this.id,
     this.name,
@@ -78,14 +79,19 @@ class UnitDetailsModel extends UnitDetailsEntity {
     this.updatedAt,
   });
 
-  factory UnitDetailsModel.fromJson(Map<String, dynamic> json) => _$UnitDetailsModelFromJson(json);
+  factory UnitDetailsModel.fromJson(Map<String, dynamic> json) =>
+      _$UnitDetailsModelFromJson(json);
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
   @JsonKey(name: "name", includeFromJson: true, includeToJson: false)
   final String? name;
   @JsonKey(name: "product_type_id", includeFromJson: true, includeToJson: false)
   final num? productTypeId;
-  @JsonKey(name: "ownership_type_id", includeFromJson: true, includeToJson: false)
+  @JsonKey(
+    name: "ownership_type_id",
+    includeFromJson: true,
+    includeToJson: false,
+  )
   final num? ownershipTypeId;
   @JsonKey(name: "price", includeFromJson: true, includeToJson: false)
   final String? price;
@@ -107,7 +113,11 @@ class UnitDetailsModel extends UnitDetailsEntity {
   final num? categoryId;
   @JsonKey(name: "description", includeFromJson: true, includeToJson: false)
   final String? description;
-  @JsonKey(name: "reviews_avg_rating", includeFromJson: true, includeToJson: false)
+  @JsonKey(
+    name: "reviews_avg_rating",
+    includeFromJson: true,
+    includeToJson: false,
+  )
   final String? reviewsAvgRating;
   @JsonKey(name: "is_favorite", includeFromJson: true, includeToJson: false)
   final bool? isFavorite;
@@ -131,14 +141,10 @@ class UnitDetailsModel extends UnitDetailsEntity {
 
 @JsonSerializable()
 class ImageModel extends ImageEntity {
+  const ImageModel({this.id, this.path, this.productId});
 
-  const ImageModel({
-    this.id,
-    this.path,
-    this.productId,
-  });
-
-  factory ImageModel.fromJson(Map<String, dynamic> json) => _$ImageModelFromJson(json);
+  factory ImageModel.fromJson(Map<String, dynamic> json) =>
+      _$ImageModelFromJson(json);
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
   @JsonKey(name: "path", includeFromJson: true, includeToJson: false)
@@ -151,13 +157,10 @@ class ImageModel extends ImageEntity {
 
 @JsonSerializable()
 class LocationModel extends LocationEntity {
+  const LocationModel({this.lat, this.long});
 
-  const LocationModel({
-    this.lat,
-    this.long,
-  });
-
-  factory LocationModel.fromJson(Map<String, dynamic> json) => _$LocationModelFromJson(json);
+  factory LocationModel.fromJson(Map<String, dynamic> json) =>
+      _$LocationModelFromJson(json);
   @JsonKey(name: "lat", includeFromJson: true, includeToJson: false)
   final String? lat;
   @JsonKey(name: "long", includeFromJson: true, includeToJson: false)
@@ -168,15 +171,10 @@ class LocationModel extends LocationEntity {
 
 @JsonSerializable()
 class OwnerModel extends OwnerEntity {
+  const OwnerModel({this.firstName, this.lastName, this.phone, this.id});
 
-  const OwnerModel({
-    this.firstName,
-    this.lastName,
-    this.phone,
-    this.id,
-  });
-
-  factory OwnerModel.fromJson(Map<String, dynamic> json) => _$OwnerModelFromJson(json);
+  factory OwnerModel.fromJson(Map<String, dynamic> json) =>
+      _$OwnerModelFromJson(json);
   @JsonKey(name: "first_name", includeFromJson: true, includeToJson: false)
   final String? firstName;
   @JsonKey(name: "last_name", includeFromJson: true, includeToJson: false)
@@ -191,14 +189,10 @@ class OwnerModel extends OwnerEntity {
 
 @JsonSerializable()
 class CategoryModel extends CategoryEntity {
+  const CategoryModel({this.id, this.nameEn, this.nameAr});
 
-  const CategoryModel({
-    this.id,
-    this.nameEn,
-    this.nameAr,
-  });
-
-  factory CategoryModel.fromJson(Map<String, dynamic> json) => _$CategoryModelFromJson(json);
+  factory CategoryModel.fromJson(Map<String, dynamic> json) =>
+      _$CategoryModelFromJson(json);
   @JsonKey(name: "id", includeFromJson: true, includeToJson: false)
   final num? id;
   @JsonKey(name: "name_en", includeFromJson: true, includeToJson: false)

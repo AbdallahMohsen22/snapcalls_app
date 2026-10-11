@@ -79,9 +79,7 @@ class LanguageSelectionDialog extends StatelessWidget {
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(Dimensions.r12),
             border: Border.all(
-              color: isSelected
-                  ? AppColors.primaryColor
-                  : AppColors.cardBorder,
+              color: isSelected ? AppColors.primaryColor : AppColors.cardBorder,
               width: isSelected ? 1.5 : 1,
             ),
           ),
@@ -91,7 +89,9 @@ class LanguageSelectionDialog extends StatelessWidget {
                 child: Text(
                   languageName,
                   style: CustomTextStyle.kTextStyleF14.copyWith(
-                    color: isSelected ? AppColors.primaryColor : AppColors.textPrimary,
+                    color: isSelected
+                        ? AppColors.primaryColor
+                        : AppColors.textPrimary,
                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                   ),
                 ),

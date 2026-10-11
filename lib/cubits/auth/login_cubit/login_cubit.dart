@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/service/voip_token_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -45,19 +46,11 @@ class LoginCubit extends Cubit<LoginState> {
 
         // Update FCM token on server after successful login
         await _fcmTokenService.updateFcmTokenOnServer();
+        await di<VoipTokenService>().updateVoipTokenOnServer();
 
-        emit(
-          LoginState.success(
-            user: userModel,
-            token: response.token,
-          ),
-        );
+        emit(LoginState.success(user: userModel, token: response.token));
       } else {
-        emit(
-          LoginState.error(
-            message: response.message,
-          ),
-        );
+        emit(LoginState.error(message: response.message));
       }
     } on DioException catch (e) {
       final errorMessage =
@@ -66,11 +59,7 @@ class LoginCubit extends Cubit<LoginState> {
           'Login failed. Please try again.';
       emit(LoginState.error(message: errorMessage));
     } catch (e) {
-      emit(
-        LoginState.error(
-          message: e.toString(),
-        ),
-      );
+      emit(LoginState.error(message: e.toString()));
     }
   }
 }

@@ -9,11 +9,7 @@ class SendMessageResponseModel {
   final String? message;
   final MessageModel? data;
 
-  SendMessageResponseModel({
-    required this.status,
-    this.message,
-    this.data,
-  });
+  SendMessageResponseModel({required this.status, this.message, this.data});
 
   factory SendMessageResponseModel.fromJson(Map<String, dynamic> json) =>
       _$SendMessageResponseModelFromJson(json);

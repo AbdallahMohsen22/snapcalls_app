@@ -6,9 +6,7 @@ late Talker talker;
 
 // Singleton Talker Instance
 void initTalker() {
-  talker = TalkerFlutter.init(
-    logger: logger,
-  );
+  talker = TalkerFlutter.init(logger: logger);
 }
 
 // Logging Utility Functions
@@ -30,7 +28,7 @@ void logW(message) {
 
 /// Error log
 void logE(message, {error, StackTrace? stackTrace}) {
-  talker.error(message,error, stackTrace);
+  talker.error(message, error, stackTrace);
 }
 
 /// Fatal error log
@@ -44,6 +42,6 @@ void logRoute(message) {
 }
 
 /// Custom log
-void logCustom(message, {String? title} ) {
+void logCustom(message, {String? title}) {
   talker.logCustom(TalkerLog(message, title: title, logLevel: LogLevel.debug));
 }

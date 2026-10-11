@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-
 class StateLoadingWidget extends StatelessWidget {
   const StateLoadingWidget({super.key});
 

@@ -6,9 +6,7 @@ part 'send_message_request_body.g.dart';
 class SendMessageRequestBody {
   final String message;
 
-  SendMessageRequestBody({
-    required this.message,
-  });
+  SendMessageRequestBody({required this.message});
 
   factory SendMessageRequestBody.fromJson(Map<String, dynamic> json) =>
       _$SendMessageRequestBodyFromJson(json);

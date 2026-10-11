@@ -59,7 +59,8 @@ class AppToastWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final statusColor = _statusColor;
     final icon = _icon;
-    final hasDescription = description != null && description!.trim().isNotEmpty;
+    final hasDescription =
+        description != null && description!.trim().isNotEmpty;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(16.r),
@@ -71,10 +72,7 @@ class AppToastWidget extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Color(0xFF1B2436),
-                Color(0xFF0F172A),
-              ],
+              colors: [Color(0xFF1B2436), Color(0xFF0F172A)],
             ),
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
@@ -131,11 +129,7 @@ class AppToastWidget extends StatelessWidget {
                         ],
                       ),
                       child: Center(
-                        child: Icon(
-                          icon,
-                          color: statusColor,
-                          size: 22.sp,
-                        ),
+                        child: Icon(icon, color: statusColor, size: 22.sp),
                       ),
                     ),
                     SizedBox(width: 12.w),
@@ -228,10 +222,8 @@ class _AnimatedToastProgressBarState extends State<_AnimatedToastProgressBar>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    )..reverse(from: 1);
+    _controller = AnimationController(vsync: this, duration: widget.duration)
+      ..reverse(from: 1);
   }
 
   @override
@@ -260,10 +252,7 @@ class _AnimatedToastProgressBarState extends State<_AnimatedToastProgressBar>
               child: Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      widget.color.withValues(alpha: 0.5),
-                      widget.color,
-                    ],
+                    colors: [widget.color.withValues(alpha: 0.5), widget.color],
                   ),
                   boxShadow: [
                     BoxShadow(

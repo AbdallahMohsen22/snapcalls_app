@@ -22,7 +22,10 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   FcmService._logMessage(message, "BACKGROUND");
   if (FcmService._isIncomingCallMessage(message)) {
     await FcmService._showIncomingCallNotification(message);
-  } else {
+  } else if (message.notification == null) {
+    // Messages with a `notification` block are already displayed by the OS
+    // (iOS and Android) while the app is in the background - showing a
+    // local copy too produced duplicates. Only data-only messages need us.
     await FcmService._showNotification(message);
   }
 }
@@ -186,16 +189,34 @@ class FcmService {
     FirebaseMessaging.instance.getInitialMessage().then((message) {
       if (message != null) {
         debugPrint("🔔 App opened from terminated state: ${message.messageId}");
-        _navigateToNotifications();
+        _handleOpenedMessage(message);
       }
     });
 
     // From background state
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       debugPrint("🔔 App opened from background: ${message.messageId}");
-      _navigateToNotifications();
+      _handleOpenedMessage(message);
     });
   }
+
+  /// The user tapped a push: an incoming call goes to the ringing screen
+  /// (if it's still ringing), anything else to the notifications list.
+  static void _handleOpenedMessage(RemoteMessage message) {
+    if (_isIncomingCallMessage(message)) {
+      final callId = _incomingCallId(message.data);
+      if (callId != null) {
+        _fetchAndRingIncomingCall(callId);
+        return;
+      }
+    }
+    _navigateToNotifications();
+  }
+
+  /// The confirmed payload carries `session_id`; `call_id` is kept as a
+  /// fallback for older payloads.
+  static int? _incomingCallId(Map<String, dynamic> data) =>
+      _extractCallId(data['session_id']) ?? _extractCallId(data['call_id']);
 
   /// Callback function to update FCM token on server when it refreshes
   /// This is set from outside to avoid circular dependencies
@@ -206,13 +227,15 @@ class FcmService {
     _messaging.onTokenRefresh.listen((newToken) async {
       debugPrint("♻️ FCM Token refreshed: ${newToken.substring(0, 20)}...");
       await CacheHelper.setSecuredString(CacheConstants.fcmToken, newToken);
-      
+
       // Update FCM token on server when it refreshes
       if (onTokenRefreshCallback != null) {
         try {
           await onTokenRefreshCallback!(newToken);
         } catch (e) {
-          debugPrint("⚠️ Failed to update FCM token on server after refresh: $e");
+          debugPrint(
+            "⚠️ Failed to update FCM token on server after refresh: $e",
+          );
         }
       }
     });
@@ -351,6 +374,14 @@ class FcmService {
         agoraChannel: channel,
         caller: caller,
         receiver: receiver,
+        // `duration` is 'open' or a number of minutes (`is_open` mirrors it).
+        durationLimitMinutes:
+            data['is_open'] == true || data['is_open'] == 'true'
+            ? null
+            : parseCallDurationLimit(data['duration']),
+        reason: (data['reason'] as String?)?.trim().isEmpty ?? true
+            ? null
+            : (data['reason'] as String).trim(),
       ),
     );
   }
@@ -362,7 +393,7 @@ class FcmService {
   static Future<void> _showIncomingCallNotification(
     RemoteMessage message,
   ) async {
-    final callId = _extractCallId(message.data['call_id']);
+    final callId = _incomingCallId(message.data);
     if (callId == null) return;
 
     final callerName = message.data['caller_name'] ?? S.current.callerLabel;
@@ -406,6 +437,11 @@ class FcmService {
   static Future<void> _fetchAndRingIncomingCall(int callId) async {
     try {
       final session = await di<CallRepository>().getCallDetails(callId);
+      const ringingStatuses = {'pending', 'ringing', 'initiated'};
+      if (!ringingStatuses.contains(session.status)) {
+        debugPrint("ℹ️ Call $callId is ${session.status}; not ringing");
+        return;
+      }
       di<CallsCubit>().receiveIncomingCall(session);
     } catch (e) {
       debugPrint("❌ Failed to fetch incoming call $callId: $e");
@@ -417,9 +453,15 @@ class FcmService {
     try {
       debugPrint("🔑 Getting FCM token...");
 
+      if (Platform.isIOS) await _waitForApnsToken();
+
       String? token;
       for (var i = 0; i < retries; i++) {
-        token = await _messaging.getToken();
+        try {
+          token = await _messaging.getToken();
+        } catch (e) {
+          debugPrint("⚠️ getToken failed (attempt ${i + 1}): $e");
+        }
         if (token != null) break;
         debugPrint("⚠️ Token is null, retrying in 2s... (attempt ${i + 1})");
         await Future.delayed(const Duration(seconds: 2));
@@ -437,6 +479,22 @@ class FcmService {
       _logError("Get FCM Token failed", e, st);
       return null;
     }
+  }
+
+  /// Waits (up to ~10s) for iOS to hand Firebase the APNs device token.
+  static Future<void> _waitForApnsToken() async {
+    for (var i = 0; i < 20; i++) {
+      final apns = await _messaging.getAPNSToken();
+      if (apns != null) {
+        debugPrint("🍎 APNs token ready");
+        return;
+      }
+      await Future.delayed(const Duration(milliseconds: 500));
+    }
+    debugPrint(
+      "⚠️ No APNs token after 10s - check the Push Notifications capability "
+      "and that an APNs key is uploaded to Firebase.",
+    );
   }
 
   /// Test FCM manually

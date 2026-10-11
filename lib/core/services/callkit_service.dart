@@ -38,10 +38,22 @@ class CallKitService {
   /// the outcome via our own API calls.
   static Future<void> endCall(int sessionId) async {
     if (!Platform.isIOS) return;
-    final callKitId = _sessionIdToCallKitId.remove(sessionId);
-    if (callKitId == null) return;
     try {
-      await FlutterCallkitIncoming.endCall(callKitId);
+      final callKitId = _sessionIdToCallKitId.remove(sessionId);
+      if (callKitId != null) {
+        await FlutterCallkitIncoming.endCall(callKitId);
+        return;
+      }
+      // Calls reported natively from a VoIP push (AppDelegate.swift) get
+      // their CallKit UUID there, so they're not in our map - find them by
+      // the sessionId stored in `extra`. Without this the iPhone kept
+      // ringing after the caller hung up.
+      final active = await FlutterCallkitIncoming.activeCalls();
+      for (final call in active) {
+        if (sessionIdFromExtra(call.extra) == sessionId) {
+          await FlutterCallkitIncoming.endCall(call.id);
+        }
+      }
     } catch (e) {
       debugPrint("⚠️ CallKitService: failed to end call: $e");
     }

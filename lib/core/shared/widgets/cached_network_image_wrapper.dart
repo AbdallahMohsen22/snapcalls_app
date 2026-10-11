@@ -35,11 +35,7 @@ class CachedNetworkImageWrapper extends StatelessWidget {
                 color: AppColors.textMuted,
               ),
             )
-          : Icon(
-              Icons.person,
-              color: AppColors.textMuted,
-              size: 24.sp,
-            ),
+          : Icon(Icons.person, color: AppColors.textMuted, size: 24.sp),
     );
   }
 }

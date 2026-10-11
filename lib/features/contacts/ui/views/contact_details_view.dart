@@ -77,6 +77,7 @@ class _ContactDetailsViewState extends State<ContactDetailsView> {
       receiverAvatar: contact.avatar,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

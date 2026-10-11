@@ -56,14 +56,10 @@ abstract class ApiClient {
 
   /// Auth
   @POST(ApiConstants.loginEndPoint)
-  Future<LoginResponseModel> login(
-    @Body() LoginRequestBody loginRequestBody,
-  );
+  Future<LoginResponseModel> login(@Body() LoginRequestBody loginRequestBody);
 
   @POST(ApiConstants.registerEndPoint)
-  Future<RegisterResponseModel> register(
-    @Body() FormData formData,
-  );
+  Future<RegisterResponseModel> register(@Body() FormData formData);
 
   @POST(ApiConstants.updateFcmTokenEndPoint)
   Future<UpdateFCMTokenResponseModel> updateFcmToken(
@@ -91,14 +87,10 @@ abstract class ApiClient {
   ///Contacts
 
   @GET(ApiConstants.getAllContactsEndPoint)
-  Future<GetAllContactsResponseModel> getAllContacts(
-    @Query("page") int page,
-  );
+  Future<GetAllContactsResponseModel> getAllContacts(@Query("page") int page);
 
   @POST(ApiConstants.addContactEndPoint)
-  Future<AddContactResponseModel> addContact(
-    @Body() FormData formData,
-  );
+  Future<AddContactResponseModel> addContact(@Body() FormData formData);
 
   ///Get All Scheduled Calls
   @GET(ApiConstants.getAllScheduledCallsEndPoint)
@@ -263,9 +255,7 @@ abstract class ApiClient {
   );
 
   @POST(ApiConstants.updateProfileEndPoint)
-  Future<UpdateProfileResponseModel> updateProfile(
-    @Body() FormData formData,
-  );
+  Future<UpdateProfileResponseModel> updateProfile(@Body() FormData formData);
 
   /// Chat
   @POST(ApiConstants.chatsEndPoint)

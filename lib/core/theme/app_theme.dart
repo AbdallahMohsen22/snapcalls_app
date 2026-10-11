@@ -4,29 +4,30 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 
 sealed class AppTheme {
-  static final _colorScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primaryColor,
-    brightness: Brightness.dark,
-  ).copyWith(
-    primary: AppColors.primaryColor,
-    onPrimary: AppColors.textPrimary,
-    secondary: AppColors.accentCyan,
-    onSecondary: AppColors.background,
-    tertiary: AppColors.accentPurple,
-    surface: AppColors.card,
-    onSurface: AppColors.textPrimary,
-    onSurfaceVariant: AppColors.textMuted,
-    surfaceContainerLowest: AppColors.background,
-    surfaceContainerLow: AppColors.surface,
-    surfaceContainer: AppColors.card,
-    surfaceContainerHigh: AppColors.cardElevated,
-    surfaceContainerHighest: AppColors.cardElevated,
-    outline: AppColors.borderStrong,
-    outlineVariant: AppColors.cardBorder,
-    error: AppColors.errorColor,
-    onError: AppColors.textPrimary,
-    surfaceTint: Colors.transparent,
-  );
+  static final _colorScheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.primaryColor,
+        brightness: Brightness.dark,
+      ).copyWith(
+        primary: AppColors.primaryColor,
+        onPrimary: AppColors.textPrimary,
+        secondary: AppColors.accentCyan,
+        onSecondary: AppColors.background,
+        tertiary: AppColors.accentPurple,
+        surface: AppColors.card,
+        onSurface: AppColors.textPrimary,
+        onSurfaceVariant: AppColors.textMuted,
+        surfaceContainerLowest: AppColors.background,
+        surfaceContainerLow: AppColors.surface,
+        surfaceContainer: AppColors.card,
+        surfaceContainerHigh: AppColors.cardElevated,
+        surfaceContainerHighest: AppColors.cardElevated,
+        outline: AppColors.borderStrong,
+        outlineVariant: AppColors.cardBorder,
+        error: AppColors.errorColor,
+        onError: AppColors.textPrimary,
+        surfaceTint: Colors.transparent,
+      );
 
   static OutlineInputBorder _inputBorder(Color color, {double width = 1}) {
     return OutlineInputBorder(
@@ -35,7 +36,10 @@ sealed class AppTheme {
     );
   }
 
-  static RoundedRectangleBorder _roundedShape(double radius, {BorderSide? side}) {
+  static RoundedRectangleBorder _roundedShape(
+    double radius, {
+    BorderSide? side,
+  }) {
     return RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
       side: side ?? BorderSide.none,
@@ -302,9 +306,7 @@ sealed class AppTheme {
       actionTextColor: AppColors.accentCyan,
       shape: _roundedShape(
         Dimensions.r16,
-        side: BorderSide(
-          color: AppColors.accentPurple.withValues(alpha: 0.3),
-        ),
+        side: BorderSide(color: AppColors.accentPurple.withValues(alpha: 0.3)),
       ),
     ),
     tooltipTheme: TooltipThemeData(

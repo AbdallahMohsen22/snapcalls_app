@@ -859,5 +859,10 @@
   "homeNoContactsYet": "لا توجد جهات اتصال بعد",
   "homeChooseContact": "اختر الشخص لجدولة المكالمة",
   "dateTomorrow": "غدًا",
-  "scheduleDetails": "التفاصيل"
+  "scheduleDetails": "التفاصيل",
+  "callReasonOptionalLabel": "سبب الاتصال (اختياري)",
+  "callReasonHint": "مثال: مراجعة العرض الجديد",
+  "callEndsIn30Seconds": "ستنتهي المكالمة خلال ٣٠ ثانية",
+  "callTimeLeft": "متبقي {time}",
+  "callTimeIsUp": "انتهى وقت المكالمة"
 }

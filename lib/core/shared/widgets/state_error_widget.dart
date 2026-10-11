@@ -6,10 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
 class StateErrorWidget extends StatelessWidget {
-  const StateErrorWidget({
-    required this.failure,
-    super.key,
-  });
+  const StateErrorWidget({required this.failure, super.key});
   final Failure failure;
 
   @override
@@ -21,9 +18,7 @@ class StateErrorWidget extends StatelessWidget {
           padding: const EdgeInsets.all(Dimensions.p16),
           decoration: BoxDecoration(
             color: AppColors.errorContainerColor,
-            borderRadius: BorderRadius.circular(
-              Dimensions.r25,
-            ),
+            borderRadius: BorderRadius.circular(Dimensions.r25),
           ),
           child: SingleChildScrollView(
             child: Column(

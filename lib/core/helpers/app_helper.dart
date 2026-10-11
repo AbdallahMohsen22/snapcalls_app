@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/service/voip_token_service.dart';
 import 'dart:collection';
 
 import 'package:flutter/material.dart';
@@ -192,9 +193,7 @@ Future<TimeOfDay?> pickTime({
     initialTime: selectedTime,
     builder: (context, child) {
       return MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          alwaysUse24HourFormat: false,
-        ),
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
         child: child!,
       );
     },
@@ -222,12 +221,14 @@ Future<Widget> getMainView() async {
       try {
         final fcmTokenService = di<FcmTokenService>();
         await fcmTokenService.updateFcmTokenOnServer();
+        // iOS: the PushKit token is what lets a killed iPhone ring.
+        await di<VoipTokenService>().updateVoipTokenOnServer();
       } catch (e) {
         // Log error but don't block app startup
         logI("⚠️ Failed to update FCM token on app start: $e");
       }
     });
-    
+
     return const NavBar();
   }
 }

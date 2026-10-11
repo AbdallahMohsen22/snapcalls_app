@@ -79,230 +79,228 @@ class _CallDetailsViewState extends State<CallDetailsView> {
 
     return Scaffold(
       appBar: AppBar(
-          title: Text(
-            context.tr.callDetails,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
-            ),
+        title: Text(
+          context.tr.callDetails,
+          style: TextStyle(
+            fontSize: 18.sp,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
           ),
-          centerTitle: true,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary),
-            onPressed: () => Navigator.pop(context),
-          ),
-          elevation: 0,
-          backgroundColor: Colors.transparent,
         ),
-        body: BlocBuilder<CallsCubit, CallsState>(
-          // Navigation on startCallSuccess/startCallError is handled by the
-          // single app-root listener (material_app.dart) - CallsCubit is a
-          // shared singleton, so a local listener here would double-fire.
-          builder: (context, state) {
-            final isLoading = state.maybeMap(
-              startCallLoading: (_) => true,
-              orElse: () => false,
-            );
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.textPrimary),
+          onPressed: () => Navigator.pop(context),
+        ),
+        elevation: 0,
+        backgroundColor: Colors.transparent,
+      ),
+      body: BlocBuilder<CallsCubit, CallsState>(
+        // Navigation on startCallSuccess/startCallError is handled by the
+        // single app-root listener (material_app.dart) - CallsCubit is a
+        // shared singleton, so a local listener here would double-fire.
+        builder: (context, state) {
+          final isLoading = state.maybeMap(
+            startCallLoading: (_) => true,
+            orElse: () => false,
+          );
 
-            return Stack(
-              children: [
-                SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 10.h,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Flow Card (Caller -> Receiver)
-                      Card(
-                        elevation: 4,
-                        shadowColor: Colors.black.withOpacity(0.08),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.r),
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.all(20.r),
-                          child: Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  // Caller
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        _buildAvatar(
-                                          call.caller?.name,
-                                          call.caller?.avatar,
-                                        ),
-                                        SizedBox(height: 10.h),
-                                        Text(
-                                          call.caller?.name ?? context.tr.unknownName,
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textPrimary,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        SizedBox(height: 4.h),
-                                        Text(
-                                          context.tr.callerLabel,
-                                          style: TextStyle(
-                                            fontSize: 11.sp,
-                                            color: AppColors.textMuted,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  // Connection line & Call Icon
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 10.w,
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Icon(
-                                          isVideo ? Icons.videocam : Icons.call,
-                                          size: 28.sp,
-                                          color: isMissed
-                                              ? AppColors.errorColor
-                                              : AppColors.primaryColor,
-                                        ),
-                                        SizedBox(height: 8.h),
-                                        Container(
-                                          width: 60.w,
-                                          height: 2.h,
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              colors: isMissed
-                                                  ? [
-                                                      AppColors.errorColor.withOpacity(
-                                                        0.5,
-                                                      ),
-                                                      AppColors.errorColor,
-                                                    ]
-                                                  : [
-                                                      AppColors.primaryColor
-                                                          .withOpacity(0.5),
-                                                      AppColors.primaryColor,
-                                                    ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  // Receiver
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        _buildAvatar(
-                                          call.receiver?.name,
-                                          call.receiver?.avatar,
-                                        ),
-                                        SizedBox(height: 10.h),
-                                        Text(
-                                          call.receiver?.name ??
-                                              context.tr.unknownName,
-                                          style: TextStyle(
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.bold,
-                                            color: AppColors.textPrimary,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        SizedBox(height: 4.h),
-                                        Text(
-                                          context.tr.receiverLabel,
-                                          style: TextStyle(
-                                            fontSize: 11.sp,
-                                            color: AppColors.textMuted,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
+          return Stack(
+            children: [
+              SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Flow Card (Caller -> Receiver)
+                    Card(
+                      elevation: 4,
+                      shadowColor: Colors.black.withOpacity(0.08),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20.r),
                       ),
-                      SizedBox(height: 24.h),
-
-                      // Information Grid Section
-                      Text(
-                        context.tr.sessionInformation,
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      Container(
-                        padding: EdgeInsets.all(16.r),
-                        decoration: BoxDecoration(
-                          color: AppColors.card,
-                          borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(color: AppColors.cardBorder),
-                        ),
+                      child: Padding(
+                        padding: EdgeInsets.all(20.r),
                         child: Column(
                           children: [
-                            _buildInfoRow(
-                              Icons.calendar_today_outlined,
-                              context.tr.date,
-                              formattedDate,
-                            ),
-                            const Divider(height: 20),
-                            _buildInfoRow(
-                              Icons.access_time,
-                              context.tr.startTime,
-                              formattedTime,
-                            ),
-                            const Divider(height: 20),
-                            _buildInfoRow(
-                              Icons.access_time_filled,
-                              context.tr.endTime,
-                              formattedEndTime,
-                            ),
-                            const Divider(height: 20),
-                            _buildInfoRow(
-                              Icons.timer_outlined,
-                              context.tr.callDuration,
-                              _formatDuration(call.durationSeconds),
-                            ),
-                            const Divider(height: 20),
-                            _buildInfoRow(
-                              isVideo ? Icons.videocam : Icons.call,
-                              context.tr.callTypeLabel,
-                              isVideo ? context.tr.video : context.tr.audioType,
-                            ),
-                            const Divider(height: 20),
-                            _buildInfoRow(
-                              isMissed ? Icons.call_missed : Icons.call_made,
-                              context.tr.statusLabel,
-                              _getStatusText(call.status),
-                              valueColor: isMissed ? AppColors.errorColor : AppColors.accept,
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                // Caller
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _buildAvatar(
+                                        call.caller?.name,
+                                        call.caller?.avatar,
+                                      ),
+                                      SizedBox(height: 10.h),
+                                      Text(
+                                        call.caller?.name ??
+                                            context.tr.unknownName,
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.textPrimary,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      Text(
+                                        context.tr.callerLabel,
+                                        style: TextStyle(
+                                          fontSize: 11.sp,
+                                          color: AppColors.textMuted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // Connection line & Call Icon
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 10.w,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Icon(
+                                        isVideo ? Icons.videocam : Icons.call,
+                                        size: 28.sp,
+                                        color: isMissed
+                                            ? AppColors.errorColor
+                                            : AppColors.primaryColor,
+                                      ),
+                                      SizedBox(height: 8.h),
+                                      Container(
+                                        width: 60.w,
+                                        height: 2.h,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: isMissed
+                                                ? [
+                                                    AppColors.errorColor
+                                                        .withOpacity(0.5),
+                                                    AppColors.errorColor,
+                                                  ]
+                                                : [
+                                                    AppColors.primaryColor
+                                                        .withOpacity(0.5),
+                                                    AppColors.primaryColor,
+                                                  ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                // Receiver
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      _buildAvatar(
+                                        call.receiver?.name,
+                                        call.receiver?.avatar,
+                                      ),
+                                      SizedBox(height: 10.h),
+                                      Text(
+                                        call.receiver?.name ??
+                                            context.tr.unknownName,
+                                        style: TextStyle(
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.textPrimary,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      Text(
+                                        context.tr.receiverLabel,
+                                        style: TextStyle(
+                                          fontSize: 11.sp,
+                                          color: AppColors.textMuted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(height: 35.h),
+                    ),
+                    SizedBox(height: 24.h),
 
-                      // Action Button
-                      /*if (otherUserId != null)
+                    // Information Grid Section
+                    Text(
+                      context.tr.sessionInformation,
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryColor,
+                      ),
+                    ),
+                    SizedBox(height: 10.h),
+                    Container(
+                      padding: EdgeInsets.all(16.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: Border.all(color: AppColors.cardBorder),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildInfoRow(
+                            Icons.calendar_today_outlined,
+                            context.tr.date,
+                            formattedDate,
+                          ),
+                          const Divider(height: 20),
+                          _buildInfoRow(
+                            Icons.access_time,
+                            context.tr.startTime,
+                            formattedTime,
+                          ),
+                          const Divider(height: 20),
+                          _buildInfoRow(
+                            Icons.access_time_filled,
+                            context.tr.endTime,
+                            formattedEndTime,
+                          ),
+                          const Divider(height: 20),
+                          _buildInfoRow(
+                            Icons.timer_outlined,
+                            context.tr.callDuration,
+                            _formatDuration(call.durationSeconds),
+                          ),
+                          const Divider(height: 20),
+                          _buildInfoRow(
+                            isVideo ? Icons.videocam : Icons.call,
+                            context.tr.callTypeLabel,
+                            isVideo ? context.tr.video : context.tr.audioType,
+                          ),
+                          const Divider(height: 20),
+                          _buildInfoRow(
+                            isMissed ? Icons.call_missed : Icons.call_made,
+                            context.tr.statusLabel,
+                            _getStatusText(call.status),
+                            valueColor: isMissed
+                                ? AppColors.errorColor
+                                : AppColors.accept,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 35.h),
+
+                    // Action Button
+                    /*if (otherUserId != null)
                         ElevatedButton(
                           onPressed: isLoading
                               ? null
@@ -339,20 +337,18 @@ class _CallDetailsViewState extends State<CallDetailsView> {
                             ],
                           ),
                         ),*/
-                    ],
-                  ),
+                  ],
                 ),
-                if (isLoading)
-                  Container(
-                    color: AppColors.cardBorder,
-                    child: const Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+              ),
+              if (isLoading)
+                Container(
+                  color: AppColors.cardBorder,
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+            ],
+          );
+        },
+      ),
     );
   }
 

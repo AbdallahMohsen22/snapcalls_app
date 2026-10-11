@@ -22,7 +22,10 @@ class _DialPadState extends State<DialPad> {
   void _onBackspace() {
     if (_controller.text.isNotEmpty) {
       setState(() {
-        _controller.text = _controller.text.substring(0, _controller.text.length - 1);
+        _controller.text = _controller.text.substring(
+          0,
+          _controller.text.length - 1,
+        );
       });
     }
   }
@@ -93,12 +96,12 @@ class _DialPadState extends State<DialPad> {
                 ),
               ),
               child: Text(
-                  "اتصال",
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold
-                  )
+                "اتصال",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),

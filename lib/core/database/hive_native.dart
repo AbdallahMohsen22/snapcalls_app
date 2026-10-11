@@ -26,7 +26,7 @@ class NativeHiveService extends HiveService {
     Hive.registerAdapter(DBTestModelAdapter());
     // You can register more adapters here if needed
   }
-  
+
   /// Opens the Hive box for DBTestModel objects.
   /// Returns the box instance to interact with the stored data.
   Future<Box<DBTestModel>> get _box async => Hive.box<DBTestModel>(_boxName);

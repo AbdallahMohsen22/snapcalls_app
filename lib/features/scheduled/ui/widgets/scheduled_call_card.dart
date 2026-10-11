@@ -116,6 +116,8 @@ class ScheduledCallCard extends StatelessWidget {
       context,
       receiverName: name,
       initialType: call.type == 'audio' ? 'audio' : 'video',
+      initialReason: call.reason,
+      initialDurationMinutes: call.durationMinutes,
     );
     if (options == null || !context.mounted) return;
     await context.read<CallsCubit>().startCallSession(
@@ -125,6 +127,7 @@ class ScheduledCallCard extends StatelessWidget {
       receiverAvatar: _otherUser?.avatar,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

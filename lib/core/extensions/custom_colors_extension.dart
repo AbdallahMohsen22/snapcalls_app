@@ -2,7 +2,6 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 
 class CustomColors {
-
   factory CustomColors._light() {
     return const CustomColors._(
       primaryColor: AppColors.primaryWhite,

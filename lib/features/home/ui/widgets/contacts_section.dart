@@ -97,6 +97,7 @@ class _ContactsSectionState extends State<ContactsSection> {
       receiverAvatar: contact.avatar ?? account.avatar,
       type: options.type,
       duration: options.duration,
+      reason: options.reason,
     );
   }
 

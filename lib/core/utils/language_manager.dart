@@ -3,10 +3,7 @@
 import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 
-enum LanguageType {
-  ENGLISH,
-  ARABIC,
-}
+enum LanguageType { ENGLISH, ARABIC }
 
 const Locale ARABIC_LOCAL = Locale("ar");
 const Locale ENGLISH_LOCAL = Locale("en");

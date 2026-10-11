@@ -9,11 +9,7 @@ class ChatResponseModel {
   final String? message;
   final ChatModel? data;
 
-  ChatResponseModel({
-    required this.status,
-    this.message,
-    this.data,
-  });
+  ChatResponseModel({required this.status, this.message, this.data});
 
   factory ChatResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ChatResponseModelFromJson(json);

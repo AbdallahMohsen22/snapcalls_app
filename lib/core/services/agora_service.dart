@@ -221,6 +221,31 @@ class AgoraService {
   }
 
   /// Leave the channel
+  /// Plays a bundled sound (e.g. `assets/audio/call_ending.wav`) through the
+  /// call's own audio path so it doesn't fight the call for the audio
+  /// session. Only the local user hears it (`publish: false`). Returns false
+  /// when the engine isn't available, so the caller can fall back.
+  Future<bool> playLocalEffect(String assetPath, {int soundId = 1}) async {
+    final engine = _engine;
+    if (engine == null || !_isJoined) return false;
+    try {
+      final filePath = await engine.getAssetAbsolutePath(assetPath);
+      if (filePath == null) return false;
+      await engine.playEffect(
+        soundId: soundId,
+        filePath: filePath,
+        loopCount: 0,
+        pitch: 1.0,
+        pan: 0.0,
+        gain: 100,
+      );
+      return true;
+    } catch (e) {
+      debugPrint('⚠️ AgoraService: could not play $assetPath: $e');
+      return false;
+    }
+  }
+
   Future<void> leaveChannel() async {
     if (_engine != null) {
       if (_isJoined) {

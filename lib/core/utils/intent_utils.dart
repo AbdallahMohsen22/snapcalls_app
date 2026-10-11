@@ -13,7 +13,8 @@ class IntentUtils {
       return launchUrl(
         uri,
         mode: inApp
-            ? LaunchMode.inAppWebView // Opens the URL in an in-app WebView
+            ? LaunchMode
+                  .inAppWebView // Opens the URL in an in-app WebView
             : LaunchMode.externalApplication, // Opens the URL in the browser
       );
     }
@@ -37,10 +38,7 @@ class IntentUtils {
       await launchUrl(launchUri);
     }*/
 
-    final launchUri = Uri(
-      scheme: 'tel',
-      path: phoneNumber,
-    );
+    final launchUri = Uri(scheme: 'tel', path: phoneNumber);
     await launchUrl(launchUri);
   }
 }

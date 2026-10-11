@@ -34,6 +34,4 @@ class ThemeCubit extends HydratedCubit<ThemeMode> {
       return {_jsonKey: 'system'};
     }
   }
-
-
 }

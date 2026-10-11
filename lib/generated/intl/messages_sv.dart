@@ -28,45 +28,47 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(duration) => "Samtalet avslutades. Varaktighet: ${duration}";
 
-  static String m4(name) => "Ring ${name}";
+  static String m4(time) => "${time} kvar";
 
-  static String m6(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+  static String m5(name) => "Ring ${name}";
 
-  static String m7(errCode) => "Fel: ${errCode}";
+  static String m7(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
 
-  static String m8(count) => "${count} medlemmar";
+  static String m8(errCode) => "Fel: ${errCode}";
 
-  static String m9(name) => "Ägare: ${name}";
+  static String m9(count) => "${count} medlemmar";
 
-  static String m10(userName) => "Hej\n<a>${userName}</a>";
+  static String m10(name) => "Ägare: ${name}";
 
-  static String m11(name) => "${name} ringer dig";
+  static String m11(userName) => "Hej\n<a>${userName}</a>";
 
-  static String m12(name, link) =>
+  static String m12(name) => "${name} ringer dig";
+
+  static String m13(name, link) =>
       "Hej ${name}! Jag använder Snap Calls för att chatta och ringa - gå med mig här: ${link}";
 
-  static String m13(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+  static String m14(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
 
-  static String m14(price) => "${price} <a>/Månad</a>";
+  static String m15(price) => "${price} <a>/Månad</a>";
 
-  static String m15(ratingCount) => "${ratingCount} Betyg";
+  static String m16(ratingCount) => "${ratingCount} Betyg";
 
-  static String m16(productId) =>
+  static String m17(productId) =>
       "kolla in denna annons https://akark.coddiv.com/product/${productId}";
 
-  static String m17(count) =>
+  static String m18(count) =>
       "${Intl.plural(count, zero: 'just nu', one: '1 sekund sedan', other: '${count} sekunder sedan')}";
 
-  static String m18(count) =>
+  static String m19(count) =>
       "${Intl.plural(count, one: '1 dag sedan', other: '${count} dagar sedan')}";
 
-  static String m19(count) =>
+  static String m20(count) =>
       "${Intl.plural(count, one: '1 timme sedan', other: '${count} timmar sedan')}";
 
-  static String m20(count) =>
+  static String m21(count) =>
       "${Intl.plural(count, one: '1 minut sedan', other: '${count} minuter sedan')}";
 
-  static String m21(description, price, id) =>
+  static String m22(description, price, id) =>
       "Hej, jag är intresserad av din fastighet *${description}* listad för *${price} IQD*. Kan du ge mer detaljer? \nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -298,6 +300,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "callDetails": MessageLookupByLibrary.simpleMessage("Samtalsdetaljer"),
     "callDuration": MessageLookupByLibrary.simpleMessage("Samtalslängd"),
     "callEndedWithDuration": m3,
+    "callEndsIn30Seconds": MessageLookupByLibrary.simpleMessage(
+      "Samtalet avslutas om 30 sekunder",
+    ),
     "callErrorMissingId": MessageLookupByLibrary.simpleMessage(
       "Fel: inget samtals-id angavs",
     ),
@@ -309,8 +314,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "callNowOnWhatsapp": MessageLookupByLibrary.simpleMessage(
       "Ring nu på Whatsapp",
     ),
+    "callReasonHint": MessageLookupByLibrary.simpleMessage(
+      "t.ex. Gå igenom det nya erbjudandet",
+    ),
     "callReasonNotSpecified": MessageLookupByLibrary.simpleMessage(
       "Ingen anledning angiven",
+    ),
+    "callReasonOptionalLabel": MessageLookupByLibrary.simpleMessage(
+      "Anledning till samtalet (valfritt)",
     ),
     "callStatusAccepted": MessageLookupByLibrary.simpleMessage("Accepterad"),
     "callStatusCancelled": MessageLookupByLibrary.simpleMessage("Avbruten"),
@@ -318,10 +329,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusEnded": MessageLookupByLibrary.simpleMessage("Avslutad"),
     "callStatusPending": MessageLookupByLibrary.simpleMessage("Väntande"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("Avvisad"),
+    "callTimeIsUp": MessageLookupByLibrary.simpleMessage(
+      "Samtalstiden är slut",
+    ),
+    "callTimeLeft": m4,
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Samtalstyp"),
     "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("Videosamtal"),
     "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("Röstsamtal"),
-    "callWithName": m4,
+    "callWithName": m5,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Uppringare"),
     "calls": MessageLookupByLibrary.simpleMessage("Samtal"),
     "cancel": MessageLookupByLibrary.simpleMessage("Avbryt"),
@@ -501,7 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
       "Ange priset i korrekt format (valfritt fält)",
     ),
-    "enterThe4NumbersThatWereSentToYourPhone": m6,
+    "enterThe4NumbersThatWereSentToYourPhone": m7,
     "enterTheCode": MessageLookupByLibrary.simpleMessage("Ange koden"),
     "enterValidDuration": MessageLookupByLibrary.simpleMessage(
       "Ange en giltig varaktighet i minuter.",
@@ -645,7 +660,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gardenYard": MessageLookupByLibrary.simpleMessage("Trädgård/Gård"),
     "gasSupply": MessageLookupByLibrary.simpleMessage("Gasförsörjning"),
     "gatedCommunity": MessageLookupByLibrary.simpleMessage("Gated community"),
-    "general_error": m7,
+    "general_error": m8,
     "good": MessageLookupByLibrary.simpleMessage("Bra"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("Totalsumma"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
@@ -671,7 +686,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupMemberAddedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Medlemmen har lagts till",
     ),
-    "groupMembersCount": m8,
+    "groupMembersCount": m9,
     "groupName": MessageLookupByLibrary.simpleMessage("Gruppnamn"),
     "groupNameRequired": MessageLookupByLibrary.simpleMessage(
       "Ange ett gruppnamn",
@@ -679,7 +694,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupNoGroupsFound": MessageLookupByLibrary.simpleMessage(
       "Inga grupper hittades",
     ),
-    "groupOwner": m9,
+    "groupOwner": m10,
     "groupSearchUsersHint": MessageLookupByLibrary.simpleMessage(
       "Sök efter användare...",
     ),
@@ -692,7 +707,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gym/Fitnesscenter",
     ),
     "heating": MessageLookupByLibrary.simpleMessage("Uppvärmning"),
-    "hello": m10,
+    "hello": m11,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "Hej, Fyll i detaljerna för din <a>fastighet</a>",
     ),
@@ -719,7 +734,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "Inkludera endast fastighetsrelaterade bilder (valfritt fält)",
     ),
-    "incomingCallNotificationBody": m11,
+    "incomingCallNotificationBody": m12,
     "incomingCallNotificationTitle": MessageLookupByLibrary.simpleMessage(
       "Inkommande samtal",
     ),
@@ -733,7 +748,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Direkt videosamtal",
     ),
     "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
-    "inviteMessage": m12,
+    "inviteMessage": m13,
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
     "join": MessageLookupByLibrary.simpleMessage("Gå med"),
     "kitchen": MessageLookupByLibrary.simpleMessage("Kök"),
@@ -841,7 +856,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orders": MessageLookupByLibrary.simpleMessage("Ordrar"),
     "others": MessageLookupByLibrary.simpleMessage("Andra"),
-    "otpIsSendTo": m13,
+    "otpIsSendTo": m14,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "OTP måste vara 6 siffror",
     ),
@@ -959,7 +974,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "Pris måste läggas till",
     ),
-    "pricePerMonth": m14,
+    "pricePerMonth": m15,
     "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
       "Vår integritet och villkor",
     ),
@@ -1012,7 +1027,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quantity": MessageLookupByLibrary.simpleMessage("Kvantitet"),
     "quickConnection": MessageLookupByLibrary.simpleMessage("Snabb anslutning"),
-    "rating": m15,
+    "rating": m16,
     "ratings": MessageLookupByLibrary.simpleMessage("Betyg"),
     "readyToExplore": MessageLookupByLibrary.simpleMessage(
       "Redo att utforska?",
@@ -1171,7 +1186,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Inställningar"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Avloppssystem"),
     "share": MessageLookupByLibrary.simpleMessage("Dela"),
-    "shareLink": m16,
+    "shareLink": m17,
     "sharedGym": MessageLookupByLibrary.simpleMessage("Delat gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Delad pool"),
     "skip": MessageLookupByLibrary.simpleMessage("Hoppa över"),
@@ -1232,10 +1247,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Tredje steget"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
     "time": MessageLookupByLibrary.simpleMessage("Tid"),
-    "timeAgo": m17,
-    "timeAgoDay": m18,
-    "timeAgoHour": m19,
-    "timeAgoMinute": m20,
+    "timeAgo": m18,
+    "timeAgoDay": m19,
+    "timeAgoHour": m20,
+    "timeAgoMinute": m21,
     "tires_and_wheels": MessageLookupByLibrary.simpleMessage("Däck och hjul"),
     "tires_wheels": MessageLookupByLibrary.simpleMessage("Däck & Hjul"),
     "total": MessageLookupByLibrary.simpleMessage("Totalt"),
@@ -1290,7 +1305,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp-chatt"),
-    "whatsappMessage": m21,
+    "whatsappMessage": m22,
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Rullstolsanpassning",
     ),
