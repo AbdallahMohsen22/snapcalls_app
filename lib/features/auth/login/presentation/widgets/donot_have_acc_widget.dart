@@ -9,30 +9,31 @@ class DoNotHaveAccWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        StyledText(
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: TextAlign.center,
-          text: S.of(context).dontHaveAnAccount,
-          style: CustomTextStyle.kGreyTextStyle.copyWith(fontSize: 16.sp),
-        ),
-        wGap5,
-        GestureDetector(
-          onTap: () {
-            context.pushNamed(registerPageRoute);
-          },
-          child: StyledText(
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StyledText(
             textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-            text: S.of(context).createNewAccount,
-            style: CustomTextStyle.regularUnderLine.copyWith(fontSize: 16.sp),
+            text: S.of(context).dontHaveAnAccount,
+            style: CustomTextStyle.kGreyTextStyle.copyWith(fontSize: 14.sp),
           ),
-        ),
-      ],
+          wGap5,
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              context.pushNamed(registerPageRoute);
+            },
+            child: StyledText(
+              textAlign: TextAlign.center,
+              text: S.of(context).createNewAccount,
+              style: CustomTextStyle.regularUnderLine.copyWith(fontSize: 14.sp),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
