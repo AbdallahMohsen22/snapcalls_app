@@ -22,9 +22,6 @@ class TermsAndConditionsView extends StatelessWidget {
               success: (data) => data,
               orElse: () => null,
             );
-            final serverContent = isArabic
-                ? data?.contentAr?.trim()
-                : data?.contentEn?.trim();
 
             return Skeletonizer(
               enabled: state.maybeMap(

@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/material.dart';
 import 'package:snapcalls_app/core/config/app_config.dart';
 import 'package:snapcalls_app/core/config/app_initializer.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
@@ -16,9 +19,6 @@ import 'package:snapcalls_app/core/utils/logger.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/firebase_options.dart';
 import 'package:snapcalls_app/material_app.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/material.dart';
 
 void main() => runZonedGuarded(_runMyApp, _reportError);
 
@@ -57,7 +57,7 @@ Future<void> _runMyApp() async {
     debugPrint("⚠️ Failed to register FCM token refresh callback: $e");
   }
 
-  final currentLocale = await CacheHelper.getAppLocale();
+  await CacheHelper.getAppLocale();
   final deviceId = await DeviceUtils.getDeviceId();
   logI("📱 Device ID: $deviceId");
 
