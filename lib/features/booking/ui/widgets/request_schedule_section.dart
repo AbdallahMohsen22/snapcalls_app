@@ -31,7 +31,6 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
   final _startDateFocusNode = FocusNode();
   final _startTimeFocusNode = FocusNode();
 
-
   // Date formatting
   final _dateFmtUI = DateFormat('yMMMd');
   DateTime? _selectedStartDate;
@@ -76,7 +75,8 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
     if (t != null) {
       setState(() {
         _selectedStartTime = t;
-        _startTimeCtrl.text = "${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}";
+        _startTimeCtrl.text =
+            "${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}";
         _updateDateTimeDisplay();
       });
     }
@@ -124,7 +124,7 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
         // Date Picker
         Row(
           children: [
-             Expanded(
+            Expanded(
               child: GestureDetector(
                 onTap: _pickDate,
                 child: AbsorbPointer(
@@ -145,13 +145,12 @@ class _RequestScheduleSectionState extends State<RequestScheduleSection> {
         // Time Picker
         Row(
           children: [
-
-             Expanded(
+            Expanded(
               child: GestureDetector(
                 onTap: _pickTime,
                 child: AbsorbPointer(
                   child: CustomTextTime(
-                    title:  "وقت البدء ",
+                    title: "وقت البدء ",
                     label: "وقت البدء ",
                     controller: _startTimeCtrl,
                     enabled: false,

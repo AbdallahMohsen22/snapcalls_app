@@ -7,10 +7,7 @@ class UnreadCountResponseModel {
   final String? status;
   final UnreadCountDataModel? data;
 
-  UnreadCountResponseModel({
-    this.status,
-    this.data,
-  });
+  UnreadCountResponseModel({this.status, this.data});
 
   factory UnreadCountResponseModel.fromJson(Map<String, dynamic> json) =>
       _$UnreadCountResponseModelFromJson(json);

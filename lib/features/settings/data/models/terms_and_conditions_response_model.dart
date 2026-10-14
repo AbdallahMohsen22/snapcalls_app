@@ -8,11 +8,7 @@ class TermsAndConditionsResponseModel {
   final String? message;
   final TermsAndConditionsData? data;
 
-  TermsAndConditionsResponseModel({
-    this.status,
-    this.message,
-    this.data,
-  });
+  TermsAndConditionsResponseModel({this.status, this.message, this.data});
 
   factory TermsAndConditionsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$TermsAndConditionsResponseModelFromJson(json);

@@ -68,6 +68,8 @@ import 'package:snapcalls_app/features/home/data/repositories/users_repository.d
     as _i976;
 import 'package:snapcalls_app/features/notifications/data/repositories/notifications_repository.dart'
     as _i955;
+import 'package:snapcalls_app/features/safety/data/safety_repository.dart'
+    as _i853;
 import 'package:snapcalls_app/features/scheduled/data/repositories/scheduled_repository.dart'
     as _i681;
 import 'package:snapcalls_app/features/settings/data/repos/settings_repository.dart'
@@ -131,6 +133,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i681.ScheduledRepository>(
       () => appModule.getScheduledRepository(gh<_i796.ApiClient>()),
+    );
+    gh.lazySingleton<_i853.SafetyRepository>(
+      () => appModule.getSafetyRepository(gh<_i796.ApiClient>()),
     );
     gh.lazySingleton<_i976.UsersRepository>(
       () => appModule.getUsersRepository(gh<_i796.ApiClient>()),

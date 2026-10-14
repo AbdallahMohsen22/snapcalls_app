@@ -8,10 +8,7 @@ class SubscribeResponseModel {
   final String message;
   final SubscriptionModel subscription;
 
-  SubscribeResponseModel({
-    required this.message,
-    required this.subscription,
-  });
+  SubscribeResponseModel({required this.message, required this.subscription});
 
   factory SubscribeResponseModel.fromJson(Map<String, dynamic> json) =>
       _$SubscribeResponseModelFromJson(json);

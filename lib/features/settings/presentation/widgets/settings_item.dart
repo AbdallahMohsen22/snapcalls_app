@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/theme/app_colors.dart';
 import 'package:snapcalls_app/core/theme/app_text_styles.dart';
 import 'package:snapcalls_app/core/utils/dimensions.dart';
@@ -86,8 +87,8 @@ class SettingsItem extends StatelessWidget {
                 ),
                 if (!isDestructive)
                   Icon(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? Icons.arrow_back_ios_new_rounded
+                    context.isArabic
+                        ? Icons.arrow_forward_ios_rounded
                         : Icons.arrow_forward_ios_rounded,
                     size: 14.sp,
                     color: AppColors.textMuted,

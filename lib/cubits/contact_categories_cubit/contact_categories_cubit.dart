@@ -53,11 +53,7 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
         ),
       );
     } catch (e) {
-      emit(
-        ContactCategoriesState.error(
-          message: e.toString(),
-        ),
-      );
+      emit(ContactCategoriesState.error(message: e.toString()));
     }
   }
 
@@ -80,11 +76,7 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
         ),
       );
     } catch (e) {
-      emit(
-        ContactCategoriesState.addError(
-          message: e.toString(),
-        ),
-      );
+      emit(ContactCategoriesState.addError(message: e.toString()));
     }
   }
 }

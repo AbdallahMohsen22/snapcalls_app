@@ -1,4 +1,5 @@
 import 'package:snapcalls_app/core/service/api_client.dart';
+import 'package:snapcalls_app/features/safety/data/safety_repository.dart';
 import 'package:snapcalls_app/core/service/dio_factory.dart';
 import 'package:snapcalls_app/core/service/location_service.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
@@ -63,6 +64,11 @@ abstract class AppModule {
   @lazySingleton
   ScheduledRepository getScheduledRepository(ApiClient apiClient) =>
       ScheduledRepository(apiClient);
+
+  /// <!------ Safety (account deletion, reports, blocking) ------->
+  @lazySingleton
+  SafetyRepository getSafetyRepository(ApiClient apiClient) =>
+      SafetyRepository(apiClient);
 
   /// <!------ Users Cubit ------->
   UsersCubit getUsersCubit() => UsersCubit();

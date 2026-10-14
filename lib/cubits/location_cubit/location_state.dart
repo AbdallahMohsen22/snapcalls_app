@@ -16,7 +16,6 @@ class LocationLoading extends LocationState {
 }
 
 class LocationLoaded extends LocationState {
-
   const LocationLoaded({required this.location});
   final String location;
 
@@ -25,7 +24,6 @@ class LocationLoaded extends LocationState {
 }
 
 class LocationError extends LocationState {
-
   const LocationError(this.message);
   final String message;
 

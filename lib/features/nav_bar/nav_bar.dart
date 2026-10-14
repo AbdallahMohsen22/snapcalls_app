@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
@@ -22,6 +24,14 @@ class NavBar extends StatefulWidget {
 class _NavBarState extends State<NavBar> {
   int _selectedIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    // Who this user has blocked - used to hide them from lists and to stop
+    // calling/messaging them.
+    context.read<BlockedUsersCubit>().load();
+  }
+
   void _onItemTapped(int index) {
     if (index == _selectedIndex) return;
     HapticFeedback.selectionClick();
@@ -35,7 +45,11 @@ class _NavBarState extends State<NavBar> {
     final tr = S.of(context);
     final items = [
       _NavItem(Assets.svgsInactiveHome, Assets.svgsActiveHome, context.tr.home),
-      _NavItem(Assets.svgsInactiveCall, Assets.svgsActiveCall, context.tr.calls),
+      _NavItem(
+        Assets.svgsInactiveCall,
+        Assets.svgsActiveCall,
+        context.tr.calls,
+      ),
       _NavItem(
         Assets.svgsInactiveScheduled,
         Assets.svgsActiveScheduled,

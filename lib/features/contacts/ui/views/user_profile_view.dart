@@ -6,6 +6,7 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart';
 import 'package:snapcalls_app/cubits/chat_cubit/chat_cubit.dart';
@@ -17,6 +18,8 @@ import 'package:snapcalls_app/features/calls/data/repositories/call_repository.d
 import 'package:snapcalls_app/features/calls/ui/widgets/call_avatar_ring.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/snap_calls_brand_header.dart';
+import 'package:snapcalls_app/features/safety/data/models/blocked_user_model.dart';
+import 'package:snapcalls_app/features/safety/ui/safety_actions.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 
 /// Contact profile: avatar, phone/email, Call / Message / Schedule actions
@@ -128,6 +131,10 @@ class _UserProfileViewState extends State<UserProfileView> {
     final args =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     final dynamic passedUser = args?['user'];
+    final int? passedUserId = passedUser?.id as int?;
+    final bool isOwnProfile =
+        passedUserId != null &&
+        passedUserId == di<AuthRepository>().userNotifier.value?.id;
 
     return BlocProvider(
       create: (context) => di<ChatCubit>(),
@@ -144,6 +151,17 @@ class _UserProfileViewState extends State<UserProfileView> {
             ),
           ),
           title: const SnapCallsBrandHeader(),
+          actions: [
+            if (passedUserId != null && !isOwnProfile)
+              SafetyMenuButton(
+                user: BlockedUserModel(
+                  id: passedUserId,
+                  name: passedUser?.name as String?,
+                  avatar: passedUser?.avatar as String?,
+                ),
+              ),
+            SizedBox(width: 8.w),
+          ],
         ),
         body: GlowBackground(
           child: BlocListener<ChatCubit, ChatState>(
@@ -206,6 +224,9 @@ class _UserProfileViewState extends State<UserProfileView> {
     final String? bio = user?.bio as String?;
     final String? phone = user?.phone as String?;
     final String? email = user?.email as String?;
+    final bool isBlocked = context.select<BlockedUsersCubit, bool>(
+      (cubit) => cubit.state.isBlocked(userId),
+    );
 
     if (userId != null && userId != _recentCallsForUserId) {
       _recentCallsForUserId = userId;
@@ -262,7 +283,11 @@ class _UserProfileViewState extends State<UserProfileView> {
             ),
           ],
           SizedBox(height: 16.h),
-          if (userId != null) ...[
+          if (userId != null && isBlocked)
+            _BlockedNotice(
+              onUnblock: () => unblockUser(context, userId: userId, name: name),
+            )
+          else if (userId != null) ...[
             GradientButton(
               label: context.tr.call,
               icon: Icons.call_rounded,
@@ -687,6 +712,36 @@ class _RecentCallRow extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Shown instead of Call / Message / Schedule on a blocked user's profile.
+class _BlockedNotice extends StatelessWidget {
+  const _BlockedNotice({required this.onUnblock});
+
+  final VoidCallback onUnblock;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      radius: 18,
+      borderColor: AppColors.reject.withValues(alpha: 0.5),
+      padding: EdgeInsets.all(14.r),
+      child: Row(
+        children: [
+          const IconBadge(icon: Icons.block_rounded, color: AppColors.reject),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Text(
+              context.tr.youBlockedThisUser,
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13.sp),
+            ),
+          ),
+          SizedBox(width: 8.w),
+          TextButton(onPressed: onUnblock, child: Text(context.tr.unblockUser)),
+        ],
       ),
     );
   }

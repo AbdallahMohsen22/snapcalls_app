@@ -6,10 +6,13 @@ import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/call_start_options_dialog.dart';
 import 'package:snapcalls_app/features/calls/ui/widgets/snap_calls_brand_header.dart';
+import 'package:snapcalls_app/features/safety/data/models/blocked_user_model.dart';
+import 'package:snapcalls_app/features/safety/ui/safety_actions.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 
@@ -238,7 +241,17 @@ class _ChatViewState extends State<ChatView> {
         ?.where((p) => p.userId != currentUserId)
         .firstOrNull;
     final chatTitle = chat.name ?? firstOther?.user?.name ?? context.tr.chat;
-    final showScheduleShortcut = other != null;
+    final otherUser = other == null
+        ? null
+        : BlockedUserModel(
+            id: other.userId,
+            name: other.user?.name,
+            avatar: other.user?.avatar,
+          );
+    final isBlocked = context.select<BlockedUsersCubit, bool>(
+      (cubit) => cubit.state.isBlocked(other?.userId),
+    );
+    final showScheduleShortcut = other != null && !isBlocked;
 
     return Scaffold(
       body: GlowBackground(
@@ -253,7 +266,10 @@ class _ChatViewState extends State<ChatView> {
                 title: chatTitle,
                 avatarUrl: _getFileUrl(firstOther?.user?.avatar),
                 onBack: () => Navigator.pop(context),
-                onCall: other == null ? null : _startCall,
+                onCall: other == null || isBlocked ? null : _startCall,
+                menu: otherUser == null
+                    ? null
+                    : SafetyMenuButton(user: otherUser),
               ),
               Expanded(
                 child: BlocBuilder<ChatCubit, ChatState>(
@@ -344,6 +360,16 @@ class _ChatViewState extends State<ChatView> {
                                     message.sender?.avatar,
                                     type: message.type,
                                     filePath: message.filePath,
+                                    onReport: () => ReportSheet.show(
+                                      context,
+                                      user: BlockedUserModel(
+                                        id: message.senderId,
+                                        name: message.sender?.name,
+                                        avatar: message.sender?.avatar,
+                                      ),
+                                      messageId: message.id,
+                                      chatId: chat.id,
+                                    ),
                                   );
                             if (!showDay) return bubble;
                             return Column(
@@ -361,7 +387,17 @@ class _ChatViewState extends State<ChatView> {
                   },
                 ),
               ),
-              _buildInputArea(),
+              // Blocked: no new messages; offer Unblock instead.
+              if (isBlocked && otherUser != null)
+                _BlockedChatNotice(
+                  onUnblock: () => unblockUser(
+                    context,
+                    userId: otherUser.id,
+                    name: otherUser.name,
+                  ),
+                )
+              else
+                _buildInputArea(),
             ],
           ),
         ),
@@ -686,6 +722,54 @@ class _ChatViewState extends State<ChatView> {
     String? avatarUrl, {
     String? type,
     String? filePath,
+    VoidCallback? onReport,
+  }) {
+    final bubble = _buildOpponentBubble(
+      context,
+      name,
+      message,
+      time,
+      avatarUrl,
+      type: type,
+      filePath: filePath,
+    );
+    if (onReport == null) return bubble;
+    // Long-press a received message to report it (Guideline 1.2).
+    return GestureDetector(
+      onLongPress: () => _showMessageActions(onReport),
+      child: bubble,
+    );
+  }
+
+  void _showMessageActions(VoidCallback onReport) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (sheetContext) => SafeArea(
+        child: ListTile(
+          leading: const Icon(Icons.flag_outlined, color: AppColors.reject),
+          title: Text(
+            sheetContext.tr.reportMessage,
+            style: const TextStyle(color: AppColors.reject),
+          ),
+          onTap: () {
+            Navigator.pop(sheetContext);
+            onReport();
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOpponentBubble(
+    BuildContext context,
+    String name,
+    String message,
+    String time,
+    String? avatarUrl, {
+    String? type,
+    String? filePath,
   }) {
     return Align(
       alignment: AlignmentDirectional.centerStart,
@@ -799,6 +883,7 @@ class _ChatHeader extends StatelessWidget {
     required this.avatarUrl,
     required this.onBack,
     this.onCall,
+    this.menu,
   });
 
   final String title;
@@ -807,6 +892,9 @@ class _ChatHeader extends StatelessWidget {
 
   /// Null hides the call button (e.g. group chats).
   final VoidCallback? onCall;
+
+  /// Report / Block menu (1:1 chats only).
+  final Widget? menu;
 
   @override
   Widget build(BuildContext context) {
@@ -870,6 +958,7 @@ class _ChatHeader extends StatelessWidget {
                 tooltip: context.tr.call,
                 onTap: onCall!,
               ),
+            if (menu != null) menu!,
           ],
         ),
       ),
@@ -1283,6 +1372,46 @@ class _AttachmentOption extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Replaces the message input when the other person is blocked.
+class _BlockedChatNotice extends StatelessWidget {
+  const _BlockedChatNotice({required this.onUnblock});
+
+  final VoidCallback onUnblock;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withValues(alpha: 0.95),
+        border: const Border(top: BorderSide(color: AppColors.cardBorder)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            const Icon(Icons.block_rounded, color: AppColors.reject),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: Text(
+                context.tr.youBlockedThisUser,
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 13.sp,
+                ),
+              ),
+            ),
+            TextButton(
+              onPressed: onUnblock,
+              child: Text(context.tr.unblockUser),
             ),
           ],
         ),

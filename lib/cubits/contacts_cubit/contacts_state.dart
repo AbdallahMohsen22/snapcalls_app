@@ -21,9 +21,8 @@ class ContactsState with _$ContactsState {
   const factory ContactsState.addContactSuccess({
     required AddContactResponseModel response,
   }) = _AddContactSuccessState;
-  const factory ContactsState.addContactError({
-    required String message,
-  }) = _AddContactErrorState;
+  const factory ContactsState.addContactError({required String message}) =
+      _AddContactErrorState;
 
   // States for updating contact
   const factory ContactsState.updateContactLoading() =
@@ -31,25 +30,22 @@ class ContactsState with _$ContactsState {
   const factory ContactsState.updateContactSuccess({
     required AddContactResponseModel response,
   }) = _UpdateContactSuccessState;
-  const factory ContactsState.updateContactError({
-    required String message,
-  }) = _UpdateContactErrorState;
+  const factory ContactsState.updateContactError({required String message}) =
+      _UpdateContactErrorState;
 
   // States for getting single contact
   const factory ContactsState.getContactLoading() = _GetContactLoadingState;
   const factory ContactsState.getContactSuccess({
     required ContactModel contact,
   }) = _GetContactSuccessState;
-  const factory ContactsState.getContactError({
-    required String message,
-  }) = _GetContactErrorState;
+  const factory ContactsState.getContactError({required String message}) =
+      _GetContactErrorState;
 
   // States for deleting contact
   const factory ContactsState.deleteContactLoading() =
       _DeleteContactLoadingState;
   const factory ContactsState.deleteContactSuccess() =
       _DeleteContactSuccessState;
-  const factory ContactsState.deleteContactError({
-    required String message,
-  }) = _DeleteContactErrorState;
+  const factory ContactsState.deleteContactError({required String message}) =
+      _DeleteContactErrorState;
 }

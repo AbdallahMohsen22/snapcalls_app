@@ -52,9 +52,7 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                       hGap35,
                     ],
 
-                    const DiscountContainer(
-                      leadingIcon: Assets.svgsRefresh,
-                    ),
+                    const DiscountContainer(leadingIcon: Assets.svgsRefresh),
                     hGap15,
 
                     const DiscountContainer(
@@ -82,12 +80,12 @@ class _FirstStepBookingViewState extends State<FirstStepBookingView> {
                         ),
                         const Spacer(),
                         Expanded(
-                          child:  CustomBtn(
+                          child: CustomBtn(
                             label: context.tr.next,
-                            onPressed: () => context.pushNamed(secondBookingPageRoute),
+                            onPressed: () =>
+                                context.pushNamed(secondBookingPageRoute),
                           ),
                         ),
-
                       ],
                     ),
                     hGap35,

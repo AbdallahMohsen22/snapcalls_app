@@ -47,10 +47,7 @@ class AuthRepository {
 
     if (requestBody.avatar != null && requestBody.avatar!.isNotEmpty) {
       formData.files.add(
-        MapEntry(
-          'avatar',
-          await MultipartFile.fromFile(requestBody.avatar!),
-        ),
+        MapEntry('avatar', await MultipartFile.fromFile(requestBody.avatar!)),
       );
     }
 
@@ -75,9 +72,7 @@ class AuthRepository {
   }
 
   Future<String?> getToken() async {
-    return CacheHelper.getSecuredString(
-      CacheConstants.userAccessTokenKey,
-    );
+    return CacheHelper.getSecuredString(CacheConstants.userAccessTokenKey);
   }
 
   Future<UserModel?> getUserData() async {

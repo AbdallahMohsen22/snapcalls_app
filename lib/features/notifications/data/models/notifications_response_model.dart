@@ -8,10 +8,7 @@ class NotificationsResponseModel {
   final String? status;
   final NotificationsPaginationModel? data;
 
-  NotificationsResponseModel({
-    this.status,
-    this.data,
-  });
+  NotificationsResponseModel({this.status, this.data});
 
   factory NotificationsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$NotificationsResponseModelFromJson(json);
@@ -70,11 +67,7 @@ class PaginationLinkModel {
   final String? label;
   final bool? active;
 
-  PaginationLinkModel({
-    this.url,
-    this.label,
-    this.active,
-  });
+  PaginationLinkModel({this.url, this.label, this.active});
 
   factory PaginationLinkModel.fromJson(Map<String, dynamic> json) =>
       _$PaginationLinkModelFromJson(json);

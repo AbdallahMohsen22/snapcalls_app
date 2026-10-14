@@ -22,12 +22,7 @@ class GroupsCubit extends Cubit<GroupsState> {
     try {
       final response = await _groupsRepository.getAllGroups();
       final user = await _authRepository.getUserData();
-      emit(
-        GroupsState.loaded(
-          groups: response,
-          currentUserId: user?.id,
-        ),
-      );
+      emit(GroupsState.loaded(groups: response, currentUserId: user?.id));
     } on DioException catch (e) {
       final errorMessage =
           e.response?.data?['error'] ??

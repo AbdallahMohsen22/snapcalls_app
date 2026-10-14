@@ -14,16 +14,9 @@ class SellerPhoneSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.cardElevated,
-            blurRadius: 10.r,
-          ),
-        ],
+        boxShadow: [BoxShadow(color: AppColors.cardElevated, blurRadius: 10.r)],
         color: AppColors.primaryWhite,
-        borderRadius: BorderRadius.circular(
-          Dimensions.r10,
-        ),
+        borderRadius: BorderRadius.circular(Dimensions.r10),
       ),
       padding: EdgeInsets.symmetric(
         horizontal: Dimensions.p15.w,

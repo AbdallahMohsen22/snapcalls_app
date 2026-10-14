@@ -35,6 +35,7 @@ const String technicalSupportPageRoute = '/technicalSupportView';
 const String privacyPolicyPageRoute = '/privacyPolicyView';
 const String termsConditionsPageRoute = '/termsConditionsView';
 const String aboutAppPageRoute = '/aboutAppView';
+const String blockedUsersPageRoute = '/blockedUsers';
 const String orderDetailsPageRoute = '/orderDetailsView';
 
 /// New Routes

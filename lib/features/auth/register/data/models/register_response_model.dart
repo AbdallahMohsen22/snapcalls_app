@@ -21,8 +21,7 @@ class RegisterResponseModel {
   factory RegisterResponseModel.fromJson(Map<String, dynamic> json) =>
       _$RegisterResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$RegisterResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$RegisterResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -57,8 +56,7 @@ class RegisterUserModel {
   factory RegisterUserModel.fromJson(Map<String, dynamic> json) =>
       _$RegisterUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$RegisterUserModelToJson(this);
+  Map<String, dynamic> toJson() => _$RegisterUserModelToJson(this);
 }
 
 @JsonSerializable()
@@ -66,14 +64,10 @@ class RegisterErrorsModel {
   final List<String>? phone;
   final List<String>? email;
 
-  const RegisterErrorsModel({
-    this.phone,
-    this.email,
-  });
+  const RegisterErrorsModel({this.phone, this.email});
 
   factory RegisterErrorsModel.fromJson(Map<String, dynamic> json) =>
       _$RegisterErrorsModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$RegisterErrorsModelToJson(this);
+  Map<String, dynamic> toJson() => _$RegisterErrorsModelToJson(this);
 }

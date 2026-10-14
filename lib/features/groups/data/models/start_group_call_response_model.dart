@@ -9,11 +9,7 @@ class StartGroupCallResponseModel {
   final GroupCallModel? groupCall;
   final String? agoraToken;
 
-  StartGroupCallResponseModel({
-    this.role,
-    this.groupCall,
-    this.agoraToken,
-  });
+  StartGroupCallResponseModel({this.role, this.groupCall, this.agoraToken});
 
   factory StartGroupCallResponseModel.fromJson(Map<String, dynamic> json) =>
       _$StartGroupCallResponseModelFromJson(json);

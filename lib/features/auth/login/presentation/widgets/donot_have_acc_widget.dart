@@ -17,9 +17,7 @@ class DoNotHaveAccWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
           text: S.of(context).dontHaveAnAccount,
-          style: CustomTextStyle.kGreyTextStyle.copyWith(
-            fontSize: 16.sp,
-          ),
+          style: CustomTextStyle.kGreyTextStyle.copyWith(fontSize: 16.sp),
         ),
         wGap5,
         GestureDetector(
@@ -31,9 +29,7 @@ class DoNotHaveAccWidget extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
             text: S.of(context).createNewAccount,
-            style: CustomTextStyle.regularUnderLine.copyWith(
-              fontSize: 16.sp,
-            ),
+            style: CustomTextStyle.regularUnderLine.copyWith(fontSize: 16.sp),
           ),
         ),
       ],

@@ -300,9 +300,7 @@ class _TechnicalSupportViewState extends State<TechnicalSupportView> {
                                       strokeWidth: 2,
                                     ),
                                   ),
-                                  orElse: () => Text(
-                                    context.tr.send,
-                                  ),
+                                  orElse: () => Text(context.tr.send),
                                 ),
                               ),
                             ),

@@ -16,10 +16,7 @@ import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.da
 import 'package:snapcalls_app/features/groups/data/models/start_group_call_response_model.dart';
 
 class GroupCallView extends StatefulWidget {
-  const GroupCallView({
-    required this.callResponse,
-    super.key,
-  });
+  const GroupCallView({required this.callResponse, super.key});
 
   final StartGroupCallResponseModel callResponse;
 
@@ -150,10 +147,7 @@ class _GroupCallViewState extends State<GroupCallView>
             builder: (context, state) {
               return Stack(
                 fit: StackFit.expand,
-                children: [
-                  _buildBackground(),
-                  _buildOverlayControls(),
-                ],
+                children: [_buildBackground(), _buildOverlayControls()],
               );
             },
           ),
@@ -294,10 +288,7 @@ class _GroupCallViewState extends State<GroupCallView>
       children: [
         Text(
           'Active Members: ${_remoteUids.length + 1}',
-          style: TextStyle(
-            color: Colors.white70,
-            fontSize: 14.sp,
-          ),
+          style: TextStyle(color: Colors.white70, fontSize: 14.sp),
         ),
         SizedBox(height: 16.h),
         SizedBox(
@@ -385,11 +376,7 @@ class _GroupCallViewState extends State<GroupCallView>
                     ? Colors.white.withOpacity(0.2)
                     : Colors.red.withOpacity(0.5)),
           ),
-          child: Icon(
-            icon,
-            color: Colors.white,
-            size: 28.r,
-          ),
+          child: Icon(icon, color: Colors.white, size: 28.r),
         ),
       ),
     );

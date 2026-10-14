@@ -65,7 +65,10 @@ class _NotificationsViewState extends State<NotificationsView> {
                       SizedBox(height: 16.h),
                       Text(
                         context.tr.youHaveNoNotificationsYet,
-                        style: TextStyle(fontSize: 16.sp, color: AppColors.textMuted),
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                     ],
                   ),
@@ -182,7 +185,9 @@ class _NotificationsViewState extends State<NotificationsView> {
                     notification.body,
                     style: TextStyle(
                       fontSize: 14.sp,
-                      color: isRead ? AppColors.textSecondary : AppColors.textPrimary,
+                      color: isRead
+                          ? AppColors.textSecondary
+                          : AppColors.textPrimary,
                       height: 1.4,
                     ),
                   ),

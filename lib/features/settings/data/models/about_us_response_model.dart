@@ -8,11 +8,7 @@ class AboutUsResponseModel {
   final String? message;
   final AboutUsData? data;
 
-  AboutUsResponseModel({
-    this.status,
-    this.message,
-    this.data,
-  });
+  AboutUsResponseModel({this.status, this.message, this.data});
 
   factory AboutUsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$AboutUsResponseModelFromJson(json);

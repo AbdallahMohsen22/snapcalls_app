@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/features/safety/ui/blocked_users_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -128,6 +129,9 @@ class AppRouters {
           isIOS,
           settings,
         );
+      case blockedUsersPageRoute:
+        return _buildRoute(const BlockedUsersView(), isIOS, settings);
+
       case aboutAppPageRoute:
         return _buildRoute(
           BlocProvider(

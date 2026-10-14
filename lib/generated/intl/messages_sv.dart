@@ -26,49 +26,55 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(location) => "${location} från din plats";
 
-  static String m3(duration) => "Samtalet avslutades. Varaktighet: ${duration}";
+  static String m3(name) => "Blockera ${name}?";
 
-  static String m4(time) => "${time} kvar";
+  static String m4(duration) => "Samtalet avslutades. Varaktighet: ${duration}";
 
-  static String m5(name) => "Ring ${name}";
+  static String m5(time) => "${time} kvar";
 
-  static String m7(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+  static String m6(name) => "Ring ${name}";
 
-  static String m8(errCode) => "Fel: ${errCode}";
+  static String m8(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
 
-  static String m9(count) => "${count} medlemmar";
+  static String m9(errCode) => "Fel: ${errCode}";
 
-  static String m10(name) => "Ägare: ${name}";
+  static String m10(count) => "${count} medlemmar";
 
-  static String m11(userName) => "Hej\n<a>${userName}</a>";
+  static String m11(name) => "Ägare: ${name}";
 
-  static String m12(name) => "${name} ringer dig";
+  static String m12(userName) => "Hej\n<a>${userName}</a>";
 
-  static String m13(name, link) =>
+  static String m13(name) => "${name} ringer dig";
+
+  static String m14(name, link) =>
       "Hej ${name}! Jag använder Snap Calls för att chatta och ringa - gå med mig här: ${link}";
 
-  static String m14(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
+  static String m15(phoneNumber) => "OTP skickas till <a>${phoneNumber}</a>";
 
-  static String m15(price) => "${price} <a>/Månad</a>";
+  static String m16(price) => "${price} <a>/Månad</a>";
 
-  static String m16(ratingCount) => "${ratingCount} Betyg";
+  static String m17(ratingCount) => "${ratingCount} Betyg";
 
-  static String m17(productId) =>
+  static String m18(productId) =>
       "kolla in denna annons https://akark.coddiv.com/product/${productId}";
 
-  static String m18(count) =>
+  static String m19(count) =>
       "${Intl.plural(count, zero: 'just nu', one: '1 sekund sedan', other: '${count} sekunder sedan')}";
 
-  static String m19(count) =>
+  static String m20(count) =>
       "${Intl.plural(count, one: '1 dag sedan', other: '${count} dagar sedan')}";
 
-  static String m20(count) =>
+  static String m21(count) =>
       "${Intl.plural(count, one: '1 timme sedan', other: '${count} timmar sedan')}";
 
-  static String m21(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, one: '1 minut sedan', other: '${count} minuter sedan')}";
 
-  static String m22(description, price, id) =>
+  static String m23(name) => "${name} har blockerats";
+
+  static String m24(name) => "${name} har avblockerats";
+
+  static String m25(description, price, id) =>
       "Hej, jag är intresserad av din fastighet *${description}* listad för *${price} IQD*. Kan du ge mer detaljer? \nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -200,6 +206,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "\"Taskora Provider\" är en omfattande app som kopplar dig med ett brett utbud av professionella hem- och tekniska tjänsteleverantörer, allt med lätthet och bekvämlighet. Oavsett om du behöver en rörmokare, en apparattekniker, en elektronikexpert eller någon annan tjänst, erbjuder appen ett flexibelt och säkert sätt att boka rätt tjänst vid din önskade tid. Ragha Provider syftar till att förenkla ditt dagliga liv med sitt användarvänliga gränssnitt, transparenta leverantörsbetyg och uppdateringar av orderstatus i realtid.",
     ),
     "accept": MessageLookupByLibrary.simpleMessage("Acceptera"),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage(
+      "Ditt konto har raderats",
+    ),
     "account_settings": MessageLookupByLibrary.simpleMessage(
       "Kontoinställningar",
     ),
@@ -284,6 +293,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bikeStorage": MessageLookupByLibrary.simpleMessage("Cykelförvaring"),
     "bio": MessageLookupByLibrary.simpleMessage("Bio"),
+    "blockConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "De kan inte ringa eller skicka meddelanden till dig, och du ser dem inte i dina listor. Du kan avblockera dem när som helst i Inställningar.",
+    ),
+    "blockConfirmTitle": m3,
+    "blockUser": MessageLookupByLibrary.simpleMessage("Blockera användare"),
+    "blockedUsers": MessageLookupByLibrary.simpleMessage(
+      "Blockerade användare",
+    ),
     "blog": MessageLookupByLibrary.simpleMessage("Blogg"),
     "bookmarks": MessageLookupByLibrary.simpleMessage("Favoriter"),
     "brief": MessageLookupByLibrary.simpleMessage("Kortfattat"),
@@ -299,7 +316,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "call": MessageLookupByLibrary.simpleMessage("Ring"),
     "callDetails": MessageLookupByLibrary.simpleMessage("Samtalsdetaljer"),
     "callDuration": MessageLookupByLibrary.simpleMessage("Samtalslängd"),
-    "callEndedWithDuration": m3,
+    "callEndedWithDuration": m4,
     "callEndsIn30Seconds": MessageLookupByLibrary.simpleMessage(
       "Samtalet avslutas om 30 sekunder",
     ),
@@ -332,11 +349,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "callTimeIsUp": MessageLookupByLibrary.simpleMessage(
       "Samtalstiden är slut",
     ),
-    "callTimeLeft": m4,
+    "callTimeLeft": m5,
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Samtalstyp"),
     "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("Videosamtal"),
     "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("Röstsamtal"),
-    "callWithName": m5,
+    "callWithName": m6,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Uppringare"),
     "calls": MessageLookupByLibrary.simpleMessage("Samtal"),
     "cancel": MessageLookupByLibrary.simpleMessage("Avbryt"),
@@ -467,7 +484,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "dateYesterday": MessageLookupByLibrary.simpleMessage("Igår"),
     "defaultUserName": MessageLookupByLibrary.simpleMessage("Användare"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Ta bort konto"),
+    "deleteAccountConfirm": MessageLookupByLibrary.simpleMessage(
+      "Radera permanent",
+    ),
+    "deleteAccountMessage": MessageLookupByLibrary.simpleMessage(
+      "Detta raderar permanent ditt konto, din profil, dina kontakter, chattar och samtalshistorik. Det kan inte ångras.",
+    ),
+    "deleteAccountTitle": MessageLookupByLibrary.simpleMessage(
+      "Radera ditt konto?",
+    ),
     "deleteAd": MessageLookupByLibrary.simpleMessage("Ta bort annons"),
+    "demoAccountA": MessageLookupByLibrary.simpleMessage(
+      "Granskare A (+46700000001)",
+    ),
+    "demoAccountB": MessageLookupByLibrary.simpleMessage(
+      "Granskare B (+46700000002)",
+    ),
+    "demoAccountSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Tryck för att automatiskt fylla i testuppgifter",
+    ),
+    "demoAccountsTitle": MessageLookupByLibrary.simpleMessage(
+      "Demokonton (App Store-granskning)",
+    ),
     "didntReceiveTheVerificationCoderesendTheVerificationCode":
         MessageLookupByLibrary.simpleMessage(
           "Fick du inte verifieringskoden? <a>Skicka verifieringskoden igen</a>",
@@ -516,7 +554,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
       "Ange priset i korrekt format (valfritt fält)",
     ),
-    "enterThe4NumbersThatWereSentToYourPhone": m7,
+    "enterThe4NumbersThatWereSentToYourPhone": m8,
     "enterTheCode": MessageLookupByLibrary.simpleMessage("Ange koden"),
     "enterValidDuration": MessageLookupByLibrary.simpleMessage(
       "Ange en giltig varaktighet i minuter.",
@@ -660,7 +698,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gardenYard": MessageLookupByLibrary.simpleMessage("Trädgård/Gård"),
     "gasSupply": MessageLookupByLibrary.simpleMessage("Gasförsörjning"),
     "gatedCommunity": MessageLookupByLibrary.simpleMessage("Gated community"),
-    "general_error": m8,
+    "general_error": m9,
     "good": MessageLookupByLibrary.simpleMessage("Bra"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("Totalsumma"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
@@ -686,7 +724,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupMemberAddedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Medlemmen har lagts till",
     ),
-    "groupMembersCount": m9,
+    "groupMembersCount": m10,
     "groupName": MessageLookupByLibrary.simpleMessage("Gruppnamn"),
     "groupNameRequired": MessageLookupByLibrary.simpleMessage(
       "Ange ett gruppnamn",
@@ -694,7 +732,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupNoGroupsFound": MessageLookupByLibrary.simpleMessage(
       "Inga grupper hittades",
     ),
-    "groupOwner": m10,
+    "groupOwner": m11,
     "groupSearchUsersHint": MessageLookupByLibrary.simpleMessage(
       "Sök efter användare...",
     ),
@@ -707,7 +745,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gym/Fitnesscenter",
     ),
     "heating": MessageLookupByLibrary.simpleMessage("Uppvärmning"),
-    "hello": m11,
+    "hello": m12,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "Hej, Fyll i detaljerna för din <a>fastighet</a>",
     ),
@@ -734,7 +772,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "Inkludera endast fastighetsrelaterade bilder (valfritt fält)",
     ),
-    "incomingCallNotificationBody": m12,
+    "incomingCallNotificationBody": m13,
     "incomingCallNotificationTitle": MessageLookupByLibrary.simpleMessage(
       "Inkommande samtal",
     ),
@@ -748,7 +786,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Direkt videosamtal",
     ),
     "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
-    "inviteMessage": m13,
+    "inviteMessage": m14,
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
     "join": MessageLookupByLibrary.simpleMessage("Gå med"),
     "kitchen": MessageLookupByLibrary.simpleMessage("Kök"),
@@ -785,6 +823,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "modernKitchen": MessageLookupByLibrary.simpleMessage("Modert kök"),
     "month": MessageLookupByLibrary.simpleMessage("Månad"),
     "more": MessageLookupByLibrary.simpleMessage("Mer"),
+    "moreOptions": MessageLookupByLibrary.simpleMessage("Fler alternativ"),
     "muteAudio": MessageLookupByLibrary.simpleMessage("Stäng av mikrofon"),
     "myAds": MessageLookupByLibrary.simpleMessage("Mina annonser"),
     "name": MessageLookupByLibrary.simpleMessage("Namn"),
@@ -799,6 +838,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no": MessageLookupByLibrary.simpleMessage("Nej"),
     "noBioAvailable": MessageLookupByLibrary.simpleMessage(
       "Ingen biografi tillgänglig för denna användare",
+    ),
+    "noBlockedUsers": MessageLookupByLibrary.simpleMessage(
+      "Du har inte blockerat någon",
     ),
     "noCallsYet": MessageLookupByLibrary.simpleMessage("Inga samtal än"),
     "noMessagesYetStartConversation": MessageLookupByLibrary.simpleMessage(
@@ -856,7 +898,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orders": MessageLookupByLibrary.simpleMessage("Ordrar"),
     "others": MessageLookupByLibrary.simpleMessage("Andra"),
-    "otpIsSendTo": m14,
+    "otpIsSendTo": m15,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "OTP måste vara 6 siffror",
     ),
@@ -974,9 +1016,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "Pris måste läggas till",
     ),
-    "pricePerMonth": m15,
+    "pricePerMonth": m16,
     "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
       "Vår integritet och villkor",
+    ),
+    "privacyPolicyLink": MessageLookupByLibrary.simpleMessage(
+      "integritetspolicyn",
     ),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("Integritetspolicy"),
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
@@ -1027,7 +1072,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quantity": MessageLookupByLibrary.simpleMessage("Kvantitet"),
     "quickConnection": MessageLookupByLibrary.simpleMessage("Snabb anslutning"),
-    "rating": m16,
+    "quickLogin": MessageLookupByLibrary.simpleMessage("Snabbinloggning"),
+    "rating": m17,
     "ratings": MessageLookupByLibrary.simpleMessage("Betyg"),
     "readyToExplore": MessageLookupByLibrary.simpleMessage(
       "Redo att utforska?",
@@ -1061,6 +1107,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "remember_me": MessageLookupByLibrary.simpleMessage("Kom ihåg mig"),
     "rent": MessageLookupByLibrary.simpleMessage("Hyr"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("Hyrespris"),
+    "reportAlsoBlock": MessageLookupByLibrary.simpleMessage(
+      "Blockera också den här användaren",
+    ),
+    "reportDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "Lägg till detaljer (valfritt)",
+    ),
+    "reportMessage": MessageLookupByLibrary.simpleMessage("Anmäl meddelande"),
+    "reportReasonHarassment": MessageLookupByLibrary.simpleMessage(
+      "Trakasserier eller mobbning",
+    ),
+    "reportReasonImpersonation": MessageLookupByLibrary.simpleMessage(
+      "Identitetsstöld eller falskt konto",
+    ),
+    "reportReasonInappropriate": MessageLookupByLibrary.simpleMessage(
+      "Olämpligt eller stötande innehåll",
+    ),
+    "reportReasonOther": MessageLookupByLibrary.simpleMessage("Något annat"),
+    "reportReasonSpam": MessageLookupByLibrary.simpleMessage("Skräppost"),
+    "reportSent": MessageLookupByLibrary.simpleMessage(
+      "Tack. Vårt team granskar din anmälan.",
+    ),
+    "reportSubmit": MessageLookupByLibrary.simpleMessage("Skicka anmälan"),
+    "reportSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Berätta vad som är fel. Vårt team granskar varje anmälan inom 24 timmar.",
+    ),
+    "reportUser": MessageLookupByLibrary.simpleMessage("Anmäl användare"),
     "request": MessageLookupByLibrary.simpleMessage("begäran"),
     "requestSchedule": MessageLookupByLibrary.simpleMessage("Begär schema"),
     "request_details": MessageLookupByLibrary.simpleMessage(
@@ -1186,7 +1258,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Inställningar"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Avloppssystem"),
     "share": MessageLookupByLibrary.simpleMessage("Dela"),
-    "shareLink": m17,
+    "shareLink": m18,
     "sharedGym": MessageLookupByLibrary.simpleMessage("Delat gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Delad pool"),
     "skip": MessageLookupByLibrary.simpleMessage("Hoppa över"),
@@ -1237,8 +1309,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "tennisBasketballCourt": MessageLookupByLibrary.simpleMessage(
       "Tennis/Basketplan",
     ),
+    "termsAgreePrefix": MessageLookupByLibrary.simpleMessage("Jag godkänner"),
+    "termsAnd": MessageLookupByLibrary.simpleMessage("och"),
+    "termsMustAccept": MessageLookupByLibrary.simpleMessage(
+      "Godkänn användarvillkoren för att fortsätta",
+    ),
     "termsOfAddition": MessageLookupByLibrary.simpleMessage(
       "Villkor för tillägg",
+    ),
+    "termsOfUseEulaSection": MessageLookupByLibrary.simpleMessage(
+      "Användarvillkor (EULA) & Innehållsriktlinjer",
+    ),
+    "termsOfUseLink": MessageLookupByLibrary.simpleMessage("användarvillkoren"),
+    "termsZeroTolerance": MessageLookupByLibrary.simpleMessage(
+      "Kränkande eller stötande innehåll och användare tolereras inte.",
+    ),
+    "termsZeroToleranceRule": MessageLookupByLibrary.simpleMessage(
+      "1. Nolltoleranspolicy: Allt stötande, sexuellt explicit, kränkande, trakasserande eller skadligt innehåll är strängt förbjudet. Konton som bryter mot detta stängs av omedelbart och permanent.\n\n2. Innehållsmoderering: Vårt modereringsteam granskar alla anmälningar inom 24 timmar och tar bort olämpligt innehåll skyndsamt.\n\n3. Anmäl och blockera: Du kan anmäla meddelanden och användare direkt från chatten eller profilen, och blockera användare direkt.\n\n4. Radering av konto: Du kan radera ditt konto och all tillhörande data när som helst via Inställningar → Radera konto.",
     ),
     "terms_and_conditions": MessageLookupByLibrary.simpleMessage("Villkor"),
     "terms_of_use": MessageLookupByLibrary.simpleMessage("Användarvillkor"),
@@ -1247,10 +1334,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Tredje steget"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
     "time": MessageLookupByLibrary.simpleMessage("Tid"),
-    "timeAgo": m18,
-    "timeAgoDay": m19,
-    "timeAgoHour": m20,
-    "timeAgoMinute": m21,
+    "timeAgo": m19,
+    "timeAgoDay": m20,
+    "timeAgoHour": m21,
+    "timeAgoMinute": m22,
     "tires_and_wheels": MessageLookupByLibrary.simpleMessage("Däck och hjul"),
     "tires_wheels": MessageLookupByLibrary.simpleMessage("Däck & Hjul"),
     "total": MessageLookupByLibrary.simpleMessage("Totalt"),
@@ -1276,7 +1363,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "typeAMessage": MessageLookupByLibrary.simpleMessage(
       "Skriv ett meddelande...",
     ),
+    "ugcPolicySummary": MessageLookupByLibrary.simpleMessage(
+      "SnapCalls tillämpar en strikt nolltolerans mot stötande, kränkande eller skadligt innehåll. Användare som bryter mot reglerna stängs av omedelbart.",
+    ),
+    "ugcPolicyTitle": MessageLookupByLibrary.simpleMessage(
+      "Användarinnehåll & Nolltoleranspolicy (Apple-riktlinje 1.2)",
+    ),
     "un_known": MessageLookupByLibrary.simpleMessage("Okänd"),
+    "unblockUser": MessageLookupByLibrary.simpleMessage("Avblockera"),
     "unknownName": MessageLookupByLibrary.simpleMessage("Okänt namn"),
     "unknownValue": MessageLookupByLibrary.simpleMessage("Okänt"),
     "unmuteAudio": MessageLookupByLibrary.simpleMessage("Slå på mikrofon"),
@@ -1284,7 +1378,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateProfile": MessageLookupByLibrary.simpleMessage("Update profile"),
     "updates": MessageLookupByLibrary.simpleMessage("Uppdateringar"),
     "used": MessageLookupByLibrary.simpleMessage("Begagnad"),
+    "userBlocked": m23,
     "userNamePlaceholder": MessageLookupByLibrary.simpleMessage("Användarnamn"),
+    "userUnblocked": m24,
     "very_good": MessageLookupByLibrary.simpleMessage("Mycket bra"),
     "video": MessageLookupByLibrary.simpleMessage("Video"),
     "viewAll": MessageLookupByLibrary.simpleMessage("Visa alla"),
@@ -1305,7 +1401,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp-chatt"),
-    "whatsappMessage": m22,
+    "whatsappMessage": m25,
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Rullstolsanpassning",
     ),
@@ -1319,6 +1415,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Skriv på enkelt och tydligt arabiska",
     ),
     "yes": MessageLookupByLibrary.simpleMessage("Ja"),
+    "youBlockedThisUser": MessageLookupByLibrary.simpleMessage(
+      "Du har blockerat den här användaren. Avblockera för att ringa eller skriva.",
+    ),
     "youHaveANewNotification": MessageLookupByLibrary.simpleMessage(
       "Du har en ny avisering",
     ),

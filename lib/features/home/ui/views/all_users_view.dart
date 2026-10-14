@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -176,6 +177,12 @@ class _AllUsersViewState extends State<AllUsersView> {
                 loaded: (users) {
                   final filteredUsers = users
                       .where((user) => user.id != _currentUserId)
+                      .where(
+                        (user) => !context
+                            .watch<BlockedUsersCubit>()
+                            .state
+                            .isBlocked(user.id),
+                      )
                       .toList();
 
                   if (filteredUsers.isEmpty) {

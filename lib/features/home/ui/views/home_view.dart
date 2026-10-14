@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -301,6 +302,12 @@ class _ChooseUserSheet extends StatelessWidget {
                     loaded: (users) {
                       final others = users
                           .where((u) => u.id != currentUserId)
+                          .where(
+                            (u) => !context
+                                .watch<BlockedUsersCubit>()
+                                .state
+                                .isBlocked(u.id),
+                          )
                           .toList();
                       if (others.isEmpty) {
                         return Padding(

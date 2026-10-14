@@ -27,9 +27,7 @@ class AboutAppView extends StatelessWidget {
                       loading: () => Column(
                         children: [
                           SizedBox(height: 100.h),
-                          const Center(
-                            child: CircularProgressIndicator(),
-                          ),
+                          const Center(child: CircularProgressIndicator()),
                         ],
                       ),
                       error: (message) => Column(

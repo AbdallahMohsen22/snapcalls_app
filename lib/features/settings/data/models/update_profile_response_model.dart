@@ -8,11 +8,7 @@ class UpdateProfileResponseModel {
   final String? message;
   final UpdateProfileData? data;
 
-  UpdateProfileResponseModel({
-    this.status,
-    this.message,
-    this.data,
-  });
+  UpdateProfileResponseModel({this.status, this.message, this.data});
 
   factory UpdateProfileResponseModel.fromJson(Map<String, dynamic> json) =>
       _$UpdateProfileResponseModelFromJson(json);

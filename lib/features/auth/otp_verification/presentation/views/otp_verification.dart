@@ -28,7 +28,7 @@ class OtpVerification extends StatelessWidget {
                     S.of(context).enterOtpCode,
                     style: CustomTextStyle.kTextStyleF24.copyWith(
                       color: context.customColors.black,
-                      fontWeight: Dimensions.w700Bold
+                      fontWeight: Dimensions.w700Bold,
                     ),
                   ),
                 ],
@@ -38,9 +38,7 @@ class OtpVerification extends StatelessWidget {
               StyledText(
                 text: S
                     .of(context)
-                    .enterThe4NumbersThatWereSentToYourPhone(
-                  phone ?? '55****',
-                ),
+                    .enterThe4NumbersThatWereSentToYourPhone(phone ?? '55****'),
                 style: CustomTextStyle.kTextStyleF12.copyWith(
                   color: context.customColors.onPrimarySubtitle,
                 ),
@@ -75,8 +73,7 @@ class OtpVerification extends StatelessWidget {
                           ? S.of(context).pinIsIncorrect
                           : null;
                     },
-                    mainAxisAlignment:
-                    MainAxisAlignment.spaceEvenly,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     defaultPinTheme: PinTheme(
                       height: 60,
@@ -108,24 +105,23 @@ class OtpVerification extends StatelessWidget {
                     ),
                   ),
                 ),
-
-
               ),
               hGap25,
 
               Text(
                 S.of(context).resendOtp,
                 style: CustomTextStyle.kTextStyleF14.copyWith(
-                    color: context.customColors.black,
-                    fontWeight: Dimensions.w400Regular
+                  color: context.customColors.black,
+                  fontWeight: Dimensions.w400Regular,
                 ),
               ),
               const Spacer(),
 
               CustomBtn(
                 label: S.of(context).confirm,
-                textStyle:  CustomTextStyle.k500MediumF20.copyWith(
-                  color: AppColors.onPrimary,),
+                textStyle: CustomTextStyle.k500MediumF20.copyWith(
+                  color: AppColors.onPrimary,
+                ),
                 onPressed: () => context.pushNamedAndRemoveUntil(
                   bottomNavBarPageRoute,
                   predicate: (route) => false,

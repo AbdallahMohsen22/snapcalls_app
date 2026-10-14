@@ -8,11 +8,7 @@ class ContactUsResponseModel {
   final String? message;
   final ContactUsData? data;
 
-  ContactUsResponseModel({
-    this.status,
-    this.message,
-    this.data,
-  });
+  ContactUsResponseModel({this.status, this.message, this.data});
 
   factory ContactUsResponseModel.fromJson(Map<String, dynamic> json) =>
       _$ContactUsResponseModelFromJson(json);

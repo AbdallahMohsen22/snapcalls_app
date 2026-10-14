@@ -50,10 +50,8 @@ class _HowWasExperienceDialogState extends State<HowWasExperienceDialog> {
             child: RatingBar.builder(
               itemSize: 30.sp,
               minRating: 1,
-              itemBuilder: (context, _) => const Icon(
-                Icons.star,
-                color: AppColors.secondaryGold,
-              ),
+              itemBuilder: (context, _) =>
+                  const Icon(Icons.star, color: AppColors.secondaryGold),
               onRatingUpdate: (value) {},
             ),
           ),

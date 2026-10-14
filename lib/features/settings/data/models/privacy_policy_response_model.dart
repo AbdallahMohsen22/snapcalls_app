@@ -8,11 +8,7 @@ class PrivacyPolicyResponseModel {
   final String? message;
   final PrivacyPolicyData? data;
 
-  PrivacyPolicyResponseModel({
-    this.status,
-    this.message,
-    this.data,
-  });
+  PrivacyPolicyResponseModel({this.status, this.message, this.data});
 
   factory PrivacyPolicyResponseModel.fromJson(Map<String, dynamic> json) =>
       _$PrivacyPolicyResponseModelFromJson(json);

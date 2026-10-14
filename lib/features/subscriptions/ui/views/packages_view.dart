@@ -34,11 +34,14 @@ class _PackagesViewState extends State<PackagesView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr.packages,style: TextStyle(
-          fontSize: 18.sp,
-          fontWeight: FontWeight.bold,
-          color: AppColors.textPrimary,
-        ),),
+        title: Text(
+          context.tr.packages,
+          style: TextStyle(
+            fontSize: 18.sp,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
+          ),
+        ),
         centerTitle: true,
         leading: GestureDetector(
           onTap: () => Navigator.pop(context),
@@ -109,15 +112,10 @@ class _PackagesViewState extends State<PackagesView> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF1E283E),
-            Color(0xFF101726),
-          ],
+          colors: [Color(0xFF1E283E), Color(0xFF101726)],
         ),
         borderRadius: BorderRadius.circular(22.r),
-        border: Border.all(
-          color: AppColors.cardBorder,
-        ),
+        border: Border.all(color: AppColors.cardBorder),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.45),
@@ -150,9 +148,7 @@ class _PackagesViewState extends State<PackagesView> {
                   ],
                 ),
                 border: const Border(
-                  bottom: BorderSide(
-                    color: AppColors.cardBorder,
-                  ),
+                  bottom: BorderSide(color: AppColors.cardBorder),
                 ),
               ),
               child: Column(
@@ -181,7 +177,9 @@ class _PackagesViewState extends State<PackagesView> {
                           color: AppColors.primaryColor.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(20.r),
                           border: Border.all(
-                            color: AppColors.primaryColor.withValues(alpha: 0.4),
+                            color: AppColors.primaryColor.withValues(
+                              alpha: 0.4,
+                            ),
                           ),
                         ),
                         child: Row(
@@ -289,14 +287,9 @@ class _PackagesViewState extends State<PackagesView> {
                   // Features List
                   if (plan.features != null && plan.features!.isNotEmpty) ...[
                     SizedBox(height: 18.h),
-                    Container(
-                      height: 1,
-                      color: AppColors.cardBorder,
-                    ),
+                    Container(height: 1, color: AppColors.cardBorder),
                     SizedBox(height: 16.h),
-                    ...plan.features!.map(
-                      _buildFeatureItem,
-                    ),
+                    ...plan.features!.map(_buildFeatureItem),
                   ],
 
                   SizedBox(height: 20.h),
@@ -307,10 +300,7 @@ class _PackagesViewState extends State<PackagesView> {
                     height: 48.h,
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [
-                          AppColors.primaryColor,
-                          Color(0xFF7C3AED),
-                        ],
+                        colors: [AppColors.primaryColor, Color(0xFF7C3AED)],
                       ),
                       borderRadius: BorderRadius.circular(14.r),
                       boxShadow: [
@@ -325,7 +315,8 @@ class _PackagesViewState extends State<PackagesView> {
                       color: Colors.transparent,
                       borderRadius: BorderRadius.circular(14.r),
                       child: InkWell(
-                        onTap: () => _showSubscriptionConfirmation(context, plan),
+                        onTap: () =>
+                            _showSubscriptionConfirmation(context, plan),
                         borderRadius: BorderRadius.circular(14.r),
                         child: Center(
                           child: Row(
@@ -399,10 +390,7 @@ class _PackagesViewState extends State<PackagesView> {
                 ),
                 child: Text(
                   context.tr.common_cancel,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: AppColors.textMuted,
-                  ),
+                  style: TextStyle(fontSize: 14.sp, color: AppColors.textMuted),
                 ),
               ),
             ),
@@ -493,9 +481,7 @@ class _PackagesViewState extends State<PackagesView> {
       decoration: BoxDecoration(
         color: AppColors.cardElevated.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: AppColors.cardBorder,
-        ),
+        border: Border.all(color: AppColors.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,10 +510,7 @@ class _PackagesViewState extends State<PackagesView> {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 11.sp,
-              color: AppColors.textMuted,
-            ),
+            style: TextStyle(fontSize: 11.sp, color: AppColors.textMuted),
           ),
         ],
       ),

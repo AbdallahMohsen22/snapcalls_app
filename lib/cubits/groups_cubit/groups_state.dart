@@ -17,17 +17,15 @@ class GroupsState with _$GroupsState {
 
   // Add group states
   const factory GroupsState.addGroupLoading() = GroupsAddGroupLoading;
-  const factory GroupsState.addGroupSuccess({
-    required GroupModel group,
-  }) = GroupsAddGroupSuccess;
+  const factory GroupsState.addGroupSuccess({required GroupModel group}) =
+      GroupsAddGroupSuccess;
   const factory GroupsState.addGroupError({required String message}) =
       GroupsAddGroupError;
 
   // Get single group states
   const factory GroupsState.getGroupLoading() = GroupsGetGroupLoading;
-  const factory GroupsState.getGroupSuccess({
-    required GroupModel group,
-  }) = GroupsGetGroupSuccess;
+  const factory GroupsState.getGroupSuccess({required GroupModel group}) =
+      GroupsGetGroupSuccess;
   const factory GroupsState.getGroupError({required String message}) =
       GroupsGetGroupError;
 

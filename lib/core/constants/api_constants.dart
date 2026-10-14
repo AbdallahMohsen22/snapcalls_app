@@ -20,6 +20,11 @@ class ApiConstants {
   // with the backend team before relying on this.
   static const updateVoipTokenEndPoint = "save-voip-token";
   static const logoutEndPoint = "logout";
+
+  /// Safety & account (App Store Guidelines 1.2 and 5.1.1(v))
+  static const deleteAccountEndPoint = "account";
+  static const reportsEndPoint = "reports";
+  static const blockedUsersEndPoint = "blocked-users";
   static const getAllUsersEndPoint = "allUsers";
   static const updateProfileEndPoint = "profile";
 

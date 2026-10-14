@@ -94,6 +94,7 @@ class ScheduledCubit extends Cubit<ScheduledState> {
         durationMinutes: durationMinutes,
         type: type,
         reason: reason,
+        duration: durationMinutes == null ? 'open' : durationMinutes.toString(),
       );
 
       final response = await _scheduledRepository.scheduleCall(requestBody);

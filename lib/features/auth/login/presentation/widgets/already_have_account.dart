@@ -18,7 +18,7 @@ class AlreadyHaveAccount extends StatelessWidget {
         ),
         wGap5,
         GestureDetector(
-          onTap: (){
+          onTap: () {
             context.pushNamed(loginPageRoute);
           },
           child: StyledText(

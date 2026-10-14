@@ -15,8 +15,7 @@ class UpdateFCMTokenResponseModel {
   factory UpdateFCMTokenResponseModel.fromJson(Map<String, dynamic> json) =>
       _$UpdateFCMTokenResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$UpdateFCMTokenResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$UpdateFCMTokenResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -64,6 +63,5 @@ class UpdateFCMTokenUserModel {
   factory UpdateFCMTokenUserModel.fromJson(Map<String, dynamic> json) =>
       _$UpdateFCMTokenUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$UpdateFCMTokenUserModelToJson(this);
+  Map<String, dynamic> toJson() => _$UpdateFCMTokenUserModelToJson(this);
 }

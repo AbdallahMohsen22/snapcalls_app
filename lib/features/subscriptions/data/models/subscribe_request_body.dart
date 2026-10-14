@@ -9,14 +9,10 @@ class SubscribeRequestBody {
   @JsonKey(name: 'payment_method')
   final String paymentMethod;
 
-  SubscribeRequestBody({
-    required this.planId,
-    required this.paymentMethod,
-  });
+  SubscribeRequestBody({required this.planId, required this.paymentMethod});
 
   factory SubscribeRequestBody.fromJson(Map<String, dynamic> json) =>
       _$SubscribeRequestBodyFromJson(json);
 
   Map<String, dynamic> toJson() => _$SubscribeRequestBodyToJson(this);
 }
-

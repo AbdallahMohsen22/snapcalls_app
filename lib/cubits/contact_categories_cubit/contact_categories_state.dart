@@ -10,14 +10,12 @@ class ContactCategoriesState with _$ContactCategoriesState {
   const factory ContactCategoriesState.loaded({
     required List<ContactCategoriesResponseModel> categories,
   }) = ContactCategoriesLoaded;
-  const factory ContactCategoriesState.error({
-    required String message,
-  }) = ContactCategoriesError;
+  const factory ContactCategoriesState.error({required String message}) =
+      ContactCategoriesError;
 
   // Add category states
   const factory ContactCategoriesState.addLoading() = AddCategoryLoading;
   const factory ContactCategoriesState.addSuccess() = AddCategorySuccess;
-  const factory ContactCategoriesState.addError({
-    required String message,
-  }) = AddCategoryError;
+  const factory ContactCategoriesState.addError({required String message}) =
+      AddCategoryError;
 }

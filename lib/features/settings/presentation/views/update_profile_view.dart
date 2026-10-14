@@ -109,9 +109,7 @@ class _UpdateProfileViewState extends State<UpdateProfileView> {
         body: SafeArea(
           child: CustomScrollView(
             slivers: [
-              CustomSliverAppBar(
-                title: context.tr.personal_details,
-              ),
+              CustomSliverAppBar(title: context.tr.personal_details),
               SliverFillRemaining(
                 hasScrollBody: false,
                 child: Padding(

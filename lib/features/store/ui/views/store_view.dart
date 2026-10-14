@@ -1,4 +1,3 @@
-
 import 'package:snapcalls_app/core/shared/widgets/custom_sliver_app_bar.dart';
 import 'package:snapcalls_app/core/shared/widgets/gaps.dart';
 import 'package:snapcalls_app/features/home/ui/widgets/carousel_service_widget.dart';
@@ -27,17 +26,13 @@ class StoreView extends StatelessWidget {
             itemBuilder: (context, index) {
               final item = storeItems[index];
               return GestureDetector(
-                onTap: () {
-
-                },
+                onTap: () {},
                 child: StoreItem(item: item),
               );
             },
           ),
           SliverToBoxAdapter(child: hGap20),
-          const SliverToBoxAdapter(
-            child: CarouselServiceWidget(),
-          ),
+          const SliverToBoxAdapter(child: CarouselServiceWidget()),
           SliverToBoxAdapter(child: hGap30),
         ],
       ),

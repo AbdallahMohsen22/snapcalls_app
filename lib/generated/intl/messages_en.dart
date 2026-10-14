@@ -26,52 +26,58 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(location) => "${location} away from your location";
 
-  static String m3(duration) => "Call ended. Duration: ${duration}";
+  static String m3(name) => "Block ${name}?";
 
-  static String m4(time) => "${time} left";
+  static String m4(duration) => "Call ended. Duration: ${duration}";
 
-  static String m5(name) => "Call ${name}";
+  static String m5(time) => "${time} left";
 
-  static String m6(planName) =>
+  static String m6(name) => "Call ${name}";
+
+  static String m7(planName) =>
       "Are you sure you want to subscribe to the plan ${planName}?";
 
-  static String m7(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+  static String m8(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
 
-  static String m8(errCode) => "Error: ${errCode}";
+  static String m9(errCode) => "Error: ${errCode}";
 
-  static String m9(count) => "${count} Members";
+  static String m10(count) => "${count} Members";
 
-  static String m10(name) => "Owner: ${name}";
+  static String m11(name) => "Owner: ${name}";
 
-  static String m11(userName) => "Hello\n<a>${userName}</a>";
+  static String m12(userName) => "Hello\n<a>${userName}</a>";
 
-  static String m12(name) => "${name} is calling you";
+  static String m13(name) => "${name} is calling you";
 
-  static String m13(name, link) =>
+  static String m14(name, link) =>
       "Hi ${name}! I\'m using Snap Calls to chat and call - join me here: ${link}";
 
-  static String m14(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
+  static String m15(phoneNumber) => "OTP is sent to <a>${phoneNumber}</a>";
 
-  static String m15(price) => "${price} <a>/Month</a>";
+  static String m16(price) => "${price} <a>/Month</a>";
 
-  static String m16(ratingCount) => "${ratingCount} Rating";
+  static String m17(ratingCount) => "${ratingCount} Rating";
 
-  static String m17(productId) =>
+  static String m18(productId) =>
       "check out this ad https://akark.coddiv.com/product/${productId}";
 
-  static String m18(count) =>
+  static String m19(count) =>
       "${Intl.plural(count, zero: 'just now', one: '1 second ago', other: '${count} seconds ago')}";
 
-  static String m19(count) =>
+  static String m20(count) =>
       "${Intl.plural(count, one: '1 day ago', other: '${count} days ago')}";
 
-  static String m20(count) =>
+  static String m21(count) =>
       "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
 
-  static String m21(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
 
-  static String m22(description, price, id) =>
+  static String m23(name) => "${name} has been blocked";
+
+  static String m24(name) => "${name} has been unblocked";
+
+  static String m25(description, price, id) =>
       "Hello, I\'m interested in your property *${description}* listed at *${price} IQD*. Could you please provide more details? \nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -205,6 +211,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "\"Taskora Provider\" is a comprehensive app that connects you with a wide range of professional home and technical service providers, all with ease and convenience. Whether you need a plumber, an appliance technician, an electronics expert, or any other service, the app offers a flexible and secure way to book the right service at your preferred time. Ragha Provider aims to simplify your daily life with its user-friendly interface, transparent provider ratings, and real-time order status updates.",
     ),
     "accept": MessageLookupByLibrary.simpleMessage("Accept"),
+    "accountDeleted": MessageLookupByLibrary.simpleMessage(
+      "Your account has been deleted",
+    ),
     "account_settings": MessageLookupByLibrary.simpleMessage(
       "Account Settings",
     ),
@@ -283,6 +292,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "bikeStorage": MessageLookupByLibrary.simpleMessage("Bike Storage"),
     "bio": MessageLookupByLibrary.simpleMessage("Bio"),
+    "blockConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "They won\'t be able to call or message you, and you won\'t see them in your lists. You can unblock them anytime in Settings.",
+    ),
+    "blockConfirmTitle": m3,
+    "blockUser": MessageLookupByLibrary.simpleMessage("Block user"),
+    "blockedUsers": MessageLookupByLibrary.simpleMessage("Blocked users"),
     "blog": MessageLookupByLibrary.simpleMessage("Blog"),
     "bookmarks": MessageLookupByLibrary.simpleMessage("Favorites"),
     "brief": MessageLookupByLibrary.simpleMessage("Brief"),
@@ -299,7 +314,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callBalance": MessageLookupByLibrary.simpleMessage("Call Balance"),
     "callDetails": MessageLookupByLibrary.simpleMessage("Call Details"),
     "callDuration": MessageLookupByLibrary.simpleMessage("Call Duration"),
-    "callEndedWithDuration": m3,
+    "callEndedWithDuration": m4,
     "callEndsIn30Seconds": MessageLookupByLibrary.simpleMessage(
       "The call will end in 30 seconds",
     ),
@@ -328,11 +343,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "callStatusPending": MessageLookupByLibrary.simpleMessage("Pending"),
     "callStatusRejected": MessageLookupByLibrary.simpleMessage("Rejected"),
     "callTimeIsUp": MessageLookupByLibrary.simpleMessage("Call time is over"),
-    "callTimeLeft": m4,
+    "callTimeLeft": m5,
     "callTypeLabel": MessageLookupByLibrary.simpleMessage("Call Type"),
     "callTypeVideoCall": MessageLookupByLibrary.simpleMessage("Video call"),
     "callTypeVoiceCall": MessageLookupByLibrary.simpleMessage("Voice call"),
-    "callWithName": m5,
+    "callWithName": m6,
     "callerLabel": MessageLookupByLibrary.simpleMessage("Caller"),
     "calls": MessageLookupByLibrary.simpleMessage("Calls"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
@@ -410,7 +425,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "confirmSubscription": MessageLookupByLibrary.simpleMessage(
       "Confirm subscription",
     ),
-    "confirmSubscriptionMessage": m6,
+    "confirmSubscriptionMessage": m7,
     "confirm_order": MessageLookupByLibrary.simpleMessage("Confirm Order"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm New Password",
@@ -468,7 +483,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("Days"),
     "defaultUserName": MessageLookupByLibrary.simpleMessage("User"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
+    "deleteAccountConfirm": MessageLookupByLibrary.simpleMessage(
+      "Delete permanently",
+    ),
+    "deleteAccountMessage": MessageLookupByLibrary.simpleMessage(
+      "This permanently deletes your account, profile, contacts, chats and call history. This can\'t be undone.",
+    ),
+    "deleteAccountTitle": MessageLookupByLibrary.simpleMessage(
+      "Delete your account?",
+    ),
     "deleteAd": MessageLookupByLibrary.simpleMessage("Delete Ad"),
+    "demoAccountA": MessageLookupByLibrary.simpleMessage(
+      "Reviewer A (+46700000001)",
+    ),
+    "demoAccountB": MessageLookupByLibrary.simpleMessage(
+      "Reviewer B (+46700000002)",
+    ),
+    "demoAccountSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Tap to autofill demo credentials for instant testing",
+    ),
+    "demoAccountsTitle": MessageLookupByLibrary.simpleMessage(
+      "Demo Accounts (App Store Review)",
+    ),
     "didntReceiveTheVerificationCoderesendTheVerificationCode":
         MessageLookupByLibrary.simpleMessage(
           "Didn\'t receive the verification code? <a>Resend the verification code</a>",
@@ -520,7 +556,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterPriceCorrectly": MessageLookupByLibrary.simpleMessage(
       "Enter the price in the correct format (optional field)",
     ),
-    "enterThe4NumbersThatWereSentToYourPhone": m7,
+    "enterThe4NumbersThatWereSentToYourPhone": m8,
     "enterTheCode": MessageLookupByLibrary.simpleMessage("Enter the code"),
     "enterValidDuration": MessageLookupByLibrary.simpleMessage(
       "Enter a valid duration in minutes.",
@@ -666,7 +702,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gardenYard": MessageLookupByLibrary.simpleMessage("Garden/Yard"),
     "gasSupply": MessageLookupByLibrary.simpleMessage("Gas Supply"),
     "gatedCommunity": MessageLookupByLibrary.simpleMessage("Gated Community"),
-    "general_error": m8,
+    "general_error": m9,
     "good": MessageLookupByLibrary.simpleMessage("Good"),
     "grandTotal": MessageLookupByLibrary.simpleMessage("Grand Total"),
     "grand_total": MessageLookupByLibrary.simpleMessage(
@@ -693,7 +729,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupMemberAddedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Member added successfully",
     ),
-    "groupMembersCount": m9,
+    "groupMembersCount": m10,
     "groupName": MessageLookupByLibrary.simpleMessage("Group Name"),
     "groupNameRequired": MessageLookupByLibrary.simpleMessage(
       "Please enter group name",
@@ -701,7 +737,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupNoGroupsFound": MessageLookupByLibrary.simpleMessage(
       "No groups found",
     ),
-    "groupOwner": m10,
+    "groupOwner": m11,
     "groupSearchUsersHint": MessageLookupByLibrary.simpleMessage(
       "Search for users...",
     ),
@@ -714,7 +750,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gym/Fitness Center",
     ),
     "heating": MessageLookupByLibrary.simpleMessage("Heating"),
-    "hello": m11,
+    "hello": m12,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "Hello, Fill in the details of your <a>property</a>",
     ),
@@ -741,7 +777,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "Include property-related images only (optional field)",
     ),
-    "incomingCallNotificationBody": m12,
+    "incomingCallNotificationBody": m13,
     "incomingCallNotificationTitle": MessageLookupByLibrary.simpleMessage(
       "Incoming call",
     ),
@@ -755,7 +791,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Instant video call",
     ),
     "internetWiFi": MessageLookupByLibrary.simpleMessage("Internet/Wi-Fi"),
-    "inviteMessage": m13,
+    "inviteMessage": m14,
     "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
     "join": MessageLookupByLibrary.simpleMessage("Join"),
     "kitchen": MessageLookupByLibrary.simpleMessage("Kitchen"),
@@ -791,6 +827,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "modernKitchen": MessageLookupByLibrary.simpleMessage("Modern Kitchen"),
     "month": MessageLookupByLibrary.simpleMessage("Month"),
     "more": MessageLookupByLibrary.simpleMessage("More"),
+    "moreOptions": MessageLookupByLibrary.simpleMessage("More options"),
     "muteAudio": MessageLookupByLibrary.simpleMessage("Mute"),
     "myAds": MessageLookupByLibrary.simpleMessage("My Ads"),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
@@ -805,6 +842,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "no": MessageLookupByLibrary.simpleMessage("No"),
     "noBioAvailable": MessageLookupByLibrary.simpleMessage(
       "No bio available for this user",
+    ),
+    "noBlockedUsers": MessageLookupByLibrary.simpleMessage(
+      "You haven\'t blocked anyone",
     ),
     "noCallsYet": MessageLookupByLibrary.simpleMessage("No calls yet"),
     "noMessagesYetStartConversation": MessageLookupByLibrary.simpleMessage(
@@ -861,7 +901,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "others": MessageLookupByLibrary.simpleMessage("Others"),
-    "otpIsSendTo": m14,
+    "otpIsSendTo": m15,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "OTP must be 6 digits",
     ),
@@ -975,10 +1015,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "Price must be added",
     ),
-    "pricePerMonth": m15,
+    "pricePerMonth": m16,
     "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
       "Our Privacy and Condition",
     ),
+    "privacyPolicyLink": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacy_policy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacy_policy_description": MessageLookupByLibrary.simpleMessage(
       "At Taskura Provider, we respect your privacy and are committed to protecting your personal data. We only collect the information necessary to provide and improve our service, such as your name, phone number, and location. Your information will not be shared with any third parties outside of the service provision context, and it is stored using advanced security systems. By using the application, you agree to this privacy policy, and we will notify you of any future changes to this policy.",
@@ -1022,7 +1063,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "publicAuctions": MessageLookupByLibrary.simpleMessage("Public Auctions"),
     "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
     "quickConnection": MessageLookupByLibrary.simpleMessage("Quick Connection"),
-    "rating": m16,
+    "quickLogin": MessageLookupByLibrary.simpleMessage("Quick Login"),
+    "rating": m17,
     "ratings": MessageLookupByLibrary.simpleMessage("Ratings"),
     "readyToExplore": MessageLookupByLibrary.simpleMessage("Ready to explore?"),
     "realEstateOffices": MessageLookupByLibrary.simpleMessage(
@@ -1054,6 +1096,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "remember_me": MessageLookupByLibrary.simpleMessage("Remember Me"),
     "rent": MessageLookupByLibrary.simpleMessage("Rent"),
     "rentalPrice": MessageLookupByLibrary.simpleMessage("Rental price"),
+    "reportAlsoBlock": MessageLookupByLibrary.simpleMessage(
+      "Also block this user",
+    ),
+    "reportDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "Add details (optional)",
+    ),
+    "reportMessage": MessageLookupByLibrary.simpleMessage("Report message"),
+    "reportReasonHarassment": MessageLookupByLibrary.simpleMessage(
+      "Harassment or bullying",
+    ),
+    "reportReasonImpersonation": MessageLookupByLibrary.simpleMessage(
+      "Impersonation or fake account",
+    ),
+    "reportReasonInappropriate": MessageLookupByLibrary.simpleMessage(
+      "Inappropriate or offensive content",
+    ),
+    "reportReasonOther": MessageLookupByLibrary.simpleMessage("Something else"),
+    "reportReasonSpam": MessageLookupByLibrary.simpleMessage("Spam"),
+    "reportSent": MessageLookupByLibrary.simpleMessage(
+      "Thanks. Our team will review your report.",
+    ),
+    "reportSubmit": MessageLookupByLibrary.simpleMessage("Send report"),
+    "reportSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Tell us what\'s wrong. Our team reviews every report within 24 hours.",
+    ),
+    "reportUser": MessageLookupByLibrary.simpleMessage("Report user"),
     "request": MessageLookupByLibrary.simpleMessage("request"),
     "requestSchedule": MessageLookupByLibrary.simpleMessage("Request Schedule"),
     "request_details": MessageLookupByLibrary.simpleMessage("Request Details"),
@@ -1175,7 +1243,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("Sewage System"),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
-    "shareLink": m17,
+    "shareLink": m18,
     "sharedGym": MessageLookupByLibrary.simpleMessage("Shared Gym"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("Shared Pool"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
@@ -1232,8 +1300,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "tennisBasketballCourt": MessageLookupByLibrary.simpleMessage(
       "Tennis/Basketball Court",
     ),
+    "termsAgreePrefix": MessageLookupByLibrary.simpleMessage("I agree to the"),
+    "termsAnd": MessageLookupByLibrary.simpleMessage("and"),
+    "termsMustAccept": MessageLookupByLibrary.simpleMessage(
+      "Please accept the Terms of Use to continue",
+    ),
     "termsOfAddition": MessageLookupByLibrary.simpleMessage(
       "Terms of addition",
+    ),
+    "termsOfUseEulaSection": MessageLookupByLibrary.simpleMessage(
+      "Terms of Use (EULA) & Content Guidelines",
+    ),
+    "termsOfUseLink": MessageLookupByLibrary.simpleMessage("Terms of Use"),
+    "termsZeroTolerance": MessageLookupByLibrary.simpleMessage(
+      "Abusive or objectionable content and users are not tolerated.",
+    ),
+    "termsZeroToleranceRule": MessageLookupByLibrary.simpleMessage(
+      "1. Zero Tolerance for Objectionable Content: Users may not upload, transmit, or share any content that is offensive, defamatory, harassing, sexually explicit, hateful, or abusive. Any account violating this rule will be terminated immediately.\n\n2. Content Moderation & Reporting: Users can report objectionable messages or users directly in the app. All reports are investigated within 24 hours, and offending content will be removed promptly.\n\n3. Blocking Abusive Users: Users can block any user at any time. Blocked users cannot call, message, or view your profile.\n\n4. Account Deletion: Users can permanently delete their account and all data anytime from Settings → Delete Account.",
     ),
     "terms_and_conditions": MessageLookupByLibrary.simpleMessage(
       "Terms and Conditions",
@@ -1248,10 +1331,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("Third Step"),
     "tiktok": MessageLookupByLibrary.simpleMessage("TikTok"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
-    "timeAgo": m18,
-    "timeAgoDay": m19,
-    "timeAgoHour": m20,
-    "timeAgoMinute": m21,
+    "timeAgo": m19,
+    "timeAgoDay": m20,
+    "timeAgoHour": m21,
+    "timeAgoMinute": m22,
     "tires_and_wheels": MessageLookupByLibrary.simpleMessage(
       "Tires and wheels",
     ),
@@ -1275,7 +1358,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "turnOnSpeaker": MessageLookupByLibrary.simpleMessage("Turn on speaker"),
     "twitter": MessageLookupByLibrary.simpleMessage("Twitter"),
     "typeAMessage": MessageLookupByLibrary.simpleMessage("Type a message..."),
+    "ugcPolicySummary": MessageLookupByLibrary.simpleMessage(
+      "SnapCalls strictly enforces zero tolerance for objectionable, harmful, or abusive content and users. Abusive users will be immediately suspended and banned.",
+    ),
+    "ugcPolicyTitle": MessageLookupByLibrary.simpleMessage(
+      "User Content & Zero-Tolerance Policy (Apple Guideline 1.2)",
+    ),
     "un_known": MessageLookupByLibrary.simpleMessage("Unknown"),
+    "unblockUser": MessageLookupByLibrary.simpleMessage("Unblock"),
     "unknownName": MessageLookupByLibrary.simpleMessage("Unknown name"),
     "unknownValue": MessageLookupByLibrary.simpleMessage("Unknown"),
     "unmuteAudio": MessageLookupByLibrary.simpleMessage("Unmute"),
@@ -1286,7 +1376,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateProfile": MessageLookupByLibrary.simpleMessage("Update profile"),
     "updates": MessageLookupByLibrary.simpleMessage("Updates"),
     "used": MessageLookupByLibrary.simpleMessage("Used"),
+    "userBlocked": m23,
     "userNamePlaceholder": MessageLookupByLibrary.simpleMessage("User Name"),
+    "userUnblocked": m24,
     "very_good": MessageLookupByLibrary.simpleMessage("Very Good"),
     "video": MessageLookupByLibrary.simpleMessage("Video"),
     "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
@@ -1307,7 +1399,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeToCarak": MessageLookupByLibrary.simpleMessage("Welcome To Carak"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("Whatsapp"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("Whatsapp Chat"),
-    "whatsappMessage": m22,
+    "whatsappMessage": m25,
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "Wheelchair Accessibility",
     ),
@@ -1321,6 +1413,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please write in simple and clear Arabic language",
     ),
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),
+    "youBlockedThisUser": MessageLookupByLibrary.simpleMessage(
+      "You blocked this user. Unblock them to call or message.",
+    ),
     "youHaveANewNotification": MessageLookupByLibrary.simpleMessage(
       "You have a new notification",
     ),

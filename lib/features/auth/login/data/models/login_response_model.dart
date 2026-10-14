@@ -19,8 +19,7 @@ class LoginResponseModel {
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
       _$LoginResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$LoginResponseModelToJson(this);
+  Map<String, dynamic> toJson() => _$LoginResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -68,6 +67,5 @@ class LoginUserModel {
   factory LoginUserModel.fromJson(Map<String, dynamic> json) =>
       _$LoginUserModelFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$LoginUserModelToJson(this);
+  Map<String, dynamic> toJson() => _$LoginUserModelToJson(this);
 }

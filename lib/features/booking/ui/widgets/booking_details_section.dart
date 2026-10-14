@@ -5,9 +5,7 @@ import 'package:snapcalls_app/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class BankingDetailsSection extends StatelessWidget {
-  const BankingDetailsSection({
-    super.key,
-  });
+  const BankingDetailsSection({super.key});
 
   @override
   Widget build(BuildContext context) {

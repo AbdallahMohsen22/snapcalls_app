@@ -36,10 +36,7 @@ class BookingStepHeader extends StatelessWidget {
           ),
         ),
         hGap35,
-        CustomStepper(
-          totalSteps: 3,
-          currentStep: currentStep,
-        ),
+        CustomStepper(totalSteps: 3, currentStep: currentStep),
         hGap35,
       ],
     );

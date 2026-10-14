@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PaymentDetailsSection extends StatelessWidget {
-  const PaymentDetailsSection({
-    super.key,
-  });
+  const PaymentDetailsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,15 +29,9 @@ class PaymentDetailsSection extends StatelessWidget {
           ),
         ),
         hGap15,
-        CheckBoxItem(
-          title: context.tr.secure_payment,
-        ),
-        CheckBoxItem(
-          title: context.tr.amount_reserved,
-        ),
-        CheckBoxItem(
-          title: context.tr.meeting_delivery,
-        ),
+        CheckBoxItem(title: context.tr.secure_payment),
+        CheckBoxItem(title: context.tr.amount_reserved),
+        CheckBoxItem(title: context.tr.meeting_delivery),
       ],
     );
   }

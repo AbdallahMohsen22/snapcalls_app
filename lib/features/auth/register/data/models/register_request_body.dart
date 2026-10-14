@@ -16,7 +16,6 @@ class RegisterRequestBody {
   @JsonKey(name: 'fcm_token')
   final String? fcmToken;
 
-
   const RegisterRequestBody({
     required this.name,
     required this.email,
@@ -30,6 +29,5 @@ class RegisterRequestBody {
   factory RegisterRequestBody.fromJson(Map<String, dynamic> json) =>
       _$RegisterRequestBodyFromJson(json);
 
-  Map<String, dynamic> toJson() =>
-      _$RegisterRequestBodyToJson(this);
+  Map<String, dynamic> toJson() => _$RegisterRequestBodyToJson(this);
 }

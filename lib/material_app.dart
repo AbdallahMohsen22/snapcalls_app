@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/features/safety/data/safety_repository.dart';
+import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
@@ -96,7 +98,13 @@ class _MyAppState extends State<MyApp> {
       builder: (ctx, child) {
         return MultiBlocProvider(
           providers: [
-            BlocProvider(create: (_) => di<LocationCubit>()..getLocation()),
+            // Location is no longer requested at launch: no screen in the
+            // app shows it, and an unexplained permission prompt is an App
+            // Review issue (Guideline 5.1.1).
+            BlocProvider(create: (_) => di<LocationCubit>()),
+            BlocProvider(
+              create: (_) => BlockedUsersCubit(di<SafetyRepository>()),
+            ),
             BlocProvider(create: (_) => di<LanguageCubit>()),
             BlocProvider(create: (_) => di<ContactCategoriesCubit>()),
             BlocProvider(create: (_) => di<UsersCubit>()),

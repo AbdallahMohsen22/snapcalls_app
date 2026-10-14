@@ -18,12 +18,17 @@ class AddScheduleCallRequestBody {
   final String type;
   final String reason;
 
+  /// Optional: set to 'open' for open-ended scheduled call
+  @JsonKey(name: 'duration', includeIfNull: false)
+  final String? duration;
+
   const AddScheduleCallRequestBody({
     required this.receiverId,
     required this.callDateTime,
     this.durationMinutes,
     required this.type,
     required this.reason,
+    this.duration,
   });
 
   factory AddScheduleCallRequestBody.fromJson(Map<String, dynamic> json) =>

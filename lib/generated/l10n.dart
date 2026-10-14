@@ -5755,6 +5755,386 @@ class S {
       args: [],
     );
   }
+
+  /// `I agree to the`
+  String get termsAgreePrefix {
+    return Intl.message(
+      'I agree to the',
+      name: 'termsAgreePrefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Use`
+  String get termsOfUseLink {
+    return Intl.message(
+      'Terms of Use',
+      name: 'termsOfUseLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `and`
+  String get termsAnd {
+    return Intl.message('and', name: 'termsAnd', desc: '', args: []);
+  }
+
+  /// `Privacy Policy`
+  String get privacyPolicyLink {
+    return Intl.message(
+      'Privacy Policy',
+      name: 'privacyPolicyLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Abusive or objectionable content and users are not tolerated.`
+  String get termsZeroTolerance {
+    return Intl.message(
+      'Abusive or objectionable content and users are not tolerated.',
+      name: 'termsZeroTolerance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please accept the Terms of Use to continue`
+  String get termsMustAccept {
+    return Intl.message(
+      'Please accept the Terms of Use to continue',
+      name: 'termsMustAccept',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete your account?`
+  String get deleteAccountTitle {
+    return Intl.message(
+      'Delete your account?',
+      name: 'deleteAccountTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This permanently deletes your account, profile, contacts, chats and call history. This can't be undone.`
+  String get deleteAccountMessage {
+    return Intl.message(
+      'This permanently deletes your account, profile, contacts, chats and call history. This can\'t be undone.',
+      name: 'deleteAccountMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete permanently`
+  String get deleteAccountConfirm {
+    return Intl.message(
+      'Delete permanently',
+      name: 'deleteAccountConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account has been deleted`
+  String get accountDeleted {
+    return Intl.message(
+      'Your account has been deleted',
+      name: 'accountDeleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report user`
+  String get reportUser {
+    return Intl.message('Report user', name: 'reportUser', desc: '', args: []);
+  }
+
+  /// `Report message`
+  String get reportMessage {
+    return Intl.message(
+      'Report message',
+      name: 'reportMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tell us what's wrong. Our team reviews every report within 24 hours.`
+  String get reportSubtitle {
+    return Intl.message(
+      'Tell us what\'s wrong. Our team reviews every report within 24 hours.',
+      name: 'reportSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spam`
+  String get reportReasonSpam {
+    return Intl.message('Spam', name: 'reportReasonSpam', desc: '', args: []);
+  }
+
+  /// `Harassment or bullying`
+  String get reportReasonHarassment {
+    return Intl.message(
+      'Harassment or bullying',
+      name: 'reportReasonHarassment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Inappropriate or offensive content`
+  String get reportReasonInappropriate {
+    return Intl.message(
+      'Inappropriate or offensive content',
+      name: 'reportReasonInappropriate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Impersonation or fake account`
+  String get reportReasonImpersonation {
+    return Intl.message(
+      'Impersonation or fake account',
+      name: 'reportReasonImpersonation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something else`
+  String get reportReasonOther {
+    return Intl.message(
+      'Something else',
+      name: 'reportReasonOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add details (optional)`
+  String get reportDetailsHint {
+    return Intl.message(
+      'Add details (optional)',
+      name: 'reportDetailsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Also block this user`
+  String get reportAlsoBlock {
+    return Intl.message(
+      'Also block this user',
+      name: 'reportAlsoBlock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send report`
+  String get reportSubmit {
+    return Intl.message(
+      'Send report',
+      name: 'reportSubmit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thanks. Our team will review your report.`
+  String get reportSent {
+    return Intl.message(
+      'Thanks. Our team will review your report.',
+      name: 'reportSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block user`
+  String get blockUser {
+    return Intl.message('Block user', name: 'blockUser', desc: '', args: []);
+  }
+
+  /// `Unblock`
+  String get unblockUser {
+    return Intl.message('Unblock', name: 'unblockUser', desc: '', args: []);
+  }
+
+  /// `Block {name}?`
+  String blockConfirmTitle(String name) {
+    return Intl.message(
+      'Block $name?',
+      name: 'blockConfirmTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `They won't be able to call or message you, and you won't see them in your lists. You can unblock them anytime in Settings.`
+  String get blockConfirmMessage {
+    return Intl.message(
+      'They won\'t be able to call or message you, and you won\'t see them in your lists. You can unblock them anytime in Settings.',
+      name: 'blockConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{name} has been blocked`
+  String userBlocked(String name) {
+    return Intl.message(
+      '$name has been blocked',
+      name: 'userBlocked',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{name} has been unblocked`
+  String userUnblocked(String name) {
+    return Intl.message(
+      '$name has been unblocked',
+      name: 'userUnblocked',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Blocked users`
+  String get blockedUsers {
+    return Intl.message(
+      'Blocked users',
+      name: 'blockedUsers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You haven't blocked anyone`
+  String get noBlockedUsers {
+    return Intl.message(
+      'You haven\'t blocked anyone',
+      name: 'noBlockedUsers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You blocked this user. Unblock them to call or message.`
+  String get youBlockedThisUser {
+    return Intl.message(
+      'You blocked this user. Unblock them to call or message.',
+      name: 'youBlockedThisUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More options`
+  String get moreOptions {
+    return Intl.message(
+      'More options',
+      name: 'moreOptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Demo Accounts (App Store Review)`
+  String get demoAccountsTitle {
+    return Intl.message(
+      'Demo Accounts (App Store Review)',
+      name: 'demoAccountsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reviewer A (+46700000001)`
+  String get demoAccountA {
+    return Intl.message(
+      'Reviewer A (+46700000001)',
+      name: 'demoAccountA',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reviewer B (+46700000002)`
+  String get demoAccountB {
+    return Intl.message(
+      'Reviewer B (+46700000002)',
+      name: 'demoAccountB',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap to autofill demo credentials for instant testing`
+  String get demoAccountSubtitle {
+    return Intl.message(
+      'Tap to autofill demo credentials for instant testing',
+      name: 'demoAccountSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quick Login`
+  String get quickLogin {
+    return Intl.message('Quick Login', name: 'quickLogin', desc: '', args: []);
+  }
+
+  /// `User Content & Zero-Tolerance Policy (Apple Guideline 1.2)`
+  String get ugcPolicyTitle {
+    return Intl.message(
+      'User Content & Zero-Tolerance Policy (Apple Guideline 1.2)',
+      name: 'ugcPolicyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SnapCalls strictly enforces zero tolerance for objectionable, harmful, or abusive content and users. Abusive users will be immediately suspended and banned.`
+  String get ugcPolicySummary {
+    return Intl.message(
+      'SnapCalls strictly enforces zero tolerance for objectionable, harmful, or abusive content and users. Abusive users will be immediately suspended and banned.',
+      name: 'ugcPolicySummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms of Use (EULA) & Content Guidelines`
+  String get termsOfUseEulaSection {
+    return Intl.message(
+      'Terms of Use (EULA) & Content Guidelines',
+      name: 'termsOfUseEulaSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `1. Zero Tolerance for Objectionable Content: Users may not upload, transmit, or share any content that is offensive, defamatory, harassing, sexually explicit, hateful, or abusive. Any account violating this rule will be terminated immediately.\n\n2. Content Moderation & Reporting: Users can report objectionable messages or users directly in the app. All reports are investigated within 24 hours, and offending content will be removed promptly.\n\n3. Blocking Abusive Users: Users can block any user at any time. Blocked users cannot call, message, or view your profile.\n\n4. Account Deletion: Users can permanently delete their account and all data anytime from Settings → Delete Account.`
+  String get termsZeroToleranceRule {
+    return Intl.message(
+      '1. Zero Tolerance for Objectionable Content: Users may not upload, transmit, or share any content that is offensive, defamatory, harassing, sexually explicit, hateful, or abusive. Any account violating this rule will be terminated immediately.\n\n2. Content Moderation & Reporting: Users can report objectionable messages or users directly in the app. All reports are investigated within 24 hours, and offending content will be removed promptly.\n\n3. Blocking Abusive Users: Users can block any user at any time. Blocked users cannot call, message, or view your profile.\n\n4. Account Deletion: Users can permanently delete their account and all data anytime from Settings → Delete Account.',
+      name: 'termsZeroToleranceRule',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

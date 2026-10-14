@@ -6,10 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class DiscountContainer extends StatelessWidget {
-  const DiscountContainer({
-    required this.leadingIcon,
-    super.key,
-  });
+  const DiscountContainer({required this.leadingIcon, super.key});
   final String leadingIcon;
 
   @override
@@ -22,10 +19,7 @@ class DiscountContainer extends StatelessWidget {
       child: ListTile(
         leading: SvgPicture.asset(
           leadingIcon,
-          colorFilter: ColorFilter.mode(
-            AppColors.textMuted,
-            BlendMode.srcIn,
-          ),
+          colorFilter: ColorFilter.mode(AppColors.textMuted, BlendMode.srcIn),
         ),
         title: Text(
           context.tr.A_fee_of_SAR_will_be_deducted_from_your_card,
