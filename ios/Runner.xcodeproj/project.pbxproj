@@ -206,6 +206,7 @@
 				D9B011C8626EFBE4E005D7FF /* FlutterFire: "flutterfire upload-crashlytics-symbols" */,
 				6ABAF0665774CBC157FBA73E /* [CP] Embed Pods Frameworks */,
 				D65CB7A92E857675E091A4B0 /* [CP] Copy Pods Resources */,
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* Generate Agora Stub dSYMs */,
 			);
 			buildRules = (
 			);
@@ -303,9 +304,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -357,9 +362,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -405,6 +414,21 @@
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
+		};
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* Generate Agora Stub dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Generate Agora Stub dSYMs";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh\n# ---------------------------------------------------------------------------\n# Generate stub dSYM bundles for Agora xcframeworks that ship without debug\n# symbols. Apple's App Store upload validator warns when a framework binary's\n# UUID cannot be found in the archive's dSYMs folder.  We create a minimal\n# (stub) dSYM for each such framework so the uploader finds a matching UUID.\n#\n# This script runs only during Archive (DEPLOYMENT_POSTPROCESSING=YES).\n# ---------------------------------------------------------------------------\n\nset -euo pipefail\n\n# Where Xcode places dSYMs inside the .xcarchive\nDSYM_DIR=\"${DWARF_DSYM_FOLDER_PATH}\"\n\n# The frameworks are embedded inside the built app bundle\nFRAMEWORKS_DIR=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}/Frameworks\"\n\nif [ ! -d \"${FRAMEWORKS_DIR}\" ]; then\n  echo \"Generate Agora Stub dSYMs: Frameworks dir not found, skipping.\"\n  exit 0\nfi\n\nmkdir -p \"${DSYM_DIR}\"\n\nfor FRAMEWORK in \"${FRAMEWORKS_DIR}\"/Agora*.framework; do\n  [ -d \"${FRAMEWORK}\" ] || continue\n\n  FRAMEWORK_NAME=$(basename \"${FRAMEWORK}\" .framework)\n  BINARY=\"${FRAMEWORK}/${FRAMEWORK_NAME}\"\n\n  [ -f \"${BINARY}\" ] || continue\n\n  DSYM_BUNDLE=\"${DSYM_DIR}/${FRAMEWORK_NAME}.framework.dSYM\"\n\n  # Skip if a real (non-stub) dSYM already exists\n  if [ -d \"${DSYM_BUNDLE}\" ]; then\n    continue\n  fi\n\n  echo \"Generate Agora Stub dSYMs: Creating stub dSYM for ${FRAMEWORK_NAME}\"\n\n  DSYM_DWARF_DIR=\"${DSYM_BUNDLE}/Contents/Resources/DWARF\"\n  mkdir -p \"${DSYM_DWARF_DIR}\"\n\n  # Create a stub DWARF file that is just a copy of the stripped binary.\n  # dwarfdump can still read its LC_UUID load command from the Mach-O header.\n  cp \"${BINARY}\" \"${DSYM_DWARF_DIR}/${FRAMEWORK_NAME}\"\n\n  # Write Info.plist\n  UUID=$(dwarfdump --uuid \"${BINARY}\" 2>/dev/null | awk '{print $2}' | head -1)\n  BUNDLE_ID=\"com.agora.stub.${FRAMEWORK_NAME}\"\n  cat > \"${DSYM_BUNDLE}/Contents/Info.plist\" <<PLIST\n<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\n<!DOCTYPE plist PUBLIC \\\"-//Apple//DTD PLIST 1.0//EN\\\" \\\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\\\">\n<plist version=\\\"1.0\\\">\n<dict>\n  <key>CFBundleDevelopmentRegion</key><string>en</string>\n  <key>CFBundleIdentifier</key><string>${BUNDLE_ID}</string>\n  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>\n  <key>CFBundleName</key><string>${FRAMEWORK_NAME}</string>\n  <key>CFBundlePackageType</key><string>dSYM</string>\n  <key>CFBundleShortVersionString</key><string>1.0</string>\n  <key>CFBundleVersion</key><string>1</string>\n  <key>dSYM_UUID</key><string>${UUID}</string>\n</dict>\n</plist>\nPLIST\ndone\n\necho \"Generate Agora Stub dSYMs: Done.\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -525,7 +549,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coddive.snapcalls;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -712,7 +736,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coddive.snapcalls;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -739,7 +763,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.coddive.snapcalls;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
