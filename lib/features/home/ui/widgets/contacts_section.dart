@@ -217,29 +217,34 @@ class _ContactsSectionState extends State<ContactsSection> {
                     ],
                   ],
                 ),
-                error: (message) => Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16.h),
-                  child: Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.errorColor,
-                      fontSize: 12.sp,
-                    ),
+                error: (message) => EmptyStateView.error(
+                  compact: true,
+                  title: context.tr.somethingWentWrong,
+                  message: message,
+                  actionLabel: context.tr.tryAgain,
+                  onAction: () => context.read<ContactsCubit>().getAllContacts(
+                    isRefresh: true,
                   ),
                 ),
                 orElse: () {
+                  // Nothing loaded yet (first frame / after a session reset).
+                  if (loaded == null) return const SizedBox.shrink();
                   if (visible.isEmpty) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 18.h),
-                      child: Text(
-                        context.tr.homeNoContactsYet,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.textMuted,
-                          fontSize: 13.sp,
-                        ),
-                      ),
+                    final filtered = widget.categoryId != null;
+                    return EmptyStateView(
+                      compact: true,
+                      icon: filtered
+                          ? Icons.folder_open_rounded
+                          : Icons.person_add_alt_1_rounded,
+                      title: filtered
+                          ? context.tr.emptyCategoryTitle
+                          : context.tr.emptyContactsTitle,
+                      message: filtered
+                          ? context.tr.emptyCategoryMessage
+                          : context.tr.emptyContactsMessage,
+                      actionLabel: context.tr.addToContacts,
+                      actionIcon: Icons.add_rounded,
+                      onAction: _addContact,
                     );
                   }
                   final directory = context.read<UsersCubit>().allUsers;
@@ -268,10 +273,10 @@ class _ContactsSectionState extends State<ContactsSection> {
                         ),
                         if (contact != visible.last) const _RowDivider(),
                       ],
-                      if (_expanded && (loaded?.hasMore ?? false))
+                      if (_expanded && loaded.hasMore)
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: 8.h),
-                          child: (loaded?.loadingMore ?? false)
+                          child: loaded.loadingMore
                               ? SizedBox(
                                   width: 22.r,
                                   height: 22.r,

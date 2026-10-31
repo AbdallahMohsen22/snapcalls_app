@@ -1,5 +1,9 @@
-import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/fcm_service.dart';
+import 'package:snapcalls_app/core/service/session_data.dart';
+import 'package:snapcalls_app/core/services/callkit_service.dart';
+import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
@@ -27,9 +31,39 @@ class _NavBarState extends State<NavBar> {
   @override
   void initState() {
     super.initState();
-    // Who this user has blocked - used to hide them from lists and to stop
-    // calling/messaging them.
-    context.read<BlockedUsersCubit>().load();
+    // The main screen opens after login, registration or a cold start:
+    // drop anything cached from a previous session and load this user's
+    // scheduled calls, contacts, users, categories and blocked users fresh.
+    // Runs before the tabs' own initState, whose "load if empty" calls then
+    // see the request already in flight.
+    SessionData.reload(context);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _resumeCallAnsweredWhileClosed();
+      await _askCallPermissionsOnce();
+    });
+  }
+
+  /// The user answered on the native ringing screen while the app was
+  /// closed: the plugin opened the app, so connect that call now.
+  Future<void> _resumeCallAnsweredWhileClosed() async {
+    final data = await CallKitService.takeAnsweredCall();
+    if (data == null || !mounted) return;
+    final sessionId = CallKitService.sessionIdFromExtra(data);
+    if (sessionId == null) return;
+    await context.read<CallsCubit>().answerFromNativeCall(
+      sessionId,
+      details: FcmService.sessionFromPushData(data)?.session,
+    );
+  }
+
+  /// Android: notification + full-screen-call permission, so incoming calls
+  /// ring as a real call screen when the app is closed. Asked once.
+  Future<void> _askCallPermissionsOnce() async {
+    const key = 'callkit_permissions_asked';
+    if (await CacheHelper.getData(key) == true) return;
+    await CallKitService.ensureAndroidCallPermissions();
+    await CacheHelper.setData(key, true);
   }
 
   void _onItemTapped(int index) {

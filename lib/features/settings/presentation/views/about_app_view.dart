@@ -69,9 +69,7 @@ class AboutAppView extends StatelessWidget {
                             SizedBox(height: 20.h),
                             Text(
                               message ?? "",
-                              textAlign: lang == "ar"
-                                  ? TextAlign.right
-                                  : TextAlign.left,
+                              textAlign: TextAlign.start,
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 color: AppColors.textPrimary,

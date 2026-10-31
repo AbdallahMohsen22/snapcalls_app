@@ -82,14 +82,15 @@ class _PackagesViewState extends State<PackagesView> {
 
   Widget _buildPlansList(BuildContext context, List<PlanModel> plans) {
     if (plans.isEmpty) {
-      return Center(
-        child: Text(
-          context.tr.noPlansAvailable,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w500,
-            color: AppColors.textMuted,
-          ),
+      return RefreshIndicator(
+        color: AppColors.accentCyan,
+        backgroundColor: AppColors.cardElevated,
+        onRefresh: () => context.read<SubscriptionsCubit>().getAllPlans(),
+        child: EmptyStateView(
+          fill: true,
+          icon: Icons.workspace_premium_rounded,
+          title: context.tr.noPlansAvailable,
+          message: context.tr.emptyPlansMessage,
         ),
       );
     }

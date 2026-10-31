@@ -290,22 +290,37 @@ class _ChatViewState extends State<ChatView> {
                       ),
                       getMessagesSuccess: (messages, hasReachedMax) {
                         if (messages.isEmpty) {
-                          return Center(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  context.tr.noMessagesYetStartConversation,
-                                  style: CustomTextStyle.kTextStyleF13.copyWith(
-                                    color: AppColors.textMuted,
+                          return LayoutBuilder(
+                            builder: (context, constraints) =>
+                                SingleChildScrollView(
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minHeight: constraints.hasBoundedHeight
+                                          ? constraints.maxHeight
+                                          : 0,
+                                    ),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        EmptyStateView(
+                                          icon: Icons.waving_hand_rounded,
+                                          title: context.tr.emptyChatTitle,
+                                          message: context.tr.emptyChatMessage,
+                                        ),
+                                        if (showScheduleShortcut)
+                                          Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 16.w,
+                                            ),
+                                            child: _ScheduleShortcut(
+                                              onTap: _scheduleCall,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                                if (showScheduleShortcut) ...[
-                                  SizedBox(height: 16.h),
-                                  _ScheduleShortcut(onTap: _scheduleCall),
-                                ],
-                              ],
-                            ),
                           );
                         }
                         // The list is reversed (newest at the bottom), so the

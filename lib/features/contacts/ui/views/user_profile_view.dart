@@ -571,16 +571,11 @@ class _RecentCallsCard extends StatelessWidget {
               }
               final calls = snapshot.data ?? const [];
               if (snapshot.hasError || calls.isEmpty) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 14.h),
-                  child: Text(
-                    context.tr.noCallsYet,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13.sp,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
+                return EmptyStateView(
+                  compact: true,
+                  icon: Icons.phone_callback_rounded,
+                  title: context.tr.emptyProfileCallsTitle,
+                  message: context.tr.emptyProfileCallsMessage,
                 );
               }
               return Column(

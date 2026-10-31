@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:snapcalls_app/core/service/voip_token_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
@@ -53,13 +54,10 @@ class LoginCubit extends Cubit<LoginState> {
         emit(LoginState.error(message: response.message));
       }
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Login failed. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(LoginState.error(message: errorMessage));
     } catch (e) {
-      emit(LoginState.error(message: e.toString()));
+      emit(LoginState.error(message: apiErrorMessage(e)));
     }
   }
 }

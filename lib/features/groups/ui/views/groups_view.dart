@@ -209,7 +209,17 @@ class _GroupsViewState extends State<GroupsView> {
                                 ),
                               ),
                               error: (message) => SliverFillRemaining(
-                                child: Center(child: Text(message)),
+                                hasScrollBody: false,
+                                child: Center(
+                                  child: EmptyStateView.error(
+                                    title: context.tr.somethingWentWrong,
+                                    message: message,
+                                    actionLabel: context.tr.tryAgain,
+                                    onAction: () => context
+                                        .read<GroupsCubit>()
+                                        .getAllGroups(isRefresh: true),
+                                  ),
+                                ),
                               ),
                               loaded:
                                   (
@@ -218,9 +228,20 @@ class _GroupsViewState extends State<GroupsView> {
                                   ) {
                                     if (groups.isEmpty) {
                                       return SliverFillRemaining(
+                                        hasScrollBody: false,
                                         child: Center(
-                                          child: Text(
-                                            context.tr.groupNoGroupsFound,
+                                          child: EmptyStateView(
+                                            icon: Icons.diversity_3_rounded,
+                                            title: context.tr.emptyGroupsTitle,
+                                            message:
+                                                context.tr.emptyGroupsMessage,
+                                            actionLabel:
+                                                context.tr.emptyGroupsAction,
+                                            actionIcon: Icons.add_rounded,
+                                            onAction: () => _showAddGroupDialog(
+                                              context,
+                                              context.read<GroupsCubit>(),
+                                            ),
                                           ),
                                         ),
                                       );
@@ -358,7 +379,13 @@ class _AddMemberSheetState extends State<_AddMemberSheet> {
                     }).toList();
 
                     if (filteredUsers.isEmpty) {
-                      return Center(child: Text(context.tr.noUsersFound));
+                      return EmptyStateView(
+                        fill: true,
+                        compact: true,
+                        icon: Icons.how_to_reg_rounded,
+                        title: context.tr.emptyAddMembersTitle,
+                        message: context.tr.emptyAddMembersMessage,
+                      );
                     }
 
                     return ListView.builder(

@@ -37,7 +37,8 @@ enum ResponseCode {
 }
 
 class ResponseMessage {
-  static Map<ResponseCode, String> messages = {
+  /// A getter (not a field) so messages follow the current app language.
+  static Map<ResponseCode, String> get messages => {
     ResponseCode.success: S.current.errorHandler_success,
     // Success with data
     ResponseCode.noContent: S.current.errorHandler_noContent,

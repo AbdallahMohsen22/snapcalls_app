@@ -969,5 +969,65 @@
   "ugcPolicyTitle": "User Content & Zero-Tolerance Policy (Apple Guideline 1.2)",
   "ugcPolicySummary": "SnapCalls strictly enforces zero tolerance for objectionable, harmful, or abusive content and users. Abusive users will be immediately suspended and banned.",
   "termsOfUseEulaSection": "Terms of Use (EULA) & Content Guidelines",
-  "termsZeroToleranceRule": "1. Zero Tolerance for Objectionable Content: Users may not upload, transmit, or share any content that is offensive, defamatory, harassing, sexually explicit, hateful, or abusive. Any account violating this rule will be terminated immediately.\n\n2. Content Moderation & Reporting: Users can report objectionable messages or users directly in the app. All reports are investigated within 24 hours, and offending content will be removed promptly.\n\n3. Blocking Abusive Users: Users can block any user at any time. Blocked users cannot call, message, or view your profile.\n\n4. Account Deletion: Users can permanently delete their account and all data anytime from Settings → Delete Account."
+  "termsZeroToleranceRule": "1. Zero Tolerance for Objectionable Content: Users may not upload, transmit, or share any content that is offensive, defamatory, harassing, sexually explicit, hateful, or abusive. Any account violating this rule will be terminated immediately.\n\n2. Content Moderation & Reporting: Users can report objectionable messages or users directly in the app. All reports are investigated within 24 hours, and offending content will be removed promptly.\n\n3. Blocking Abusive Users: Users can block any user at any time. Blocked users cannot call, message, or view your profile.\n\n4. Account Deletion: Users can permanently delete their account and all data anytime from Settings → Delete Account.",
+  "sessionExpiredTitle": "Session expired",
+  "sessionExpiredMessage": "Your session has expired. Please log in again to continue.",
+  "phoneRequired": "Please enter your phone number",
+  "phoneInvalid": "Please enter a valid phone number",
+  "phoneInvalidExample": "Invalid phone number for this country. Example: {example}",
+  "selectCountry": "Select country",
+  "searchCountry": "Search country or code",
+  "@phoneInvalidExample": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyScheduledTitle": "No scheduled calls yet",
+  "emptyScheduledMessage": "Plan a call ahead: choose a person, pick a time and add a reason. You'll both be reminded when it's time.",
+  "emptyContactsTitle": "Your contacts list is empty",
+  "emptyContactsMessage": "Add the people you talk to most and call them with one tap.",
+  "emptyCategoryTitle": "No contacts in this category",
+  "emptyCategoryMessage": "Add a contact to this category or pick another one above.",
+  "emptyUsersTitle": "No one here yet",
+  "emptyUsersMessage": "When people join SnapCalls they'll appear here, ready for a voice or video call.",
+  "emptySearchMessage": "Try a different name or phone number.",
+  "emptyCallsTitle": "No calls yet",
+  "emptyCallsMessage": "Your call history will appear here. Start a voice or video call from Home.",
+  "emptyGroupsTitle": "No groups yet",
+  "emptyGroupsMessage": "Create a group to call several people at once.",
+  "emptyGroupsAction": "Create a group",
+  "emptyAddMembersTitle": "No one left to add",
+  "emptyAddMembersMessage": "Everyone available is already in this group.",
+  "emptyNotificationsTitle": "You're all caught up",
+  "emptyNotificationsMessage": "Call reminders, missed calls and updates will show up here.",
+  "emptyChatTitle": "No messages yet",
+  "emptyChatMessage": "Say hello to start the conversation, or schedule a call.",
+  "emptyBlockedMessage": "People you block can't call or message you. You can block someone from their profile or chat.",
+  "emptyPlansMessage": "Plans will be available soon. Pull down to refresh.",
+  "emptyProfileCallsTitle": "No calls together yet",
+  "emptyProfileCallsMessage": "Use the call buttons above to start a voice or video call.",
+  "somethingWentWrong": "Something went wrong",
+  "checkConnectionAndRetry": "Check your internet connection and try again.",
+  "tryAgain": "Try again",
+  "clearSearch": "Clear search",
+  "registrationSuccessful": "Registration successful",
+  "profileUpdatedSuccessfully": "Profile updated successfully",
+  "groupCallTitle": "Group call",
+  "groupActiveMembers": "Active members: {count}",
+  "messageSentSuccessfully": "Message sent successfully",
+  "@groupActiveMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "incomingVideoCall": "Incoming video call",
+  "incomingVoiceCall": "Incoming voice call",
+  "callDecline": "Decline",
+  "missedCallTitle": "Missed call",
+  "notificationPermissionTitle": "Allow call notifications",
+  "callNotificationRationale": "SnapCalls needs notifications to ring and show incoming calls when the app is closed."
 }

@@ -14,6 +14,8 @@ import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/core/service/fcm_service.dart';
 import 'package:snapcalls_app/core/service/fcm_token_service.dart';
 import 'package:snapcalls_app/core/services/battery_optimization_service.dart';
+import 'package:snapcalls_app/core/services/callkit_service.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:snapcalls_app/core/utils/device_utils.dart';
 import 'package:snapcalls_app/core/utils/logger.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
@@ -58,6 +60,15 @@ Future<void> _runMyApp() async {
   }
 
   await CacheHelper.getAppLocale();
+
+  // Decline / missed taps on the native ringing screen while the app is
+  // closed (see CallKitService). Accept is picked up when the app opens.
+  try {
+    await FlutterCallkitIncoming.onBackgroundMessage(callKitBackgroundHandler);
+  } catch (e) {
+    debugPrint("⚠️ Failed to register CallKit background handler: $e");
+  }
+
   final deviceId = await DeviceUtils.getDeviceId();
   logI("📱 Device ID: $deviceId");
 

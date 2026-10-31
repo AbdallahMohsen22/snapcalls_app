@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -18,18 +20,15 @@ class TermsAndConditionsCubit extends Cubit<TermsAndConditionsState> {
       } else {
         emit(
           TermsAndConditionsState.error(
-            response.message ?? "Failed to fetch terms and conditions",
+            response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load terms and conditions. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(TermsAndConditionsState.error(errorMessage));
     } catch (e) {
-      emit(TermsAndConditionsState.error(e.toString()));
+      emit(TermsAndConditionsState.error(apiErrorMessage(e)));
     }
   }
 }

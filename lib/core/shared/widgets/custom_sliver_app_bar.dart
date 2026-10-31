@@ -68,7 +68,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> {
       title: ValueListenableBuilder<auth.UserModel?>(
         valueListenable: di<AuthRepository>().userNotifier,
         builder: (context, user, child) {
-          final userName = user?.name ?? 'User';
+          final userName = user?.name ?? context.tr.guestLabel;
           final avatarUrl = user?.avatar;
 
           return Row(

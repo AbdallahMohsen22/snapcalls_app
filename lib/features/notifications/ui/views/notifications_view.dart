@@ -50,27 +50,28 @@ class _NotificationsViewState extends State<NotificationsView> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (message) => Center(child: Text(message)),
+            error: (message) => EmptyStateView.error(
+              fill: true,
+              title: context.tr.somethingWentWrong,
+              message: message,
+              actionLabel: context.tr.tryAgain,
+              onAction: () => context
+                  .read<NotificationsCubit>()
+                  .getAllNotifications(isRefresh: true),
+            ),
             loaded: (notifications, unreadCount, hasReachedMax) {
               if (notifications.isEmpty) {
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.notifications_off_outlined,
-                        size: 64.r,
-                        color: AppColors.textMuted,
-                      ),
-                      SizedBox(height: 16.h),
-                      Text(
-                        context.tr.youHaveNoNotificationsYet,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ],
+                return RefreshIndicator(
+                  color: AppColors.accentCyan,
+                  backgroundColor: AppColors.cardElevated,
+                  onRefresh: () => context
+                      .read<NotificationsCubit>()
+                      .getAllNotifications(isRefresh: true),
+                  child: EmptyStateView(
+                    fill: true,
+                    icon: Icons.notifications_active_rounded,
+                    title: context.tr.emptyNotificationsTitle,
+                    message: context.tr.emptyNotificationsMessage,
                   ),
                 );
               }

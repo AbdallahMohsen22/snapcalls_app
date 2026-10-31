@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/services/agora_service.dart';
 import 'package:snapcalls_app/cubits/agora_call_cubit/agora_call_state.dart';
@@ -31,7 +32,7 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
 
     final success = await _agoraService.initialize(isVideo: isVideo);
     if (!success) {
-      emit(const AgoraCallState.error(message: 'Failed to initialize Agora'));
+      emit(AgoraCallState.error(message: S.current.somethingWentWrong));
     }
   }
 
@@ -47,7 +48,7 @@ class AgoraCallCubit extends Cubit<AgoraCallState> {
       uid: uid,
     );
     if (!success) {
-      emit(const AgoraCallState.error(message: 'Failed to join channel'));
+      emit(AgoraCallState.error(message: S.current.somethingWentWrong));
     }
   }
 

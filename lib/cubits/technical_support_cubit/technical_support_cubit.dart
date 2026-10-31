@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -19,18 +21,15 @@ class TechnicalSupportCubit extends Cubit<TechnicalSupportState> {
       } else {
         emit(
           TechnicalSupportState.error(
-            response.message ?? "Failed to fetch technical support",
+            response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load technical support. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(TechnicalSupportState.error(errorMessage));
     } catch (e) {
-      emit(TechnicalSupportState.error(e.toString()));
+      emit(TechnicalSupportState.error(apiErrorMessage(e)));
     }
   }
 
@@ -41,24 +40,21 @@ class TechnicalSupportCubit extends Cubit<TechnicalSupportState> {
       if (response.status == 'success') {
         emit(
           TechnicalSupportState.contactUsSuccess(
-            response.message ?? "Message sent successfully",
+            response.message ?? S.current.messageSentSuccessfully,
           ),
         );
       } else {
         emit(
           TechnicalSupportState.contactUsError(
-            response.message ?? "Failed to send message",
+            response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to send message. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(TechnicalSupportState.contactUsError(errorMessage));
     } catch (e) {
-      emit(TechnicalSupportState.contactUsError(e.toString()));
+      emit(TechnicalSupportState.contactUsError(apiErrorMessage(e)));
     }
   }
 }

@@ -144,12 +144,17 @@ class _AllScheduledCallsViewState extends State<AllScheduledCallsView> {
             ),
             loaded: (calls, hasReachedMax, currentPage) {
               if (calls.isEmpty) {
-                return Center(
-                  child: Text(
-                    context.tr.noScheduledCallsYet,
-                    style: CustomTextStyle.k400RegularF14.copyWith(
-                      color: AppColors.textMuted,
-                    ),
+                return RefreshIndicator(
+                  color: AppColors.accentCyan,
+                  backgroundColor: AppColors.cardElevated,
+                  onRefresh: () => context
+                      .read<ScheduledCubit>()
+                      .getScheduledCalls(isRefresh: true),
+                  child: EmptyStateView(
+                    fill: true,
+                    icon: Icons.event_available_rounded,
+                    title: context.tr.emptyScheduledTitle,
+                    message: context.tr.emptyScheduledMessage,
                   ),
                 );
               }

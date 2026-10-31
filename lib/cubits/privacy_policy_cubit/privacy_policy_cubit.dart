@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -18,18 +20,15 @@ class PrivacyPolicyCubit extends Cubit<PrivacyPolicyState> {
       } else {
         emit(
           PrivacyPolicyState.error(
-            response.message ?? "Failed to fetch privacy policy",
+            response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load privacy policy. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(PrivacyPolicyState.error(errorMessage));
     } catch (e) {
-      emit(PrivacyPolicyState.error(e.toString()));
+      emit(PrivacyPolicyState.error(apiErrorMessage(e)));
     }
   }
 }

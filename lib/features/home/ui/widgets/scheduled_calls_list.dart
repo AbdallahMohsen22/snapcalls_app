@@ -73,16 +73,11 @@ class ScheduledCallsList extends StatelessWidget {
               ),
               loaded: (calls, hasReachedMax, currentPage) {
                 if (calls.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20.h),
-                      child: Text(
-                        context.tr.noScheduledCallsYet,
-                        style: CustomTextStyle.k400RegularF14.copyWith(
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ),
+                  return EmptyStateView(
+                    compact: true,
+                    icon: Icons.event_available_rounded,
+                    title: context.tr.emptyScheduledTitle,
+                    message: context.tr.emptyScheduledMessage,
                   );
                 }
 
@@ -122,10 +117,13 @@ class ScheduledCallsList extends StatelessWidget {
                   ],
                 );
               },
-              error: (message) => Center(
-                child: Text(
-                  message,
-                  style: const TextStyle(color: AppColors.errorColor),
+              error: (message) => EmptyStateView.error(
+                compact: true,
+                title: context.tr.somethingWentWrong,
+                message: message,
+                actionLabel: context.tr.tryAgain,
+                onAction: () => context.read<ScheduledCubit>().getScheduledCalls(
+                  isRefresh: true,
                 ),
               ),
               orElse: () => const SizedBox.shrink(),

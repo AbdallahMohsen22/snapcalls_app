@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
@@ -18,8 +19,23 @@ class ContactsCubit extends Cubit<ContactsState> {
   int _lastPage = 1;
   String _searchQuery = '';
 
+  /// Bumped by [reset]; stale responses from a previous session are ignored.
+  int _generation = 0;
+
+  /// Drops the contacts loaded for the previous session.
+  void reset() {
+    _generation++;
+    _allContacts = [];
+    _currentPage = 1;
+    _lastPage = 1;
+    _searchQuery = '';
+    if (!isClosed) emit(const ContactsState.initial());
+  }
+
   Future<void> getAllContacts({bool isRefresh = false}) async {
     if (state is Loading) return;
+    final generation = _generation;
+    bool stale() => generation != _generation || isClosed;
 
     if (!isRefresh) {
       emit(const ContactsState.loading());
@@ -27,6 +43,7 @@ class ContactsCubit extends Cubit<ContactsState> {
 
     try {
       final response = await _contactsRepository.getAllContacts();
+      if (stale()) return;
       _allContacts = response.data;
       _currentPage = response.currentPage;
       _lastPage = response.lastPage;
@@ -38,13 +55,12 @@ class ContactsCubit extends Cubit<ContactsState> {
         ),
       );
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load contacts. Please try again.';
+      if (stale()) return;
+      final errorMessage = apiErrorMessage(e);
       emit(ContactsState.error(message: errorMessage));
     } catch (e) {
-      emit(ContactsState.error(message: e.toString()));
+      if (stale()) return;
+      emit(ContactsState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -59,11 +75,13 @@ class ContactsCubit extends Cubit<ContactsState> {
     if (_searchQuery.isNotEmpty) return;
 
     emit(currentState.copyWith(isLoadingMore: true));
+    final generation = _generation;
 
     try {
       final response = await _contactsRepository.getAllContacts(
         page: _currentPage + 1,
       );
+      if (generation != _generation || isClosed) return;
       _allContacts = [..._allContacts, ...response.data];
       _currentPage = response.currentPage;
       _lastPage = response.lastPage;
@@ -76,6 +94,7 @@ class ContactsCubit extends Cubit<ContactsState> {
     } catch (e) {
       // Keep the already-loaded contacts visible; just drop the spinner so
       // the user can retry by scrolling again.
+      if (generation != _generation || isClosed) return;
       emit(currentState.copyWith(isLoadingMore: false));
     }
   }
@@ -121,13 +140,10 @@ class ContactsCubit extends Cubit<ContactsState> {
       );
       emit(ContactsState.addContactSuccess(response: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to add contact. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ContactsState.addContactError(message: errorMessage));
     } catch (e) {
-      emit(ContactsState.addContactError(message: e.toString()));
+      emit(ContactsState.addContactError(message: apiErrorMessage(e)));
     }
   }
 
@@ -154,13 +170,10 @@ class ContactsCubit extends Cubit<ContactsState> {
       );
       emit(ContactsState.updateContactSuccess(response: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to update contact. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ContactsState.updateContactError(message: errorMessage));
     } catch (e) {
-      emit(ContactsState.updateContactError(message: e.toString()));
+      emit(ContactsState.updateContactError(message: apiErrorMessage(e)));
     }
   }
 
@@ -171,13 +184,10 @@ class ContactsCubit extends Cubit<ContactsState> {
       final response = await _contactsRepository.getContact(id);
       emit(ContactsState.getContactSuccess(contact: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load contact. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ContactsState.getContactError(message: errorMessage));
     } catch (e) {
-      emit(ContactsState.getContactError(message: e.toString()));
+      emit(ContactsState.getContactError(message: apiErrorMessage(e)));
     }
   }
 
@@ -188,13 +198,10 @@ class ContactsCubit extends Cubit<ContactsState> {
       await _contactsRepository.deleteContact(id);
       emit(const ContactsState.deleteContactSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to delete contact. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ContactsState.deleteContactError(message: errorMessage));
     } catch (e) {
-      emit(ContactsState.deleteContactError(message: e.toString()));
+      emit(ContactsState.deleteContactError(message: apiErrorMessage(e)));
     }
   }
 }

@@ -310,13 +310,11 @@ class _ChooseUserSheet extends StatelessWidget {
                           )
                           .toList();
                       if (others.isEmpty) {
-                        return Padding(
-                          padding: EdgeInsets.all(20.r),
-                          child: Text(
-                            context.tr.noUsersFound,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.textMuted),
-                          ),
+                        return EmptyStateView(
+                          compact: true,
+                          icon: Icons.groups_2_rounded,
+                          title: context.tr.emptyUsersTitle,
+                          message: context.tr.emptyUsersMessage,
                         );
                       }
                       return ListView.separated(

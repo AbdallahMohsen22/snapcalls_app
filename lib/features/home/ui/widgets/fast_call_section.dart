@@ -71,15 +71,13 @@ class _FastCallSectionState extends State<FastCallSection> {
                     .toList();
 
                 if (filteredUsers.isEmpty) {
-                  return Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20.h),
-                      child: Text(
-                        context.tr.noUsersFound,
-                        style: CustomTextStyle.k400RegularF14.copyWith(
-                          color: AppColors.textMuted,
-                        ),
-                      ),
+                  return GlassCard(
+                    radius: 22,
+                    child: EmptyStateView(
+                      compact: true,
+                      icon: Icons.groups_2_rounded,
+                      title: context.tr.emptyUsersTitle,
+                      message: context.tr.emptyUsersMessage,
                     ),
                   );
                 }
@@ -93,17 +91,13 @@ class _FastCallSectionState extends State<FastCallSection> {
                   },
                 );
               },
-              error: (message) => Center(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20.h),
-                  child: Text(
-                    message,
-                    style: TextStyle(
-                      color: AppColors.errorColor,
-                      fontSize: 12.sp,
-                    ),
-                  ),
-                ),
+              error: (message) => EmptyStateView.error(
+                compact: true,
+                title: context.tr.somethingWentWrong,
+                message: message,
+                actionLabel: context.tr.tryAgain,
+                onAction: () =>
+                    context.read<UsersCubit>().getAllUsers(isRefresh: true),
               ),
               orElse: () => const SizedBox.shrink(),
             );

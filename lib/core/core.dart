@@ -50,6 +50,7 @@ export 'shared/widgets/custom_error_widget.dart';
 export 'shared/widgets/custom_form_field.dart';
 export 'shared/widgets/custom_image.dart';
 export 'shared/widgets/default_dialog.dart';
+export 'shared/widgets/empty_state_view.dart';
 export 'shared/widgets/gaps.dart';
 export 'shared/widgets/glass_card.dart';
 export 'shared/widgets/glow_background.dart';

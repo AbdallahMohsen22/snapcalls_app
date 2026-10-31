@@ -417,8 +417,18 @@ class _CallDetailsViewState extends State<CallDetailsView> {
         return context.tr.callStatusEnded;
       case 'rejected':
         return context.tr.callStatusRejected;
+      case 'pending':
+      case 'ringing':
+        return context.tr.callStatusPending;
+      case 'accepted':
+      case 'active':
+      case 'ongoing':
+        return context.tr.callStatusAccepted;
+      case 'cancelled':
+      case 'canceled':
+        return context.tr.callStatusCancelled;
       default:
-        return status.toUpperCase();
+        return status;
     }
   }
 }

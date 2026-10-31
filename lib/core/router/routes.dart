@@ -28,9 +28,6 @@ const String settingsPageRoute = '/settingsView';
 const String auctionsPageRoute = '/auctionsView';
 const String blogPageRoute = '/blogView';
 const String serviceDetailsPageRoute = '/serviceDetailsView';
-const String firstBookingPageRoute = '/firstBookingView';
-const String secondBookingPageRoute = '/secondBookingView';
-const String thirdBookingPageRoute = '/thirdBookingView';
 const String technicalSupportPageRoute = '/technicalSupportView';
 const String privacyPolicyPageRoute = '/privacyPolicyView';
 const String termsConditionsPageRoute = '/termsConditionsView';
@@ -39,16 +36,12 @@ const String blockedUsersPageRoute = '/blockedUsers';
 const String orderDetailsPageRoute = '/orderDetailsView';
 
 /// New Routes
-const String emergencyPageRoute = '/emergency';
-const String addContactPageRoute = '/addContact';
-const String mergeContactPageRoute = '/mergeContact';
 const String scheduledPageRoute = '/scheduled';
 const String scheduledCallDetailsPageRoute = '/scheduledCallDetails';
 const String scheduleCallPageRoute = '/scheduleCall';
 const String allScheduledCallsPageRoute = '/allScheduledCalls';
 const String allUsersPageRoute = '/allUsers';
 const String callsPageRoute = '/calls';
-const String activeCallPageRoute = '/activeCall';
 const String videoCallPageRoute = '/videoCall';
 const String incomingCallPageRoute = '/incomingCall';
 const String groupCallPageRoute = '/groupCall';

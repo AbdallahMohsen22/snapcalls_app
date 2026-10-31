@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_state.dart';
@@ -67,7 +68,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       // But given the API structure provided "last_page": 1, it seems small data for now.
       // I will stick to simple set for now as I don't see existing pagination state logic to copy from clearly.
     } catch (e) {
-      emit(NotificationsState.error(message: e.toString()));
+      emit(NotificationsState.error(message: apiErrorMessage(e)));
     } finally {
       _isFetching = false;
     }
@@ -107,7 +108,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       emit(const NotificationsState.markReadSuccess());
       getAllNotifications(isRefresh: true);
     } catch (e) {
-      emit(NotificationsState.error(message: e.toString()));
+      emit(NotificationsState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -117,7 +118,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       emit(const NotificationsState.markAllReadSuccess());
       getAllNotifications(isRefresh: true);
     } catch (e) {
-      emit(NotificationsState.error(message: e.toString()));
+      emit(NotificationsState.error(message: apiErrorMessage(e)));
     }
   }
 }

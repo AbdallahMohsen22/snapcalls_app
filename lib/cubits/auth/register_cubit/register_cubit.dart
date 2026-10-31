@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:snapcalls_app/core/service/voip_token_service.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
@@ -97,8 +99,7 @@ class RegisterCubit extends Cubit<RegisterState> {
 
         emit(
           RegisterState.error(
-            message:
-                response.message ?? 'Registration failed. Please try again.',
+            message: response.message ?? S.current.somethingWentWrong,
             errors: errors,
           ),
         );
@@ -120,14 +121,11 @@ class RegisterCubit extends Cubit<RegisterState> {
         }
       }
 
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Registration failed. Please try again.';
+      final errorMessage = apiErrorMessage(e);
 
       emit(RegisterState.error(message: errorMessage, errors: errors));
     } catch (e) {
-      emit(RegisterState.error(message: e.toString()));
+      emit(RegisterState.error(message: apiErrorMessage(e)));
     }
   }
 }

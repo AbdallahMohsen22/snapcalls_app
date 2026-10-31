@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/features/chat/data/repositories/chat_repository.dart';
@@ -28,12 +30,12 @@ class ChatCubit extends Cubit<ChatState> {
       } else {
         emit(
           ChatState.createChatError(
-            message: response.message ?? 'Failed to create chat',
+            message: response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } catch (e) {
-      emit(ChatState.createChatError(message: e.toString()));
+      emit(ChatState.createChatError(message: apiErrorMessage(e)));
     }
   }
 
@@ -71,12 +73,10 @@ class ChatCubit extends Cubit<ChatState> {
           ),
         );
       } else {
-        emit(
-          const ChatState.getMessagesError(message: 'Failed to load messages'),
-        );
+        emit(ChatState.getMessagesError(message: S.current.somethingWentWrong));
       }
     } catch (e) {
-      emit(ChatState.getMessagesError(message: e.toString()));
+      emit(ChatState.getMessagesError(message: apiErrorMessage(e)));
     }
   }
 
@@ -97,12 +97,12 @@ class ChatCubit extends Cubit<ChatState> {
       } else {
         emit(
           ChatState.sendMessageError(
-            message: response.message ?? 'Failed to send message',
+            message: response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } catch (e) {
-      emit(ChatState.sendMessageError(message: e.toString()));
+      emit(ChatState.sendMessageError(message: apiErrorMessage(e)));
     }
   }
 
@@ -130,12 +130,12 @@ class ChatCubit extends Cubit<ChatState> {
       } else {
         emit(
           ChatState.sendMessageError(
-            message: response.message ?? 'Failed to send file',
+            message: response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } catch (e) {
-      emit(ChatState.sendMessageError(message: e.toString()));
+      emit(ChatState.sendMessageError(message: apiErrorMessage(e)));
     }
   }
 }

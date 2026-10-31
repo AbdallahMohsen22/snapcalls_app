@@ -9,18 +9,11 @@ import 'package:snapcalls_app/cubits/groups_cubit/groups_cubit.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/views/login_view.dart';
 import 'package:snapcalls_app/features/auth/otp_verification/presentation/views/otp_verification.dart';
 import 'package:snapcalls_app/features/auth/register/presentation/views/register_view.dart';
-import 'package:snapcalls_app/features/booking/ui/views/first_booking_view.dart';
-import 'package:snapcalls_app/features/booking/ui/views/second_step_booking_view.dart';
-import 'package:snapcalls_app/features/booking/ui/views/third_step_booking_view.dart';
-import 'package:snapcalls_app/features/emergency/ui/views/emergency_view.dart';
 import 'package:snapcalls_app/features/contacts/data/models/get_all_contacts_response_model.dart';
-import 'package:snapcalls_app/features/contacts/ui/views/add_contact_view.dart';
 import 'package:snapcalls_app/features/contacts/ui/views/contact_details_view.dart';
 import 'package:snapcalls_app/features/contacts/ui/views/user_profile_view.dart';
-import 'package:snapcalls_app/features/contacts/ui/views/merge_contact_view.dart';
 import 'package:snapcalls_app/features/chat/ui/views/chat_view.dart';
 import 'package:snapcalls_app/features/calls/ui/views/calls_view.dart';
-import 'package:snapcalls_app/features/calls/ui/views/active_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/schedule_call_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/scheduled_view.dart';
 import 'package:snapcalls_app/features/scheduled/ui/views/all_scheduled_calls_view.dart';
@@ -93,12 +86,6 @@ class AppRouters {
       case bottomNavBarPageRoute:
         return _buildRoute(const NavBar(), isIOS, settings);
 
-      case firstBookingPageRoute:
-        return _buildRoute(const FirstStepBookingView(), isIOS, settings);
-      case secondBookingPageRoute:
-        return _buildRoute(const SecondStepBookingView(), isIOS, settings);
-      case thirdBookingPageRoute:
-        return _buildRoute(const ThirdStepBookingView(), isIOS, settings);
       case technicalSupportPageRoute:
         return _buildRoute(
           BlocProvider(
@@ -142,15 +129,6 @@ class AppRouters {
           settings,
         );
 
-      case emergencyPageRoute:
-        return _buildRoute(const EmergencyView(), isIOS, settings);
-
-      case addContactPageRoute:
-        return _buildRoute(const AddContactView(), isIOS, settings);
-
-      case mergeContactPageRoute:
-        return _buildRoute(const MergeContactView(), isIOS, settings);
-
       case scheduledPageRoute:
         return _buildRoute(const ScheduledView(), isIOS, settings);
 
@@ -192,9 +170,6 @@ class AppRouters {
 
       case callsPageRoute:
         return _buildRoute(const CallsView(), isIOS, settings);
-
-      case activeCallPageRoute:
-        return _buildRoute(const ActiveCallView(), isIOS, settings);
 
       case videoCallPageRoute:
         final args = settings.arguments as Map<String, dynamic>;

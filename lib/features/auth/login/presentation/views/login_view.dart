@@ -1,10 +1,11 @@
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
+import 'package:snapcalls_app/core/shared/widgets/phone_number_field.dart';
+import 'package:snapcalls_app/core/utils/phone_validator.dart';
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_cubit.dart';
 import 'package:snapcalls_app/cubits/auth/login_cubit/login_state.dart';
 import 'package:snapcalls_app/features/auth/login/presentation/widgets/donot_have_acc_widget.dart';
@@ -23,7 +24,27 @@ class _LoginViewState extends State<LoginView> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
-  String _selectedCountryCode = '+966';
+  String _selectedCountryCode = PhoneValidator.defaultDialCode;
+  String? _phoneError;
+
+  /// Validates the phone, shows the inline error and returns the
+  /// international number (e.g. +966512345678) when it is valid.
+  String? _validatePhone() {
+    final result = PhoneValidator.validate(
+      _selectedCountryCode,
+      _phoneController.text,
+    );
+    setState(() {
+      _phoneError = result.isValid
+          ? null
+          : PhoneNumberField.errorMessage(
+              context,
+              result.error!,
+              _selectedCountryCode,
+            );
+    });
+    return result.e164;
+  }
 
   @override
   void dispose() {
@@ -86,80 +107,19 @@ class _LoginViewState extends State<LoginView> {
                     ],
                   ),
                   hGap5,
-                  // Country code + phone row
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.cardElevated,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppColors.cardBorder),
-                    ),
-                    child: Row(
-                      children: [
-                        CountryCodePicker(
-                          onChanged: (code) {
-                            setState(() {
-                              _selectedCountryCode = code.dialCode ?? '+966';
-                            });
-                          },
-                          initialSelection: 'SA',
-                          textStyle: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          dialogBackgroundColor: AppColors.surface,
-                          barrierColor: Colors.black54,
-                          dialogTextStyle: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 14.sp,
-                          ),
-                          searchStyle: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 14.sp,
-                          ),
-                          searchDecoration: InputDecoration(
-                            hintText: S.of(context).phoneNumber,
-                            hintStyle: const TextStyle(
-                              color: AppColors.textMuted,
-                            ),
-                            filled: true,
-                            fillColor: AppColors.cardElevated,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                              borderSide: BorderSide.none,
-                            ),
-                          ),
-                          padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        ),
-                        Container(
-                          width: 1,
-                          height: 30.h,
-                          color: AppColors.cardBorder,
-                        ),
-                        Expanded(
-                          child: TextField(
-                            controller: _phoneController,
-                            keyboardType: TextInputType.phone,
-                            style: TextStyle(
-                              color: AppColors.textPrimary,
-                              fontSize: 14.sp,
-                            ),
-                            decoration: InputDecoration(
-                              hintText: S.of(context).phone,
-                              hintStyle: TextStyle(
-                                color: AppColors.textMuted,
-                                fontSize: 14.sp,
-                              ),
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 14.h,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                  PhoneNumberField(
+                    controller: _phoneController,
+                    dialCode: _selectedCountryCode,
+                    errorText: _phoneError,
+                    onDialCodeChanged: (code) {
+                      setState(() => _selectedCountryCode = code);
+                      if (_phoneError != null) _validatePhone();
+                    },
+                    onChanged: (_) {
+                      if (_phoneError != null) {
+                        setState(() => _phoneError = null);
+                      }
+                    },
                   ),
 
                   hGap20,
@@ -212,8 +172,10 @@ class _LoginViewState extends State<LoginView> {
                         ),
                         isLoading: isLoading,
                         onPressed: () {
-                          if (_phoneController.text.isEmpty ||
-                              _passwordController.text.isEmpty) {
+                          FocusScope.of(context).unfocus();
+                          final phone = _validatePhone();
+                          if (phone == null) return;
+                          if (_passwordController.text.isEmpty) {
                             context.defaultSnackBar(
                               title: S.of(context).error,
                               type: ToastificationType.error,
@@ -222,7 +184,7 @@ class _LoginViewState extends State<LoginView> {
                             return;
                           }
                           context.read<LoginCubit>().login(
-                            "$_selectedCountryCode${_phoneController.text.trim()}",
+                            phone,
                             _passwordController.text,
                           );
                         },

@@ -55,28 +55,15 @@ class _BlockedUsersViewState extends State<BlockedUsersView> {
                 );
               }
               if (state.users.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24.r),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const IconBadge(
-                          icon: Icons.block_rounded,
-                          size: 64,
-                          circle: true,
-                        ),
-                        SizedBox(height: 16.h),
-                        Text(
-                          context.tr.noBlockedUsers,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: AppColors.textMuted,
-                            fontSize: 15.sp,
-                          ),
-                        ),
-                      ],
-                    ),
+                return RefreshIndicator(
+                  color: AppColors.accentCyan,
+                  backgroundColor: AppColors.cardElevated,
+                  onRefresh: () => context.read<BlockedUsersCubit>().load(),
+                  child: EmptyStateView(
+                    fill: true,
+                    icon: Icons.verified_user_rounded,
+                    title: context.tr.noBlockedUsers,
+                    message: context.tr.emptyBlockedMessage,
                   ),
                 );
               }

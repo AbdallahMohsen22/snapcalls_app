@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -21,13 +22,10 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       final response = await _subscriptionsRepository.getAllPlans();
       emit(SubscriptionsState.loaded(plans: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load plans. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(SubscriptionsState.error(message: errorMessage));
     } catch (e) {
-      emit(SubscriptionsState.error(message: e.toString()));
+      emit(SubscriptionsState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -38,13 +36,10 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       final response = await _subscriptionsRepository.getPlan(id);
       emit(SubscriptionsState.getPlanSuccess(plan: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load plan. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(SubscriptionsState.getPlanError(message: errorMessage));
     } catch (e) {
-      emit(SubscriptionsState.getPlanError(message: e.toString()));
+      emit(SubscriptionsState.getPlanError(message: apiErrorMessage(e)));
     }
   }
 
@@ -61,13 +56,10 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       );
       emit(SubscriptionsState.subscribeSuccess(subscription: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to subscribe. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(SubscriptionsState.subscribeError(message: errorMessage));
     } catch (e) {
-      emit(SubscriptionsState.subscribeError(message: e.toString()));
+      emit(SubscriptionsState.subscribeError(message: apiErrorMessage(e)));
     }
   }
 
@@ -78,13 +70,10 @@ class SubscriptionsCubit extends Cubit<SubscriptionsState> {
       final response = await _subscriptionsRepository.getMyPlan();
       emit(SubscriptionsState.myPlanSuccess(subscription: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load your plan. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(SubscriptionsState.myPlanError(message: errorMessage));
     } catch (e) {
-      emit(SubscriptionsState.myPlanError(message: e.toString()));
+      emit(SubscriptionsState.myPlanError(message: apiErrorMessage(e)));
     }
   }
 }

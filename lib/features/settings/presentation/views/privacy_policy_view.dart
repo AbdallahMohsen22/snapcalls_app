@@ -69,9 +69,7 @@ class PrivacyPolicyView extends StatelessWidget {
                             SizedBox(height: 20.h),
                             Text(
                               content ?? "",
-                              textAlign: lang == "ar"
-                                  ? TextAlign.right
-                                  : TextAlign.left,
+                              textAlign: TextAlign.start,
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 color: AppColors.textPrimary,

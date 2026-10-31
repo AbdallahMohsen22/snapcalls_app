@@ -80,12 +80,35 @@ class _CallsViewState extends State<CallsView> {
                           child: Center(child: CircularProgressIndicator()),
                         ),
                         error: (message) => SliverFillRemaining(
-                          child: Center(child: Text(message)),
+                          hasScrollBody: false,
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: 100.h),
+                            child: Center(
+                              child: EmptyStateView.error(
+                                title: context.tr.somethingWentWrong,
+                                message: message,
+                                actionLabel: context.tr.tryAgain,
+                                onAction: () =>
+                                    context.read<CallsCubit>().getCallHistory(),
+                              ),
+                            ),
+                          ),
                         ),
                         loaded: (calls) {
                           if (calls.isEmpty) {
                             return SliverFillRemaining(
-                              child: Center(child: Text(context.tr.noCallsYet)),
+                              hasScrollBody: false,
+                              child: Padding(
+                                // Clear of the floating nav bar.
+                                padding: EdgeInsets.only(bottom: 100.h),
+                                child: Center(
+                                  child: EmptyStateView(
+                                    icon: Icons.phone_in_talk_rounded,
+                                    title: context.tr.emptyCallsTitle,
+                                    message: context.tr.emptyCallsMessage,
+                                  ),
+                                ),
+                              ),
                             );
                           }
                           return SliverPadding(

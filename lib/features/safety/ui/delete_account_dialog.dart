@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
-import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
+import 'package:snapcalls_app/core/service/session_data.dart';
 import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/features/safety/data/safety_repository.dart';
 import 'package:snapcalls_app/features/safety/ui/safety_actions.dart';
@@ -29,7 +28,7 @@ Future<void> signOutLocally(
   await CacheHelper.removeSecuredData(CacheConstants.fcmToken);
   await CacheHelper.removeData(CacheConstants.rememberMe);
   if (!context.mounted) return;
-  context.read<BlockedUsersCubit>().clear();
+  SessionData.clear(context);
   context.pushNamedAndRemoveUntil(loginPageRoute, predicate: (route) => false);
 }
 

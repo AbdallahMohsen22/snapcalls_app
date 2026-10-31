@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +7,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/shared/widgets/custom_btn.dart';
+import 'package:snapcalls_app/core/shared/widgets/phone_number_field.dart';
+import 'package:snapcalls_app/core/utils/phone_validator.dart';
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_cubit.dart';
 import 'package:snapcalls_app/cubits/auth/register_cubit/register_state.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
@@ -36,7 +37,27 @@ class _RegisterViewState extends State<RegisterView> {
   /// before creating an account - App Store Guideline 1.2.
   bool _acceptedTerms = false;
   File? _imageFile;
-  String _selectedCountryCode = '+966';
+  String _selectedCountryCode = PhoneValidator.defaultDialCode;
+  String? _phoneError;
+
+  /// Validates the phone, shows the inline error and returns the
+  /// international number (e.g. +966512345678) when it is valid.
+  String? _validatePhone() {
+    final result = PhoneValidator.validate(
+      _selectedCountryCode,
+      _phoneController.text,
+    );
+    setState(() {
+      _phoneError = result.isValid
+          ? null
+          : PhoneNumberField.errorMessage(
+              context,
+              result.error!,
+              _selectedCountryCode,
+            );
+    });
+    return result.e164;
+  }
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
@@ -49,13 +70,6 @@ class _RegisterViewState extends State<RegisterView> {
         _imageFile = File(pickedFile.path);
       });
     }
-  }
-
-  String _normalizePhone(String raw) {
-    final trimmed = raw.trim();
-    if (trimmed.startsWith('+')) return trimmed;
-    if (trimmed.startsWith('00')) return '+${trimmed.substring(2)}';
-    return '$_selectedCountryCode$trimmed';
   }
 
   @override
@@ -89,7 +103,7 @@ class _RegisterViewState extends State<RegisterView> {
                 context.defaultSnackBar(
                   type: ToastificationType.success,
                   title: S.of(context).ErrorHandler_success,
-                  description: message ?? 'Registration successful',
+                  description: message ?? S.of(context).registrationSuccessful,
                 );
                 // Navigate to OTP verification or login
                 Future.delayed(const Duration(seconds: 1), () {
@@ -222,79 +236,19 @@ class _RegisterViewState extends State<RegisterView> {
                       ],
                     ),
                     hGap5,
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.cardElevated,
-                        borderRadius: BorderRadius.circular(12.r),
-                        border: Border.all(color: AppColors.cardBorder),
-                      ),
-                      child: Row(
-                        children: [
-                          CountryCodePicker(
-                            onChanged: (code) {
-                              setState(() {
-                                _selectedCountryCode = code.dialCode ?? '+966';
-                              });
-                            },
-                            initialSelection: 'SA',
-                            textStyle: TextStyle(
-                              color: AppColors.textPrimary,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            dialogBackgroundColor: AppColors.surface,
-                            barrierColor: Colors.black54,
-                            dialogTextStyle: TextStyle(
-                              color: AppColors.textPrimary,
-                              fontSize: 14.sp,
-                            ),
-                            searchStyle: TextStyle(
-                              color: AppColors.textPrimary,
-                              fontSize: 14.sp,
-                            ),
-                            searchDecoration: InputDecoration(
-                              hintText: S.of(context).phoneNumber,
-                              hintStyle: const TextStyle(
-                                color: AppColors.textMuted,
-                              ),
-                              filled: true,
-                              fillColor: AppColors.cardElevated,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8.r),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                            padding: EdgeInsets.symmetric(horizontal: 6.w),
-                          ),
-                          Container(
-                            width: 1,
-                            height: 30.h,
-                            color: AppColors.cardBorder,
-                          ),
-                          Expanded(
-                            child: TextField(
-                              controller: _phoneController,
-                              keyboardType: TextInputType.phone,
-                              style: TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 14.sp,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: S.of(context).phoneNumber,
-                                hintStyle: TextStyle(
-                                  color: AppColors.textMuted,
-                                  fontSize: 14.sp,
-                                ),
-                                border: InputBorder.none,
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 14.h,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    PhoneNumberField(
+                      controller: _phoneController,
+                      dialCode: _selectedCountryCode,
+                      errorText: _phoneError,
+                      onDialCodeChanged: (code) {
+                        setState(() => _selectedCountryCode = code);
+                        if (_phoneError != null) _validatePhone();
+                      },
+                      onChanged: (_) {
+                        if (_phoneError != null) {
+                          setState(() => _phoneError = null);
+                        }
+                      },
                     ),
 
                     hGap15,
@@ -391,9 +345,11 @@ class _RegisterViewState extends State<RegisterView> {
                           ),
                           isLoading: isLoading,
                           onPressed: () {
-                            if (_nameController.text.isEmpty ||
-                                _emailController.text.isEmpty ||
-                                _phoneController.text.isEmpty ||
+                            FocusScope.of(context).unfocus();
+                            final phone = _validatePhone();
+                            if (phone == null) return;
+                            if (_nameController.text.trim().isEmpty ||
+                                _emailController.text.trim().isEmpty ||
                                 _passwordController.text.isEmpty ||
                                 _confirmPasswordController.text.isEmpty) {
                               context.defaultSnackBar(
@@ -426,7 +382,7 @@ class _RegisterViewState extends State<RegisterView> {
                             context.read<RegisterCubit>().register(
                               name: _nameController.text.trim(),
                               email: _emailController.text.trim(),
-                              phone: _normalizePhone(_phoneController.text),
+                              phone: phone,
                               password: _passwordController.text,
                               passwordConfirmation:
                                   _confirmPasswordController.text,

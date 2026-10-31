@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -53,34 +54,36 @@ class CacheHelper {
   // =====================
   // Lang Methods
   // =====================
+  /// Languages the app ships translations for.
+  static const List<String> supportedLangs = ['ar', 'en', 'sv'];
+
+  /// Used until the user picks a language.
+  static const String defaultLang = 'ar';
+
+  /// Last language read or saved, available synchronously (e.g. for the
+  /// first frame and the Accept-Language header). Filled by [getAppLang].
+  static String currentLang = defaultLang;
+
+  /// The language the user chose in Settings (stored by LanguageCubit under
+  /// [CacheConstants.appLang]). Falls back to the old key, then [defaultLang].
   static Future<String> getAppLang() async {
     await _initPrefs();
-    final language = _prefs?.getString(LangConstants.prefsLangKey);
-    return language?.isNotEmpty ?? false
-        ? language!
-        : LanguageType.ENGLISH.getValue();
+    final saved =
+        _prefs?.getString(CacheConstants.appLang) ??
+        _prefs?.getString(LangConstants.prefsLangKey);
+    currentLang = (saved != null && supportedLangs.contains(saved))
+        ? saved
+        : defaultLang;
+    return currentLang;
   }
 
-  static Future<Locale> getAppLocale() async {
-    final currentLang = await getAppLang();
-    return currentLang == LanguageType.ARABIC.getValue()
-        ? ARABIC_LOCAL
-        : ENGLISH_LOCAL;
-  }
+  static Future<Locale> getAppLocale() async => Locale(await getAppLang());
 
-  static Future<void> changeAppLang(String currentLang) async {
+  static Future<void> changeAppLang(String lang) async {
     await _initPrefs();
-    if (currentLang != LanguageType.ARABIC.getValue()) {
-      _prefs?.setString(
-        LangConstants.prefsLangKey,
-        LanguageType.ENGLISH.getValue(),
-      );
-    } else {
-      _prefs?.setString(
-        LangConstants.prefsLangKey,
-        LanguageType.ARABIC.getValue(),
-      );
-    }
+    final value = supportedLangs.contains(lang) ? lang : defaultLang;
+    currentLang = value;
+    await _prefs?.setString(CacheConstants.appLang, value);
   }
 
   static Future<bool> clearData() async {

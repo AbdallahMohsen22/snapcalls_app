@@ -186,12 +186,33 @@ class _AllUsersViewState extends State<AllUsersView> {
                       .toList();
 
                   if (filteredUsers.isEmpty) {
-                    return Center(
-                      child: Text(
-                        context.tr.noSearchResults,
-                        style: CustomTextStyle.k400RegularF14.copyWith(
-                          color: AppColors.textMuted,
-                        ),
+                    final searching = _searchController.text.trim().isNotEmpty;
+                    return RefreshIndicator(
+                      color: AppColors.accentCyan,
+                      backgroundColor: AppColors.cardElevated,
+                      onRefresh: () => context
+                          .read<UsersCubit>()
+                          .getAllUsers(isRefresh: true),
+                      child: EmptyStateView(
+                        fill: true,
+                        icon: searching
+                            ? Icons.person_search_rounded
+                            : Icons.groups_2_rounded,
+                        title: searching
+                            ? context.tr.noSearchResults
+                            : context.tr.emptyUsersTitle,
+                        message: searching
+                            ? context.tr.emptySearchMessage
+                            : context.tr.emptyUsersMessage,
+                        secondaryLabel: searching
+                            ? context.tr.clearSearch
+                            : null,
+                        onSecondary: searching
+                            ? () {
+                                _searchController.clear();
+                                context.read<UsersCubit>().searchUsers('');
+                              }
+                            : null,
                       ),
                     );
                   }
@@ -212,18 +233,13 @@ class _AllUsersViewState extends State<AllUsersView> {
                     ),
                   );
                 },
-                error: (message) => Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24.w),
-                    child: Text(
-                      message,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppColors.errorColor,
-                        fontSize: 13.sp,
-                      ),
-                    ),
-                  ),
+                error: (message) => EmptyStateView.error(
+                  fill: true,
+                  title: context.tr.somethingWentWrong,
+                  message: message,
+                  actionLabel: context.tr.tryAgain,
+                  onAction: () =>
+                      context.read<UsersCubit>().getAllUsers(isRefresh: true),
                 ),
                 orElse: () => const SizedBox.shrink(),
               );

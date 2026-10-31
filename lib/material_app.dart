@@ -2,6 +2,8 @@ import 'package:snapcalls_app/features/safety/data/safety_repository.dart';
 import 'package:snapcalls_app/cubits/blocked_users_cubit/blocked_users_cubit.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
+import 'package:snapcalls_app/core/service/session_data.dart';
+import 'package:snapcalls_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_cubit.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_state.dart';
 import 'package:snapcalls_app/cubits/location_cubit/location_cubit.dart';
@@ -14,6 +16,7 @@ import 'package:snapcalls_app/cubits/calls_cubit/calls_state.dart'
 import 'package:snapcalls_app/cubits/notifications_cubit/notifications_cubit.dart';
 import 'package:snapcalls_app/cubits/scheduled_cubit/scheduled_cubit.dart';
 import 'package:snapcalls_app/core/service/voip_token_service.dart';
+import 'package:snapcalls_app/core/service/fcm_service.dart';
 import 'package:snapcalls_app/core/services/callkit_service.dart';
 import 'package:snapcalls_app/generated/l10n.dart';
 import 'package:country_code_picker/country_code_picker.dart';
@@ -72,7 +75,17 @@ class _MyAppState extends State<MyApp> {
           final sessionId = CallKitService.sessionIdFromExtra(
             callKitParams.extra,
           );
-          if (sessionId != null) callsCubit.answerCallSession(sessionId);
+          if (sessionId != null) {
+            final extra = callKitParams.extra;
+            callsCubit.answerFromNativeCall(
+              sessionId,
+              details: extra == null
+                  ? null
+                  : FcmService.sessionFromPushData(
+                      Map<String, dynamic>.from(extra),
+                    )?.session,
+            );
+          }
         case CallEventActionCallDecline(:final callKitParams):
           final sessionId = CallKitService.sessionIdFromExtra(
             callKitParams.extra,
@@ -110,12 +123,11 @@ class _MyAppState extends State<MyApp> {
             BlocProvider(create: (_) => di<UsersCubit>()),
             BlocProvider(create: (_) => di<ContactsCubit>()),
             BlocProvider(create: (_) => di<CallsCubit>()),
-            BlocProvider(
-              create: (_) => di<NotificationsCubit>()..getUnreadCount(),
-            ),
-            BlocProvider(
-              create: (_) => di<ScheduledCubit>()..getScheduledCalls(),
-            ),
+            // Per-user data is loaded by SessionData.reload when the main
+            // screen opens, never here: at launch the user may be signed out
+            // or about to switch accounts.
+            BlocProvider(create: (_) => di<NotificationsCubit>()),
+            BlocProvider(create: (_) => di<ScheduledCubit>()),
           ],
           child: BlocListener<CallsCubit, calls_state.CallsState>(
             // Single, app-wide place that reacts to CallsCubit - avoids the
@@ -164,7 +176,16 @@ class _MyAppState extends State<MyApp> {
                 orElse: () {},
               );
             },
-            child: BlocBuilder<LanguageCubit, LanguageState>(
+            child: BlocConsumer<LanguageCubit, LanguageState>(
+              // Server data (category names, notifications, plans, error
+              // messages) is translated by the backend from Accept-Language,
+              // so refetch it in the new language when the user switches.
+              listenWhen: (previous, current) =>
+                  previous.locale != current.locale,
+              listener: (context, langState) {
+                if (di<AuthRepository>().userNotifier.value == null) return;
+                SessionData.reload(context);
+              },
               builder: (context, langState) {
                 // Required by toastification: every app toast
                 // (defaultSnackBar / showErrorSnackBar) asserts without it.

@@ -12,14 +12,6 @@ import 'package:snapcalls_app/core/utils/logger.dart';
 import 'package:snapcalls_app/features/nav_bar/nav_bar.dart';
 import 'package:snapcalls_app/features/onboarding/presentation/views/onboarding_view.dart';
 
-bool isEnglish() {
-  if (Intl.getCurrentLocale() == 'en') {
-    return true;
-  } else {
-    return false;
-  }
-}
-
 String shortCurrencyFormat(
   String currencyCode,
   String symbol,
@@ -143,44 +135,6 @@ String getCurrentMethodName() {
     }
   }
   return '';
-}
-
-String getOrderStatusText(BuildContext context, String status) {
-  switch (status) {
-    case 'pending':
-      return isEnglish() ? 'Pending' : 'قيد الانتظار';
-    case 'representative_on_the_way':
-      return isEnglish() ? 'Representative on the way' : 'المندوب في الطريق';
-    case 'order_in_way':
-      return isEnglish() ? 'Order in way' : 'الطلب في الطريق';
-    case 'washing_started':
-      return isEnglish() ? 'Washing started' : 'بدأ الغسيل';
-    case 'deliveried':
-      return isEnglish() ? 'Delivered' : 'تم التوصيل';
-    case 'cancelled':
-      return isEnglish() ? 'Cancelled' : 'ملغي';
-    default:
-      return isEnglish() ? 'Unknown' : 'غير معروف';
-  }
-}
-
-Future<DateTime?> pickDate({
-  required DateTime selectedDate,
-  required BuildContext context,
-  required TextEditingController dateController,
-}) async {
-  final now = DateTime.now();
-  final picked = await showDatePicker(
-    context: context,
-    initialDate: selectedDate,
-    firstDate: now,
-    lastDate: DateTime(now.year + 2),
-  );
-  if (picked != null) {
-    dateController.text = picked.stringFormat(DateFormatType.shortDate);
-    return picked;
-  }
-  return null;
 }
 
 Future<TimeOfDay?> pickTime({

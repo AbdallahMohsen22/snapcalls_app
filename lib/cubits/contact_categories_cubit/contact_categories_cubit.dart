@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:bloc/bloc.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/service/api_client.dart';
@@ -11,7 +12,18 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
 
   final ApiClient _apiClient = di<ApiClient>();
 
+  /// Bumped by [reset]; stale responses from a previous session are ignored.
+  int _generation = 0;
+
+  /// Drops the categories loaded for the previous session.
+  void reset() {
+    _generation++;
+    if (!isClosed) emit(const ContactCategoriesState.initial());
+  }
+
   Future<void> getContactCategories({bool isRefresh = false}) async {
+    final generation = _generation;
+    bool stale() => generation != _generation || isClosed;
     if (!isRefresh) {
       emit(const ContactCategoriesState.loading());
     }
@@ -21,6 +33,7 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
       // we'll make a direct Dio call to handle the response properly
       final dio = di<Dio>();
       final response = await dio.get('contact-categories');
+      if (stale()) return;
 
       List<ContactCategoriesResponseModel> categories = [];
 
@@ -44,16 +57,11 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
 
       emit(ContactCategoriesState.loaded(categories: categories));
     } on DioException catch (e) {
-      emit(
-        ContactCategoriesState.error(
-          message:
-              e.response?.data?['message'] ??
-              e.message ??
-              'Failed to load categories',
-        ),
-      );
+      if (stale()) return;
+      emit(ContactCategoriesState.error(message: apiErrorMessage(e)));
     } catch (e) {
-      emit(ContactCategoriesState.error(message: e.toString()));
+      if (stale()) return;
+      emit(ContactCategoriesState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -67,16 +75,9 @@ class ContactCategoriesCubit extends Cubit<ContactCategoriesState> {
       // Refresh the list after successful addition
       await getContactCategories(isRefresh: true);
     } on DioException catch (e) {
-      emit(
-        ContactCategoriesState.addError(
-          message:
-              e.response?.data?['message'] ??
-              e.message ??
-              'Failed to add category',
-        ),
-      );
+      emit(ContactCategoriesState.addError(message: apiErrorMessage(e)));
     } catch (e) {
-      emit(ContactCategoriesState.addError(message: e.toString()));
+      emit(ContactCategoriesState.addError(message: apiErrorMessage(e)));
     }
   }
 }

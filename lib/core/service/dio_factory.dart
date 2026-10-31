@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cookie_jar/cookie_jar.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/service/session_expired_handler.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 
 // Define a singleton class for DioFactory to manage Dio instances
@@ -68,7 +70,13 @@ class DioFactory {
           );
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
+          } else {
+            // Signed out: never send the token captured at app launch.
+            options.headers.remove('Authorization');
           }
+          // Follow the language the user picked *now*, so server messages,
+          // notifications and content switch language with the app.
+          options.headers['Accept-Language'] = CacheHelper.currentLang;
           return handler.next(options);
         },
       ),
@@ -89,6 +97,11 @@ class DioFactory {
           if (error.response?.data is Map<String, dynamic>) {
             final responseData = error.response!.data as Map<String, dynamic>;
             errorMessage = responseData['message'] as String?;
+          }
+
+          // Expired / invalid token → clear the session and go to login.
+          if (SessionExpiredHandler.shouldHandle(error)) {
+            unawaited(SessionExpiredHandler.handle());
           }
 
           final failure = ErrorHandler.handle(error).failure;

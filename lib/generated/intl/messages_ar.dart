@@ -41,44 +41,49 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m9(errCode) => "خطأ: ${errCode}";
 
-  static String m10(count) => "${count} أعضاء";
+  static String m10(count) => "الأعضاء النشطون: ${count}";
 
-  static String m11(name) => "الهوست: ${name}";
+  static String m11(count) => "${count} أعضاء";
 
-  static String m12(userName) => "مرحبًا\n<a>${userName}</a>";
+  static String m12(name) => "الهوست: ${name}";
 
-  static String m13(name) => "${name} يتصل بك";
+  static String m13(userName) => "مرحبًا\n<a>${userName}</a>";
 
-  static String m14(name, link) =>
+  static String m14(name) => "${name} يتصل بك";
+
+  static String m15(name, link) =>
       "مرحباً ${name}! أستخدم تطبيق Snap Calls للدردشة والاتصال، انضم إليّ من هنا: ${link}";
 
-  static String m15(phoneNumber) =>
+  static String m16(phoneNumber) =>
       "تم ارسال رمز OTP الى <a>${phoneNumber}</a>";
 
-  static String m16(price) => "${price} <a>/شهر</a>";
+  static String m17(example) =>
+      "رقم الجوال غير صحيح لهذه الدولة. مثال: ${example}";
 
-  static String m17(ratingCount) => "${ratingCount} تقييم";
+  static String m18(price) => "${price} <a>/شهر</a>";
 
-  static String m18(productId) =>
+  static String m19(ratingCount) => "${ratingCount} تقييم";
+
+  static String m20(productId) =>
       "اطلع على هذا الإعلان https://akark.coddiv.com/product/${productId}";
 
-  static String m19(count) =>
+  static String m21(count) =>
       "${Intl.plural(count, zero: 'الآن', one: 'منذ ثانية واحدة', two: 'منذ ثانيتين', other: 'منذ ${count} ثوانٍ')}";
 
-  static String m20(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, one: 'منذ يوم واحد', two: 'منذ يومين', other: 'منذ ${count} أيام')}";
 
-  static String m21(count) =>
+  static String m23(count) =>
       "${Intl.plural(count, one: 'منذ ساعة واحدة', two: 'منذ ساعتين', other: 'منذ ${count} ساعات')}";
 
-  static String m22(count) =>
+  static String m24(count) =>
       "${Intl.plural(count, one: 'منذ دقيقة واحدة', two: 'منذ دقيقتين', other: 'منذ ${count} دقائق')}";
 
-  static String m23(name) => "تم حظر ${name}";
+  static String m25(name) => "تم حظر ${name}";
 
-  static String m24(name) => "تم إلغاء حظر ${name}";
+  static String m26(name) => "تم إلغاء حظر ${name}";
 
-  static String m25(description, price, id) =>
+  static String m27(description, price, id) =>
       "مرحبًا، أنا مهتم بالعقار *${description}* المعروض بسعر *${price} دينار عراقي*. هل يمكنك تقديم المزيد من التفاصيل؟\nhttps://akark.coddiv.com/product/${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -299,6 +304,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bookmarks": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "brief": MessageLookupByLibrary.simpleMessage("ملخص"),
     "buy": MessageLookupByLibrary.simpleMessage("بيع"),
+    "buyerInformation": MessageLookupByLibrary.simpleMessage("معلومات المشتري"),
     "buyer_information": MessageLookupByLibrary.simpleMessage(
       "معلومات المشتري",
     ),
@@ -306,6 +312,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cafeteria": MessageLookupByLibrary.simpleMessage("كافتيريا"),
     "call": MessageLookupByLibrary.simpleMessage("اتصل"),
     "callBalance": MessageLookupByLibrary.simpleMessage("رصيد المكالمات"),
+    "callDecline": MessageLookupByLibrary.simpleMessage("رفض"),
     "callDetails": MessageLookupByLibrary.simpleMessage("تفاصيل المكالمة"),
     "callDuration": MessageLookupByLibrary.simpleMessage("مدة المكالمة"),
     "callEndedWithDuration": m4,
@@ -317,6 +324,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "callInformation": MessageLookupByLibrary.simpleMessage("معلومات المكالمة"),
     "callNotAnswered": MessageLookupByLibrary.simpleMessage("لم يتم الرد"),
+    "callNotificationRationale": MessageLookupByLibrary.simpleMessage(
+      "يحتاج SnapCalls إلى الإشعارات ليرنّ ويعرض المكالمات الواردة عندما يكون التطبيق مغلقًا.",
+    ),
     "callNow": MessageLookupByLibrary.simpleMessage("اتصل الآن"),
     "callNowOnWhatsapp": MessageLookupByLibrary.simpleMessage(
       "اتصل الآن على واتساب",
@@ -352,6 +362,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "carChargingStations": MessageLookupByLibrary.simpleMessage(
       "محطات شحن السيارات الكهربائية",
     ),
+    "carak": MessageLookupByLibrary.simpleMessage("Carak"),
     "card_number": MessageLookupByLibrary.simpleMessage("رقم البطاقة البنكيه"),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
     "categoryName": MessageLookupByLibrary.simpleMessage("اسم الفئة"),
@@ -377,6 +388,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "خلّينا نحدد موعد.",
     ),
     "chats": MessageLookupByLibrary.simpleMessage("المحادثات"),
+    "checkConnectionAndRetry": MessageLookupByLibrary.simpleMessage(
+      "تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+    ),
     "checkOutThisAd": MessageLookupByLibrary.simpleMessage(
       "اطلع على هذا الإعلان",
     ),
@@ -384,6 +398,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "من خلال إنشاء حساب، فإنك توافق على جميع شروطنا وأحكامنا",
     ),
     "chooseSection": MessageLookupByLibrary.simpleMessage("اختر القسم"),
+    "clearSearch": MessageLookupByLibrary.simpleMessage("مسح البحث"),
     "clubhouse": MessageLookupByLibrary.simpleMessage("نادي اجتماعي"),
     "codeResend": MessageLookupByLibrary.simpleMessage(
       "تم ارسال الكود مرة اخرى",
@@ -513,6 +528,74 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emergency_services": MessageLookupByLibrary.simpleMessage("خدمات الطوارئ"),
     "emojis": MessageLookupByLibrary.simpleMessage("الرموز التعبيرية"),
+    "emptyAddMembersMessage": MessageLookupByLibrary.simpleMessage(
+      "جميع المستخدمين المتاحين موجودون بالفعل في هذه المجموعة.",
+    ),
+    "emptyAddMembersTitle": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد أحد لإضافته",
+    ),
+    "emptyBlockedMessage": MessageLookupByLibrary.simpleMessage(
+      "الأشخاص الذين تحظرهم لا يمكنهم الاتصال بك أو مراسلتك. يمكنك حظر أي شخص من ملفه الشخصي أو المحادثة.",
+    ),
+    "emptyCallsMessage": MessageLookupByLibrary.simpleMessage(
+      "سيظهر سجل مكالماتك هنا. ابدأ مكالمة صوتية أو مرئية من الصفحة الرئيسية.",
+    ),
+    "emptyCallsTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مكالمات بعد",
+    ),
+    "emptyCategoryMessage": MessageLookupByLibrary.simpleMessage(
+      "أضف جهة اتصال إلى هذا التصنيف أو اختر تصنيفًا آخر بالأعلى.",
+    ),
+    "emptyCategoryTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد جهات اتصال في هذا التصنيف",
+    ),
+    "emptyChatMessage": MessageLookupByLibrary.simpleMessage(
+      "أرسل تحية لبدء المحادثة، أو قم بجدولة مكالمة.",
+    ),
+    "emptyChatTitle": MessageLookupByLibrary.simpleMessage("لا توجد رسائل بعد"),
+    "emptyContactsMessage": MessageLookupByLibrary.simpleMessage(
+      "أضف الأشخاص الذين تتواصل معهم كثيرًا واتصل بهم بلمسة واحدة.",
+    ),
+    "emptyContactsTitle": MessageLookupByLibrary.simpleMessage(
+      "قائمة جهات الاتصال فارغة",
+    ),
+    "emptyGroupsAction": MessageLookupByLibrary.simpleMessage("إنشاء مجموعة"),
+    "emptyGroupsMessage": MessageLookupByLibrary.simpleMessage(
+      "أنشئ مجموعة للاتصال بعدة أشخاص في وقت واحد.",
+    ),
+    "emptyGroupsTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مجموعات بعد",
+    ),
+    "emptyNotificationsMessage": MessageLookupByLibrary.simpleMessage(
+      "ستظهر هنا تذكيرات المكالمات والمكالمات الفائتة والتحديثات.",
+    ),
+    "emptyNotificationsTitle": MessageLookupByLibrary.simpleMessage(
+      "لا جديد حاليًا",
+    ),
+    "emptyPlansMessage": MessageLookupByLibrary.simpleMessage(
+      "ستتوفر الباقات قريبًا. اسحب للأسفل للتحديث.",
+    ),
+    "emptyProfileCallsMessage": MessageLookupByLibrary.simpleMessage(
+      "استخدم أزرار الاتصال بالأعلى لبدء مكالمة صوتية أو مرئية.",
+    ),
+    "emptyProfileCallsTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مكالمات بينكما بعد",
+    ),
+    "emptyScheduledMessage": MessageLookupByLibrary.simpleMessage(
+      "خطط لمكالمتك مسبقًا: اختر الشخص والوقت وسبب المكالمة، وسيتم تذكيركما عند حلول الموعد.",
+    ),
+    "emptyScheduledTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد مكالمات مجدولة بعد",
+    ),
+    "emptySearchMessage": MessageLookupByLibrary.simpleMessage(
+      "جرّب اسمًا أو رقم جوال آخر.",
+    ),
+    "emptyUsersMessage": MessageLookupByLibrary.simpleMessage(
+      "عندما ينضم أشخاص إلى SnapCalls سيظهرون هنا وستتمكن من الاتصال بهم صوتيًا أو مرئيًا.",
+    ),
+    "emptyUsersTitle": MessageLookupByLibrary.simpleMessage(
+      "لا يوجد أحد هنا بعد",
+    ),
     "endCallTooltip": MessageLookupByLibrary.simpleMessage("إنهاء المكالمة"),
     "endTime": MessageLookupByLibrary.simpleMessage("وقت الانتهاء"),
     "end_date": MessageLookupByLibrary.simpleMessage("نهايه التاريخ"),
@@ -690,6 +773,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "greenBuildingCertification": MessageLookupByLibrary.simpleMessage(
       "شهادة البناء الأخضر (LEED، ENERGY STAR)",
     ),
+    "groupActiveMembers": m10,
     "groupAdd": MessageLookupByLibrary.simpleMessage("إضافة"),
     "groupAddMember": MessageLookupByLibrary.simpleMessage("إضافة عضو"),
     "groupAddNew": MessageLookupByLibrary.simpleMessage("إضافة مجموعة جديدة"),
@@ -705,12 +789,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupCallStarted": MessageLookupByLibrary.simpleMessage(
       "بدأت مكالمة المجموعة",
     ),
+    "groupCallTitle": MessageLookupByLibrary.simpleMessage("مكالمة جماعية"),
     "groupDescription": MessageLookupByLibrary.simpleMessage("الوصف"),
     "groupEndCall": MessageLookupByLibrary.simpleMessage("إنهاء"),
     "groupMemberAddedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تمت إضافة العضو بنجاح",
     ),
-    "groupMembersCount": m10,
+    "groupMembersCount": m11,
     "groupName": MessageLookupByLibrary.simpleMessage("اسم المجموعة"),
     "groupNameRequired": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال اسم المجموعة",
@@ -718,7 +803,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "groupNoGroupsFound": MessageLookupByLibrary.simpleMessage(
       "لا توجد مجموعات",
     ),
-    "groupOwner": m11,
+    "groupOwner": m12,
     "groupSearchUsersHint": MessageLookupByLibrary.simpleMessage(
       "ابحث عن المستخدمين...",
     ),
@@ -731,7 +816,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "صالة رياضية / مركز لياقة بدنية",
     ),
     "heating": MessageLookupByLibrary.simpleMessage("التدفئة"),
-    "hello": m12,
+    "hello": m13,
     "helloFillInTheDetailsOfYourProperty": MessageLookupByLibrary.simpleMessage(
       "مرحبًا، قم بملء تفاصيل <a>عقارك</a>",
     ),
@@ -758,9 +843,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "includePropertyImagesOnly": MessageLookupByLibrary.simpleMessage(
       "ضع صور تخص العقار فقط (خانة اختيارية)",
     ),
-    "incomingCallNotificationBody": m13,
+    "incomingCallNotificationBody": m14,
     "incomingCallNotificationTitle": MessageLookupByLibrary.simpleMessage(
       "مكالمة واردة",
+    ),
+    "incomingVideoCall": MessageLookupByLibrary.simpleMessage(
+      "مكالمة فيديو واردة",
+    ),
+    "incomingVoiceCall": MessageLookupByLibrary.simpleMessage(
+      "مكالمة صوتية واردة",
     ),
     "indoorPool": MessageLookupByLibrary.simpleMessage("مسبح داخلي"),
     "instagram": MessageLookupByLibrary.simpleMessage("إنستغرام"),
@@ -772,7 +863,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "internetWiFi": MessageLookupByLibrary.simpleMessage(
       "الإنترنت / الواي فاي",
     ),
-    "inviteMessage": m14,
+    "inviteMessage": m15,
     "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
     "join": MessageLookupByLibrary.simpleMessage("انضمام"),
     "kitchen": MessageLookupByLibrary.simpleMessage("مطبخ"),
@@ -804,7 +895,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "mentionAreaSize": MessageLookupByLibrary.simpleMessage(
       "اذكر تفاصيل مثل المساحة",
     ),
+    "messageSentSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم إرسال الرسالة بنجاح",
+    ),
     "minutesUnit": MessageLookupByLibrary.simpleMessage("د"),
+    "missedCallTitle": MessageLookupByLibrary.simpleMessage("مكالمة فائتة"),
     "modernKitchen": MessageLookupByLibrary.simpleMessage("مطبخ حديث"),
     "month": MessageLookupByLibrary.simpleMessage("شهر"),
     "more": MessageLookupByLibrary.simpleMessage("المزيد"),
@@ -852,6 +947,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "normalAd": MessageLookupByLibrary.simpleMessage("إعلان عادي"),
     "notAvailable": MessageLookupByLibrary.simpleMessage("غير متوفر"),
     "notes": MessageLookupByLibrary.simpleMessage("ملاحظات"),
+    "notificationPermissionTitle": MessageLookupByLibrary.simpleMessage(
+      "السماح بإشعارات المكالمات",
+    ),
     "notifications": MessageLookupByLibrary.simpleMessage("الاشعارات"),
     "officeAddress": MessageLookupByLibrary.simpleMessage(
       "عنوان الشركة العقارية",
@@ -876,7 +974,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_ready": MessageLookupByLibrary.simpleMessage("طلبك جاهز للتوصيل"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "others": MessageLookupByLibrary.simpleMessage("أخرى"),
-    "otpIsSendTo": m15,
+    "otpIsSendTo": m16,
     "otpMustBe6Digits": MessageLookupByLibrary.simpleMessage(
       "عليك ادخال 6 أرقام",
     ),
@@ -919,9 +1017,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "ميزات مناسبة للحيوانات الأليفة",
     ),
     "phone": MessageLookupByLibrary.simpleMessage("الرقم"),
+    "phoneInvalid": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال رقم جوال صحيح",
+    ),
+    "phoneInvalidExample": m17,
     "phoneNumber": MessageLookupByLibrary.simpleMessage("رقم الجوال"),
     "phoneNumberAlreadyRegistered": MessageLookupByLibrary.simpleMessage(
       "رقم الجوال مسجل بالفعل",
+    ),
+    "phoneRequired": MessageLookupByLibrary.simpleMessage(
+      "يرجى إدخال رقم الجوال",
     ),
     "photoGallery": MessageLookupByLibrary.simpleMessage("معرض الصور"),
     "pinIsIncorrect": MessageLookupByLibrary.simpleMessage("الرمز غير صحيح"),
@@ -990,7 +1095,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previous_orders": MessageLookupByLibrary.simpleMessage("الطلبات السابقه"),
     "price": MessageLookupByLibrary.simpleMessage("السعر"),
     "priceMustBeAdded": MessageLookupByLibrary.simpleMessage("يجب إضافة السعر"),
-    "pricePerMonth": m16,
+    "pricePerMonth": m18,
     "privacyAndCondition": MessageLookupByLibrary.simpleMessage(
       "سياساتنا وشروطنا",
     ),
@@ -1006,6 +1111,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
     "profileMessage": MessageLookupByLibrary.simpleMessage("رسالة"),
     "profileRecentCalls": MessageLookupByLibrary.simpleMessage("آخر المكالمات"),
+    "profileUpdatedSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "تم تحديث الملف الشخصي بنجاح",
+    ),
     "propertyDescription": MessageLookupByLibrary.simpleMessage("وصف العقار"),
     "propertyDescriptionMustBeAdded": MessageLookupByLibrary.simpleMessage(
       "يجب إضافة وصف العقار",
@@ -1035,7 +1143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
     "quickConnection": MessageLookupByLibrary.simpleMessage("اتصال سريع"),
     "quickLogin": MessageLookupByLibrary.simpleMessage("تسجيل دخول سريع"),
-    "rating": m17,
+    "rating": m19,
     "ratings": MessageLookupByLibrary.simpleMessage("تقييمات"),
     "readyToExplore": MessageLookupByLibrary.simpleMessage(
       "هل أنت مستعد للاستكشاف؟",
@@ -1058,6 +1166,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "registerAsUser": MessageLookupByLibrary.simpleMessage("مستخدم"),
     "registrationByPhoneNumber": MessageLookupByLibrary.simpleMessage(
       "التسجيل باستخدام رقم الجوال",
+    ),
+    "registrationSuccessful": MessageLookupByLibrary.simpleMessage(
+      "تم التسجيل بنجاح",
     ),
     "reject": MessageLookupByLibrary.simpleMessage("رفض"),
     "rejected": MessageLookupByLibrary.simpleMessage("مرفوض"),
@@ -1158,6 +1269,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "scheduling": MessageLookupByLibrary.simpleMessage("الجدولة"),
     "scrollForMore": MessageLookupByLibrary.simpleMessage("اسحب للمزيد"),
     "search": MessageLookupByLibrary.simpleMessage("بحث"),
+    "searchCountry": MessageLookupByLibrary.simpleMessage(
+      "ابحث عن دولة أو رمز",
+    ),
     "searchFor": MessageLookupByLibrary.simpleMessage("بحث عن اسم أو رقم"),
     "searchNow": MessageLookupByLibrary.simpleMessage("ابحث الآن"),
     "searchUsersHint": MessageLookupByLibrary.simpleMessage(
@@ -1174,6 +1288,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "securitySystem": MessageLookupByLibrary.simpleMessage("نظام أمني"),
     "selectAdType": MessageLookupByLibrary.simpleMessage("اختار نوع الاعلان"),
     "selectArea": MessageLookupByLibrary.simpleMessage("تحديد المنطقة"),
+    "selectCountry": MessageLookupByLibrary.simpleMessage("اختر الدولة"),
     "selectDetailsAccurately": MessageLookupByLibrary.simpleMessage(
       "حدد المنطقة والغرض والنوع والنوع بشكل دقيق",
     ),
@@ -1198,13 +1313,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "service_price": MessageLookupByLibrary.simpleMessage("سعر الخدمة"),
     "service_review": MessageLookupByLibrary.simpleMessage("تقييم الخدمة"),
     "services": MessageLookupByLibrary.simpleMessage("الخدمات"),
+    "sessionExpiredMessage": MessageLookupByLibrary.simpleMessage(
+      "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى للمتابعة.",
+    ),
+    "sessionExpiredTitle": MessageLookupByLibrary.simpleMessage("انتهت الجلسة"),
     "sessionInformation": MessageLookupByLibrary.simpleMessage(
       "معلومات الجلسة",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "sewageSystem": MessageLookupByLibrary.simpleMessage("نظام الصرف الصحي"),
     "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
-    "shareLink": m18,
+    "shareLink": m20,
     "sharedGym": MessageLookupByLibrary.simpleMessage("صالة رياضية مشتركة"),
     "sharedPool": MessageLookupByLibrary.simpleMessage("مسبح مشترك"),
     "skip": MessageLookupByLibrary.simpleMessage("تخطى"),
@@ -1217,6 +1336,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "solarPower": MessageLookupByLibrary.simpleMessage("الطاقة الشمسية"),
     "sold": MessageLookupByLibrary.simpleMessage("مباع"),
+    "somethingWentWrong": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
     "spare_parts": MessageLookupByLibrary.simpleMessage("قطع الغيار"),
     "start": MessageLookupByLibrary.simpleMessage("ابدأ"),
     "startCall": MessageLookupByLibrary.simpleMessage("بدء الاتصال"),
@@ -1282,10 +1402,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "third_step": MessageLookupByLibrary.simpleMessage("خطوه 3"),
     "tiktok": MessageLookupByLibrary.simpleMessage("تيك توك"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
-    "timeAgo": m19,
-    "timeAgoDay": m20,
-    "timeAgoHour": m21,
-    "timeAgoMinute": m22,
+    "timeAgo": m21,
+    "timeAgoDay": m22,
+    "timeAgoHour": m23,
+    "timeAgoMinute": m24,
     "tires_and_wheels": MessageLookupByLibrary.simpleMessage(
       "الإطارات والعجلات",
     ),
@@ -1303,6 +1423,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "track_order": MessageLookupByLibrary.simpleMessage("تتبع الطلب"),
     "trade": MessageLookupByLibrary.simpleMessage("تبادل"),
     "trashCollection": MessageLookupByLibrary.simpleMessage("جمع النفايات"),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مرة أخرى"),
     "turnOffCamera": MessageLookupByLibrary.simpleMessage("إيقاف الكاميرا"),
     "turnOffSpeaker": MessageLookupByLibrary.simpleMessage("إيقاف مكبر الصوت"),
     "turnOnCamera": MessageLookupByLibrary.simpleMessage("تشغيل الكاميرا"),
@@ -1327,9 +1448,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateProfile": MessageLookupByLibrary.simpleMessage("تحديث البروفايل"),
     "updates": MessageLookupByLibrary.simpleMessage("التحديثات"),
     "used": MessageLookupByLibrary.simpleMessage("مستعمل"),
-    "userBlocked": m23,
+    "userBlocked": m25,
     "userNamePlaceholder": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
-    "userUnblocked": m24,
+    "userUnblocked": m26,
     "very_good": MessageLookupByLibrary.simpleMessage("جيد جدا"),
     "video": MessageLookupByLibrary.simpleMessage("فيديو"),
     "viewAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
@@ -1348,7 +1469,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "welcomeToCarak": MessageLookupByLibrary.simpleMessage("مرحبًا بك في كارك"),
     "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
     "whatsappChat": MessageLookupByLibrary.simpleMessage("محادثة واتساب"),
-    "whatsappMessage": m25,
+    "whatsappMessage": m27,
     "wheelchairAccessibility": MessageLookupByLibrary.simpleMessage(
       "إمكانية الوصول للكراسي المتحركة",
     ),

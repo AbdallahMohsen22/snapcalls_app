@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
@@ -40,16 +41,10 @@ class CallsCubit extends Cubit<CallsState> {
       final response = await _callRepository.getCallHistory();
       emit(CallsState.loaded(calls: response.data));
     } on DioException catch (e) {
-      final errorMessage =
-          // `message` is the user-facing (localized) text; `error` is a
-          // technical English fallback.
-          e.response?.data?['message'] ??
-          e.response?.data?['error'] ??
-          e.message ??
-          'Failed to load call history. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(CallsState.error(message: errorMessage));
     } catch (e) {
-      emit(CallsState.error(message: e.toString()));
+      emit(CallsState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -113,16 +108,10 @@ class CallsCubit extends Cubit<CallsState> {
 
       emit(CallsState.startCallSuccess(callSession: updatedResponse));
     } on DioException catch (e) {
-      final errorMessage =
-          // `message` is the user-facing (localized) text; `error` is a
-          // technical English fallback.
-          e.response?.data?['message'] ??
-          e.response?.data?['error'] ??
-          e.message ??
-          'Failed to start call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(CallsState.startCallError(message: errorMessage));
     } catch (e) {
-      emit(CallsState.startCallError(message: e.toString()));
+      emit(CallsState.startCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -134,16 +123,10 @@ class CallsCubit extends Cubit<CallsState> {
       final response = await _callRepository.endCallSession(sessionId);
       emit(CallsState.endCallSuccess(callSession: response));
     } on DioException catch (e) {
-      final errorMessage =
-          // `message` is the user-facing (localized) text; `error` is a
-          // technical English fallback.
-          e.response?.data?['message'] ??
-          e.response?.data?['error'] ??
-          e.message ??
-          'Failed to end call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(CallsState.endCallError(message: errorMessage));
     } catch (e) {
-      emit(CallsState.endCallError(message: e.toString()));
+      emit(CallsState.endCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -169,16 +152,10 @@ class CallsCubit extends Cubit<CallsState> {
             );
       emit(CallsState.answerCallSuccess(callSession: merged));
     } on DioException catch (e) {
-      final errorMessage =
-          // `message` is the user-facing (localized) text; `error` is a
-          // technical English fallback.
-          e.response?.data?['message'] ??
-          e.response?.data?['error'] ??
-          e.message ??
-          'Failed to answer call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(CallsState.answerCallError(message: errorMessage));
     } catch (e) {
-      emit(CallsState.answerCallError(message: e.toString()));
+      emit(CallsState.answerCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -193,6 +170,17 @@ class CallsCubit extends Cubit<CallsState> {
       _incomingDetails[session.id] = session.session!;
     _ringtoneService.start();
     emit(CallsState.incomingCall(callSession: session));
+  }
+
+  /// The call was answered on the native ringing screen (Android full-screen
+  /// call UI / iOS CallKit). [details] carries the time limit and reason
+  /// from the push so the in-call screen still shows them.
+  Future<void> answerFromNativeCall(
+    int sessionId, {
+    CallSessionModel? details,
+  }) {
+    if (details != null) _incomingDetails[sessionId] = details;
+    return answerCallSession(sessionId);
   }
 
   /// Details resolved after the push arrived (e.g. the call reason looked
@@ -283,16 +271,10 @@ class CallsCubit extends Cubit<CallsState> {
       final response = await _callRepository.getCallDetails(sessionId);
       emit(CallsState.callDetailsSuccess(callSession: response));
     } on DioException catch (e) {
-      final errorMessage =
-          // `message` is the user-facing (localized) text; `error` is a
-          // technical English fallback.
-          e.response?.data?['message'] ??
-          e.response?.data?['error'] ??
-          e.message ??
-          'Failed to load call details. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(CallsState.callDetailsError(message: errorMessage));
     } catch (e) {
-      emit(CallsState.callDetailsError(message: e.toString()));
+      emit(CallsState.callDetailsError(message: apiErrorMessage(e)));
     }
   }
 }

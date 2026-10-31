@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
@@ -16,8 +17,20 @@ class UsersCubit extends Cubit<UsersState> {
   /// Every loaded user, regardless of the current search filter.
   List<AllUsersModel> get allUsers => List.unmodifiable(_allUsers);
 
+  /// Bumped by [reset]; stale responses from a previous session are ignored.
+  int _generation = 0;
+
+  /// Drops the users loaded for the previous session.
+  void reset() {
+    _generation++;
+    _allUsers = [];
+    if (!isClosed) emit(const UsersState.initial());
+  }
+
   Future<void> getAllUsers({bool isRefresh = false}) async {
     if (state is Loading) return;
+    final generation = _generation;
+    bool stale() => generation != _generation || isClosed;
 
     if (!isRefresh) {
       emit(const UsersState.loading());
@@ -25,18 +38,18 @@ class UsersCubit extends Cubit<UsersState> {
 
     try {
       final response = await _usersRepository.getAllUsers();
+      if (stale()) return;
       _allUsers = response.users;
       emit(UsersState.loaded(users: _allUsers));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load users. Please try again.';
+      if (stale()) return;
+      final errorMessage = apiErrorMessage(e);
       emit(UsersState.error(message: errorMessage));
     } catch (e, stackTrace) {
+      if (stale()) return;
       log(e.toString());
       log(stackTrace.toString());
-      emit(UsersState.error(message: e.toString()));
+      emit(UsersState.error(message: apiErrorMessage(e)));
     }
   }
 

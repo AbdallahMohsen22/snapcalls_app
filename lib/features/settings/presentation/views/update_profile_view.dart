@@ -77,7 +77,7 @@ class _UpdateProfileViewState extends State<UpdateProfileView> {
         state.maybeWhen(
           success: (response) async {
             context.showSuccessSnackBar(
-              response.message ?? "Profile updated successfully",
+              response.message ?? context.tr.profileUpdatedSuccessfully,
             );
 
             // Update cached user data

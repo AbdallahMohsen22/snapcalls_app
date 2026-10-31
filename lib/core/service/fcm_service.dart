@@ -4,6 +4,7 @@ import 'package:snapcalls_app/core/constants/cache_constants.dart';
 import 'package:snapcalls_app/core/core.dart' hide UserModel;
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
+import 'package:snapcalls_app/core/services/callkit_service.dart';
 import 'package:snapcalls_app/cubits/calls_cubit/calls_cubit.dart';
 import 'package:snapcalls_app/features/auth/data/models/user_model.dart';
 import 'package:snapcalls_app/features/calls/data/models/call_session_response_model.dart';
@@ -19,9 +20,26 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 // Background message handler - extracted to top level
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
+  // This runs in a separate isolate where the UI never loaded translations:
+  // load them in the user's language so S.current works and notification
+  // text isn't stuck in English (or crashing on a null S instance).
+  try {
+    await S.load(Locale(await CacheHelper.getAppLang()));
+  } on Object catch (e) {
+    debugPrint('FCM background: could not load translations: $e');
+  }
   FcmService._logMessage(message, "BACKGROUND");
   if (FcmService._isIncomingCallMessage(message)) {
-    await FcmService._showIncomingCallNotification(message);
+    // Android: a real ringing call screen with Accept / Decline (full screen
+    // over the lock screen). Falls back to the plain notification if the
+    // native UI can't be shown. iOS rings through CallKit from the VoIP
+    // push (AppDelegate.swift), so it keeps the notification here.
+    final shown = await CallKitService.showIncomingCall(message.data);
+    if (!shown) await FcmService._showIncomingCallNotification(message);
+  } else if (FcmService._isCallEndMessage(message)) {
+    // The caller hung up before we answered: stop the ringing screen.
+    final sessionId = FcmService._extractCallId(message.data['session_id']);
+    if (sessionId != null) await CallKitService.endCall(sessionId);
   } else if (message.notification == null) {
     // Messages with a `notification` block are already displayed by the OS
     // (iOS and Android) while the app is in the background - showing a
@@ -329,6 +347,13 @@ class FcmService {
     if (sessionId == null) return;
     di<CallsCubit>().handleRemoteCallEnded(sessionId);
   }
+
+  /// Public form of [_buildSessionFromIncomingCallPush], used for calls
+  /// answered on the native ringing screen (their push data is kept in the
+  /// CallKit `extra`).
+  static CallSessionResponseModel? sessionFromPushData(
+    Map<String, dynamic> data,
+  ) => _buildSessionFromIncomingCallPush(data);
 
   /// Builds a [CallSessionResponseModel] directly from an incoming-call
   /// push payload. The Agora token isn't included in the push (it's only

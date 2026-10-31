@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:snapcalls_app/core/extensions/localization_extension.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:snapcalls_app/core/core.dart' hide UserModel;
@@ -196,7 +197,7 @@ class _GroupCallViewState extends State<GroupCallView>
 
   Widget _buildGroupInfo() {
     final groupName =
-        widget.callResponse.groupCall?.group?.name ?? 'Group Call';
+        widget.callResponse.groupCall?.group?.name ?? context.tr.groupCallTitle;
 
     return Column(
       children: [
@@ -287,7 +288,7 @@ class _GroupCallViewState extends State<GroupCallView>
     return Column(
       children: [
         Text(
-          'Active Members: ${_remoteUids.length + 1}',
+          context.tr.groupActiveMembers(_remoteUids.length + 1),
           style: TextStyle(color: Colors.white70, fontSize: 14.sp),
         ),
         SizedBox(height: 16.h),

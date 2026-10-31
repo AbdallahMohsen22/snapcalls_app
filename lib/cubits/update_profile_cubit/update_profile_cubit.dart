@@ -1,3 +1,5 @@
+import 'package:snapcalls_app/generated/l10n.dart';
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:snapcalls_app/core/core.dart';
@@ -51,12 +53,12 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
       } else {
         emit(
           UpdateProfileState.error(
-            response.message ?? "Failed to update profile",
+            response.message ?? S.current.somethingWentWrong,
           ),
         );
       }
     } on DioException catch (e) {
-      String errorMessage = 'Failed to update profile. Please try again.';
+      var errorMessage = apiErrorMessage(e);
       if (e.response?.data != null) {
         final data = e.response!.data;
         if (data is Map) {
@@ -77,12 +79,10 @@ class UpdateProfileCubit extends Cubit<UpdateProfileState> {
             errorMessage = data['message'];
           }
         }
-      } else {
-        errorMessage = e.message ?? errorMessage;
       }
       emit(UpdateProfileState.error(errorMessage));
     } catch (e) {
-      emit(UpdateProfileState.error(e.toString()));
+      emit(UpdateProfileState.error(apiErrorMessage(e)));
     }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -24,14 +25,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       final user = await _authRepository.getUserData();
       emit(GroupsState.loaded(groups: response, currentUserId: user?.id));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load groups. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.error(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.error(message: e.toString()));
+      emit(GroupsState.error(message: apiErrorMessage(e)));
     }
   }
 
@@ -65,14 +62,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       // Refresh list to be sure
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to add group. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.addGroupError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.addGroupError(message: e.toString()));
+      emit(GroupsState.addGroupError(message: apiErrorMessage(e)));
     }
   }
 
@@ -83,14 +76,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       final response = await _groupsRepository.getGroup(id);
       emit(GroupsState.getGroupSuccess(group: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load group. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.getGroupError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.getGroupError(message: e.toString()));
+      emit(GroupsState.getGroupError(message: apiErrorMessage(e)));
     }
   }
 
@@ -101,14 +90,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       await _groupsRepository.deleteGroup(id);
       emit(const GroupsState.deleteGroupSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to delete group. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.deleteGroupError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.deleteGroupError(message: e.toString()));
+      emit(GroupsState.deleteGroupError(message: apiErrorMessage(e)));
     }
   }
 
@@ -127,14 +112,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       // Refresh list to show new member count/list
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to add member. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.addMemberError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.addMemberError(message: e.toString()));
+      emit(GroupsState.addMemberError(message: apiErrorMessage(e)));
     }
   }
 
@@ -151,14 +132,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       );
       emit(const GroupsState.removeMemberSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to remove member. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.removeMemberError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.removeMemberError(message: e.toString()));
+      emit(GroupsState.removeMemberError(message: apiErrorMessage(e)));
     }
   }
 
@@ -169,15 +146,11 @@ class GroupsCubit extends Cubit<GroupsState> {
       final response = await _groupsRepository.startGroupCall(groupId);
       emit(GroupsState.startGroupCallSuccess(response: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to start call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.startGroupCallError(message: errorMessage));
       await getAllGroups(isRefresh: true);
     } catch (e) {
-      emit(GroupsState.startGroupCallError(message: e.toString()));
+      emit(GroupsState.startGroupCallError(message: apiErrorMessage(e)));
       await getAllGroups(isRefresh: true);
     }
   }
@@ -190,14 +163,10 @@ class GroupsCubit extends Cubit<GroupsState> {
       emit(const GroupsState.endGroupCallSuccess());
       await getAllGroups(isRefresh: true);
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['error'] ??
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to end call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(GroupsState.endGroupCallError(message: errorMessage));
     } catch (e) {
-      emit(GroupsState.endGroupCallError(message: e.toString()));
+      emit(GroupsState.endGroupCallError(message: apiErrorMessage(e)));
     }
   }
 }

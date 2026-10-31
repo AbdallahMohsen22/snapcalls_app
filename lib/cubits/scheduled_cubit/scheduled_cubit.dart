@@ -1,3 +1,4 @@
+import 'package:snapcalls_app/core/utils/api_error_message.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:snapcalls_app/core/dependency_injection/injector.dart';
@@ -12,7 +13,20 @@ class ScheduledCubit extends Cubit<ScheduledState> {
   final ScheduledRepository _scheduledRepository = di<ScheduledRepository>();
   List<ScheduledCallModel> _allScheduledCalls = [];
 
+  /// Bumped by [reset]; responses from an older generation are ignored so
+  /// a previous session's request can't overwrite the new user's data.
+  int _generation = 0;
+
+  /// Drops everything loaded for the previous session (login, register,
+  /// logout, expired token).
+  void reset() {
+    _generation++;
+    _allScheduledCalls = [];
+    if (!isClosed) emit(const ScheduledState.initial());
+  }
+
   Future<void> getScheduledCalls({bool isRefresh = false}) async {
+    final generation = _generation;
     final isLoading = state.maybeMap(loading: (_) => true, orElse: () => false);
     if (isLoading) return;
 
@@ -38,6 +52,7 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.getAllScheduledCalls(
         pageToFetch,
       );
+      if (generation != _generation || isClosed) return;
 
       final newData = response.data ?? [];
       final allCalls = isRefresh ? newData : [...currentCalls, ...newData];
@@ -51,9 +66,12 @@ class ScheduledCubit extends Cubit<ScheduledState> {
         ),
       );
     } catch (e) {
-      emit(ScheduledState.error(message: e.toString()));
+      if (generation != _generation || isClosed) return;
+      emit(ScheduledState.error(message: _readableError(e)));
     }
   }
+
+  static String _readableError(Object e) => apiErrorMessage(e);
 
   void searchScheduledCalls(String query) {
     state.maybeMap(
@@ -100,13 +118,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.scheduleCall(requestBody);
       emit(ScheduledState.addScheduleSuccess(response: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to schedule call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.addScheduleError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.addScheduleError(message: e.toString()));
+      emit(ScheduledState.addScheduleError(message: apiErrorMessage(e)));
     }
   }
 
@@ -117,13 +132,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.acceptScheduledCall(id);
       emit(const ScheduledState.acceptCallSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to accept call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.acceptCallError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.acceptCallError(message: e.toString()));
+      emit(ScheduledState.acceptCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -134,13 +146,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.rejectScheduledCall(id);
       emit(const ScheduledState.rejectCallSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to reject call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.rejectCallError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.rejectCallError(message: e.toString()));
+      emit(ScheduledState.rejectCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -157,13 +166,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       );
       emit(const ScheduledState.updateDurationSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to update duration. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.updateDurationError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.updateDurationError(message: e.toString()));
+      emit(ScheduledState.updateDurationError(message: apiErrorMessage(e)));
     }
   }
 
@@ -174,13 +180,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       await _scheduledRepository.cancelScheduledCall(id);
       emit(const ScheduledState.cancelCallSuccess());
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to cancel call. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.cancelCallError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.cancelCallError(message: e.toString()));
+      emit(ScheduledState.cancelCallError(message: apiErrorMessage(e)));
     }
   }
 
@@ -191,13 +194,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.getScheduledCallDetails(id);
       emit(ScheduledState.getCallDetailsSuccess(call: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load call details. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.getCallDetailsError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.getCallDetailsError(message: e.toString()));
+      emit(ScheduledState.getCallDetailsError(message: apiErrorMessage(e)));
     }
   }
 
@@ -208,13 +208,10 @@ class ScheduledCubit extends Cubit<ScheduledState> {
       final response = await _scheduledRepository.getScheduledCallsCalendar();
       emit(ScheduledState.calendarSuccess(calendar: response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data?['message'] ??
-          e.message ??
-          'Failed to load calendar. Please try again.';
+      final errorMessage = apiErrorMessage(e);
       emit(ScheduledState.calendarError(message: errorMessage));
     } catch (e) {
-      emit(ScheduledState.calendarError(message: e.toString()));
+      emit(ScheduledState.calendarError(message: apiErrorMessage(e)));
     }
   }
 }

@@ -6135,6 +6135,456 @@ class S {
       args: [],
     );
   }
+
+  /// `Session expired`
+  String get sessionExpiredTitle {
+    return Intl.message(
+      'Session expired',
+      name: 'sessionExpiredTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your session has expired. Please log in again to continue.`
+  String get sessionExpiredMessage {
+    return Intl.message(
+      'Your session has expired. Please log in again to continue.',
+      name: 'sessionExpiredMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your phone number`
+  String get phoneRequired {
+    return Intl.message(
+      'Please enter your phone number',
+      name: 'phoneRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter a valid phone number`
+  String get phoneInvalid {
+    return Intl.message(
+      'Please enter a valid phone number',
+      name: 'phoneInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid phone number for this country. Example: {example}`
+  String phoneInvalidExample(String example) {
+    return Intl.message(
+      'Invalid phone number for this country. Example: $example',
+      name: 'phoneInvalidExample',
+      desc: '',
+      args: [example],
+    );
+  }
+
+  /// `Select country`
+  String get selectCountry {
+    return Intl.message(
+      'Select country',
+      name: 'selectCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search country or code`
+  String get searchCountry {
+    return Intl.message(
+      'Search country or code',
+      name: 'searchCountry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No scheduled calls yet`
+  String get emptyScheduledTitle {
+    return Intl.message(
+      'No scheduled calls yet',
+      name: 'emptyScheduledTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plan a call ahead: choose a person, pick a time and add a reason. You'll both be reminded when it's time.`
+  String get emptyScheduledMessage {
+    return Intl.message(
+      'Plan a call ahead: choose a person, pick a time and add a reason. You\'ll both be reminded when it\'s time.',
+      name: 'emptyScheduledMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your contacts list is empty`
+  String get emptyContactsTitle {
+    return Intl.message(
+      'Your contacts list is empty',
+      name: 'emptyContactsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add the people you talk to most and call them with one tap.`
+  String get emptyContactsMessage {
+    return Intl.message(
+      'Add the people you talk to most and call them with one tap.',
+      name: 'emptyContactsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No contacts in this category`
+  String get emptyCategoryTitle {
+    return Intl.message(
+      'No contacts in this category',
+      name: 'emptyCategoryTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a contact to this category or pick another one above.`
+  String get emptyCategoryMessage {
+    return Intl.message(
+      'Add a contact to this category or pick another one above.',
+      name: 'emptyCategoryMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No one here yet`
+  String get emptyUsersTitle {
+    return Intl.message(
+      'No one here yet',
+      name: 'emptyUsersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `When people join SnapCalls they'll appear here, ready for a voice or video call.`
+  String get emptyUsersMessage {
+    return Intl.message(
+      'When people join SnapCalls they\'ll appear here, ready for a voice or video call.',
+      name: 'emptyUsersMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try a different name or phone number.`
+  String get emptySearchMessage {
+    return Intl.message(
+      'Try a different name or phone number.',
+      name: 'emptySearchMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No calls yet`
+  String get emptyCallsTitle {
+    return Intl.message(
+      'No calls yet',
+      name: 'emptyCallsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your call history will appear here. Start a voice or video call from Home.`
+  String get emptyCallsMessage {
+    return Intl.message(
+      'Your call history will appear here. Start a voice or video call from Home.',
+      name: 'emptyCallsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No groups yet`
+  String get emptyGroupsTitle {
+    return Intl.message(
+      'No groups yet',
+      name: 'emptyGroupsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create a group to call several people at once.`
+  String get emptyGroupsMessage {
+    return Intl.message(
+      'Create a group to call several people at once.',
+      name: 'emptyGroupsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create a group`
+  String get emptyGroupsAction {
+    return Intl.message(
+      'Create a group',
+      name: 'emptyGroupsAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No one left to add`
+  String get emptyAddMembersTitle {
+    return Intl.message(
+      'No one left to add',
+      name: 'emptyAddMembersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Everyone available is already in this group.`
+  String get emptyAddMembersMessage {
+    return Intl.message(
+      'Everyone available is already in this group.',
+      name: 'emptyAddMembersMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You're all caught up`
+  String get emptyNotificationsTitle {
+    return Intl.message(
+      'You\'re all caught up',
+      name: 'emptyNotificationsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call reminders, missed calls and updates will show up here.`
+  String get emptyNotificationsMessage {
+    return Intl.message(
+      'Call reminders, missed calls and updates will show up here.',
+      name: 'emptyNotificationsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No messages yet`
+  String get emptyChatTitle {
+    return Intl.message(
+      'No messages yet',
+      name: 'emptyChatTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Say hello to start the conversation, or schedule a call.`
+  String get emptyChatMessage {
+    return Intl.message(
+      'Say hello to start the conversation, or schedule a call.',
+      name: 'emptyChatMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `People you block can't call or message you. You can block someone from their profile or chat.`
+  String get emptyBlockedMessage {
+    return Intl.message(
+      'People you block can\'t call or message you. You can block someone from their profile or chat.',
+      name: 'emptyBlockedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Plans will be available soon. Pull down to refresh.`
+  String get emptyPlansMessage {
+    return Intl.message(
+      'Plans will be available soon. Pull down to refresh.',
+      name: 'emptyPlansMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No calls together yet`
+  String get emptyProfileCallsTitle {
+    return Intl.message(
+      'No calls together yet',
+      name: 'emptyProfileCallsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use the call buttons above to start a voice or video call.`
+  String get emptyProfileCallsMessage {
+    return Intl.message(
+      'Use the call buttons above to start a voice or video call.',
+      name: 'emptyProfileCallsMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get somethingWentWrong {
+    return Intl.message(
+      'Something went wrong',
+      name: 'somethingWentWrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check your internet connection and try again.`
+  String get checkConnectionAndRetry {
+    return Intl.message(
+      'Check your internet connection and try again.',
+      name: 'checkConnectionAndRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get tryAgain {
+    return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
+  }
+
+  /// `Clear search`
+  String get clearSearch {
+    return Intl.message(
+      'Clear search',
+      name: 'clearSearch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Registration successful`
+  String get registrationSuccessful {
+    return Intl.message(
+      'Registration successful',
+      name: 'registrationSuccessful',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile updated successfully`
+  String get profileUpdatedSuccessfully {
+    return Intl.message(
+      'Profile updated successfully',
+      name: 'profileUpdatedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group call`
+  String get groupCallTitle {
+    return Intl.message(
+      'Group call',
+      name: 'groupCallTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active members: {count}`
+  String groupActiveMembers(int count) {
+    return Intl.message(
+      'Active members: $count',
+      name: 'groupActiveMembers',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Message sent successfully`
+  String get messageSentSuccessfully {
+    return Intl.message(
+      'Message sent successfully',
+      name: 'messageSentSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incoming video call`
+  String get incomingVideoCall {
+    return Intl.message(
+      'Incoming video call',
+      name: 'incomingVideoCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incoming voice call`
+  String get incomingVoiceCall {
+    return Intl.message(
+      'Incoming voice call',
+      name: 'incomingVoiceCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decline`
+  String get callDecline {
+    return Intl.message('Decline', name: 'callDecline', desc: '', args: []);
+  }
+
+  /// `Missed call`
+  String get missedCallTitle {
+    return Intl.message(
+      'Missed call',
+      name: 'missedCallTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow call notifications`
+  String get notificationPermissionTitle {
+    return Intl.message(
+      'Allow call notifications',
+      name: 'notificationPermissionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SnapCalls needs notifications to ring and show incoming calls when the app is closed.`
+  String get callNotificationRationale {
+    return Intl.message(
+      'SnapCalls needs notifications to ring and show incoming calls when the app is closed.',
+      name: 'callNotificationRationale',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1,29 +1,25 @@
 import 'package:bloc/bloc.dart';
-import 'package:snapcalls_app/core/constants/cache_constants.dart';
+import 'package:flutter/material.dart';
 import 'package:snapcalls_app/core/helpers/cache_helper.dart';
 import 'package:snapcalls_app/cubits/language_cubit/language_state.dart';
-import 'package:flutter/material.dart';
 
 class LanguageCubit extends Cubit<LanguageState> {
-  LanguageCubit() : super(const LanguageInitial(Locale('ar'))) {
+  /// Starts in the language main() already read from storage
+  /// ([CacheHelper.currentLang]), so the first frame is never in the wrong
+  /// language.
+  LanguageCubit() : super(LanguageInitial(Locale(CacheHelper.currentLang))) {
     _loadSavedLanguage();
   }
 
   Future<void> _loadSavedLanguage() async {
-    final code = await CacheHelper.getData(CacheConstants.appLang);
-    if (code is String && code.isNotEmpty) {
+    final code = await CacheHelper.getAppLang();
+    if (code != state.locale.languageCode) {
       emit(LanguageChanged(Locale(code)));
     }
   }
 
-  Future<void> toggleLanguage() async {
-    final current = state.locale.languageCode;
-    final newLocale = current == 'ar' ? const Locale('en') : const Locale('ar');
-    await setLanguage(newLocale);
-  }
-
   Future<void> setLanguage(Locale locale) async {
-    await CacheHelper.setData(CacheConstants.appLang, locale.languageCode);
-    emit(LanguageChanged(locale));
+    await CacheHelper.changeAppLang(locale.languageCode);
+    emit(LanguageChanged(Locale(CacheHelper.currentLang)));
   }
 }
