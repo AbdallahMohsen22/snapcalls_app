@@ -1,16 +1,26 @@
-# snapcalls_app
+# Snapcalls — Voice, Video & Chat
 
-A new Flutter project.
+A real-time communication app for iOS and Android: one-to-one and group voice and video calling, chat, and group conferencing, with a native iOS CallKit incoming-call experience.
 
-## Getting Started
+Available on the App Store: https://apps.apple.com/sa/app/snapcalls/id6757955965
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Voice and video calling, one-to-one and group
+- Chat and group conferencing
+- Native iOS CallKit integration for incoming calls
+- Push notifications for calls and messages (Firebase Cloud Messaging + local notifications)
+- Media sharing (image picker)
+- Google Maps / location sharing
+- Offline-first caching with Hive
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter / Dart
+- State management: BLoC/Cubit (flutter_bloc, hydrated_bloc)
+- Networking: Dio + Retrofit, HTTP/2, cache and smart-retry interceptors
+- Dependency injection: get_it + injectable
+- Immutable models: Freezed
+- Firebase: Cloud Messaging, Crashlytics
+- Local storage: Hive
+- Native iOS CallKit integration
